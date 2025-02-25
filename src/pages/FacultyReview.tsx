@@ -75,8 +75,10 @@ const FacultyReview = () => {
         <p className="text-lg">
           Discover top-rated faculties, read reviews, and share your experiences to help others.
         </p>
-        <p className='text-lg mb-8'>Limited to only <span className='font-bold'>Computer Science</span> Faculties</p>
-        
+        <p className="text-lg mb-8">
+          Reviews are just for <span className="font-bold">Computer Science</span> faculty right now!
+        </p>
+
         {/* Search Bar */}
         <div className="relative max-w-md mx-auto">
           <input
