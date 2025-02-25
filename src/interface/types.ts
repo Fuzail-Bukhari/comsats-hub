@@ -5,6 +5,8 @@ export interface Faculty {
   department: string;
   image_url?: string;
   research_interests?: string[];
+  hecapproved: boolean;
+  profilelink: string;
   faculty_ratings?: {
     avg_rating: number;
     review_count: number;

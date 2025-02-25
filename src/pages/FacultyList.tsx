@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaArrowRight, FaStar } from 'react-icons/fa';
+import { FaSearch, FaArrowRight, FaStar, FaCheckCircle } from 'react-icons/fa';
 import { fetchFaculties } from '../components/services/faculty';
 import { Faculty } from '../interface/types';
 
@@ -90,7 +90,7 @@ const FacultyList = () => {
                                     exit={{ opacity: 0 }}
                                     transition={{ delay: index * 0.05 }}
                                     whileHover={{ scale: 1.02 }}
-                                    className="group bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                                    className="group min-w-fit bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
                                     onClick={() => navigate(`/faculty/${faculty.id}`)}
                                 >
                                     <div className="p-6">
@@ -99,8 +99,13 @@ const FacultyList = () => {
                                                 <img
                                                     src={faculty.image_url || '/default-avatar.png'}
                                                     alt={faculty.name}
-                                                    className="w-16 h-16 rounded-xl object-cover border-2 border-white shadow-md"
+                                                    className="min-w-16 h-16 rounded-xl object-cover border-2 border-white shadow-md"
                                                 />
+                                                {faculty.hecapproved && (
+                                                    <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                        HEC <span className="ml-1"><FaCheckCircle /></span>
+                                                    </span>
+                                                )}
                                             </div>
                                             <div className="flex-1">
                                                 <h3 className="text-xl font-semibold text-gray-800 group-hover:text-accentColor transition-colors">
@@ -123,6 +128,11 @@ const FacultyList = () => {
                                                     <span className="text-sm text-gray-500">
                                                         ({faculty.faculty_ratings?.review_count || 0})
                                                     </span>
+                                                    {faculty.hecapproved && (
+                                                        <span className="w-fit hidden md:flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                            HEC <span className="ml-1"><FaCheckCircle /></span>
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </div>
                                         </div>

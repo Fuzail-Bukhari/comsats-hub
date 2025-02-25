@@ -55,37 +55,56 @@ const FacultyProfile = () => {
       className="min-h-screen bg-primaryBg"
     >
       {/* Profile Header */}
-      <div className="py-12 bg-secondaryBg shadow-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="py-8 bg-secondaryBg shadow-sm">
+        <div className="max-w-6xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-primaryBg p-6 rounded-2xl shadow-md flex flex-col sm:flex-row items-center gap-6"
+            className="bg-primaryBg p-4 sm:p-6 rounded-2xl shadow-md flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
           >
-            <motion.div whileHover={{ scale: 1.05 }} className="relative">
+            <motion.div whileHover={{ scale: 1.05 }} className="relative flex-shrink-0">
               <img
                 src={faculty.image_url || '/default-avatar.png'}
                 alt={faculty.name}
-                className="w-32 h-32 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-blue-400 shadow-md"
+                className="w-20 h-20 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-accentColor shadow-sm"
               />
-              <div className="absolute text-center w-3/4 -bottom-2 left-1/2 transform -translate-x-1/2 bg-blue-400 text-white text-sm font-medium px-3 py-1 rounded-full shadow-sm">
-                {faculty.department}
-              </div>
             </motion.div>
             <div className="text-center sm:text-left space-y-3">
-              <h1 className="text-3xl sm:text-4xl font-bold text-textPrimary">{faculty.name}</h1>
-              <p className="text-lg text-textSecondary">{faculty.designation}</p>
-              <div className="flex items-center justify-center sm:justify-start gap-2">
+              <div className="flex flex-col items-center sm:flex-row gap-2">
+                <div className="flex flex-col sm:flex-row items-center gap-2">
+                  <h1 className="text-xl sm:text-3xl font-semibold text-textPrimary">{faculty.name}</h1>
+                  <span className="bg-blue-100 text-accentColor text-xs sm:text-sm font-medium px-2 py-1 rounded-full shadow-sm max-w-[150px] truncate">
+                    {faculty.department}
+                  </span>
+                </div>
+                {faculty.hecapproved && (
+                  <span className="bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm">
+                    HEC Approved
+                  </span>
+                )}
+              </div>
+              <p className="text-sm sm:text-base text-textSecondary">{faculty.designation}</p>
+              <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
                 {[...Array(5)].map((_, i) => (
                   <FaStar
                     key={i}
-                    className={`text-xl ${i < (faculty.faculty_ratings?.avg_rating || 0) ? 'text-yellow-400' : 'text-textSecondary'}`}
+                    className={`text-base sm:text-lg ${i < (faculty.faculty_ratings?.avg_rating || 0) ? 'text-yellow-400' : 'text-textSecondary'}`}
                   />
                 ))}
-                <span className="text-textSecondary text-sm ml-2">
+                <span className="text-textSecondary text-xs sm:text-sm ml-2">
                   ({faculty.faculty_ratings?.review_count || 0} reviews)
                 </span>
               </div>
+              {faculty.profilelink && (
+                <a
+                  href={faculty.profilelink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-accentColor text-white font-medium px-4 py-2 rounded-lg hover:bg-accentColorHover transition-colors w-full sm:w-auto mt-2 sm:mt-0"
+                >
+                  View Profile
+                </a>
+              )}
             </div>
           </motion.div>
         </div>
@@ -104,16 +123,19 @@ const FacultyProfile = () => {
             Research Interests
           </h2>
           <div className="flex flex-wrap gap-3">
-            {faculty.research_interests?.map((interest, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ scale: 1.05 }}
-                className="px-3 py-1.5 bg-accentColor/10 text-accentColor rounded-full text-sm flex items-center gap-2"
-              >
-                <FaMicroscope className="text-xs" />
-                {interest}
-              </motion.div>
-            ))}
+            {faculty.research_interests
+              ?.map(interest => interest.replace('Area of Interest:', '').replace('and', '').trim())
+              .filter(interest => interest)
+              .map((interest, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ scale: 1.05 }}
+                  className="px-3 py-1.5 bg-accentColor/10 text-accentColor rounded-full text-sm flex items-center gap-2"
+                >
+                  <FaMicroscope className="text-xs" />
+                  {interest}
+                </motion.div>
+              ))}
           </div>
         </motion.div>
 
