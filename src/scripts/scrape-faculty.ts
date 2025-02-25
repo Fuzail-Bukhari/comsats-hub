@@ -1,0 +1,72 @@
+import axios from 'axios';
+import * as cheerio from 'cheerio';
+import { createClient } from '@supabase/supabase-js';
+import 'dotenv/config';
+
+// Initialize Supabase with the service role key
+const supabase = createClient(
+  process.env.VITE_SUPABASE_URL!,
+  process.env.VITE_SUPABASE_SERVICE_ROLE_KEY!
+);
+
+interface FacultyProfile {
+  name: string;
+  designation: string;
+  department: string;
+  image_url: string;
+  research_interests: string[];
+}
+
+console.log("Starting faculty scraping...");
+
+async function scrapeComsatsFaculty() {
+  const url = 'https://www.cuiatd.edu.pk/computer-science/faculty-profiles-cs/';
+  const { data } = await axios.get(url);
+  console.log("Fetched faculty page successfully.");
+
+  const $ = cheerio.load(data);
+  const facultyProfiles: FacultyProfile[] = [];
+
+  $('.faculty-item').each((index, element) => {
+    console.log(`Processing faculty ${index + 1}...`);
+
+    const $faculty = $(element);
+
+    const name = $faculty.find('.faculty-name a').text().trim();
+    const designation = $faculty.find('.faculty-designation').text().trim();
+    const image = $faculty.find('.profile-image').attr('src') || '';
+    const research_interests = $faculty
+      .find('.interest-content')
+      .text()
+      .split(',')
+      .map(i => i.trim())
+      .filter(i => i);
+
+    facultyProfiles.push({
+      name,
+      designation,
+      department: 'Computer Science',
+      image_url: image,
+      research_interests
+    });
+
+    console.log(`Extracted: ${name}, ${designation}`);
+  });
+
+  console.log(`Scraped ${facultyProfiles.length} faculty members.`);
+
+  // Insert into Supabase
+  console.log("Inserting data into Supabase...");
+  const { data: inserted, error } = await supabase
+    .from('faculties')
+    .insert(facultyProfiles)
+    .select();
+
+  if (error) {
+    console.error("Error inserting faculty:", error);
+  } else {
+    console.log(`Successfully inserted ${inserted.length} faculty members into Supabase.`);
+  }
+}
+
+scrapeComsatsFaculty();
