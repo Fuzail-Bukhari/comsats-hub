@@ -91,6 +91,9 @@ const FacultyProfile = () => {
                     className={`text-base sm:text-lg ${i < (faculty.faculty_ratings?.avg_rating || 0) ? 'text-yellow-400' : 'text-textSecondary'}`}
                   />
                 ))}
+                <span className="text-base sm:text-lg font-semibold text-textPrimary">
+                  {faculty.faculty_ratings?.avg_rating || 0}
+                </span>
                 <span className="text-textSecondary text-xs sm:text-sm ml-2">
                   ({faculty.faculty_ratings?.review_count || 0} reviews)
                 </span>

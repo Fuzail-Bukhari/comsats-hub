@@ -154,7 +154,7 @@ const FacultyReview = () => {
                       <img
                         src={faculty.image_url}
                         alt={faculty.name}
-                        className="w-12 h-12 rounded-full object-cover self-start"
+                        className="min-w-12 h-12 rounded-full object-cover self-start"
                       />
                     ) : (
                       <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
@@ -166,7 +166,7 @@ const FacultyReview = () => {
                       <p className="text-sm text-textSecondary">{faculty.designation}</p>
                       <div className="flex items-center gap-2 mt-2">
                         <p className="text-sm text-yellow-500">⭐ {faculty.faculty_ratings?.avg_rating?.toFixed(1) || '0.0'}</p>
-                        <p className="text-sm text-textSecondary">({faculty.faculty_ratings?.review_count || 0} reviews)</p>
+                        <p className="inline-block min-w-fit text-sm text-textSecondary">({faculty.faculty_ratings?.review_count || 0} reviews)</p>
                       </div>
                     </div>
                   </div>
