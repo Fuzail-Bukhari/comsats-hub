@@ -33,54 +33,56 @@ const FacultyProfile = () => {
     setNewReview({ ...newReview, rating });
   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-secondaryBg to-accentColor/10">
-        <div className="animate-pulse text-2xl text-accentColor">Loading Faculty Profile...</div>
-      </div>
-    );
-  }
-
   if (!faculty) {
     return <div className="text-center text-textPrimary pt-20">Faculty not found</div>;
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-primaryBg">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-accentColor/30 border-t-accentColor rounded-full animate-spin" />
+          <span className="text-textLoader">Loading faculty profile...</span>
+        </div>
+      </div>
+    );
   }
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="min-h-screen bg-gradient-to-br from-secondaryBg to-accentColor/10"
+      className="min-h-screen bg-primaryBg"
     >
       {/* Profile Header */}
-      <div className="relative py-20 bg-gradient-to-r to-primaryBg shadow-xl">
-        <div className="max-w-6xl mx-auto px-6">
+      <div className="py-12 bg-secondaryBg shadow-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            className="backdrop-blur-lg bg-white/10 p-8 rounded-3xl shadow-2xl flex flex-col md:flex-row items-center gap-8"
+            className="bg-primaryBg p-6 rounded-2xl shadow-md flex flex-col sm:flex-row items-center gap-6"
           >
             <motion.div whileHover={{ scale: 1.05 }} className="relative">
               <img
                 src={faculty.image_url || '/default-avatar.png'}
                 alt={faculty.name}
-                className="w-48 h-48 rounded-full object-cover border-4 border-white shadow-xl"
+                className="w-32 h-32 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-accentColorHover shadow-md"
               />
-              <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white text-black text-center px-4 py-1 rounded-full text-sm font-medium shadow-md">
+              <div className="absolute text-center w-3/4 -bottom-2 left-1/2 transform -translate-x-1/2 bg-accentColorHover text-white text-sm font-medium px-3 py-1 rounded-full shadow-sm">
                 {faculty.department}
               </div>
             </motion.div>
-            
-            <div className="text-center md:text-left space-y-4">
-              <h1 className="text-5xl font-bold text-textPrimary">{faculty.name}</h1>
-              <p className="text-2xl text-textSecondary">{faculty.designation}</p>
-              <div className="flex items-center justify-center md:justify-start gap-2">
+            <div className="text-center sm:text-left space-y-3">
+              <h1 className="text-3xl sm:text-4xl font-bold text-textPrimary">{faculty.name}</h1>
+              <p className="text-lg text-textSecondary">{faculty.designation}</p>
+              <div className="flex items-center justify-center sm:justify-start gap-2">
                 {[...Array(5)].map((_, i) => (
                   <FaStar
                     key={i}
-                    className={`text-2xl ${i < (faculty.faculty_ratings?.avg_rating || 0) ? 'text-yellow-400' : 'text-textSecondary'}`}
+                    className={`text-xl ${i < (faculty.faculty_ratings?.avg_rating || 0) ? 'text-yellow-400' : 'text-textSecondary'}`}
                   />
                 ))}
-                <span className="text-textSecondary text-lg ml-2">
+                <span className="text-textSecondary text-sm ml-2">
                   ({faculty.faculty_ratings?.review_count || 0} reviews)
                 </span>
               </div>
@@ -90,26 +92,26 @@ const FacultyProfile = () => {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-6xl mx-auto px-6 py-12 -mt-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Research Interests */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-3xl p-8 mb-8 shadow-xl"
+          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm"
         >
-          <h2 className="text-3xl font-bold text-textPrimary mb-6 flex items-center gap-3">
-            <FaFlask className="text-accentColor text-2xl" />
+          <h2 className="text-2xl font-semibold text-textPrimary mb-4 flex items-center gap-2">
+            <FaFlask className="text-accentColor" />
             Research Interests
           </h2>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             {faculty.research_interests?.map((interest, index) => (
               <motion.div
                 key={index}
                 whileHover={{ scale: 1.05 }}
-                className="px-4 py-2 bg-accentColor/10 text-accentColor rounded-full flex items-center gap-2"
+                className="px-3 py-1.5 bg-accentColor/10 text-accentColor rounded-full text-sm flex items-center gap-2"
               >
-                <FaMicroscope className="text-sm" />
-                <span className="font-medium">{interest}</span>
+                <FaMicroscope className="text-xs" />
+                {interest}
               </motion.div>
             ))}
           </div>
@@ -119,13 +121,17 @@ const FacultyProfile = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-3xl p-8 mb-8 shadow-xl"
+          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm"
         >
-          <h2 className="text-3xl font-bold text-textPrimary mb-6">Share Your Experience</h2>
+          <h2 className="text-2xl font-semibold text-textPrimary mb-6">
+            Share Your Experience
+          </h2>
           <div className="space-y-6">
             <div>
-              <label className="block text-lg font-medium text-textSecondary mb-2">Your Rating</label>
-              <div className="flex gap-2">
+              <label className="block text-sm font-medium text-textSecondary mb-3">
+                Rating
+              </label>
+              <div className="flex gap-1">
                 {[...Array(5)].map((_, i) => {
                   const ratingValue = i + 1;
                   return (
@@ -134,31 +140,33 @@ const FacultyProfile = () => {
                       onClick={() => handleStarClick(ratingValue)}
                       onMouseEnter={() => setHoverRating(ratingValue)}
                       onMouseLeave={() => setHoverRating(0)}
-                      className="text-3xl transition-transform hover:scale-125"
+                      className="text-2xl transition-transform duration-150 hover:scale-110"
                     >
                       {ratingValue <= (hoverRating || newReview.rating) ? (
                         <FaStar className="text-yellow-400" />
                       ) : (
-                        <FaRegStar className="text-textSecondary" />
+                        <FaRegStar className="text-textTertiary" />
                       )}
                     </button>
                   );
                 })}
               </div>
             </div>
-            
+
             <div>
-              <label className="block text-lg font-medium text-textSecondary mb-2">Your Review</label>
+              <label className="block text-sm font-medium text-textSecondary mb-3">
+                Review
+              </label>
               <textarea
                 value={newReview.comment}
                 onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
-                className="w-full p-4 border border-tertiaryBg rounded-xl focus:ring-2 focus:ring-accentColor focus:border-transparent transition-all text-textPrimary bg-primaryBg"
+                className="w-full p-3 border border-quaternaryBg rounded-lg focus:ring-2 focus:ring-accentColor/50 focus:border-accentColor/50 bg-secondaryBg transition-all text-textPrimary placeholder:text-textSecondary"
                 rows={4}
-                placeholder="Share your experience with this faculty..."
+                placeholder="Share your detailed experience with this faculty..."
               />
             </div>
-            
-            <div className="flex gap-4">
+
+            <div className="flex flex-wrap gap-3">
               <Button
                 onClick={() =>
                   handleReviewSubmit(
@@ -172,14 +180,13 @@ const FacultyProfile = () => {
                   )
                 }
                 variant="primary"
-                className="px-4 py-2 text-lg rounded-xl hover:shadow-lg transition-all"
+                className="gap-2"
               >
                 {userReview ? 'Update Review' : 'Submit Review'}
               </Button>
               {userReview && (
                 <Button
                   variant="danger"
-                  className="px-4 py-2 text-lg rounded-xl hover:shadow-lg transition-all"
                   onClick={() =>
                     handleReviewDelete(
                       id!,
@@ -187,8 +194,8 @@ const FacultyProfile = () => {
                       setUserReview,
                       () => fetchFaculty(id!, setFaculty, setLoading),
                       () => fetchReviews(id!, userId, setReviews, setUserReview)
-                    )
-                  }
+                    )}
+                  className="gap-2"
                 >
                   Delete Review
                 </Button>
@@ -201,9 +208,11 @@ const FacultyProfile = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-3xl p-8 shadow-xl"
+          className="bg-tertiaryBg rounded-2xl p-6 shadow-sm"
         >
-          <h2 className="text-3xl font-bold text-textPrimary mb-8">Student Experiences</h2>
+          <h2 className="text-2xl font-semibold text-textPrimary mb-6">
+            Student Experiences
+          </h2>
           <AnimatePresence>
             {reviews.map((review) => (
               <motion.div
@@ -211,39 +220,53 @@ const FacultyProfile = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="p-6 mb-6 bg-secondaryBg rounded-xl transition-all hover:shadow-md"
+                className="p-4 mb-4 bg-secondaryBg rounded-lg transition-all hover:shadow-xs"
               >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="relative">
+                <div className="flex items-start gap-4">
+                  <div className="relative shrink-0">
                     {review.profiles.avatar_url ? (
                       <img
                         src={review.profiles.avatar_url}
                         alt={review.profiles.full_name}
-                        className="w-12 h-12 rounded-full object-cover"
+                        className="w-10 h-10 rounded-full object-cover border border-quaternaryBg"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-full bg-accentColor/10 flex items-center justify-center">
-                        <FaUser className="text-accentColor text-xl" />
+                      <div className="w-10 h-10 rounded-full bg-accentColor/10 flex items-center justify-center border border-quaternaryBg">
+                        <FaUser className="text-accentColor" />
                       </div>
                     )}
                   </div>
-                  <div>
-                    <h3 className="font-bold text-lg text-textPrimary">{review.profiles.full_name}</h3>
-                    <div className="flex items-center gap-2 text-sm text-textSecondary">
-                      <span>{new Date(review.created_at).toLocaleDateString()}</span>
-                      <span>•</span>
+                  <div className="flex-1">
+                    <div className="flex items-baseline justify-between gap-2 mb-2">
+                      <h3 className="font-medium text-textPrimary">
+                        {review.profiles.full_name}
+                      </h3>
+                      <div className="flex items-center gap-1 text-sm text-textSecondary">
+                        <span>
+                          {new Date(review.created_at).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                          })}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 mb-3">
                       <div className="flex items-center gap-1">
                         {[...Array(5)].map((_, i) => (
                           <FaStar
                             key={i}
-                            className={`text-sm ${i < review.rating ? 'text-yellow-400' : 'text-textSecondary/30'}`}
+                            className={`text-sm ${i < review.rating ? 'text-yellow-400' : 'text-textTertiary'
+                              }`}
                           />
                         ))}
                       </div>
                     </div>
+                    <p className="text-textPrimary leading-relaxed">
+                      {review.comment}
+                    </p>
                   </div>
                 </div>
-                <p className="text-textPrimary leading-relaxed">{review.comment}</p>
               </motion.div>
             ))}
           </AnimatePresence>

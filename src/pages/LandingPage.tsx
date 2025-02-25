@@ -239,7 +239,7 @@ const LandingPage = () => {
                   variant="secondary"
                   size="lg"
                   className="hover:scale-105 transition-transform"
-                  onClick={() => handleButtonClick(`${currentUser ? '/faculty-review' : '/login'}`)}
+                  onClick={() => handleButtonClick(`/faculty-review`)}
                 >
                   Review Now!
                 </Button>
