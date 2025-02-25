@@ -217,5 +217,6 @@ export const handleReviewDelete = async (
     await fetchReviews();
   } catch (error) {
     console.error("Error deleting review:", error);
+    throw error;
   }
 };

@@ -15,22 +15,37 @@ const FacultyProfile = () => {
   const [userId, setUserId] = useState<string | null>(null);
   const [userReview, setUserReview] = useState<Review | null>(null);
   const [hoverRating, setHoverRating] = useState(0);
+  const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
     if (id) {
-      fetchFaculty(id, setFaculty, setLoading);
-      fetchUserId(setUserId);
+      fetchFaculty(id, setFaculty, setLoading).catch(() => setHasError(true));
+      fetchUserId(setUserId).catch(() => setHasError(true));
     }
   }, [id]);
 
   useEffect(() => {
     if (id && userId) {
-      fetchReviews(id, userId, setReviews, setUserReview);
+      fetchReviews(id, userId, setReviews, setUserReview).catch(() => setHasError(true));
     }
   }, [id, userId]);
 
   const handleStarClick = (rating: number) => {
     setNewReview({ ...newReview, rating });
+  };
+
+  const handleDeleteReview = async () => {
+    try {
+      await handleReviewDelete(
+        id!,
+        userReview!,
+        setUserReview,
+        () => fetchFaculty(id!, setFaculty, setLoading),
+        () => fetchReviews(id!, userId, setReviews, setUserReview)
+      );
+    } catch {
+      setHasError(true);
+    }
   };
 
   if (!faculty) {
@@ -115,6 +130,12 @@ const FacultyProfile = () => {
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {hasError && (
+          <div className="bg-red-100 text-red-700 p-4 rounded-lg mb-8">
+            There are some issues with the page. Please try again later.
+          </div>
+        )}
+
         {/* Research Interests */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -166,6 +187,7 @@ const FacultyProfile = () => {
                       onMouseEnter={() => setHoverRating(ratingValue)}
                       onMouseLeave={() => setHoverRating(0)}
                       className="text-2xl transition-transform duration-150 hover:scale-110"
+                      disabled={hasError}
                     >
                       {ratingValue <= (hoverRating || newReview.rating) ? (
                         <FaStar className="text-yellow-400" />
@@ -188,6 +210,7 @@ const FacultyProfile = () => {
                 className="w-full p-3 border border-quaternaryBg rounded-lg focus:ring-2 focus:ring-accentColor/50 focus:border-accentColor/50 bg-secondaryBg transition-all text-textPrimary placeholder:text-textSecondary"
                 rows={4}
                 placeholder="Share your detailed experience with this faculty..."
+                disabled={hasError}
               />
             </div>
 
@@ -206,21 +229,16 @@ const FacultyProfile = () => {
                 }
                 variant="primary"
                 className="gap-2"
+                disabled={hasError}
               >
                 {userReview ? 'Update Review' : 'Submit Review'}
               </Button>
               {userReview && (
                 <Button
                   variant="danger"
-                  onClick={() =>
-                    handleReviewDelete(
-                      id!,
-                      userReview,
-                      setUserReview,
-                      () => fetchFaculty(id!, setFaculty, setLoading),
-                      () => fetchReviews(id!, userId, setReviews, setUserReview)
-                    )}
+                  onClick={handleDeleteReview}
                   className="gap-2"
+                  disabled={hasError}
                 >
                   Delete Review
                 </Button>
