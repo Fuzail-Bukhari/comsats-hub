@@ -66,9 +66,9 @@ const FacultyProfile = () => {
               <img
                 src={faculty.image_url || '/default-avatar.png'}
                 alt={faculty.name}
-                className="w-32 h-32 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-accentColorHover shadow-md"
+                className="w-32 h-32 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-blue-400 shadow-md"
               />
-              <div className="absolute text-center w-3/4 -bottom-2 left-1/2 transform -translate-x-1/2 bg-accentColorHover text-white text-sm font-medium px-3 py-1 rounded-full shadow-sm">
+              <div className="absolute text-center w-3/4 -bottom-2 left-1/2 transform -translate-x-1/2 bg-blue-400 text-white text-sm font-medium px-3 py-1 rounded-full shadow-sm">
                 {faculty.department}
               </div>
             </motion.div>
