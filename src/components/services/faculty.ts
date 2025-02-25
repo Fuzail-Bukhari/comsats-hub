@@ -139,26 +139,58 @@ export const handleReviewSubmit = async (id: string, userId: string | null, newR
     }
 };
 
-export const handleReviewDelete = async (id: string, userReview: Review | null, setUserReview: (review: Review | null) => void, fetchFaculty: () => void, fetchReviews: () => void) => {
-    if (!userReview) return;
+export const handleReviewDelete = async (
+  facultyId: string,
+  review: Review,
+  setUserReview: React.Dispatch<React.SetStateAction<Review | null>>,
+  fetchFaculty: () => void,
+  fetchReviews: () => void
+) => {
+  try {
+    // Delete the review from the reviews table
+    const { error: reviewError } = await supabase
+      .from('reviews')
+      .delete()
+      .eq('id', review.id);
 
-    try {
-        const { error } = await supabase
-            .from('reviews')
-            .delete()
-            .eq('id', userReview.id);
-
-        if (error) throw error;
-
-        setUserReview(null);
-
-        // Update the faculty rating
-        await updateFacultyRating(id);
-
-        // Fetch updated faculty data and reviews
-        await fetchFaculty();
-        await fetchReviews();
-    } catch (err: any) {
-        console.error('Error deleting review:', err.message);
+    if (reviewError) {
+      throw reviewError;
     }
+
+    // Check if there are any reviews left for the faculty
+    const { data: remainingReviews, error: remainingReviewsError } = await supabase
+      .from('reviews')
+      .select('id')
+      .eq('faculty_id', facultyId);
+
+    if (remainingReviewsError) {
+      throw remainingReviewsError;
+    }
+
+    if (remainingReviews.length === 0) {
+      // Delete the corresponding entry from the faculty_ratings table
+      const { error: ratingError } = await supabase
+        .from('faculty_ratings')
+        .delete()
+        .eq('faculty_id', facultyId);
+
+      if (ratingError) {
+        throw ratingError;
+      }
+    } else {
+      // Update the faculty_ratings table
+      const { error: updateRatingError } = await supabase
+        .rpc('update_faculty_ratings', { faculty_id: facultyId });
+
+      if (updateRatingError) {
+        throw updateRatingError;
+      }
+    }
+
+    setUserReview(null);
+    fetchFaculty();
+    fetchReviews();
+  } catch (error) {
+    console.error('Error deleting review and updating faculty rating:', error);
+  }
 };

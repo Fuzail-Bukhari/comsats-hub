@@ -64,16 +64,16 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen bg-primaryBg text-textPrimary">
       {loading && <Loader />}
-      {/* Animated Navbar */}
+      {/* Responsive Navbar */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         className="sticky top-0 bg-secondaryBg/80 text-textPrimary backdrop-blur-md z-30 shadow-sm"
       >
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex justify-between items-center">
           <Logo />
-          <div className="flex gap-4 items-center">
-            <label htmlFor="theme" className="cursor-pointer">
+          <div className="flex items-center gap-2 md:gap-4">
+            <label htmlFor="theme" className="cursor-pointer shrink-0">
               <input
                 id="theme"
                 type="checkbox"
@@ -87,39 +87,63 @@ const LandingPage = () => {
             </label>
             {!session ? (
               <>
-                <Button variant="ghost" onClick={() => handleButtonClick("/login")}>Sign In</Button>
-                <Button variant="primary" onClick={() => handleButtonClick("/register")}>Join Free</Button>
+                <Button
+                  variant="ghost"
+                  className="hidden sm:inline-flex text-sm md:text-base px-2 md:px-4"
+                  onClick={() => handleButtonClick("/login")}
+                >
+                  Sign In
+                </Button>
+                <Button
+                  variant="primary"
+                  className="text-sm md:text-base px-3 md:px-6 py-1 md:py-2"
+                  onClick={() => handleButtonClick("/register")}
+                >
+                  Join Free
+                </Button>
               </>
             ) : (
               <>
-                <Button variant="primary" onClick={() => handleButtonClick("/dashboard")}>Dashboard</Button>
-                <Button variant="outline" onClick={() => handleSignOut()}>Sign Out</Button>
+                <Button
+                  variant="primary"
+                  className="text-sm md:text-base px-3 md:px-6 py-1 md:py-2"
+                  onClick={() => handleButtonClick("/dashboard")}
+                >
+                  Dashboard
+                </Button>
+                <Button
+                  variant="outline"
+                  className="text-sm md:text-base px-3 md:px-6 py-1 md:py-2"
+                  onClick={() => handleSignOut()}
+                >
+                  Sign Out
+                </Button>
               </>
             )}
           </div>
         </div>
       </motion.nav>
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-40 px-6 bg-gradient-to-b from-secondaryBg to-primaryBg">
+      {/* Responsive Hero Section */}
+      <section className="relative pt-24 md:pt-32 pb-16 md:pb-40 px-4 sm:px-6 bg-gradient-to-b from-secondaryBg to-primaryBg">
         <div className="max-w-7xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold text-textPrimary mb-8">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-textPrimary mb-6 md:mb-8 px-2">
               Your Ultimate COMSATS Student Resource Hub
             </h1>
-            <p className="text-xl text-textSecondary max-w-3xl mx-auto mb-12">
+            <p className="text-lg md:text-xl text-textSecondary max-w-3xl mx-auto mb-8 md:mb-12 px-4">
               From notes to faculty reviews, share your academic insights and get access to valuable resources for a successful journey.
             </p>
-            <div className="flex justify-center gap-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               {!session ? (
                 <Button
                   variant="primary"
                   size="lg"
-                  className="hover:scale-105 transition-transform"
+                  className="w-full sm:w-auto hover:scale-105 transition-transform text-sm md:text-base"
                   onClick={() => handleButtonClick("/register")}
                 >
                   Start Learning Free
@@ -129,7 +153,7 @@ const LandingPage = () => {
                 <Button
                   variant="primary"
                   size="lg"
-                  className="hover:scale-105 transition-transform"
+                  className="w-full sm:w-auto hover:scale-105 transition-transform text-sm md:text-base"
                   onClick={() => handleButtonClick("/dashboard")}
                 >
                   Go to Dashboard
@@ -163,11 +187,11 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-primaryBg">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold text-textPrimary mb-12">Why Choose Comsats<span className="text-textSecondary rounded-md p-1 text-xl">hub</span>?</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+      {/* Responsive Features Section */}
+      <section className="py-16 md:py-20 bg-primaryBg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-textPrimary mb-8 md:mb-12">Why Choose Comsats<span className="text-textSecondary rounded-md p-1 text-xl">hub</span>?</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-6">
             {features.map((feature, index) => (
               <motion.div
                 key={index}
@@ -175,13 +199,13 @@ const LandingPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="p-6 bg-secondaryBg rounded-xl shadow-md hover:shadow-lg transition-all"
+                className="p-4 md:p-6 bg-secondaryBg rounded-xl shadow-md hover:shadow-lg transition-all"
               >
-                <div className="w-12 h-12 flex items-center justify-center rounded-lg text-textPrimary mb-4">
+                <div className="w-12 h-12 flex items-center justify-center rounded-lg text-textPrimary mb-4 mx-auto">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-textPrimary mb-2">{feature.title}</h3>
-                <p className="text-textSecondary">{feature.desc}</p>
+                <h3 className="text-lg md:text-xl font-semibold text-textPrimary mb-2">{feature.title}</h3>
+                <p className="text-sm md:text-base text-textSecondary">{feature.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -227,7 +251,7 @@ const LandingPage = () => {
 
       {/* Footer */}
       <footer className="bg-secondaryBg text-textPrimary py-12">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <h3 className="mb-4 inline-block">
               <Logo />

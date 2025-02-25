@@ -30,9 +30,12 @@ function App() {
         <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           {/* Admin Routes */}
           <Route path="/admin" element={<AdminRoute />}>
-            <Route index element={<AdminDashboard />} />
+            <Route path='dashboard' index element={<AdminDashboard />} />
             <Route path="papers" element={<AdminPapers />} />
             <Route path="users" element={<AdminUsers />} />
+            <Route path="faculty-review" element={<FacultyReview />} />
+          <Route path="faculty/:id" element={<FacultyProfile />} />
+          <Route path="faculty-list" element={<FacultyList />} />
           </Route>
 
           {/* User Routes */}

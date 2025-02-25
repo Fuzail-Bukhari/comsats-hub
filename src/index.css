@@ -12,6 +12,18 @@
   --text-tertiary: #FFFFFF; /* White for text on dark backgrounds */
   --text-loader: #2563EB; /* Vibrant blue for loader text (accent color) */
   --accent-color: #2563EB; /* Added accent color for buttons or highlights */
+  --accent-color-hover: #3B82F6; /* Lighter blue for hover states */
+  --accent-color-dark: #1E40AF; /* Darker blue for active states */
+  --text-mid-gray: #9CA3AF; /* Light mode mid-gray */
+  --success-text: #166534; /* Green for success */
+  --success-bg: #DCFCE7;
+  --success-hover-bg: #BBF7D0;
+  --warning-text: #713F12; /* Yellow for warning */
+  --warning-bg: #FEF9C3;
+  --warning-hover-bg: #FEF08A;
+  --error-text: #B91C1C; /* Red for error */
+  --error-bg: #FEE2E2;
+  --error-hover-bg: #FECACA;
 }
 
 .dark {
@@ -24,6 +36,18 @@
   --text-tertiary: #1E293B; /* Dark text for light accents */
   --text-loader: #60A5FA; /* Lighter blue for loader text (accent color) */
   --accent-color: #60A5FA; /* Added accent color for buttons or highlights */
+  --accent-color-dark: #1E40AF; /* Darker blue for active states */
+  --accent-color-hover: #93C5FD; /* Lighter blue for hover states */
+  --text-mid-gray: #94A3B8; /* Dark mode mid-gray, aligns with quaternaryBg */
+  --success-text: #BBF7D0; /* Lighter green for dark mode */
+  --success-bg: rgba(22, 101, 52, 0.2); /* Green with opacity */
+  --success-hover-bg: rgba(22, 101, 52, 0.4);
+  --warning-text: #FEF08A; /* Lighter yellow for dark mode */
+  --warning-bg: rgba(113, 63, 18, 0.2); /* Yellow with opacity */
+  --warning-hover-bg: rgba(113, 63, 18, 0.4);
+  --error-text: #FECACA; /* Lighter red for dark mode */
+  --error-bg: rgba(185, 28, 28, 0.2); /* Red with opacity */
+  --error-hover-bg: rgba(185, 28, 28, 0.4);
 }
 
 body {

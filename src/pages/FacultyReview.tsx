@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch } from 'react-icons/fa';
+import { FaSearch, FaUser } from 'react-icons/fa';
 import Button from '../components/ui/button';
 import { fetchFaculties } from '../components/services/faculty';
 import { Faculty } from '../interface/types';
@@ -141,21 +141,27 @@ const FacultyReview = () => {
                 <motion.div
                   key={faculty.id}
                   whileHover={{ scale: 1.02 }}
-                  className="p-6 bg-white rounded-lg shadow-md cursor-pointer hover:shadow-lg transition-all"
+                  className="p-6 bg-primaryBg rounded-lg shadow-md cursor-pointer hover:shadow-lg transition-all"
                   onClick={() => navigate(`/faculty/${faculty.id}`)}
                 >
                   <div className="flex items-center gap-4">
-                    <img
-                      src={faculty.image_url || '/default-avatar.png'}
-                      alt={faculty.name}
-                      className="w-12 h-12 rounded-full object-cover self-start"
-                    />
+                    {faculty.image_url ? (
+                      <img
+                        src={faculty.image_url}
+                        alt={faculty.name}
+                        className="w-12 h-12 rounded-full object-cover self-start"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
+                        <FaUser className="text-2xl text-gray-500" />
+                      </div>
+                    )}
                     <div>
-                      <h3 className="font-semibold text-gray-800">{faculty.name}</h3>
-                      <p className="text-sm text-gray-600">{faculty.designation}</p>
+                      <h3 className="font-semibold text-textPrimary">{faculty.name}</h3>
+                      <p className="text-sm text-textSecondary">{faculty.designation}</p>
                       <div className="flex items-center gap-2 mt-2">
                         <p className="text-sm text-yellow-500">⭐ {faculty.faculty_ratings?.avg_rating?.toFixed(1) || '0.0'}</p>
-                        <p className="text-sm text-gray-600">({faculty.faculty_ratings?.review_count || 0} reviews)</p>
+                        <p className="text-sm text-textSecondary">({faculty.faculty_ratings?.review_count || 0} reviews)</p>
                       </div>
                     </div>
                   </div>
@@ -166,7 +172,7 @@ const FacultyReview = () => {
               <Button
                 onClick={() => navigate('/faculty-list')}
                 variant="primary"
-                className="px-6 py-3 text-textSecondary hover:bg-accentColor/90 transition-colors"
+                className="px-6 py-3 transition-colors hover:bg-accentColor"
               >
                 Explore More
               </Button>

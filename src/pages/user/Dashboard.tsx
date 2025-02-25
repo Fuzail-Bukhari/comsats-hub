@@ -22,7 +22,7 @@ const UserDashboard: React.FC = () => {
 
       const { data, error } = await supabase
         .from('profiles')
-        .select('id, full_name, avatar_url, starting_year, ending_year, department, bio')
+        .select('id, full_name, avatar_url, starting_year, ending_year, department, bio, email')
         .eq('id', user.user.id)
         .single();
 
@@ -270,6 +270,10 @@ const UserDashboard: React.FC = () => {
                       <div>
                         <p className="text-sm font-medium text-textSecondary">Full Name</p>
                         <p className="text-textPrimary">{profile.full_name}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-textSecondary">Email</p>
+                        <p className="text-textPrimary">{profile.email}</p>
                       </div>
                       <div>
                         <p className="text-sm font-medium text-textSecondary">Bio</p>

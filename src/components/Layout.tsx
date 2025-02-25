@@ -72,6 +72,15 @@ const Layout: React.FC = () => {
                       Users
                     </Link>
                   </li>
+                  <li>
+                    <Link
+                      to="/faculty-review"
+                      className="flex items-center px-4 py-2 text-sm font-medium text-textPrimary hover:bg-primaryBg"
+                    >
+                      <Users className="h-4 w-4 mr-2" />
+                      Faculty Review
+                    </Link>
+                  </li>
                 </>
               ) : (
                 <>

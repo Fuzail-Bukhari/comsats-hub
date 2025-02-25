@@ -16,10 +16,10 @@ const Button: React.FC<ButtonProps> = ({
   const baseStyles = "font-medium rounded-lg transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variantStyles = {
-    primary: "bg-accent-color text-text-tertiary hover:bg-accent-color/90 focus:ring-accent-color/50",
-    secondary: "bg-secondary-bg text-text-primary hover:bg-tertiary-bg focus:ring-secondary-bg/50",
-    outline: "border border-tertiary-bg text-text-primary hover:bg-secondary-bg focus:ring-tertiary-bg/50",
-    ghost: "text-text-primary hover:bg-secondary-bg focus:ring-secondary-bg/50",
+    primary: "bg-accentColor text-textTertiary hover:bg-accentHoverColor focus:ring-accentColor",
+    secondary: "bg-secondaryBg text-textPrimary hover:bg-tertiaryBg focus:ring-secondaryBg",
+    outline: "border border-tertiaryBg text-textPrimary hover:bg-secondaryBg focus:ring-tertiaryBg",
+    ghost: "text-textPrimary hover:bg-secondaryBg focus:ring-secondaryBg",
     danger: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500",
   };
 

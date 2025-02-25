@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Upload, Trash2, Download, Edit2, X, Check } from 'lucide-react';
+import Button from '../../components/ui/button';
 
 interface Paper {
   id: string;
@@ -20,7 +21,7 @@ const AdminPapers: React.FC = () => {
   const [papers, setPapers] = useState<Paper[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   // Form state
   const [title, setTitle] = useState('');
   const [course, setCourse] = useState('');
@@ -113,11 +114,11 @@ const AdminPapers: React.FC = () => {
       setYear(new Date().getFullYear());
       setSemester('Spring');
       setFile(null);
-      
+
       // Reset file input
       const fileInput = document.getElementById('file') as HTMLInputElement;
       if (fileInput) fileInput.value = '';
-      
+
       // Refresh papers list
       fetchPapers();
     } catch (err: any) {
@@ -193,94 +194,79 @@ const AdminPapers: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="sm:flex sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-semibold text-textPrimary">Manage Papers</h1>
-      </div>
+    <div className="min-h-screen bg-primaryBg p-4 sm:p-6 lg:p-8">
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="sm:flex sm:items-center sm:justify-between">
+          <h1 className="text-2xl font-bold text-textPrimary">Manage Papers</h1>
+        </div>
 
-      {/* Upload Form */}
-      <div className="bg-white shadow sm:rounded-lg">
-        <div className="px-4 py-5 sm:p-6">
-          <h3 className="text-lg font-medium leading-6 text-gray-900">
+        {/* Upload Form */}
+        <div className="bg-secondaryBg shadow-lg rounded-2xl p-6">
+          <h3 className="text-xl font-semibold text-textPrimary mb-6">
             Upload New Paper
           </h3>
-          
+
           {error && (
-            <div className="mt-4 bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md">
+            <div className="mb-4 p-3 bg-quaternaryBg border border-accentColor text-accentColor rounded-lg">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="title" className="block text-sm font-medium text-gray-700">
-                  Title
-                </label>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-textSecondary">Title</label>
                 <input
                   type="text"
-                  id="title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   required
-                  className="mt-1 pl-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm md:text-lg"
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg focus:ring-2 focus:ring-accentColor bg-primaryBg text-textPrimary"
                 />
               </div>
 
-              <div>
-                <label htmlFor="course" className="block text-sm font-medium text-gray-700">
-                  Course
-                </label>
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-textSecondary">Course</label>
                 <input
                   type="text"
-                  id="course"
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
                   required
-                  className="mt-1 pl-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm md:text-lg"
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg focus:ring-2 focus:ring-accentColor bg-primaryBg text-textPrimary"
                 />
               </div>
 
-              <div>
-                <label htmlFor="teacher" className="block text-sm font-medium text-gray-700">
-                  Teacher
-                </label>
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-textSecondary">Teacher</label>
                 <input
                   type="text"
-                  id="teacher"
                   value={teacher}
                   onChange={(e) => setTeacher(e.target.value)}
                   required
-                  className="mt-1 pl-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm md:text-lg"
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg focus:ring-2 focus:ring-accentColor bg-primaryBg text-textPrimary"
                 />
               </div>
 
-              <div>
-                <label htmlFor="year" className="block text-sm font-medium text-gray-700">
-                  Year
-                </label>
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-textSecondary">Year</label>
                 <input
                   type="number"
-                  id="year"
                   value={year}
                   onChange={(e) => setYear(parseInt(e.target.value))}
                   required
                   min="2000"
                   max={new Date().getFullYear()}
-                  className="mt-1 pl-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm md:text-lg"
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg focus:ring-2 focus:ring-accentColor bg-primaryBg text-textPrimary"
                 />
               </div>
 
-              <div>
-                <label htmlFor="semester" className="block text-sm font-medium text-gray-700">
-                  Semester
-                </label>
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-textSecondary">Semester</label>
                 <select
-                  id="semester"
                   value={semester}
                   onChange={(e) => setSemester(e.target.value)}
                   required
-                  className="mt-1 pl-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm md:text-lg"
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg focus:ring-2 focus:ring-accentColor bg-primaryBg text-textPrimary"
                 >
                   <option>Spring</option>
                   <option>Summer</option>
@@ -289,134 +275,117 @@ const AdminPapers: React.FC = () => {
                 </select>
               </div>
 
-              <div>
-                <label htmlFor="file" className="block text-sm font-medium text-gray-700">
-                  Paper File
-                </label>
-                <input
-                  type="file"
-                  id="file"
-                  onChange={handleFileChange}
-                  required
-                  accept=".pdf,.doc,.docx"
-                  className="mt-1 pl-2 block w-full text-sm text-gray-500
-                    file:mr-4 file:py-2 file:px-4
-                    file:rounded-md file:border-0
-                    file:text-sm file:font-semibold
-                    file:bg-indigo-50 file:text-indigo-700
-                    hover:file:bg-indigo-100"
-                />
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-textSecondary">Paper File</label>
+                <div className="relative">
+                  <input
+                    type="file"
+                    onChange={handleFileChange}
+                    required
+                    accept=".pdf,.doc,.docx"
+                    className="w-full text-sm text-textSecondary
+                      file:mr-4 file:py-2 file:px-4
+                      file:rounded-lg file:border-0
+                      file:text-sm file:font-medium
+                      file:bg-accentColor file:text-textTertiary
+                      hover:file:bg-blue-700 transition-colors"
+                  />
+                </div>
               </div>
             </div>
 
             <div className="flex justify-end">
-              <button
+              <Button
                 type="submit"
                 disabled={uploading}
-                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
+                variant='primary'
+                className="px-6 py-2 rounded-lg font-medium flex items-center gap-2"
               >
                 {uploading ? (
                   'Uploading...'
                 ) : (
                   <>
-                    <Upload className="h-4 w-4 mr-2" />
+                    <Upload className="h-5 w-5" />
                     Upload Paper
                   </>
                 )}
-              </button>
+              </Button>
             </div>
           </form>
         </div>
-      </div>
 
-      {/* Papers List */}
-      <div className="bg-white shadow sm:rounded-lg">
-        <div className="px-4 py-5 sm:p-6">
-          <h3 className="text-lg font-medium leading-6 text-gray-900 mb-4">
+        {/* Papers List */}
+        <div className="bg-secondaryBg shadow-lg rounded-2xl p-6">
+          <h3 className="text-xl font-semibold text-textPrimary mb-6">
             Uploaded Papers
           </h3>
 
           {loading ? (
-            <p>Loading papers...</p>
+            <div className="text-center py-8 text-textSecondary">Loading papers...</div>
           ) : papers.length === 0 ? (
-            <p className="text-gray-500">No papers uploaded yet.</p>
+            <div className="text-center py-8 text-textSecondary">No papers uploaded yet.</div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead>
+            <div className="overflow-x-auto rounded-lg border border-quaternaryBg">
+              <table className="min-w-full divide-y divide-quaternaryBg">
+                <thead className="bg-tertiaryBg">
                   <tr>
-                    <th className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Title
-                    </th>
-                    <th className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Course
-                    </th>
-                    <th className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Teacher
-                    </th>
-                    <th className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Year/Semester
-                    </th>
-                    <th className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Downloads
-                    </th>
-                    <th className="px-6 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Actions
-                    </th>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary uppercase">Title</th>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary uppercase">Course</th>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary uppercase">Teacher</th>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary uppercase">Year/Sem</th>
+                    <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary uppercase">Downloads</th>
+                    <th className="px-4 py-3 text-right text-sm font-medium text-textSecondary uppercase">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="divide-y divide-quaternaryBg">
                   {papers.map((paper) => (
-                    <tr key={paper.id}>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <tr key={paper.id} className="hover:bg-tertiaryBg transition-colors">
+                      <td className="px-4 py-3 text-sm text-textPrimary">
                         {editingId === paper.id ? (
                           <input
-                            type="text"
                             value={editTitle}
                             onChange={(e) => setEditTitle(e.target.value)}
-                            className="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                            className="w-full px-2 py-1 rounded border border-quaternaryBg bg-primaryBg"
                           />
                         ) : (
                           paper.title
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-4 py-3 text-sm text-textPrimary">
                         {editingId === paper.id ? (
                           <input
-                            type="text"
                             value={editCourse}
                             onChange={(e) => setEditCourse(e.target.value)}
-                            className="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                            className="w-full px-2 py-1 rounded border border-quaternaryBg bg-primaryBg"
                           />
                         ) : (
                           paper.course
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-4 py-3 text-sm text-textPrimary">
                         {editingId === paper.id ? (
                           <input
-                            type="text"
                             value={editTeacher}
                             onChange={(e) => setEditTeacher(e.target.value)}
-                            className="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                            className="w-full px-2 py-1 rounded border border-quaternaryBg bg-primaryBg"
                           />
                         ) : (
                           paper.teacher
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-4 py-3 text-sm text-textPrimary">
                         {editingId === paper.id ? (
-                          <div className="flex space-x-2">
+                          <div className="flex gap-2">
                             <input
                               type="number"
                               value={editYear}
                               onChange={(e) => setEditYear(parseInt(e.target.value))}
-                              className="w-20 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                              className="w-20 px-2 py-1 rounded border border-quaternaryBg bg-primaryBg"
                             />
                             <select
                               value={editSemester}
                               onChange={(e) => setEditSemester(e.target.value)}
-                              className="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                              className="px-2 py-1 rounded border border-quaternaryBg bg-primaryBg"
                             >
                               <option>Spring</option>
                               <option>Summer</option>
@@ -428,22 +397,22 @@ const AdminPapers: React.FC = () => {
                           `${paper.year} ${paper.semester}`
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-4 py-3 text-sm text-textPrimary">
                         {paper.download_count}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <div className="flex justify-end space-x-2">
+                      <td className="px-4 py-3 text-right">
+                        <div className="flex justify-end items-center gap-3">
                           {editingId === paper.id ? (
                             <>
                               <button
                                 onClick={() => handleUpdate(paper.id)}
-                                className="text-green-600 hover:text-green-900"
+                                className="text-green-500 hover:text-green-700"
                               >
                                 <Check className="h-5 w-5" />
                               </button>
                               <button
                                 onClick={cancelEditing}
-                                className="text-gray-600 hover:text-gray-900"
+                                className="text-textSecondary hover:text-textPrimary"
                               >
                                 <X className="h-5 w-5" />
                               </button>
@@ -452,7 +421,7 @@ const AdminPapers: React.FC = () => {
                             <>
                               <button
                                 onClick={() => startEditing(paper)}
-                                className="text-blue-600 hover:text-blue-900"
+                                className="text-accentColor hover:text-blue-700"
                               >
                                 <Edit2 className="h-5 w-5" />
                               </button>
@@ -460,13 +429,13 @@ const AdminPapers: React.FC = () => {
                                 href={paper.file_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-indigo-600 hover:text-indigo-900"
+                                className="text-textSecondary hover:text-textPrimary"
                               >
                                 <Download className="h-5 w-5" />
                               </a>
                               <button
                                 onClick={() => handleDelete(paper.id, paper.file_url)}
-                                className="text-red-600 hover:text-red-900"
+                                className="text-red-500 hover:text-red-700"
                               >
                                 <Trash2 className="h-5 w-5" />
                               </button>
