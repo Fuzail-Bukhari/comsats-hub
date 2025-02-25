@@ -1,14 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  base: './',
   plugins: [react()],
-  optimizeDeps: {
-    exclude: ['lucide-react'],
-  },
+  base: './', // Ensures correct asset paths
   build: {
-    outDir: 'dist',
+    outDir: 'dist', // Vite outputs to `dist`
+  },
+  server: {
+    historyApiFallback: true, // Fixes 404 on reload
   },
 });
