@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Button from '../components/ui/button';
-import { FaUser, FaStar, FaRegStar, FaFlask, FaMicroscope } from 'react-icons/fa';
+import { FaStar, FaStarHalf, FaRegStar, FaUser, FaFlask, FaMicroscope } from 'react-icons/fa';
 import { Faculty, Review } from '../interface/types';
 import { fetchFaculty, fetchReviews, fetchUserId, handleReviewSubmit, handleReviewDelete } from '../components/services/faculty';
 
@@ -99,15 +99,21 @@ const FacultyProfile = () => {
                 )}
               </div>
               <p className="text-sm sm:text-base text-textSecondary">{faculty.designation}</p>
-              <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
-                {[...Array(5)].map((_, i) => (
-                  <FaStar
-                    key={i}
-                    className={`text-base sm:text-lg ${i < (faculty.faculty_ratings?.avg_rating || 0) ? 'text-yellow-400' : 'text-textSecondary'}`}
-                  />
-                ))}
+              <div className="flex items-center gap-1 sm:gap-2">
+                {[...Array(5)].map((_, i) => {
+                  const position = i + 1;
+                  const rating = faculty.faculty_ratings?.avg_rating || 0;
+                  const roundedRating = Math.round(rating * 2) / 2; // Round to nearest 0.5
+                  if (position <= Math.floor(roundedRating)) {
+                    return <FaStar key={i} className="text-base sm:text-lg text-yellow-400" />;
+                  } else if (position === Math.ceil(roundedRating) && roundedRating % 1 !== 0) {
+                    return <FaStarHalf key={i} className="text-base sm:text-lg text-yellow-400" />;
+                  } else {
+                    return <FaRegStar key={i} className="text-base sm:text-lg text-textSecondary" />;
+                  }
+                })}
                 <span className="text-base sm:text-lg font-semibold text-textPrimary">
-                  {faculty.faculty_ratings?.avg_rating || 0}
+                  {faculty.faculty_ratings?.avg_rating?.toFixed(2) || '0.00'}
                 </span>
                 <span className="text-textSecondary text-xs sm:text-sm ml-2">
                   ({faculty.faculty_ratings?.review_count || 0} reviews)

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 import { LogOut, BookOpen, Users, LayoutDashboard, Menu } from 'lucide-react';
@@ -17,9 +17,31 @@ const Layout: React.FC = () => {
     navigate('/');
   };
 
+  const handleError = async (error: any) => {
+    if (error.message.includes("Invalid Refresh Token")) {
+      await signOut();
+      navigate('/');
+    } else {
+      console.error('Error:', error);
+    }
+  };
+
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // Simulate an API call
+        throw new Error("Invalid Refresh Token: Refresh Token Not Found");
+      } catch (error) {
+        await handleError(error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <div className="min-h-screen bg-primaryBg flex flex-row">
