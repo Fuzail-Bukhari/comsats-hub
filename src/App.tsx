@@ -15,6 +15,7 @@ import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import LandingPage from './pages/LandingPage';
+import GpaCalculator from './pages/user/GpaCalculator';
 
 function App() {
   const { session } = useAuthStore();
@@ -26,7 +27,7 @@ function App() {
         <Route path="/register" element={!session ? <Register /> : <Navigate to="/" />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/" element={<LandingPage />} />
-        
+
         <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           {/* Admin Routes */}
           <Route path="/admin" element={<AdminRoute />}>
@@ -34,8 +35,9 @@ function App() {
             <Route path="papers" element={<AdminPapers />} />
             <Route path="users" element={<AdminUsers />} />
             <Route path="faculty-review" element={<FacultyReview />} />
-          <Route path="faculty/:id" element={<FacultyProfile />} />
-          <Route path="faculty-list" element={<FacultyList />} />
+            <Route path="faculty/:id" element={<FacultyProfile />} />
+            <Route path="faculty-list" element={<FacultyList />} />
+            <Route path="gpa-calculator" element={<GpaCalculator />} />
           </Route>
 
           {/* User Routes */}
@@ -44,6 +46,7 @@ function App() {
           <Route path="/faculty-review" element={<FacultyReview />} />
           <Route path="/faculty/:id" element={<FacultyProfile />} />
           <Route path="/faculty-list" element={<FacultyList />} />
+          <Route path="/gpa-calculator" element={<GpaCalculator />} />
         </Route>
       </Routes>
     </BrowserRouter>

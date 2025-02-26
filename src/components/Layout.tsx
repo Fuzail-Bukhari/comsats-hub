@@ -5,6 +5,7 @@ import { LogOut, BookOpen, Users, LayoutDashboard, Menu } from 'lucide-react';
 import Logo from './ui/Logo';
 import Button from './ui/button';
 import useDarkMode from './services/ThemeController';
+import { FaCalculator } from 'react-icons/fa';
 
 const Layout: React.FC = () => {
   const { isAdmin, signOut } = useAuthStore();
@@ -70,7 +71,7 @@ const Layout: React.FC = () => {
                       className="flex items-center px-4 py-2 text-sm font-medium text-textPrimary hover:bg-primaryBg"
                     >
                       <BookOpen className="h-4 w-4 mr-2" />
-                      Papers
+                      Past Papers
                     </Link>
                   </li>
                   <li>
@@ -109,7 +110,7 @@ const Layout: React.FC = () => {
                       className="flex items-center px-4 py-2 text-sm font-medium text-textPrimary hover:bg-primaryBg"
                     >
                       <BookOpen className="h-4 w-4 mr-2" />
-                      Papers
+                      Past Papers
                     </Link>
                   </li>
                   <li>
@@ -119,6 +120,15 @@ const Layout: React.FC = () => {
                     >
                       <Users className="h-4 w-4 mr-2" />
                       Faculty Review
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/gpa-calculator"
+                      className="flex items-center px-4 py-2 text-sm font-medium text-textPrimary hover:bg-primaryBg"
+                    >
+                      <FaCalculator className="h-4 w-4 mr-2" /> {/* Add this import at the top */}
+                      GPA Calculator
                     </Link>
                   </li>
                 </>
@@ -143,7 +153,7 @@ const Layout: React.FC = () => {
       {/* Main Content */}
       <div className="relative flex-1 flex flex-col sm:ml-64">
         <main className="relative py-6 px-4 sm:px-6 lg:px-8 flex-grow w-full">
-        <Outlet context={{ handleError }} />
+          <Outlet context={{ handleError }} />
         </main>
       </div>
     </div>
