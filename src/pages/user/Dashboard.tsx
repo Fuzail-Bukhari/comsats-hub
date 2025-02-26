@@ -2,28 +2,30 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { User } from '../../interface/user';
 import { FaUser } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom'; // Add this for navigation
 
 const UserDashboard: React.FC = () => {
   const [connectionStatus, setConnectionStatus] = useState<'testing' | 'success' | 'error'>('testing');
-  const [_, setErrorMessage] = useState<string>('');
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const [profile, setProfile] = useState<User | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<User | null>(null);
+  const navigate = useNavigate(); // For redirecting on auth failure
 
   const fetchUserProfile = async () => {
     try {
-      const { data: user, error: userError } = await supabase.auth.getUser();
-      if (userError || !user) {
-        throw new Error('User not authenticated');
-      }
-      if (!user) {
-        throw new Error('User not authenticated');
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError || !user) {
+        console.error('Authentication failed:', authError?.message || 'No user found');
+        setErrorMessage('Please log in to view your dashboard.');
+        navigate('/login'); // Redirect to login if not authenticated
+        return;
       }
 
       const { data, error } = await supabase
         .from('profiles')
         .select('id, full_name, avatar_url, starting_year, ending_year, department, bio, email')
-        .eq('id', user.user.id)
+        .eq('id', user.id) // Use user.id directly
         .single();
 
       if (error) {
@@ -32,16 +34,19 @@ const UserDashboard: React.FC = () => {
       }
 
       if (!data) {
-        throw new Error('No profile data found');
+        console.warn('No profile found for user:', user.id);
+        setErrorMessage('Profile not found. Please complete your profile.');
+        setConnectionStatus('error');
+        return;
       }
 
       setProfile(data);
       setFormData(data);
       setConnectionStatus('success');
     } catch (err: any) {
-      console.error('Error fetching profile:', err);
+      console.error('Error fetching profile:', err.message || err);
       setConnectionStatus('error');
-      setErrorMessage(err.message);
+      setErrorMessage(err.message || 'An unexpected error occurred.');
     }
   };
 
@@ -122,7 +127,13 @@ const UserDashboard: React.FC = () => {
           </div>
         </div>
 
-        {profile && (
+        {errorMessage && (
+          <div className="bg-red-100 text-red-800 p-4 rounded-lg">
+            {errorMessage}
+          </div>
+        )}
+
+        {profile ? (
           <div className="bg-secondaryBg shadow-xl rounded-2xl p-6">
             <h2 className="text-2xl font-semibold text-textPrimary mb-6 border-b border-quaternaryBg pb-4">
               {isEditing ? 'Edit Profile' : 'My Profile'}
@@ -284,6 +295,10 @@ const UserDashboard: React.FC = () => {
                 </div>
               </div>
             )}
+          </div>
+        ) : (
+          <div className="text-center text-textPrimary">
+            {connectionStatus === 'testing' ? 'Loading profile...' : 'No profile data available.'}
           </div>
         )}
       </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react'; // Remove useEffect since we’re not simulating
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 import { LogOut, BookOpen, Users, LayoutDashboard, Menu } from 'lucide-react';
@@ -18,9 +18,10 @@ const Layout: React.FC = () => {
   };
 
   const handleError = async (error: any) => {
-    if (error.message.includes("Invalid Refresh Token")) {
+    if (error?.message?.includes("Invalid Refresh Token")) {
+      console.error('Invalid refresh token detected, signing out...');
       await signOut();
-      navigate('/');
+      navigate('/login'); // Redirect to login instead of home
     } else {
       console.error('Error:', error);
     }
@@ -29,19 +30,6 @@ const Layout: React.FC = () => {
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Simulate an API call
-        throw new Error("Invalid Refresh Token: Refresh Token Not Found");
-      } catch (error) {
-        await handleError(error);
-      }
-    };
-
-    fetchData();
-  }, []);
 
   return (
     <div className="min-h-screen bg-primaryBg flex flex-row">
@@ -155,7 +143,7 @@ const Layout: React.FC = () => {
       {/* Main Content */}
       <div className="relative flex-1 flex flex-col sm:ml-64">
         <main className="relative py-6 px-4 sm:px-6 lg:px-8 flex-grow w-full">
-          <Outlet />
+        <Outlet context={{ handleError }} />
         </main>
       </div>
     </div>
