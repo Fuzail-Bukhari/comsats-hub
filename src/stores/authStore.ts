@@ -52,7 +52,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (storedSession) {
         const session = JSON.parse(storedSession) as Session;
         set({ session, user: session.user || null });
-        console.log('Loaded session from localStorage:', session);
+        // console.log('Loaded session from localStorage:', session);
       } else {
         // Fetch current session from Supabase
         const { data: { session }, error } = await supabase.auth.getSession();

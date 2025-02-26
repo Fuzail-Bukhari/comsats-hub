@@ -76,7 +76,7 @@ const FacultyReview = () => {
           Discover top-rated faculties, read reviews, and share your experiences to help others.
         </p>
         <p className="text-lg mb-8">
-          Reviews are just for <span className="font-bold">Computer Science</span> faculty right now!
+          Reviews are just for <span className="font-bold">CS and CE</span> faculty right now!
         </p>
 
         {/* Search Bar */}
