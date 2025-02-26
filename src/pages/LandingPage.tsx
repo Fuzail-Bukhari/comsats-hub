@@ -280,7 +280,7 @@ const LandingPage = () => {
               <a href="https://discord.gg/XtBaByyd" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
                 <FaDiscord className="w-5 h-5 text-textPrimary hover:text-white" />
               </a>
-              <a href="linkedin.com/in/salman-ahmad-398274290" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
+              <a href="https://gilinkedin.com/in/salman-ahmad-398274290" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
                 <FaLinkedin className="w-5 h-5 text-textPrimary hover:text-white" />
               </a>
               <a href="https://github.com/SalmanAhmad-code" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
