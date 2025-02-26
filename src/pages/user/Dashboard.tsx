@@ -3,6 +3,7 @@ import { supabase } from '../../lib/supabase';
 import { User } from '../../interface/user';
 import { FaUser } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom'; // Add this for navigation
+import { calculateSemester } from '../../components/services/calculateSemester';
 
 const UserDashboard: React.FC = () => {
   const [connectionStatus, setConnectionStatus] = useState<'testing' | 'success' | 'error'>('testing');
@@ -18,6 +19,7 @@ const UserDashboard: React.FC = () => {
       if (authError || !user) {
         console.error('Authentication failed:', authError?.message || 'No user found');
         setErrorMessage('Please log in to view your dashboard.');
+        
         navigate('/login'); // Redirect to login if not authenticated
         return;
       }
@@ -97,19 +99,6 @@ const UserDashboard: React.FC = () => {
       console.error('Error saving profile:', err);
       setErrorMessage(err.message);
     }
-  };
-
-  const calculateSemester = (startingYear: string | null, endingYear: string | null): string => {
-    if (!startingYear || !endingYear) {
-      return 'N/A';
-    }
-    const currentDate = new Date();
-    const startDate = new Date(startingYear);
-    const endDate = new Date(endingYear);
-    const totalMonths = (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
-    const currentMonths = (currentDate.getFullYear() - startDate.getFullYear()) * 12 + (currentDate.getMonth() - startDate.getMonth());
-    const currentSemester = Math.min(Math.floor(currentMonths / 6) + 1, Math.floor(totalMonths / 6));
-    return `Semester ${currentSemester}`;
   };
 
   return (
