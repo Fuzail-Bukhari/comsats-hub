@@ -1,22 +1,32 @@
 import { supabase } from "../../lib/supabase";
 import { Review, Faculty } from "../../interface/types";
 
-export const fetchFaculty = async (id: string, setFaculty: (faculty: Faculty | null) => void, setLoading: (loading: boolean) => void) => {
+export const fetchFaculty = async (
+  id: string,
+  setFaculty: (faculty: Faculty | null) => void,
+  setLoading: (loading: boolean) => void
+) => {
   try {
     const { data, error } = await supabase
       .from('faculties')
       .select(`
-          *,
-          faculty_ratings (
-            avg_rating,
-            review_count
-          )
-        `)
+        *,
+        faculty_ratings (
+          avg_rating,
+          review_count
+        )
+      `)
       .eq('id', id)
       .single();
 
     if (error) throw error;
-    setFaculty(data);
+
+    // If no faculty_ratings exist, default to 0
+    const facultyData = {
+      ...data,
+      faculty_ratings: data.faculty_ratings || { avg_rating: 0, review_count: 0 },
+    };
+    setFaculty(facultyData);
   } catch (err: any) {
     console.error('Error fetching faculty:', err.message);
   } finally {
@@ -110,7 +120,15 @@ export const updateFacultyRating = async (id: string) => {
 };
 
 
-export const handleReviewSubmit = async (id: string, userId: string | null, newReview: { rating: number, comment: string }, userReview: Review | null, setNewReview: (review: { rating: number, comment: string }) => void, fetchFaculty: () => void, fetchReviews: () => void) => {
+export const handleReviewSubmit = async (
+  id: string, // faculty_id
+  userId: string | null,
+  newReview: { rating: number; comment: string },
+  userReview: Review | null, // Existing review if updating
+  setNewReview: (review: { rating: number; comment: string }) => void,
+  fetchFaculty: () => void,
+  fetchReviews: () => void
+) => {
   if (!userId) {
     console.error('User not authenticated');
     return;
@@ -146,15 +164,7 @@ export const handleReviewSubmit = async (id: string, userId: string | null, newR
 
     if (data && data.length > 0) {
       setNewReview({ rating: 0, comment: '' });
-
-      // Update the faculty rating
-      try {
-        await updateFacultyRating(id);
-      } catch (error) {
-        console.error('Error updating faculty rating:', error);
-      }
-
-      // Fetch updated faculty data and reviews
+      // Fetch updated data to refresh UI
       await fetchFaculty();
       await fetchReviews();
     } else {
@@ -174,49 +184,24 @@ export const handleReviewDelete = async (
 ) => {
   try {
     if (!facultyId || !review.id) {
-      throw new Error("Invalid facultyId or review id");
+      throw new Error('Invalid facultyId or review id');
     }
 
-    console.log(`Deleting review with id: ${review.id} for facultyId: ${facultyId}`);
+    // console.log(`Deleting review with id: ${review.id} for facultyId: ${facultyId}`);
 
-    // Delete the review first
     const { error: reviewError } = await supabase
-      .from("reviews")
+      .from('reviews')
       .delete()
-      .eq("id", review.id);
+      .eq('id', review.id);
 
     if (reviewError) throw reviewError;
 
-    // Check if there are any remaining reviews for the faculty
-    const { data: remainingReviews, error: remainingReviewsError } = await supabase
-      .from("reviews")
-      .select("id")
-      .eq("faculty_id", facultyId);
-
-    if (remainingReviewsError) throw remainingReviewsError;
-
-    console.log(`Remaining reviews for facultyId ${facultyId}:`, remainingReviews);
-
-    // If no reviews left, delete faculty_ratings to avoid null constraint error
-    if (!remainingReviews || remainingReviews.length === 0) {
-      console.log(`No remaining reviews for facultyId ${facultyId}, deleting faculty_ratings`);
-      const { error: deleteRatingError } = await supabase
-        .from("faculty_ratings")
-        .delete()
-        .eq("faculty_id", facultyId);
-
-      if (deleteRatingError) throw deleteRatingError;
-    } else {
-      // Update faculty ratings only if reviews exist
-      console.log(`Updating faculty ratings for facultyId ${facultyId}`);
-      await updateFacultyRating(facultyId);
-    }
-
     setUserReview(null);
+    // Fetch updated data to refresh UI
     await fetchFaculty();
     await fetchReviews();
   } catch (error) {
-    console.error("Error deleting review:", error);
+    console.error('Error deleting review:', error);
     throw error;
   }
 };
