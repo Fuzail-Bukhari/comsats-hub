@@ -4,7 +4,7 @@ import Button from "../components/ui/button";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload } from "react-icons/fi";
-import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaDiscord } from "react-icons/fa";
 import Loader from "../components/ui/loader";
 import { useAuthStore } from '../stores/authStore';
 import getCurrentUser from "../components/services/getCurrentUser";
@@ -277,13 +277,13 @@ const LandingPage = () => {
           <div>
             <h4 className="text-lg font-semibold text-textPrimary mb-4">Connect</h4>
             <div className="flex gap-4">
-              <a href="#" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
-                <FaTwitter className="w-5 h-5 text-textPrimary hover:text-white" />
+              <a href="https://discord.gg/XtBaByyd" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
+                <FaDiscord className="w-5 h-5 text-textPrimary hover:text-white" />
               </a>
-              <a href="#" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
+              <a href="linkedin.com/in/salman-ahmad-398274290" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
                 <FaLinkedin className="w-5 h-5 text-textPrimary hover:text-white" />
               </a>
-              <a href="#" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
+              <a href="https://github.com/SalmanAhmad-code" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
                 <FaGithub className="w-5 h-5 text-textPrimary hover:text-white" />
               </a>
             </div>
