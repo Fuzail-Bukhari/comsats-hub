@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { User } from '../../interface/user';
 import { FaUser, FaUsers, FaFileAlt, FaStar } from 'react-icons/fa';
+import { calculateSemester } from '../../components/services/calculateSemester';
 
 const AdminDashboard: React.FC = () => {
   const [adminProfile, setAdminProfile] = useState<User | null>(null);
@@ -106,19 +107,6 @@ const AdminDashboard: React.FC = () => {
     } catch (err: any) {
       console.error('Error saving profile:', err);
     }
-  };
-
-  const calculateSemester = (startingYear: string | null, endingYear: string | null): string => {
-    if (!startingYear || !endingYear) {
-      return 'N/A';
-    }
-    const currentDate = new Date();
-    const startDate = new Date(startingYear);
-    const endDate = new Date(endingYear);
-    const totalMonths = (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
-    const currentMonths = (currentDate.getFullYear() - startDate.getFullYear()) * 12 + (currentDate.getMonth() - startDate.getMonth());
-    const currentSemester = Math.min(Math.floor(currentMonths / 6) + 1, Math.floor(totalMonths / 6));
-    return `Semester ${currentSemester}`;
   };
 
   return (
