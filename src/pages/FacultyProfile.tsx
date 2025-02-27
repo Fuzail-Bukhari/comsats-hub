@@ -19,7 +19,6 @@ const FacultyProfile = () => {
 
   useEffect(() => {
     if (id) {
-      // console.log('Fetching faculty for ID:', id);
       fetchFaculty(id, setFaculty, setLoading).catch((err) => {
         console.error('Error fetching faculty:', err);
         setHasError(true);
@@ -33,7 +32,6 @@ const FacultyProfile = () => {
 
   useEffect(() => {
     if (id && userId) {
-      // console.log('Fetching reviews for faculty ID:', id, 'with user ID:', userId);
       fetchReviews(id, userId, setReviews, setUserReview).catch((err) => {
         console.error('Error fetching reviews:', err);
         setHasError(true);
@@ -185,16 +183,16 @@ const FacultyProfile = () => {
           </div>
         </motion.div>
 
-        {/* Review Form */}
+        {/* Review Form - Disabled with Message */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm"
+          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm relative"
         >
           <h2 className="text-2xl font-semibold text-textPrimary mb-6">
             Share Your Experience
           </h2>
-          <div className="space-y-6">
+          <div className="space-y-6 opacity-50 pointer-events-none">
             <div>
               <label className="block text-sm font-medium text-textSecondary mb-3">
                 Rating
@@ -209,7 +207,7 @@ const FacultyProfile = () => {
                       onMouseEnter={() => setHoverRating(ratingValue)}
                       onMouseLeave={() => setHoverRating(0)}
                       className="text-2xl transition-transform duration-150 hover:scale-110"
-                      disabled={hasError}
+                      disabled={true}
                     >
                       {ratingValue <= (hoverRating || newReview.rating) ? (
                         <FaStar className="text-yellow-400" />
@@ -232,7 +230,7 @@ const FacultyProfile = () => {
                 className="w-full p-3 border border-quaternaryBg rounded-lg focus:ring-2 focus:ring-accentColor/50 focus:border-accentColor/50 bg-secondaryBg transition-all text-textPrimary placeholder:text-textSecondary"
                 rows={4}
                 placeholder="Share your detailed experience with this faculty..."
-                disabled={hasError}
+                disabled={true}
               />
             </div>
 
@@ -251,7 +249,7 @@ const FacultyProfile = () => {
                 }
                 variant="primary"
                 className="gap-2"
-                disabled={hasError}
+                disabled={true}
               >
                 {userReview ? 'Update Review' : 'Submit Review'}
               </Button>
@@ -260,11 +258,18 @@ const FacultyProfile = () => {
                   variant="danger"
                   onClick={handleDeleteReview}
                   className="gap-2"
-                  disabled={hasError}
+                  disabled={true}
                 >
                   Delete Review
                 </Button>
               )}
+            </div>
+          </div>
+
+          {/* Disabled Overlay Message */}
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-200/50 rounded-2xl">
+            <div className="bg-red-100 text-red-700 p-4 rounded-lg shadow-lg">
+              Sorry, submitting reviews is currently not available.
             </div>
           </div>
         </motion.div>
