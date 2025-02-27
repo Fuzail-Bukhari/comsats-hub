@@ -19,14 +19,25 @@ const FacultyProfile = () => {
 
   useEffect(() => {
     if (id) {
-      fetchFaculty(id, setFaculty, setLoading).catch(() => setHasError(true));
-      fetchUserId(setUserId).catch(() => setHasError(true));
+      // console.log('Fetching faculty for ID:', id);
+      fetchFaculty(id, setFaculty, setLoading).catch((err) => {
+        console.error('Error fetching faculty:', err);
+        setHasError(true);
+      });
+      fetchUserId(setUserId).catch((err) => {
+        console.error('Error fetching user ID:', err);
+        setHasError(true);
+      });
     }
   }, [id]);
 
   useEffect(() => {
     if (id && userId) {
-      fetchReviews(id, userId, setReviews, setUserReview).catch(() => setHasError(true));
+      // console.log('Fetching reviews for faculty ID:', id, 'with user ID:', userId);
+      fetchReviews(id, userId, setReviews, setUserReview).catch((err) => {
+        console.error('Error fetching reviews:', err);
+        setHasError(true);
+      });
     }
   }, [id, userId]);
 
@@ -43,14 +54,11 @@ const FacultyProfile = () => {
         () => fetchFaculty(id!, setFaculty, setLoading),
         () => fetchReviews(id!, userId, setReviews, setUserReview)
       );
-    } catch {
+    } catch (err) {
+      console.error('Error deleting review:', err);
       setHasError(true);
     }
   };
-
-  if (!faculty) {
-    return <div className="text-center text-textPrimary pt-20">Faculty not found</div>;
-  }
 
   if (loading) {
     return (
@@ -59,6 +67,14 @@ const FacultyProfile = () => {
           <div className="w-12 h-12 border-4 border-accentColor/30 border-t-accentColor rounded-full animate-spin" />
           <span className="text-textLoader">Loading faculty profile...</span>
         </div>
+      </div>
+    );
+  }
+
+  if (!faculty) {
+    return (
+      <div className="text-center text-textPrimary pt-20">
+        Faculty not found or an error occurred.
       </div>
     );
   }
@@ -263,61 +279,66 @@ const FacultyProfile = () => {
             Student Experiences
           </h2>
           <AnimatePresence>
-            {reviews.map((review) => (
-              <motion.div
-                key={review.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="p-4 mb-4 bg-secondaryBg rounded-lg transition-all hover:shadow-xs"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="relative shrink-0">
-                    {review.profiles.avatar_url ? (
-                      <img
-                        src={review.profiles.avatar_url}
-                        alt={review.profiles.full_name}
-                        className="w-10 h-10 rounded-full object-cover border border-quaternaryBg"
-                      />
-                    ) : (
-                      <div className="w-10 h-10 rounded-full bg-accentColor/10 flex items-center justify-center border border-quaternaryBg">
-                        <FaUser className="text-accentColor" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-baseline justify-between gap-2 mb-2">
-                      <h3 className="font-medium text-textPrimary">
-                        {review.profiles.full_name}
-                      </h3>
-                      <div className="flex items-center gap-1 text-sm text-textSecondary">
-                        <span>
-                          {new Date(review.created_at).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric'
-                          })}
-                        </span>
-                      </div>
+            {reviews.length > 0 ? (
+              reviews.map((review) => (
+                <motion.div
+                  key={review.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="p-4 mb-4 bg-secondaryBg rounded-lg transition-all hover:shadow-xs"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="relative shrink-0">
+                      {review.profiles?.avatar_url ? (
+                        <img
+                          src={review.profiles.avatar_url}
+                          alt={review.profiles?.full_name || 'Anonymous'}
+                          className="w-10 h-10 rounded-full object-cover border border-quaternaryBg"
+                        />
+                      ) : (
+                        <div className="w-10 h-10 rounded-full bg-accentColor/10 flex items-center justify-center border border-quaternaryBg">
+                          <FaUser className="text-accentColor" />
+                        </div>
+                      )}
                     </div>
-                    <div className="flex items-center gap-2 mb-3">
-                      <div className="flex items-center gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <FaStar
-                            key={i}
-                            className={`text-sm ${i < review.rating ? 'text-yellow-400' : 'text-textTertiary'
-                              }`}
-                          />
-                        ))}
+                    <div className="flex-1">
+                      <div className="flex items-baseline justify-between gap-2 mb-2">
+                        <h3 className="font-medium text-textPrimary">
+                          {review.profiles?.full_name || 'Anonymous'}
+                        </h3>
+                        <div className="flex items-center gap-1 text-sm text-textSecondary">
+                          <span>
+                            {new Date(review.created_at).toLocaleDateString('en-US', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric'
+                            })}
+                          </span>
+                        </div>
                       </div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <FaStar
+                              key={i}
+                              className={`text-sm ${i < review.rating ? 'text-yellow-400' : 'text-textTertiary'}`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-textPrimary leading-relaxed">
+                        {review.comment}
+                      </p>
                     </div>
-                    <p className="text-textPrimary leading-relaxed">
-                      {review.comment}
-                    </p>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))
+            ) : (
+              <div className="text-center text-textSecondary p-4">
+                No reviews available for this faculty.
+              </div>
+            )}
           </AnimatePresence>
         </motion.div>
       </div>

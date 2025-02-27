@@ -7,6 +7,7 @@ export const fetchFaculty = async (
   setLoading: (loading: boolean) => void
 ) => {
   try {
+    // console.log('Fetching faculty for ID:', id);
     const { data, error } = await supabase
       .from('faculties')
       .select(`
@@ -19,7 +20,10 @@ export const fetchFaculty = async (
       .eq('id', id)
       .single();
 
-    if (error) throw error;
+    if (error) {
+      console.error('Error fetching faculty:', error.message);
+      throw error;
+    }
 
     // If no faculty_ratings exist, default to 0
     const facultyData = {
@@ -54,18 +58,29 @@ export const fetchFaculties = async (): Promise<Faculty[]> => {
   }
 };
 
-
-export const fetchReviews = async (id: string, userId: string | null, setReviews: (reviews: Review[]) => void, setUserReview: (review: Review | null) => void) => {
+export const fetchReviews = async (
+  id: string,
+  userId: string | null,
+  setReviews: (reviews: Review[]) => void,
+  setUserReview: (review: Review | null) => void
+) => {
   try {
+    // console.log(`Fetching reviews for faculty ID: ${id}, user ID: ${userId}`);
     const { data, error } = await supabase
       .from('reviews')
-      .select('*, profiles!inner(full_name, avatar_url)')
+      .select('*, profiles(full_name, avatar_url)') // Explicitly specify the join fields
       .eq('faculty_id', id)
       .order('created_at', { ascending: false });
 
-    if (error) throw error;
+    if (error) {
+      console.error('Error fetching reviews:', error.message);
+      throw error;
+    }
+
+    // console.log('Fetched reviews data:', data);
     setReviews(data || []);
     const userReview = data.find((review: Review) => review.user_id === userId);
+    // console.log('User review found:', userReview);
     setUserReview(userReview || null);
   } catch (err: any) {
     console.error('Error fetching reviews:', err.message);
@@ -73,9 +88,18 @@ export const fetchReviews = async (id: string, userId: string | null, setReviews
 };
 
 export const fetchUserId = async (setUserId: (userId: string | null) => void) => {
-  const { data: user } = await supabase.auth.getUser();
-  if (user && user.user) {
-    setUserId(user.user.id);
+  try {
+    const { data: user } = await supabase.auth.getUser();
+    // console.log('Fetching user ID, user data:', user);
+    if (user && user.user) {
+      setUserId(user.user.id);
+    } else {
+      setUserId(null);
+      console.warn('No user found in session');
+    }
+  } catch (err: any) {
+    console.error('Error fetching user ID:', err.message);
+    setUserId(null);
   }
 };
 
@@ -91,24 +115,16 @@ export const updateFacultyRating = async (id: string) => {
     .eq('faculty_id', id);
 
   if (fetchError) {
-    console.error('Error fetching reviews:', fetchError);
+    console.error('Error fetching reviews for rating update:', fetchError);
     return;
   }
 
   const numericRatings = allReviews.map(review => Number(review.rating));
   const totalRating = numericRatings.reduce((acc, rating) => acc + rating, 0);
   const reviewCount = numericRatings.length;
-  const avgRating = reviewCount > 0 ? totalRating / reviewCount : null;
+  const avgRating = reviewCount > 0 ? totalRating / reviewCount : 0; // Default to 0 if no reviews
 
-  // Prevent inserting a null faculty_id or empty rating data
-  if (avgRating === null) {
-    console.warn(`No reviews left for faculty_id: ${id}, skipping rating update.`);
-    await supabase
-      .from('faculty_ratings')
-      .delete()
-      .eq('faculty_id', id);
-    return;
-  }
+  // console.log('Updating faculty rating for ID:', id, 'with avgRating:', avgRating, 'reviewCount:', reviewCount);
 
   const { error: updateError } = await supabase
     .from('faculty_ratings')
@@ -118,7 +134,6 @@ export const updateFacultyRating = async (id: string) => {
     console.error('Error updating faculty ratings:', updateError);
   }
 };
-
 
 export const handleReviewSubmit = async (
   id: string, // faculty_id
@@ -163,10 +178,11 @@ export const handleReviewSubmit = async (
     }
 
     if (data && data.length > 0) {
+      // console.log('Review submitted/updated successfully:', data[0]);
       setNewReview({ rating: 0, comment: '' });
-      // Fetch updated data to refresh UI
-      await fetchFaculty();
+      await fetchFaculty(); // Ensure faculty ratings are updated
       await fetchReviews();
+      await updateFacultyRating(id); // Update faculty ratings after review change
     } else {
       throw new Error('No data returned');
     }
@@ -200,6 +216,7 @@ export const handleReviewDelete = async (
     // Fetch updated data to refresh UI
     await fetchFaculty();
     await fetchReviews();
+    await updateFacultyRating(facultyId); // Update faculty ratings after deletion
   } catch (error) {
     console.error('Error deleting review:', error);
     throw error;

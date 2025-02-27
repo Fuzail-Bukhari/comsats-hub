@@ -2,44 +2,54 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { User } from '../../interface/user';
 import { FaUser } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom'; // Add this for navigation
+import { useNavigate, useOutletContext } from 'react-router-dom'; // Add this for navigation
 import { calculateSemester } from '../../components/services/calculateSemester';
+import { useAuthStore } from '../../stores/authStore'; // Import useAuthStore for user ID
 
 const UserDashboard: React.FC = () => {
+  const { handleError } = useOutletContext<{ handleError: (error: any) => Promise<void> }>();
   const [connectionStatus, setConnectionStatus] = useState<'testing' | 'success' | 'error'>('testing');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [profile, setProfile] = useState<User | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<User | null>(null);
-  const navigate = useNavigate(); // For redirecting on auth failure
+  const navigate = useNavigate();
+  const { user } = useAuthStore(); // Get the authenticated user from authStore
+
+  // Define userId from the authenticated user
+  const userId = user?.id; // Use the user ID from authStore
 
   const fetchUserProfile = async () => {
     try {
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || !user) {
-        console.error('Authentication failed:', authError?.message || 'No user found');
-        setErrorMessage('Please log in to view your dashboard.');
-        
-        navigate('/login'); // Redirect to login if not authenticated
+      const { data: { user: authUser }, error: authError } = await supabase.auth.getUser();
+      if (authError) {
+        await handleError(authError);
+        navigate('/login');
         return;
       }
+      if (!authUser) {
+        setErrorMessage('Please log in to view your dashboard.');
+        navigate('/login');
+        return;
+      }
+
+      // console.log('Fetching profile for user ID:', authUser.id);
 
       const { data, error } = await supabase
         .from('profiles')
         .select('id, full_name, avatar_url, starting_year, ending_year, department, bio, email')
-        .eq('id', user.id) // Use user.id directly
+        .eq('id', authUser.id)
         .single();
 
       if (error) {
-        console.error('Supabase error:', error);
+        if (error.code === 'PGRST116') { // No rows found
+          console.warn('Profile not found for user:', authUser.id);
+          setErrorMessage('Profile not found. Please complete your profile.');
+          setConnectionStatus('error');
+          setProfile(null); // Ensure profile is null if not found
+          return;
+        }
         throw error;
-      }
-
-      if (!data) {
-        console.warn('No profile found for user:', user.id);
-        setErrorMessage('Profile not found. Please complete your profile.');
-        setConnectionStatus('error');
-        return;
       }
 
       setProfile(data);
@@ -49,6 +59,7 @@ const UserDashboard: React.FC = () => {
       console.error('Error fetching profile:', err.message || err);
       setConnectionStatus('error');
       setErrorMessage(err.message || 'An unexpected error occurred.');
+      await handleError(err);
     }
   };
 
@@ -75,29 +86,43 @@ const UserDashboard: React.FC = () => {
 
   const handleSaveClick = async () => {
     try {
+      if (!formData || !userId) {
+        setErrorMessage('User data or ID missing.');
+        console.error('Missing formData or userId:', { formData, userId });
+        return;
+      }
+
+      // console.log('Updating profile for user:', userId, 'with data:', formData);
+
       const { data, error } = await supabase
         .from('profiles')
         .update({
-          ...formData,
-          starting_year: formData?.starting_year ? new Date(formData.starting_year).toISOString() : null,
-          ending_year: formData?.ending_year ? new Date(formData.ending_year).toISOString() : null,
+          full_name: formData.full_name,
+          avatar_url: formData.avatar_url,
+          starting_year: formData.starting_year ? new Date(formData.starting_year).toISOString() : null,
+          ending_year: formData.ending_year ? new Date(formData.ending_year).toISOString() : null,
+          department: formData.department,
+          bio: formData.bio,
+          email: formData.email, // Update email if allowed, ensure RLS permits
         })
-        .eq('id', profile?.id);
+        .eq('id', userId)
+        .select(); // Ensure to select the updated data
 
       if (error) {
         console.error('Supabase update error:', error);
-        throw error;
+        setErrorMessage('Failed to save profile: ' + error.message);
+        return;
       }
 
-      if (data) {
-        setProfile(data[0]);
-      }
+      // console.log('Profile updated successfully:', data);
+
+      setProfile(formData); // Update local state
       setIsEditing(false);
-      // Reload the profile after updating
-      fetchUserProfile();
+      setConnectionStatus('success');
+      setErrorMessage('');
     } catch (err: any) {
       console.error('Error saving profile:', err);
-      setErrorMessage(err.message);
+      setErrorMessage(err.message || 'An unexpected error occurred.');
     }
   };
 
@@ -286,7 +311,7 @@ const UserDashboard: React.FC = () => {
             )}
           </div>
         ) : (
-          <div className="text-center text-textPrimary">
+          <div className="text-center text-textPrimary animate-pulse">
             {connectionStatus === 'testing' ? 'Loading profile...' : 'No profile data available.'}
           </div>
         )}

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from '../stores/authStore';
 import { UserPlus } from 'lucide-react';
+import { Session } from '@supabase/supabase-js'; // Import Session type for TypeScript
 
 const Register: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -45,21 +46,38 @@ const Register: React.FC = () => {
   };
 
   const handleProfileCreation = async () => {
-    try {
-      // Check if the user exists and is verified
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError) throw sessionError;
+    let refreshedSession: Session | null = null;
+    let signInSession: Session | null = null;
 
-      const user = sessionData?.session?.user;
-      if (!user) {
-        throw new Error('User session not found.');
+    try {
+      // First, try to get the current session
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) {
+        console.error('Session error:', sessionError);
+        // Attempt to refresh the session
+        const { data: refreshData, error: refreshError } = await supabase.auth.refreshSession();
+        if (refreshError) throw refreshError;
+        refreshedSession = refreshData.session;
+        if (!refreshedSession) throw new Error('Failed to refresh session');
+        setSession(refreshedSession);
+      } else if (!session) {
+        // If no session exists, try to sign in the user
+        const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (signInError) throw signInError;
+        signInSession = signInData.session;
+        if (!signInSession) throw new Error('Sign-in failed after verification');
+        setSession(signInSession);
       }
 
-      // Check for email verification
+      // Now, get the user with the updated session
       const { data: authUser, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
 
-      if (!authUser.user?.email_confirmed_at) {
+      if (!authUser.user) throw new Error('User not found after authentication');
+      if (!authUser.user.email_confirmed_at) {
         throw new Error('Please verify your email before proceeding.');
       }
 
@@ -67,7 +85,7 @@ const Register: React.FC = () => {
       const { data: existingProfile, error: profileError } = await supabase
         .from('profiles')
         .select('*')
-        .eq('id', user.id)
+        .eq('id', authUser.user.id)
         .single();
 
       if (profileError && profileError.code !== 'PGRST116') { // PGRST116 is "not found" error
@@ -80,9 +98,9 @@ const Register: React.FC = () => {
           .from('profiles')
           .insert([
             {
-              id: user.id,
-              email: user.email,
-              full_name: user.user_metadata?.full_name || fullName,
+              id: authUser.user.id,
+              email: authUser.user.email,
+              full_name: authUser.user.user_metadata?.full_name || fullName,
               is_admin: false,
             },
           ])
@@ -95,11 +113,14 @@ const Register: React.FC = () => {
         setProfile(existingProfile);
       }
 
-      setSession(sessionData.session);
+      // Use the appropriate session (from refresh or sign-in)
+      const currentSession = refreshedSession || session || signInSession;
+      if (!currentSession) throw new Error('No valid session found');
+      setSession(currentSession); // Ensure session is set
       navigate('/');
     } catch (err: any) {
       console.error('Profile creation error:', err);
-      setError(err.message);
+      setError(err.message || 'An error occurred during profile creation.');
     }
   };
 
