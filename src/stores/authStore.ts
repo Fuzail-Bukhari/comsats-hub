@@ -47,14 +47,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   initializeAuth: async (): Promise<void> => {
     try {
       console.log('Initializing auth...');
-      // Check localStorage for session
       const storedSession = localStorage.getItem('session');
       if (storedSession) {
         const session = JSON.parse(storedSession) as Session;
         set({ session, user: session.user || null });
-        // console.log('Loaded session from localStorage:', session);
       } else {
-        // Fetch current session from Supabase
         const { data: { session }, error } = await supabase.auth.getSession();
         if (error) {
           console.error('Error fetching session:', error);
@@ -63,9 +60,14 @@ export const useAuthStore = create<AuthState>((set) => ({
           set({ session, user: session?.user || null });
           if (session) {
             localStorage.setItem('session', JSON.stringify(session));
-            console.log('Fetched session from Supabase:', session);
           }
         }
+      }
+
+      const storedProfile = localStorage.getItem('profile');
+      if (storedProfile) {
+        const profile = JSON.parse(storedProfile);
+        set({ profile, isAdmin: profile?.is_admin || false });
       }
 
       // Subscribe to auth state changes
@@ -88,4 +90,4 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ session: null, user: null });
     }
   },
-}));
+})); 

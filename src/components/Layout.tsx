@@ -1,4 +1,4 @@
-import React, { useState } from 'react'; // Remove useEffect since we’re not simulating
+import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 import { LogOut, BookOpen, Users, LayoutDashboard, Menu } from 'lucide-react';
@@ -27,6 +27,21 @@ const Layout: React.FC = () => {
       console.error('Error:', error);
     }
   };
+
+  useEffect(() => {
+    // Example of handling the error globally
+    const handleAuthError = (event: any) => {
+      if (event.detail?.message?.includes("Invalid Refresh Token")) {
+        handleError(event.detail);
+      }
+    };
+
+    window.addEventListener('authError', handleAuthError);
+
+    return () => {
+      window.removeEventListener('authError', handleAuthError);
+    };
+  }, []);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);

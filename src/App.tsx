@@ -16,9 +16,14 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
+import { useEffect } from 'react';
 
 function App() {
-  const { session } = useAuthStore();
+  const { session, initializeAuth } = useAuthStore();
+
+  useEffect(() => {
+    initializeAuth();
+  }, [initializeAuth]);
 
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
