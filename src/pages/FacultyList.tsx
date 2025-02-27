@@ -1,17 +1,23 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaArrowRight, FaStar, FaCheckCircle } from 'react-icons/fa';
+import { FaSearch, FaChevronLeft, FaChevronRight, FaStar, FaCheckCircle, FaFilter } from 'react-icons/fa';
 import { fetchFaculties } from '../components/services/faculty';
 import { Faculty } from '../interface/types';
 
 const FacultyList = () => {
     const [faculties, setFaculties] = useState<Faculty[]>([]);
     const [searchTerm, setSearchTerm] = useState('');
-    const [visibleCount, setVisibleCount] = useState(20);
+    const [currentPage, setCurrentPage] = useState(1);
     const [loading, setLoading] = useState(true);
+    const [filters, setFilters] = useState({
+        department: '',
+        designation: '',
+        hecapproved: false,
+    });
     const navigate = useNavigate();
     const searchRef = useRef<HTMLInputElement>(null);
+    const facultiesPerPage = 20; // Number of faculties per page
 
     useEffect(() => {
         loadFaculties();
@@ -28,13 +34,47 @@ const FacultyList = () => {
         }
     };
 
-    const filteredFaculties = faculties.filter(faculty =>
-        faculty.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // Reset currentPage to 1 when searchTerm or filters change
+    useEffect(() => {
+        setCurrentPage(1); // Reset to first page when search term or filters change
+    }, [searchTerm, filters]);
 
-    const handleShowMore = () => {
-        setVisibleCount(prevCount => prevCount + 20);
+    const filteredFaculties = faculties.filter(faculty => {
+        const matchesSearch = faculty.name.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchesDepartment = !filters.department || faculty.department?.toLowerCase() === filters.department.toLowerCase();
+        const matchesDesignation = !filters.designation || faculty.designation?.toLowerCase() === filters.designation.toLowerCase();
+        const matchesHecApproved = !filters.hecapproved || faculty.hecapproved === filters.hecapproved;
+
+        return matchesSearch && matchesDepartment && matchesDesignation && matchesHecApproved;
+    });
+
+    // Calculate pagination
+    const indexOfLastFaculty = currentPage * facultiesPerPage;
+    const indexOfFirstFaculty = indexOfLastFaculty - facultiesPerPage;
+    const currentFaculties = filteredFaculties.slice(indexOfFirstFaculty, indexOfLastFaculty);
+    const totalPages = Math.ceil(filteredFaculties.length / facultiesPerPage);
+
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
     };
+
+    const handlePreviousPage = () => {
+        setCurrentPage(prev => Math.max(prev - 1, 1));
+    };
+
+    const handleNextPage = () => {
+        setCurrentPage(prev => Math.min(prev + 1, totalPages));
+    };
+
+    const handleFilterChange = (field: keyof typeof filters, value: string | boolean) => {
+        setFilters(prev => ({
+            ...prev,
+            [field]: value,
+        }));
+    };
+
+    // Get unique departments and designations for filter options, handling null/undefined
+    const uniqueDepartments = [...new Set(faculties.map(faculty => faculty.department).filter(Boolean) as string[])];
 
     return (
         <motion.div
@@ -55,22 +95,58 @@ const FacultyList = () => {
                     <p className="text-lg text-textSecondary">Discover and connect with academic professionals</p>
                 </motion.div>
 
-                {/* Search Bar */}
+                {/* Search and Filter Section */}
                 <motion.div
                     initial={{ scale: 0.95, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="relative mb-12 max-w-2xl mx-auto"
+                    className="mb-12"
                 >
-                    <div className="relative">
-                        <input
-                            type="text"
-                            placeholder="Search for a faculty member..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            ref={searchRef}
-                            className="w-full p-4 pl-12 text-lg bg-white/95 backdrop-blur-sm rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accentColor focus:border-transparent shadow-sm"
-                        />
-                        <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl" />
+                    <div className="flex justify-center items-center bg-primaryBg bg-opacity-30 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-quaternaryBg">
+                        <div className="flex flex-col md:flex-row gap-4 items-center w-full">
+                            {/* Search Bar */}
+                            <div className="relative flex-1">
+                                <div className="relative">
+                                    <input
+                                        type="text"
+                                        placeholder="Search for a faculty member..."
+                                        value={searchTerm}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                        ref={searchRef}
+                                        className="w-full p-4 pl-12 text-lg rounded-xl text-textPrimary border bg-primaryBg border-quaternaryBg focus:outline-none focus:ring-2 focus:ring-accentColor focus:border-transparent shadow-sm"
+                                    />
+                                    <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl" />
+                                </div>
+                            </div>
+
+                            {/* Filters */}
+                            <div className="flex flex-col md:flex-row justify-end gap-4 flex-1">
+                                <div className="relative">
+                                    <select
+                                        value={filters.department}
+                                        onChange={(e) => handleFilterChange('department', e.target.value)}
+                                        className="w-full md:w-fit p-4 text-lg rounded-xl border bg-primaryBg border-quaternaryBg text-textPrimary focus:outline-none focus:ring-2 focus:ring-accentColor focus:border-transparent shadow-sm"
+                                    >
+                                        <option value="">All Departments</option>
+                                        {uniqueDepartments.map(dept => (
+                                            <option key={dept} value={dept}>{dept}</option>
+                                        ))}
+                                    </select>
+                                    <FaFilter className="absolute pointer-events-none right-6 top-1/2 transform -translate-y-1/2 text-textSecondary text-xl" />
+                                </div>
+
+                                <div className="relative flex items-center gap-2">
+                                    <input
+                                        type="checkbox"
+                                        checked={filters.hecapproved}
+                                        onChange={(e) => handleFilterChange('hecapproved', e.target.checked)}
+                                        className="w-5 h-5 text-accentColor bg-white border-gray-200 rounded-full focus:ring-accentColor focus:ring-2"
+                                    />
+                                    <label className="w-fit flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                        HEC <span className="ml-1"><FaCheckCircle /></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </motion.div>
 
@@ -80,84 +156,98 @@ const FacultyList = () => {
                         <div className="animate-pulse text-xl md:text-2xl text-accentColor">Loading faculties...</div>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <AnimatePresence>
-                            {filteredFaculties.slice(0, visibleCount).map((faculty, index) => (
-                                <motion.div
-                                    key={faculty.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ delay: index * 0.05 }}
-                                    whileHover={{ scale: 1.02 }}
-                                    className="group min-w-fit bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
-                                    onClick={() => navigate(`/faculty/${faculty.id}`)}
-                                >
-                                    <div className="p-6">
-                                        <div className="flex items-start gap-4">
-                                            <div className="relative">
-                                                <img
-                                                    src={faculty.image_url || '/default-avatar.png'}
-                                                    alt={faculty.name}
-                                                    className="min-w-16 h-16 rounded-xl object-cover border-2 border-white shadow-md"
-                                                />
-                                                {faculty.hecapproved && (
-                                                    <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
-                                                        HEC <span className="ml-1"><FaCheckCircle /></span>
-                                                    </span>
-                                                )}
-                                            </div>
-                                            <div className="flex-1">
-                                                <h3 className="text-xl font-semibold text-gray-800 group-hover:text-accentColor transition-colors">
-                                                    {faculty.name}
-                                                </h3>
-                                                <p className="text-sm text-gray-500">{faculty.department}</p>
-                                                <p className="text-sm text-gray-500">{faculty.designation}</p>
-                                                <div className="flex items-center gap-2 mt-2">
-                                                    <div className="flex items-center gap-1">
-                                                        {[...Array(5)].map((_, i) => (
-                                                            <FaStar
-                                                                key={i}
-                                                                className={`text-sm ${i < (faculty.faculty_ratings?.avg_rating || 0)
-                                                                    ? 'text-yellow-400'
-                                                                    : 'text-gray-300'
-                                                                    }`}
-                                                            />
-                                                        ))}
-                                                    </div>
-                                                    <span className="text-sm text-gray-500">
-                                                        ({faculty.faculty_ratings?.review_count || 0})
-                                                    </span>
+                    <>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {currentFaculties.map((faculty, index) => (
+                                    <motion.div
+                                        key={faculty.id}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ delay: index * 0.05 }}
+                                        whileHover={{ scale: 1.02 }}
+                                        className="group min-w-fit bg-tertiaryBg rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                                        onClick={() => navigate(`/faculty/${faculty.id}`)}
+                                    >
+                                        <div className="p-6">
+                                            <div className="flex items-start gap-4">
+                                                <div className="relative">
+                                                    <img
+                                                        src={faculty.image_url || '/default-avatar.png'}
+                                                        alt={faculty.name}
+                                                        className="min-w-16 h-16 rounded-xl object-cover border-2 border-quaternaryBg shadow-md"
+                                                    />
                                                     {faculty.hecapproved && (
-                                                        <span className="w-fit hidden md:flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                        <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
                                                             HEC <span className="ml-1"><FaCheckCircle /></span>
                                                         </span>
                                                     )}
                                                 </div>
+                                                <div className="flex-1">
+                                                    <h3 className="text-xl font-semibold text-textPrimary group-hover:text-accentColor transition-colors">
+                                                        {faculty.name}
+                                                    </h3>
+                                                    <p className="text-sm text-textSecondary">{faculty.department}</p>
+                                                    <p className="text-sm text-textSecondary">{faculty.designation}</p>
+                                                    <div className="flex items-center gap-2 mt-2">
+                                                        <div className="flex items-center gap-1">
+                                                            {[...Array(5)].map((_, i) => (
+                                                                <FaStar
+                                                                    key={i}
+                                                                    className={`text-sm ${i < (faculty.faculty_ratings?.avg_rating || 0)
+                                                                        ? 'text-yellow-400'
+                                                                        : 'text-gray-300'
+                                                                        }`}
+                                                                />
+                                                            ))}
+                                                        </div>
+                                                        <span className="text-sm text-textSecondary">
+                                                            ({faculty.faculty_ratings?.review_count || 0})
+                                                        </span>
+                                                        {faculty.hecapproved && (
+                                                            <span className="w-fit hidden md:flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                                HEC <span className="ml-1"><FaCheckCircle /></span>
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </AnimatePresence>
-                    </div>
-                )}
+                                    </motion.div>
+                                ))}
+                        </div>
 
-                {/* Show More Button */}
-                {!loading && visibleCount < filteredFaculties.length && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="mt-12 text-center"
-                    >
-                        <button
-                            onClick={handleShowMore}
-                            className="px-6 py-3 bg-accentColor text-white rounded-xl hover:bg-accentColor/90 transition-all shadow-lg hover:shadow-xl flex items-center gap-2 mx-auto"
-                        >
-                            Load More
-                            <FaArrowRight className="text-sm" />
-                        </button>
-                    </motion.div>
+                        {/* Pagination Controls */}
+                        {filteredFaculties.length > facultiesPerPage && (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                className="mt-12 flex justify-center items-center gap-4"
+                            >
+                                <button
+                                    onClick={handlePreviousPage}
+                                    disabled={currentPage === 1}
+                                    className="px-4 py-2 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 disabled:opacity-50 transition-all shadow-sm flex items-center gap-2"
+                                >
+                                    <FaChevronLeft className="text-gray-500" />
+                                    Previous
+                                </button>
+
+                                <span className="text-sm text-textPrimary">
+                                    Page {currentPage} of {totalPages}
+                                </span>
+
+                                <button
+                                    onClick={handleNextPage}
+                                    disabled={currentPage === totalPages}
+                                    className="px-4 py-2 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 disabled:opacity-50 transition-all shadow-sm flex items-center gap-2"
+                                >
+                                    Next
+                                    <FaChevronRight className="text-gray-500" />
+                                </button>
+                            </motion.div>
+                        )}
+                    </>
                 )}
             </div>
         </motion.div>
