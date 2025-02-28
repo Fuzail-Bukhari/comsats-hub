@@ -3,8 +3,9 @@ import { To, useNavigate } from "react-router-dom";
 import Button from "../components/ui/button";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload } from "react-icons/fi";
+import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload, FiLogOut } from "react-icons/fi";
 import { FaLinkedin, FaGithub, FaDiscord } from "react-icons/fa";
+import { LayoutDashboardIcon } from "lucide-react";
 import Loader from "../components/ui/loader";
 import { useAuthStore } from '../stores/authStore';
 import getCurrentUser from "../components/services/getCurrentUser";
@@ -106,17 +107,31 @@ const LandingPage = () => {
               <>
                 <Button
                   variant="primary"
-                  className="text-sm md:text-base px-3 md:px-6 py-1 md:py-2"
+                  className="text-sm hidden sm:block md:text-base px-3 md:px-6 py-1 md:py-2"
                   onClick={() => handleButtonClick("/dashboard")}
                 >
                   Dashboard
                 </Button>
                 <Button
+                  variant="ghost"
+                  className="text-sm md:text-base sm:hidden px-2 md:px-4"
+                  onClick={() => handleButtonClick("/dashboard")}
+                >
+                  <LayoutDashboardIcon className="text-accentColor"/>
+                </Button>
+                <Button
                   variant="outline"
-                  className="text-sm md:text-base px-3 md:px-6 py-1 md:py-2"
+                  className="text-sm md:text-base px-3 hidden sm:block md:px-6 py-1 md:py-2"
                   onClick={() => handleSignOut()}
                 >
                   Sign Out
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="text-sm md:text-base sm:hidden px-2 md:px-4"
+                  onClick={() => handleSignOut()}
+                >
+                  <FiLogOut className="w-6 h-6" />
                 </Button>
               </>
             )}

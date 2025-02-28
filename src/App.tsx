@@ -18,6 +18,8 @@ import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
 import { useEffect } from 'react';
 
+import ErrorBoundary from './components/ErrorBoundary';
+
 function App() {
   const { session, initializeAuth } = useAuthStore();
 
@@ -27,33 +29,35 @@ function App() {
 
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <Routes>
-        <Route path="/login" element={!session ? <Login /> : <Navigate to="/" />} />
-        <Route path="/register" element={!session ? <Register /> : <Navigate to="/" />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/" element={<LandingPage />} />
+      <ErrorBoundary>
+        <Routes>
+          <Route path="/login" element={!session ? <Login /> : <Navigate to="/" />} />
+          <Route path="/register" element={!session ? <Register /> : <Navigate to="/" />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/" element={<LandingPage />} />
 
-        <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-          {/* Admin Routes */}
-          <Route path="/admin" element={<AdminRoute />}>
-            <Route path='dashboard' index element={<AdminDashboard />} />
-            <Route path="papers" element={<AdminPapers />} />
-            <Route path="users" element={<AdminUsers />} />
-            <Route path="faculty-review" element={<FacultyReview />} />
-            <Route path="faculty/:id" element={<FacultyProfile />} />
-            <Route path="faculty-list" element={<FacultyList />} />
-            <Route path="gpa-calculator" element={<GpaCalculator />} />
+          <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+            {/* Admin Routes */}
+            <Route path="/admin" element={<AdminRoute />}>
+              <Route path='dashboard' index element={<AdminDashboard />} />
+              <Route path="papers" element={<AdminPapers />} />
+              <Route path="users" element={<AdminUsers />} />
+              <Route path="faculty-review" element={<FacultyReview />} />
+              <Route path="faculty/:id" element={<FacultyProfile />} />
+              <Route path="faculty-list" element={<FacultyList />} />
+              <Route path="gpa-calculator" element={<GpaCalculator />} />
+            </Route>
+
+            {/* User Routes */}
+            <Route path="/dashboard" element={<UserDashboard />} />
+            <Route path="/papers" element={<UserPapers />} />
+            <Route path="/faculty-review" element={<FacultyReview />} />
+            <Route path="/faculty/:id" element={<FacultyProfile />} />
+            <Route path="/faculty-list" element={<FacultyList />} />
+            <Route path="/gpa-calculator" element={<GpaCalculator />} />
           </Route>
-
-          {/* User Routes */}
-          <Route path="/dashboard" element={<UserDashboard />} />
-          <Route path="/papers" element={<UserPapers />} />
-          <Route path="/faculty-review" element={<FacultyReview />} />
-          <Route path="/faculty/:id" element={<FacultyProfile />} />
-          <Route path="/faculty-list" element={<FacultyList />} />
-          <Route path="/gpa-calculator" element={<GpaCalculator />} />
-        </Route>
-      </Routes>
+        </Routes>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

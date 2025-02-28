@@ -3,9 +3,9 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 
 const AdminRoute: React.FC = () => {
-  const { isAdmin } = useAuthStore();
+  const { profile } = useAuthStore();
 
-  if (!isAdmin) {
+  if (!profile?.is_admin) {
     return <Navigate to="/" />;
   }
 

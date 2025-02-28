@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
-import { User, Mail, Shield, CheckCircle, XCircle, Trash, Lock } from 'lucide-react';
+import { User, Mail, Shield, Lock, Trash, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 
 interface Profile {
   id: string;
@@ -12,29 +12,43 @@ interface Profile {
   created_at: string;
 }
 
+const ITEMS_PER_PAGE = 10;
+
 const AdminUsers: React.FC = () => {
   const [users, setUsers] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [currentUser, setCurrentUser] = useState<Profile | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalUsers, setTotalUsers] = useState(0);
+  const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
   const [showDialog, setShowDialog] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<{ userId: string; action: string } | null>(null);
+  const [selectedAction, setSelectedAction] = useState<{ action: string; label: string } | null>(null);
 
   useEffect(() => {
     fetchUsers();
     fetchCurrentUser();
-  }, []);
+  }, [currentPage, searchTerm]);
 
   const fetchUsers = async () => {
     try {
-      const { data, error } = await supabase
+      setLoading(true);
+      let query = supabase
         .from('profiles')
-        .select('*')
+        .select('*', { count: 'exact' })
         .order('created_at', { ascending: false });
+
+      if (searchTerm) {
+        query = query
+          .or(`email.ilike.%${searchTerm}%,full_name.ilike.%${searchTerm}%`)
+      }
+
+      const { data, error, count } = await query
+        .range((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE - 1);
 
       if (error) throw error;
       setUsers(data || []);
+      setTotalUsers(count || 0);
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -44,261 +58,251 @@ const AdminUsers: React.FC = () => {
 
   const fetchCurrentUser = async () => {
     try {
-      const { data: user, error } = await supabase.auth.getUser();
-      if (error) throw error;
+      const { data: user } = await supabase.auth.getUser();
+      if (!user) return;
 
-      const { data: profile, error: profileError } = await supabase
+      const { data: profile } = await supabase
         .from('profiles')
         .select('*')
-        .eq('id', user?.user?.id)
+        .eq('id', user.user?.id)
         .single();
 
-      if (profileError) throw profileError;
-      setCurrentUser(profile);
+      return profile;
     } catch (err: any) {
       setError(err.message);
     }
   };
 
-  const confirmAction = (userId: string, action: string) => {
-    if (!currentUser) return;
+  const handleSelectUser = (userId: string) => {
+    setSelectedUsers(prev => 
+      prev.includes(userId) ? prev.filter(id => id !== userId) : [...prev, userId]
+    );
+  };
 
-    const targetUser = users.find(user => user.id === userId);
-    if (!targetUser) return;
+  const handleSelectAll = () => {
+    if (selectedUsers.length === users.length) {
+      setSelectedUsers([]);
+    } else {
+      setSelectedUsers(users.map(user => user.id));
+    }
+  };
 
-    if (action === 'toggleBan' && targetUser.id === currentUser.id) {
-      alert("You cannot ban yourself!");
+  const confirmAction = async (action: string, label: string) => {
+    if (selectedUsers.length === 0) {
+      alert("Please select at least one user!");
       return;
     }
-
-    if (action === 'toggleBan' && targetUser.is_admin) {
-      alert("Admins cannot ban other admins!");
-      return;
-    }
-
-    if (action === 'delete' && !currentUser.is_owner) {
-      alert("Only the owner can delete users!");
-      return;
-    }
-
-    setSelectedUser({ userId, action });
+    setSelectedAction({ action, label });
     setShowDialog(true);
   };
 
   const performAction = async () => {
-    if (!selectedUser) return;
-    const { userId, action } = selectedUser;
-    setShowDialog(false);
-
+    if (!selectedAction) return;
+    
     try {
-      if (action === 'delete') {
-        await deleteUser(userId);
-      } else if (action === 'toggleBan') {
-        await toggleBanStatus(userId);
-      } else if (action === 'toggleAdmin') {
-        await toggleAdminStatus(userId);
+      for (const userId of selectedUsers) {
+        switch (selectedAction.action) {
+          case 'delete':
+            await supabase.from('profiles').delete().eq('id', userId);
+            break;
+          case 'toggleBan':
+            const user = users.find(u => u.id === userId);
+            await supabase.from('profiles').update({ banned: !user?.banned }).eq('id', userId);
+            break;
+          case 'toggleAdmin':
+            const userAdmin = users.find(u => u.id === userId);
+            await supabase.from('profiles').update({ is_admin: !userAdmin?.is_admin }).eq('id', userId);
+            break;
+        }
       }
-      setTimeout(() => {
-        fetchUsers();
-      }, 500);
+      await fetchUsers();
+      setSelectedUsers([]);
     } catch (err: any) {
       setError(err.message);
+    } finally {
+      setShowDialog(false);
     }
   };
 
-  const deleteUser = async (userId: string) => {
-    const { error } = await supabase.from('profiles').delete().eq('id', userId);
-    if (error) throw error;
-  };
-
-  const toggleBanStatus = async (userId: string) => {
-    const user = users.find(user => user.id === userId);
-    if (!user) return;
-
-    const newBanStatus = !user.banned;
-    const { error } = await supabase.from('profiles').update({ banned: newBanStatus }).eq('id', userId);
-    if (error) throw error;
-  };
-
-  const toggleAdminStatus = async (userId: string) => {
-    const user = users.find(user => user.id === userId);
-    if (!user) return;
-
-    const newStatus = !user.is_admin;
-    const { error } = await supabase.from('profiles').update({ is_admin: newStatus }).eq('id', userId);
-    if (error) throw error;
-  };
-
-  const filteredUsers = users.filter(user => {
-    const searchLower = searchTerm.toLowerCase();
-    return (
-      user.email.toLowerCase().includes(searchLower) ||
-      user.full_name.toLowerCase().includes(searchLower)
-    );
-  });
+  const totalPages = Math.ceil(totalUsers / ITEMS_PER_PAGE);
 
   return (
-    <div className="space-y-8">
-      <div className="sm:flex sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-semibold text-textPrimary">Manage Users</h1>
+    <div className="space-y-6 p-4 md:p-6">
+      {/* Header and Search */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <h1 className="text-2xl font-bold text-textPrimary">User Management</h1>
+        <div className="relative max-w-md w-full">
+          <Search className="absolute left-3 top-3 h-5 w-5 text-textSecondary" />
+          <input
+            type="text"
+            placeholder="Search users..."
+            className="w-full pl-10 pr-4 py-2 rounded-lg border border-secondaryBg bg-primaryBg text-textPrimary placeholder-textSecondary focus:outline-none focus:ring-2 focus:ring-accentColor"
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+          />
+        </div>
       </div>
 
-      {error && (
-        <div className="bg-errorBg border border-errorBg text-errorText px-4 py-3 rounded-md">
-          {error}
-        </div>
-      )}
+      {/* Bulk Actions */}
+      <div className={`flex flex-wrap gap-3 transition-opacity ${selectedUsers.length > 0 ? 'opacity-100' : 'opacity-0'}`}>
+        <button
+          onClick={() => confirmAction('toggleAdmin', 'Update Admin Status')}
+          className="px-4 py-2 bg-successBg text-successText rounded-md hover:bg-successHoverBg transition-colors flex items-center gap-2"
+        >
+          <Shield className="h-5 w-5" />
+          Toggle Admin
+        </button>
+        <button
+          onClick={() => confirmAction('toggleBan', 'Update Ban Status')}
+          className="px-4 py-2 bg-warningBg text-warningText rounded-md hover:bg-warningHoverBg transition-colors flex items-center gap-2"
+        >
+          <Lock className="h-5 w-5" />
+          Toggle Ban
+        </button>
+        <button
+          onClick={() => confirmAction('delete', 'Delete Users')}
+          className="px-4 py-2 bg-errorBg text-errorText rounded-md hover:bg-errorHoverBg transition-colors flex items-center gap-2"
+        >
+          <Trash className="h-5 w-5" />
+          Delete Selected
+        </button>
+      </div>
 
-      {/* Search */}
-      <div className="bg-primaryBg shadow sm:rounded-lg">
-        <div className="px-4 py-5 sm:p-6">
-          <div className="max-w-xl">
-            <label htmlFor="search" className="sr-only">
-              Search users
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <User className="h-5 w-5 text-textSecondary" />
-              </div>
-              <input
-                type="text"
-                name="search"
-                id="search"
-                className="block w-full pl-10 pr-3 py-2 border border-tertiaryBg rounded-md leading-5 bg-primaryBg placeholder-textSecondary focus:outline-none focus:placeholder-textMidGray focus:ring-1 focus:ring-accentColor focus:border-accentColor sm:text-sm"
-                placeholder="Search by name or email"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
+      {/* Users Table */}
+      <div className="rounded-lg border border-secondaryBg overflow-hidden">
+        <table className="w-full">
+          <thead className="bg-secondaryBg">
+            <tr>
+              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">
+                <input
+                  type="checkbox"
+                  checked={selectedUsers.length === users.length && users.length > 0}
+                  onChange={handleSelectAll}
+                  className="rounded border-secondaryBg text-accentColor focus:ring-accentColor"
+                />
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">User</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">Email</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">Status</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">Joined</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-secondaryBg">
+            {users.map((user) => (
+              <tr key={user.id} className="hover:bg-secondaryBg/20 transition-colors">
+                <td className="px-4 py-3">
+                  <input
+                    type="checkbox"
+                    checked={selectedUsers.includes(user.id)}
+                    onChange={() => handleSelectUser(user.id)}
+                    className="rounded border-secondaryBg text-accentColor focus:ring-accentColor"
+                  />
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-tertiaryBg flex items-center justify-center">
+                      <User className="w-5 h-5 text-textSecondary" />
+                    </div>
+                    <div>
+                      <p className="text-textPrimary font-medium">{user.full_name}</p>
+                      {user.is_owner && (
+                        <span className="text-xs px-2 py-1 bg-accentColor/10 text-accentColor rounded-full">
+                          Owner
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-textPrimary">
+                  <div className="flex items-center gap-2">
+                    <Mail className="w-4 h-4 text-textSecondary" />
+                    {user.email}
+                  </div>
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex flex-wrap gap-2">
+                    {user.is_admin && (
+                      <span className="px-2 py-1 bg-successBg/20 text-successText text-sm rounded-full flex items-center gap-1">
+                        <Shield className="w-4 h-4" />
+                        Admin
+                      </span>
+                    )}
+                    {user.banned && (
+                      <span className="px-2 py-1 bg-errorBg/20 text-errorText text-sm rounded-full flex items-center gap-1">
+                        <Lock className="w-4 h-4" />
+                        Banned
+                      </span>
+                    )}
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-textSecondary text-sm">
+                  {new Date(user.created_at).toLocaleDateString()}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {/* Loading/Empty States */}
+        {loading && (
+          <div className="p-6 text-center text-textLoader">
+            Loading users...
           </div>
+        )}
+        {!loading && users.length === 0 && (
+          <div className="p-6 text-center text-textSecondary">
+            No users found
+          </div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between px-4 py-3 border-t border-secondaryBg">
+        <p className="text-sm text-textSecondary">
+          Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1} to{' '}
+          {Math.min(currentPage * ITEMS_PER_PAGE, totalUsers)} of {totalUsers} users
+        </p>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="p-2 rounded-md border border-secondaryBg hover:bg-secondaryBg disabled:opacity-50"
+          >
+            <ChevronLeft className="w-5 h-5 text-textPrimary" />
+          </button>
+          <button
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="p-2 rounded-md border border-secondaryBg hover:bg-secondaryBg disabled:opacity-50"
+          >
+            <ChevronRight className="w-5 h-5 text-textPrimary" />
+          </button>
         </div>
       </div>
 
-      {/* Users List */}
-      <div className="bg-primaryBg shadow sm:rounded-lg">
-        <div className="px-4 py-5 sm:p-6">
-          {loading ? (
-            <p className="text-textLoader">Loading users...</p>
-          ) : filteredUsers.length === 0 ? (
-            <p className="text-textSecondary">No users found.</p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-secondaryBg">
-                <thead>
-                  <tr>
-                    <th className="px-6 py-3 bg-primaryBg text-left text-xs font-medium text-textSecondary uppercase tracking-wider">
-                      User
-                    </th>
-                    <th className="px-6 py-3 bg-primaryBg text-left text-xs font-medium text-textSecondary uppercase tracking-wider">
-                      Email
-                    </th>
-                    <th className="px-6 py-3 bg-primaryBg text-left text-xs font-medium text-textSecondary uppercase tracking-wider">
-                      Joined
-                    </th>
-                    <th className="px-6 py-3 bg-primaryBg text-left text-xs font-medium text-textSecondary uppercase tracking-wider">
-                      Admin Status
-                    </th>
-                    <th className="px-6 py-3 bg-primaryBg text-right text-xs font-medium text-textSecondary uppercase tracking-wider">
-                      Actions
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-primaryBg divide-y divide-secondaryBg">
-                  {filteredUsers.map((user) => (
-                    <tr key={user.id}>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center">
-                          <div className="flex-shrink-0 h-10 w-10 sm:h-8 sm:w-8">
-                            <div className="h-10 w-10 sm:h-8 sm:w-8 rounded-full bg-secondaryBg flex items-center justify-center">
-                              <User className="h-6 w-6 sm:h-5 sm:w-5 text-textSecondary" />
-                            </div>
-                          </div>
-                          <div className="ml-4">
-                            <div className="text-sm font-medium text-textPrimary">
-                              {user.full_name}
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center text-sm text-textPrimary">
-                          <Mail className="h-4 w-4 mr-2 text-textSecondary" />
-                          {user.email}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-textSecondary">
-                        {new Date(user.created_at).toLocaleDateString()}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center">
-                          <Shield className={`h-4 w-4 mr-2 ${user.is_admin ? 'text-successText' : 'text-textSecondary'}`} />
-                          <span className={`text-sm ${user.is_admin ? 'text-successText' : 'text-textSecondary'}`}>
-                            {user.is_admin ? 'Admin' : 'User'}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <div className="flex flex-col space-y-2 sm:flex-row sm:space-x-2 sm:space-y-0">
-                          <button
-                            onClick={() => confirmAction(user.id, 'toggleAdmin')}
-                            className={`inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md ${user.is_admin
-                              ? 'text-errorText bg-errorBg hover:bg-errorHoverBg'
-                              : 'text-successText bg-successBg hover:bg-successHoverBg'
-                              }`}
-                          >
-                            {user.is_admin ? (
-                              <>
-                                <XCircle className="h-4 w-4 mr-1" />
-                                Remove Admin
-                              </>
-                            ) : (
-                              <>
-                                <CheckCircle className="h-4 w-4 mr-1" />
-                                Make Admin
-                              </>
-                            )}
-                          </button>
-                          <button
-                            onClick={() => confirmAction(user.id, 'toggleBan')}
-                            className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-warningText bg-warningBg hover:bg-warningHoverBg"
-                          >
-                            <Lock className="h-4 w-4 mr-1" />
-                            {user.banned ? 'Unban' : 'Ban'}
-                          </button>
-                          <button
-                            onClick={() => confirmAction(user.id, 'delete')}
-                            className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-errorText bg-errorBg hover:bg-errorHoverBg"
-                          >
-                            <Trash className="h-4 w-4 mr-1" />
-                            Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {showDialog && (
-        <div className="fixed inset-0 flex items-center justify-center bg-quaternaryBg bg-opacity-50">
-          <div className="bg-primaryBg p-6 rounded-lg shadow-lg">
-            <p className="mb-4 text-textPrimary">
-              Are you sure you want to {selectedUser?.action === 'toggleBan' ? (users.find(user => user.id === selectedUser.userId)?.banned ? 'unban' : 'ban') : selectedUser?.action} this user?
+      {/* Confirmation Dialog */}
+      {showDialog && selectedAction && (
+        <div className="fixed inset-0 bg-quaternaryBg/50 backdrop-blur-sm flex items-center justify-center">
+          <div className="bg-primaryBg p-6 rounded-lg max-w-md w-full mx-4 border border-secondaryBg">
+            <h3 className="text-lg font-medium text-textPrimary mb-4">
+              Confirm {selectedAction.label}
+            </h3>
+            <p className="text-textSecondary mb-6">
+              Are you sure you want to {selectedAction.label.toLowerCase()} for {selectedUsers.length} selected users?
             </p>
-            <div className="flex justify-center space-x-4">
+            <div className="flex justify-end gap-3">
               <button
                 onClick={() => setShowDialog(false)}
-                className="inline-flex items-center px-4 py-1.5 border border-transparent text-sm font-medium rounded-md text-errorText bg-errorBg hover:bg-errorHoverBg"
+                className="px-4 py-2 text-textSecondary hover:bg-secondaryBg rounded-md transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={performAction}
-                className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-successText bg-successBg hover:bg-successHoverBg"
+                className="px-4 py-2 bg-accentColor text-textTertiary rounded-md hover:bg-accentColorHover transition-colors"
               >
                 Confirm
               </button>
