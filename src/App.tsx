@@ -17,15 +17,20 @@ import AdminRoute from './components/AdminRoute';
 import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
 import { useEffect } from 'react';
-
 import ErrorBoundary from './components/ErrorBoundary';
+import Maintenance from './components/Maintenance';
 
 function App() {
   const { session, initializeAuth } = useAuthStore();
+  const isMaintenanceMode = true; // Set this flag to true to enable maintenance mode
 
   useEffect(() => {
     initializeAuth();
   }, [initializeAuth]);
+
+  if (isMaintenanceMode) {
+    return <Maintenance />;
+  }
 
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
