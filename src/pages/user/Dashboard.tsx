@@ -37,7 +37,7 @@ const UserDashboard: React.FC = () => {
 
       const { data, error } = await supabase
         .from('profiles')
-        .select('id, full_name, avatar_url, starting_year, ending_year, department, bio, email')
+        .select('id, full_name, avatar_url, starting_year, ending_year, department, bio, email, is_admin, is_owner, banned, created_at')
         .eq('id', authUser.id)
         .single();
 

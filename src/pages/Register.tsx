@@ -65,10 +65,10 @@ const Register: React.FC = () => {
     }
   };
 
-  const handleGoogleSignup = async () => {
+    const handleGoogleSignup = async () => {
     setError('');
     setLoading(true);
-
+  
     try {
       // Sign up with Google OAuth
       const { data, error } = await supabase.auth.signInWithOAuth({
@@ -77,9 +77,9 @@ const Register: React.FC = () => {
           redirectTo: window.location.origin, // Redirect to the current origin after login
         },
       });
-
+  
       if (error) throw error;
-
+  
       // The user will be redirected to Google for authentication.
       // After authentication, Supabase will redirect back to your app, and App.tsx will handle the session and profile creation.
     } catch (err: any) {

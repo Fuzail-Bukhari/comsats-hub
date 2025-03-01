@@ -1,19 +1,16 @@
 import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 
-interface ProtectedRouteProps {
-  children: React.ReactNode;
-}
-
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
+const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { session } = useAuthStore();
 
   if (!session) {
-    return <Navigate to="/" />;
+    return <Navigate to="/login" replace />;
   }
 
-  return <>{children}</>;
+  // Remove the isAdmin redirect here; let AdminRoute handle it
+  return children ? children : <Outlet />;
 };
 
 export default ProtectedRoute;

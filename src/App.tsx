@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useAuthStore } from './stores/authStore';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -17,34 +17,73 @@ import AdminRoute from './components/AdminRoute';
 import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
 import { useEffect } from 'react';
+import { supabase } from './lib/supabase';
 import ErrorBoundary from './components/ErrorBoundary';
 import Maintenance from './components/Maintenance';
 
 function App() {
-  const { session, initializeAuth } = useAuthStore();
-  const isMaintenanceMode = true; // Set this flag to true to enable maintenance mode
+  const { session, setSession, setProfile, initializeAuth } = useAuthStore();
+  const isMaintenanceMode = false;
 
+  // app.tsx - Auth State Change Listener
   useEffect(() => {
-    initializeAuth();
-  }, [initializeAuth]);
+    const setupAuth = async () => {
+      await initializeAuth();
+
+      const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+        // console.log('Auth state changed:', event, session);
+        setSession(session);
+
+        if (event === 'SIGNED_IN' && session?.user) {
+          // Fetch profile after sign-in
+          const { data: profile, error: profileError } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', session.user.id)
+            .single();
+
+          if (profileError) {
+            console.error('Profile fetch error:', profileError);
+          } else {
+            setProfile(profile);
+            // Redirect based on is_admin
+            if (profile?.is_admin) {
+              window.location.href = '/admin/dashboard';
+            } else {
+              window.location.href = '/';
+            }
+          }
+        } else if (event === 'SIGNED_OUT') {
+          setSession(null);
+          setProfile(null);
+        }
+      });
+
+      return () => {
+        authListener.subscription?.unsubscribe();
+      };
+    };
+
+    setupAuth();
+  }, [setSession, setProfile, initializeAuth]);
 
   if (isMaintenanceMode) {
     return <Maintenance />;
   }
 
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <ErrorBoundary>
+    <ErrorBoundary>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
-          <Route path="/login" element={!session ? <Login /> : <Navigate to="/" />} />
-          <Route path="/register" element={!session ? <Register /> : <Navigate to="/" />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/" element={<LandingPage />} />
 
           <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
             {/* Admin Routes */}
             <Route path="/admin" element={<AdminRoute />}>
-              <Route path='dashboard' index element={<AdminDashboard />} />
+              <Route path="dashboard" index element={<AdminDashboard />} />
               <Route path="papers" element={<AdminPapers />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="faculty-review" element={<FacultyReview />} />
@@ -62,8 +101,8 @@ function App() {
             <Route path="/gpa-calculator" element={<GpaCalculator />} />
           </Route>
         </Routes>
-      </ErrorBoundary>
-    </BrowserRouter>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 

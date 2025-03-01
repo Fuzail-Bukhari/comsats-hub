@@ -37,13 +37,13 @@ const Login: React.FC = () => {
     }
   }, [session, navigate]);
 
+  // login.tsx
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       setLoading(true);
       setError('');
 
-      // 1. Authenticate user
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -52,46 +52,24 @@ const Login: React.FC = () => {
       if (authError) throw authError;
       if (!authData.user) throw new Error('No user returned');
 
-      // 2. Get profile and check if banned
-      const { data: existingProfile, error: profileError } = await supabase
+      // Fetch profile after successful login
+      const { data: profile, error: profileError } = await supabase
         .from('profiles')
-        .select('id, email, full_name, is_admin, banned')
+        .select('*')
         .eq('id', authData.user.id)
-        .maybeSingle();
+        .single();
 
       if (profileError) throw profileError;
 
-      if (!existingProfile) {
-        // Create a new profile if it doesn't exist
-        const { data: newProfile, error: createError } = await supabase
-          .from('profiles')
-          .upsert([
-            {
-              id: authData.user.id,
-              email: authData.user.email,
-              full_name: authData.user.user_metadata?.full_name || '',
-              is_admin: false,
-              banned: false,
-              updated_at: new Date().toISOString(),
-            }
-          ])
-          .select('id, email, full_name, is_admin, banned')
-          .single();
+      // Set profile and session in the auth store
+      setProfile(profile);
+      setSession(authData.session);
 
-        if (createError) throw createError;
-        setProfile(newProfile);
-      } else {
-        setProfile(existingProfile);
-      }
-
-      // 3. Check if the user is banned
-      if (existingProfile?.banned) {
+      if (profile.banned) {
         throw new Error('Your account is banned.');
       }
 
-      // 4. Set session (App.tsx will handle redirect)
-      setSession(authData.session);
-
+      // Redirect will be handled by app.tsx's onAuthStateChange
     } catch (err: any) {
       console.error('Login error:', err);
       setError(err.message);
@@ -100,74 +78,27 @@ const Login: React.FC = () => {
     }
   };
 
+  // login.tsx - Google Sign-In
   const handleGoogleSignIn = async () => {
     setError('');
     setLoadingGoogle(true);
 
     try {
-      // Sign in with Google OAuth
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: window.location.origin, // Redirect to the current origin after login
+          redirectTo: window.location.origin,
         },
       });
 
       if (error) throw error;
 
-      // Fetch the session after Google sign-in
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError) throw sessionError;
-
-      const user = sessionData.session?.user;
-      // if (!user){
-      //   throw new Error('No user returned');
-      // }
-
-      const { data: existingProfile, error: profileError } = await supabase
-        .from('profiles')
-        .select('id, email, full_name, is_admin, banned')
-        .eq('id', user?.id)
-        .maybeSingle();
-
-      if (profileError) throw profileError;
-
-      if (!existingProfile) {
-        // Create a new profile if it doesn't exist
-        const { data: newProfile, error: createError } = await supabase
-          .from('profiles')
-          .upsert([
-            {
-              id: user?.id,
-              email: user?.email,
-              full_name: user?.user_metadata?.full_name || '',
-              is_admin: false,
-              banned: false,
-              updated_at: new Date().toISOString(),
-            }
-          ])
-          .select('id, email, full_name, is_admin, banned')
-          .single();
-
-        if (createError) throw createError;
-        setProfile(newProfile);
-      } else {
-        setProfile(existingProfile);
-      }
-
-      // Check if the user is banned
-      if (existingProfile?.banned) {
-        throw new Error('Your account is banned.');
-      }
-
-      // Set session (App.tsx will handle redirect)
-      setSession(sessionData.session);
-
+      // Profile fetch and redirect will be handled by app.tsx
     } catch (err: any) {
       console.error('Google sign-in error:', err);
       setError(err.message || 'Failed to sign in with Google');
     } finally {
-      setLoading(false);
+      setLoadingGoogle(false);
     }
   };
 

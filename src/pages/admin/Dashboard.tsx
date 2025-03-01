@@ -11,11 +11,31 @@ const AdminDashboard: React.FC = () => {
   const [paperCount, setPaperCount] = useState<number>(0);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<User | null>(null);
+  const [data, setData] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchAdminProfile();
     fetchStats();
   }, []);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const { data, error } = await supabase.from('profiles').select('*'); // Example fetch
+        if (error) throw error;
+        setData(data);
+      } catch (err) {
+        console.error('Error fetching data:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (adminProfile?.is_admin) {
+      fetchData();
+    }
+  }, [adminProfile]);
 
   const fetchAdminProfile = async () => {
     try {
@@ -108,6 +128,9 @@ const AdminDashboard: React.FC = () => {
       console.error('Error saving profile:', err);
     }
   };
+
+  if (loading) return <div>Loading...</div>;
+  if (!adminProfile?.is_admin) return <div>Unauthorized</div>;
 
   return (
     <div className="min-h-screen bg-primaryBg py-8 px-4 sm:px-6 lg:px-8">

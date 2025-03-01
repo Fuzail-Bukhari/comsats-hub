@@ -11,18 +11,24 @@ const Layout: React.FC = () => {
   const { isAdmin, signOut } = useAuthStore();
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [] = useDarkMode();
+  const [darkmode] = useDarkMode();
 
   const handleSignOut = async () => {
-    await signOut();
-    navigate('/');
+    try {
+      await signOut();
+      // console.log('handleSignOut function completed');
+      navigate('/login');
+    } catch (err) {
+      console.error('Error during handleSignOut:', err);
+      // Force navigate even if signOut fails
+      navigate('/login');
+    }
   };
 
   const handleError = async (error: any) => {
     if (error?.message?.includes("Invalid Refresh Token")) {
       console.error('Invalid refresh token detected, signing out...');
-      await signOut();
-      navigate('/login');
+      await handleSignOut();
     } else {
       console.error('Error:', error);
     }

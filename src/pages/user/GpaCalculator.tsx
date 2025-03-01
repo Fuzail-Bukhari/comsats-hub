@@ -3,6 +3,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuthStore } from '../../stores/authStore';
 import { FaCalculator, FaPlus, FaSave, FaTrash } from 'react-icons/fa';
 import Button from '../../components/ui/button';
+import { Link } from 'react-router-dom';
 
 interface Course {
     courseName: string;
@@ -24,8 +25,18 @@ const GpaCalculator: React.FC = () => {
     const [currentGpa, setCurrentGpa] = useState<number | null>(null);
     const [cgpa, setCgpa] = useState<number | null>(null);
     const [error, setError] = useState<string>('');
-
+    const [loading, setLoading] = useState(true); // Add loading state
     const gpaOptions: number[] = [4.0, 3.66, 3.33, 3.0, 2.66, 2.33, 2.0, 1.66, 1.33, 1.0, 0.0];
+
+    useEffect(() => {
+        // Wait for user to be available
+        if (user?.id) {
+            fetchPastGpas();
+            setLoading(false);
+        } else {
+            setLoading(true);
+        }
+    }, [user?.id]);
 
     // Fetch past GPAs from Supabase
     useEffect(() => {
@@ -121,13 +132,6 @@ const GpaCalculator: React.FC = () => {
             return;
         }
 
-        // console.log('Saving GPA for user:', user.id, {
-        //     student_id: user.id,
-        //     semester,
-        //     gpa: currentGpa,
-        //     credit_hours: currentCourses.reduce((sum, course) => sum + course.creditHours, 0),
-        // });
-
         const { data, error } = await supabase
             .from('semester_gpas')
             .upsert({
@@ -222,6 +226,18 @@ const GpaCalculator: React.FC = () => {
         const newCourses = currentCourses.filter((_, i) => i !== index);
         setCurrentCourses(newCourses);
     };
+
+    if (loading) {
+        return <div className="text-center text-gray-500">Loading...</div>;
+    }
+
+    if (!user?.id) {
+        return (
+            <div className="text-center text-red-500">
+                User not authenticated. Please <Link to="/login" className="text-blue-500 hover:underline">log in</Link>.
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-primaryBg py-8 px-4 sm:px-6 lg:px-8">
