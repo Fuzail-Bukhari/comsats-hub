@@ -16,62 +16,149 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import ErrorBoundary from './components/ErrorBoundary';
 import Maintenance from './components/Maintenance';
 
 function App() {
   const { session, setSession, setProfile, initializeAuth } = useAuthStore();
-  const isMaintenanceMode = false;
+  const [isMaintenanceMode, setIsMaintenanceMode] = useState<boolean | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
-  // app.tsx - Auth State Change Listener
+  const checkMaintenanceMode = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('website_config')
+        .select('config_value')
+        .eq('config_key', 'is_maintenance_mode')
+        .maybeSingle();
+
+      if (error) {
+        console.error('Error fetching maintenance mode:', error);
+        return { enabled: false, message: '' };
+      }
+
+      return data?.config_value || { enabled: false, message: '' };
+    } catch (err) {
+      console.error('Unexpected error fetching maintenance mode:', err);
+      return { enabled: false, message: '' };
+    }
+  };
+
   useEffect(() => {
     const setupAuth = async () => {
-      await initializeAuth();
+      try {
+        await initializeAuth();
 
-      const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-        // console.log('Auth state changed:', event, session);
-        setSession(session);
+        const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+          console.log('Auth state changed:', event, session);
+          setSession(session);
 
-        if (event === 'SIGNED_IN' && session?.user) {
-          // Fetch profile after sign-in
-          const { data: profile, error: profileError } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', session.user.id)
-            .single();
+          if (event === 'SIGNED_IN' && session?.user) {
+            const { data: profile, error: profileError } = await supabase
+              .from('profiles')
+              .select('*')
+              .eq('id', session.user.id)
+              .single();
 
-          if (profileError) {
-            console.error('Profile fetch error:', profileError);
-          } else {
-            setProfile(profile);
-            // Redirect based on is_admin
-            if (profile?.is_admin) {
-              window.location.href = '/admin/dashboard';
+            if (profileError) {
+              console.error('Profile fetch error:', profileError);
             } else {
-              window.location.href = '/';
+              setProfile(profile);
+              if (profile?.is_admin) {
+                window.location.href = '/admin/dashboard';
+              } else {
+                window.location.href = '/dashboard';
+              }
+            }
+          } else if (event === 'SIGNED_OUT') {
+            setSession(null);
+            setProfile(null);
+            window.location.href = '/login';
+          } else if (event === 'TOKEN_REFRESHED') {
+            console.log('Token refreshed successfully:', session);
+            setSession(session);
+          }
+
+          setAuthLoading(false);
+        });
+
+        // Monitor session expiration and proactively refresh
+        const interval = setInterval(async () => {
+          if (session && session.expires_at) {
+            const currentTime = Math.floor(Date.now() / 1000);
+            const timeUntilExpiry = session.expires_at - currentTime;
+
+            // Refresh token if it will expire in the next 30 seconds
+            if (timeUntilExpiry < 30) {
+              console.log('Token nearing expiry, refreshing...');
+              const { data: { session: refreshedSession }, error } = await supabase.auth.refreshSession();
+              if (error) {
+                console.error('Error refreshing token:', error);
+                window.location.href = '/login'; // Force re-login on failure
+              } else if (refreshedSession) {
+                setSession(refreshedSession);
+              }
             }
           }
-        } else if (event === 'SIGNED_OUT') {
-          setSession(null);
-          setProfile(null);
-        }
-      });
+        }, 10000); // Check every 10 seconds
 
-      return () => {
-        authListener.subscription?.unsubscribe();
-      };
+        return () => {
+          authListener.subscription?.unsubscribe();
+          clearInterval(interval);
+        };
+      } catch (err) {
+        console.error('Error setting up auth:', err);
+        setAuthLoading(false);
+      }
     };
 
     setupAuth();
   }, [setSession, setProfile, initializeAuth]);
 
-  // if (isMaintenanceMode) {
-  //   return <Maintenance />;
-  // }
+  useEffect(() => {
+    const fetchMaintenanceMode = async () => {
+      if (session !== undefined) {
+        const result = await checkMaintenanceMode();
+        setIsMaintenanceMode(result.enabled);
+      }
+    };
 
-  while (true) {
+    fetchMaintenanceMode();
+  }, [session]);
+
+  if (authLoading || isMaintenanceMode === null) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <div className="text-center">
+          <svg
+            className="animate-spin h-12 w-12 text-indigo-600 mx-auto mb-4"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            ></circle>
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            ></path>
+          </svg>
+          <p className="text-gray-600 text-lg">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isMaintenanceMode) {
     return <Maintenance />;
   }
 
@@ -85,7 +172,6 @@ function App() {
           <Route path="/" element={<LandingPage />} />
 
           <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-            {/* Admin Routes */}
             <Route path="/admin" element={<AdminRoute />}>
               <Route path="dashboard" index element={<AdminDashboard />} />
               <Route path="papers" element={<AdminPapers />} />
@@ -96,7 +182,6 @@ function App() {
               <Route path="gpa-calculator" element={<GpaCalculator />} />
             </Route>
 
-            {/* User Routes */}
             <Route path="/dashboard" element={<UserDashboard />} />
             <Route path="/papers" element={<UserPapers />} />
             <Route path="/faculty-review" element={<FacultyReview />} />

@@ -9,8 +9,9 @@ export const supabase = createClient(
     supabaseKey,
     {
         auth: {
-            autoRefreshToken: true,
-            persistSession: true,
+            autoRefreshToken: true, // Enable automatic token refresh
+            persistSession: true,   // Persist session in local storage
+            detectSessionInUrl: true, // Detect session in URL (e.g., for OAuth redirects)
         },
     }
 );
