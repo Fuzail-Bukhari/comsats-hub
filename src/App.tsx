@@ -131,13 +131,9 @@ function App() {
     fetchMaintenanceMode();
   }, [session]);
 
-  // if (isMaintenanceMode) {
-  //   return <Maintenance />;
-  // }
-
-  // while(true){
-  //   return <Maintenance />;
-  // }
+  if (isMaintenanceMode) {
+    return <Maintenance />;
+  }
 
   if (authLoading || isMaintenanceMode === null) {
     return (
