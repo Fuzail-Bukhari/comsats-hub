@@ -55,7 +55,7 @@ function App() {
         await initializeAuth();
 
         const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-          console.log('Auth state changed:', event, session);
+          // console.log('Auth state changed:', event, session);
           setSession(session);
 
           if (event === 'SIGNED_IN' && session?.user) {
@@ -80,7 +80,7 @@ function App() {
             setProfile(null);
             window.location.href = '/login';
           } else if (event === 'TOKEN_REFRESHED') {
-            console.log('Token refreshed successfully:', session);
+            // console.log('Token refreshed successfully:', session);
             setSession(session);
           }
 
@@ -95,7 +95,7 @@ function App() {
 
             // Refresh token if it will expire in the next 30 seconds
             if (timeUntilExpiry < 30) {
-              console.log('Token nearing expiry, refreshing...');
+              // console.log('Token nearing expiry, refreshing...');
               const { data: { session: refreshedSession }, error } = await supabase.auth.refreshSession();
               if (error) {
                 console.error('Error refreshing token:', error);
