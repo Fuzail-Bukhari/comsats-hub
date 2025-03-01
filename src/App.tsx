@@ -20,6 +20,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import ErrorBoundary from './components/ErrorBoundary';
 import Maintenance from './components/Maintenance';
+import React from 'react';
 
 function App() {
   const { session, setSession, setProfile, initializeAuth } = useAuthStore();
@@ -117,7 +118,7 @@ function App() {
     setupAuth();
   }, [setSession, setProfile, initializeAuth]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const fetchMaintenanceMode = async () => {
       if (session !== undefined) {
         const result = await checkMaintenanceMode();
