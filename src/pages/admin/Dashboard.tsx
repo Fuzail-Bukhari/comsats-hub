@@ -129,9 +129,6 @@ const AdminDashboard: React.FC = () => {
     }
   };
 
-  if (loading) return <div>Loading...</div>;
-  if (!adminProfile?.is_admin) return <div>Unauthorized</div>;
-
   return (
     <div className="min-h-screen bg-primaryBg py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
