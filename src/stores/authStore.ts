@@ -38,22 +38,17 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   signOut: async () => {
-    console.log('signOut function called');
+    // console.log('signOut function called');
+    localStorage.removeItem('session');
+    localStorage.removeItem('profile');
+    set({ session: null, profile: null, isAdmin: false, user: null });
     try {
       const { error } = await supabase.auth.signOut();
-      if (error) {
-        console.error('Supabase signOut error:', error);
-        throw error;
-      }
-      console.log('Supabase signOut completed');
+      if (error) throw error;
+      // console.log('Supabase signOut completed');
     } catch (err) {
       console.error('Error during Supabase signOut:', err);
       throw err;
-    } finally {
-      localStorage.removeItem('session');
-      localStorage.removeItem('profile');
-      set({ session: null, profile: null, user: null, isAdmin: false });
-      console.log('signOut state reset completed');
     }
   },
 
