@@ -7,6 +7,7 @@ import { calculateSemester } from '../../components/services/calculateSemester';
 interface MaintenanceConfig {
   enabled: boolean;
   message: string;
+  estimated_time: string;
   updated_at?: string;
 }
 
@@ -22,7 +23,11 @@ const AdminDashboard: React.FC = () => {
   const [maintenanceConfig, setMaintenanceConfig] = useState<MaintenanceConfig | null>(null);
   const [maintenanceUpdatedAt, setMaintenanceUpdatedAt] = useState<string | null>(null);
   const [isEditingMaintenance, setIsEditingMaintenance] = useState(false);
-  const [maintenanceForm, setMaintenanceForm] = useState<MaintenanceConfig>({ enabled: false, message: '' });
+  const [maintenanceForm, setMaintenanceForm] = useState<MaintenanceConfig>({
+    enabled: false,
+    message: '',
+    estimated_time: '',
+  });
   const [maintenanceError, setMaintenanceError] = useState<string>('');
 
   useEffect(() => {
@@ -107,12 +112,28 @@ const AdminDashboard: React.FC = () => {
       }
 
       if (data?.config_value) {
-        setMaintenanceConfig(data.config_value);
-        setMaintenanceForm(data.config_value);
+        setMaintenanceConfig({
+          enabled: data.config_value.enabled,
+          message: data.config_value.message,
+          estimated_time: data.config_value.estimated_time,
+        });
+        setMaintenanceForm({
+          enabled: data.config_value.enabled,
+          message: data.config_value.message,
+          estimated_time: data.config_value.estimated_time,
+        });
         setMaintenanceUpdatedAt(data.updated_at || null);
       } else {
-        setMaintenanceConfig({ enabled: false, message: 'The website is currently under maintenance. Please check back later.' });
-        setMaintenanceForm({ enabled: false, message: 'The website is currently under maintenance. Please check back later.' });
+        setMaintenanceConfig({
+          enabled: false,
+          message: 'The website is currently under maintenance. Please check back later.',
+          estimated_time: '2 hours',
+        });
+        setMaintenanceForm({
+          enabled: false,
+          message: 'The website is currently under maintenance. Please check back later.',
+          estimated_time: '2 hours',
+        });
         setMaintenanceUpdatedAt(null);
       }
     } catch (err: any) {
@@ -170,7 +191,7 @@ const AdminDashboard: React.FC = () => {
 
   const handleCancelMaintenanceClick = () => {
     setIsEditingMaintenance(false);
-    setMaintenanceForm(maintenanceConfig || { enabled: false, message: '' });
+    setMaintenanceForm(maintenanceConfig || { enabled: false, message: '', estimated_time: '' });
   };
 
   const handleMaintenanceInputChange = (
@@ -461,6 +482,23 @@ const AdminDashboard: React.FC = () => {
                   placeholder="Enter maintenance message..."
                 />
               </div>
+              <div>
+                <label htmlFor="maintenance-estimated-time" className="block text-sm font-medium text-textPrimary mb-2">
+                  Estimated Downtime
+                </label>
+                <input
+                  type="text"
+                  id="maintenance-estimated-time"
+                  name="estimated_time"
+                  value={maintenanceForm.estimated_time}
+                  onChange={handleMaintenanceInputChange}
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary focus:ring-2 focus:ring-accentColor transition-colors"
+                  placeholder="e.g., 2 hours"
+                />
+                <p className="mt-1 text-sm text-textSecondary">
+                  Enter the estimated downtime duration (e.g., "2 hours", "30 minutes").
+                </p>
+              </div>
               <div className="flex justify-end">
                 <button
                   onClick={handleSaveMaintenanceClick}
@@ -481,13 +519,21 @@ const AdminDashboard: React.FC = () => {
                 </div>
                 <div className="text-right">
                   <p className="text-sm text-textSecondary">Last Updated</p>
-                  <p className="text-textPrimary">{maintenanceUpdatedAt ? new Date(maintenanceUpdatedAt).toLocaleString() : 'N/A'}</p>
+                  <p className="text-textPrimary">
+                    {maintenanceUpdatedAt ? new Date(maintenanceUpdatedAt).toLocaleString() : 'N/A'}
+                  </p>
                 </div>
               </div>
               <div className="p-4 bg-tertiaryBg rounded-lg">
                 <p className="text-sm text-textSecondary mb-2">Display Message</p>
                 <p className="text-textPrimary whitespace-pre-line">
                   {maintenanceConfig?.message || 'No custom message set'}
+                </p>
+              </div>
+              <div className="p-4 bg-tertiaryBg rounded-lg">
+                <p className="text-sm text-textSecondary mb-2">Estimated Downtime</p>
+                <p className="text-textPrimary">
+                  {maintenanceConfig?.estimated_time || 'Not specified'}
                 </p>
               </div>
             </div>

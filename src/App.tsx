@@ -26,6 +26,7 @@ function App() {
   const { session, setSession, setProfile, initializeAuth } = useAuthStore();
   const [isMaintenanceMode, setIsMaintenanceMode] = useState<boolean | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const { user } = session || {};
 
   const checkMaintenanceMode = async () => {
     try {
@@ -129,12 +130,20 @@ function App() {
     fetchMaintenanceMode();
   }, [session]);
 
+  // if (isMaintenanceMode) {
+  //   return <Maintenance />;
+  // }
+
+  // while(true){
+  //   return <Maintenance />;
+  // }
+
   if (authLoading || isMaintenanceMode === null) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
         <div className="text-center">
           <svg
-            className="animate-spin h-12 w-12 text-indigo-600 mx-auto mb-4"
+            className="animate-spin h-12 w-12 text-accentColor mx-auto mb-4"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -157,10 +166,6 @@ function App() {
         </div>
       </div>
     );
-  }
-
-  if (isMaintenanceMode) {
-    return <Maintenance />;
   }
 
   return (
