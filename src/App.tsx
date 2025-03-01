@@ -67,7 +67,11 @@ function App() {
     setupAuth();
   }, [setSession, setProfile, initializeAuth]);
 
-  if (isMaintenanceMode) {
+  // if (isMaintenanceMode) {
+  //   return <Maintenance />;
+  // }
+
+  while (true) {
     return <Maintenance />;
   }
 
