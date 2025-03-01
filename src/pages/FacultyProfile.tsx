@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Button from '../components/ui/button';
 import { FaStar, FaStarHalf, FaRegStar, FaUser, FaFlask, FaMicroscope } from 'react-icons/fa';
 import { Faculty, Review } from '../interface/types';
 import { fetchFaculty, fetchReviews, fetchUserId, handleReviewSubmit, handleReviewDelete } from '../components/services/faculty';
+import { useAuthStore } from '../stores/authStore';
 
 const FacultyProfile = () => {
   const { id } = useParams<{ id: string }>();
@@ -16,6 +17,9 @@ const FacultyProfile = () => {
   const [userReview, setUserReview] = useState<Review | null>(null);
   const [hoverRating, setHoverRating] = useState(0);
   const [hasError, setHasError] = useState(false);
+  const [showVerificationPrompt, setShowVerificationPrompt] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string>(''); // New state for success message
+  const { user, profile } = useAuthStore();
 
   useEffect(() => {
     if (id) {
@@ -52,9 +56,46 @@ const FacultyProfile = () => {
         () => fetchFaculty(id!, setFaculty, setLoading),
         () => fetchReviews(id!, userId, setReviews, setUserReview)
       );
+      setSuccessMessage('Review deleted successfully!');
     } catch (err) {
       console.error('Error deleting review:', err);
       setHasError(true);
+    }
+  };
+
+  const handleReviewSubmission = async () => {
+    if (!profile?.is_verified) {
+      setShowVerificationPrompt(true);
+      return;
+    }
+
+    if (newReview.rating < 1 || newReview.rating > 5) {
+      setHasError(true);
+      setSuccessMessage('Please select a rating between 1 and 5.');
+      return;
+    }
+
+    if (!newReview.comment.trim()) {
+      setHasError(true);
+      setSuccessMessage('Please enter a comment for your review.');
+      return;
+    }
+
+    try {
+      await handleReviewSubmit(
+        id!,
+        userId,
+        newReview,
+        userReview,
+        setNewReview,
+        () => fetchFaculty(id!, setFaculty, setLoading),
+        () => fetchReviews(id!, userId, setReviews, setUserReview)
+      );
+      setSuccessMessage('Review submitted successfully! It will be visible after admin approval.');
+    } catch (err: any) {
+      console.error('Error submitting review:', err);
+      setHasError(true);
+      setSuccessMessage('Error submitting review: ' + err.message);
     }
   };
 
@@ -117,7 +158,7 @@ const FacultyProfile = () => {
                 {[...Array(5)].map((_, i) => {
                   const position = i + 1;
                   const rating = faculty.faculty_ratings?.avg_rating || 0;
-                  const roundedRating = Math.round(rating * 2) / 2; // Round to nearest 0.5
+                  const roundedRating = Math.round(rating * 2) / 2;
                   if (position <= Math.floor(roundedRating)) {
                     return <FaStar key={i} className="text-base sm:text-lg text-yellow-400" />;
                   } else if (position === Math.ceil(roundedRating) && roundedRating % 1 !== 0) {
@@ -152,7 +193,12 @@ const FacultyProfile = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {hasError && (
           <div className="bg-red-100 text-red-700 p-4 rounded-lg mb-8">
-            There are some issues with the page. Please try again later.
+            {successMessage || 'There are some issues with the page. Please try again later.'}
+          </div>
+        )}
+        {!hasError && successMessage && (
+          <div className="bg-green-100 text-green-700 p-4 rounded-lg mb-8">
+            {successMessage}
           </div>
         )}
 
@@ -183,16 +229,16 @@ const FacultyProfile = () => {
           </div>
         </motion.div>
 
-        {/* Review Form - Disabled with Message */}
+        {/* Review Form */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm relative"
+          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm"
         >
           <h2 className="text-2xl font-semibold text-textPrimary mb-6">
             Share Your Experience
           </h2>
-          <div className="space-y-6 opacity-50 pointer-events-none">
+          <div className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-textSecondary mb-3">
                 Rating
@@ -207,7 +253,6 @@ const FacultyProfile = () => {
                       onMouseEnter={() => setHoverRating(ratingValue)}
                       onMouseLeave={() => setHoverRating(0)}
                       className="text-2xl transition-transform duration-150 hover:scale-110"
-                      disabled={true}
                     >
                       {ratingValue <= (hoverRating || newReview.rating) ? (
                         <FaStar className="text-yellow-400" />
@@ -230,26 +275,14 @@ const FacultyProfile = () => {
                 className="w-full p-3 border border-quaternaryBg rounded-lg focus:ring-2 focus:ring-accentColor/50 focus:border-accentColor/50 bg-secondaryBg transition-all text-textPrimary placeholder:text-textSecondary"
                 rows={4}
                 placeholder="Share your detailed experience with this faculty..."
-                disabled={true}
               />
             </div>
 
             <div className="flex flex-wrap gap-3">
               <Button
-                onClick={() =>
-                  handleReviewSubmit(
-                    id!,
-                    userId,
-                    newReview,
-                    userReview,
-                    setNewReview,
-                    () => fetchFaculty(id!, setFaculty, setLoading),
-                    () => fetchReviews(id!, userId, setReviews, setUserReview)
-                  )
-                }
+                onClick={handleReviewSubmission}
                 variant="primary"
                 className="gap-2"
-                disabled={true}
               >
                 {userReview ? 'Update Review' : 'Submit Review'}
               </Button>
@@ -258,21 +291,54 @@ const FacultyProfile = () => {
                   variant="danger"
                   onClick={handleDeleteReview}
                   className="gap-2"
-                  disabled={true}
                 >
                   Delete Review
                 </Button>
               )}
             </div>
           </div>
-
-          {/* Disabled Overlay Message */}
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-200/50 rounded-2xl">
-            <div className="bg-red-100 text-red-700 p-4 rounded-lg shadow-lg">
-              Sorry, submitting reviews is currently not available.
-            </div>
-          </div>
         </motion.div>
+
+        {/* Verification Prompt */}
+        <AnimatePresence>
+          {showVerificationPrompt && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+            >
+              <motion.div
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                className="bg-secondaryBg p-6 rounded-2xl shadow-lg max-w-md w-full mx-4"
+              >
+                <h2 className="text-2xl font-semibold text-textPrimary mb-4">
+                  Profile Verification Required
+                </h2>
+                <p className="text-textSecondary mb-6">
+                  Your profile must be verified to submit faculty reviews. Please complete the verification process.
+                </p>
+                <div className="flex justify-end gap-3">
+                  <Button
+                    onClick={() => setShowVerificationPrompt(false)}
+                    variant="secondary"
+                  >
+                    Cancel
+                  </Button>
+                  <Link to={`/profile/verification`}>
+                    <Button
+                      variant="primary"
+                      className="bg-accentColor text-textTertiary hover:bg-accentColorHover"
+                    >
+                      Verify Profile
+                    </Button>
+                  </Link>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Reviews Section */}
         <motion.div

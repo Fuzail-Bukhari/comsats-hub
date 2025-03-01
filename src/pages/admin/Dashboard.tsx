@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { User } from '../../interface/user';
-import { FaUser, FaUsers, FaFileAlt, FaStar, FaWrench } from 'react-icons/fa';
+import { FaUser, FaUsers, FaFileAlt, FaStar, FaWrench, FaCheckCircle, FaIdCard, FaTimesCircle } from 'react-icons/fa';
 import { calculateSemester } from '../../components/services/calculateSemester';
 
 interface MaintenanceConfig {
@@ -9,6 +9,63 @@ interface MaintenanceConfig {
   message: string;
   estimated_time: string;
   updated_at?: string;
+}
+
+interface VerificationRequest {
+  id: number;
+  user_id: string;
+  student_card_path: string | null;
+  registration_number: string;
+  phone_number: string;
+  status: 'pending' | 'approved' | 'rejected';
+  submitted_at: string;
+  rejection_reason?: string;
+  user_full_name?: string;
+  student_card_url?: string;
+}
+
+interface PendingReview {
+  id: number;
+  user_id: string;
+  faculty_id: string;
+  rating: number;
+  comment: string;
+  status: 'pending' | 'approved' | 'rejected';
+  created_at: string;
+  user_full_name?: string;
+  faculty_name?: string;
+  rejection_reason?: string;
+}
+
+interface RawVerificationRequest {
+  id: number;
+  user_id: string;
+  student_card_path: string | null;
+  registration_number: string;
+  phone_number: string;
+  status: 'pending' | 'approved' | 'rejected';
+  submitted_at: string;
+  rejection_reason?: string;
+  profiles?: {
+    full_name?: string;
+  };
+}
+
+interface RawPendingReview {
+  id: number;
+  user_id: string;
+  faculty_id: string;
+  rating: number;
+  comment: string;
+  status: 'pending' | 'approved' | 'rejected';
+  created_at: string;
+  profiles?: {
+    full_name?: string;
+  };
+  faculties?: {
+    name?: string;
+  };
+  rejection_reason?: string;
 }
 
 const AdminDashboard: React.FC = () => {
@@ -29,11 +86,16 @@ const AdminDashboard: React.FC = () => {
     estimated_time: '',
   });
   const [maintenanceError, setMaintenanceError] = useState<string>('');
+  const [verificationRequests, setVerificationRequests] = useState<VerificationRequest[]>([]);
+  const [pendingReviews, setPendingReviews] = useState<PendingReview[]>([]);
+  const [actionError, setActionError] = useState<string>('');
 
   useEffect(() => {
     fetchAdminProfile();
     fetchStats();
     fetchMaintenanceMode();
+    fetchVerificationRequests();
+    fetchPendingReviews();
   }, []);
 
   useEffect(() => {
@@ -85,7 +147,7 @@ const AdminDashboard: React.FC = () => {
       if (userError) throw userError;
       setUserCount(users.length);
 
-      const { data: reviews, error: reviewError } = await supabase.from('reviews').select('id');
+      const { data: reviews, error: reviewError } = await supabase.from('reviews').select('id').eq('status', 'approved');
       if (reviewError) throw reviewError;
       setReviewCount(reviews.length);
 
@@ -139,6 +201,113 @@ const AdminDashboard: React.FC = () => {
     } catch (err: any) {
       console.error('Unexpected error fetching maintenance mode:', err);
       setMaintenanceError('Unexpected error fetching maintenance mode: ' + err.message);
+    }
+  };
+
+  const fetchVerificationRequests = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('verifications')
+        .select('*, profiles:profiles!user_id(full_name)')
+        .eq('status', 'pending')
+        .order('submitted_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching verification requests:', error);
+        setActionError('Failed to fetch verification requests: ' + error.message);
+        return;
+      }
+
+      const requestsWithSignedUrls = await Promise.all(
+        (data || []).map(async (req: RawVerificationRequest): Promise<VerificationRequest> => {
+          if (!req.student_card_path) {
+            return {
+              id: req.id,
+              user_id: req.user_id,
+              student_card_path: null,
+              student_card_url: undefined,
+              registration_number: req.registration_number,
+              phone_number: req.phone_number,
+              status: req.status,
+              submitted_at: req.submitted_at,
+              rejection_reason: req.rejection_reason,
+              user_full_name: req.profiles?.full_name,
+            };
+          }
+
+          const { data: signedUrlData, error: signedUrlError } = await supabase.storage
+            .from('student-cards')
+            .createSignedUrl(req.student_card_path, 60 * 60); // URL valid for 1 hour
+
+          if (signedUrlError) {
+            console.error('Error generating signed URL for student card:', signedUrlError);
+            return {
+              id: req.id,
+              user_id: req.user_id,
+              student_card_path: req.student_card_path,
+              student_card_url: undefined,
+              registration_number: req.registration_number,
+              phone_number: req.phone_number,
+              status: req.status,
+              submitted_at: req.submitted_at,
+              rejection_reason: req.rejection_reason,
+              user_full_name: req.profiles?.full_name,
+            };
+          }
+
+          return {
+            id: req.id,
+            user_id: req.user_id,
+            student_card_path: req.student_card_path,
+            student_card_url: signedUrlData.signedUrl,
+            registration_number: req.registration_number,
+            phone_number: req.phone_number,
+            status: req.status,
+            submitted_at: req.submitted_at,
+            rejection_reason: req.rejection_reason,
+            user_full_name: req.profiles?.full_name,
+          };
+        })
+      );
+
+      setVerificationRequests(requestsWithSignedUrls);
+    } catch (err: any) {
+      console.error('Unexpected error fetching verification requests:', err);
+      setActionError('Unexpected error: ' + err.message);
+    }
+  };
+
+  const fetchPendingReviews = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('reviews')
+        .select('*, profiles:profiles!user_id(full_name), faculties:faculties!faculty_id(name)')
+        .eq('status', 'pending')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching pending reviews:', error);
+        setActionError('Failed to fetch pending reviews: ' + error.message);
+        return;
+      }
+
+      const pendingReviewsData = (data || []).map((req: RawPendingReview): PendingReview => ({
+        id: req.id,
+        user_id: req.user_id,
+        faculty_id: req.faculty_id,
+        rating: req.rating,
+        comment: req.comment,
+        status: req.status,
+        created_at: req.created_at,
+        user_full_name: req.profiles?.full_name,
+        faculty_name: req.faculties?.name,
+        rejection_reason: req.rejection_reason,
+      }));
+
+      setPendingReviews(pendingReviewsData);
+    } catch (err: any) {
+      console.error('Unexpected error fetching pending reviews:', err);
+      setActionError('Unexpected error: ' + err.message);
     }
   };
 
@@ -241,6 +410,78 @@ const AdminDashboard: React.FC = () => {
     }
   };
 
+  const handleVerificationAction = async (requestId: number, action: 'approve' | 'reject', rejectionReason?: string) => {
+    try {
+      const updates = {
+        status: action === 'approve' ? 'approved' : 'rejected',
+        reviewed_at: new Date().toISOString(),
+        reviewed_by: adminProfile?.id,
+        rejection_reason: action === 'reject' ? rejectionReason : null,
+      };
+
+      const { error } = await supabase
+        .from('verifications')
+        .update(updates)
+        .eq('id', requestId);
+
+      if (error) {
+        console.error('Error updating verification request:', error);
+        setActionError('Failed to update verification request: ' + error.message);
+        return;
+      }
+
+      if (action === 'approve') {
+        const { error: profileError } = await supabase
+          .from('profiles')
+          .update({ is_verified: true })
+          .eq('id', verificationRequests.find((req) => req.id === requestId)?.user_id);
+
+        if (profileError) {
+          console.error('Error updating profile verification status:', profileError);
+          setActionError('Failed to update profile verification status: ' + profileError.message);
+          return;
+        }
+      }
+
+      alert(`Verification request ${action === 'approve' ? 'approved' : 'rejected'} successfully!`);
+      fetchVerificationRequests();
+    } catch (err: any) {
+      console.error('Unexpected error updating verification request:', err);
+      setActionError('Unexpected error: ' + err.message);
+    }
+  };
+
+  const handleReviewAction = async (reviewId: number, action: 'approve' | 'reject', rejectionReason?: string) => {
+    try {
+      const updates = {
+        status: action === 'approve' ? 'approved' : 'rejected',
+        rejection_reason: action === 'reject' ? rejectionReason : null,
+        updated_at: new Date().toISOString(),
+      };
+
+      const { error } = await supabase
+        .from('reviews')
+        .update(updates)
+        .eq('id', reviewId);
+
+      if (error) {
+        console.error('Error updating review:', error);
+        setActionError('Failed to update review: ' + error.message);
+        return;
+      }
+
+      alert(`Review ${action === 'approve' ? 'approved' : 'rejected'} successfully!`);
+      fetchPendingReviews();
+      fetchStats(); // Update review count
+    } catch (err: any) {
+      console.error('Unexpected error updating review:', err);
+      setActionError('Unexpected error: ' + err.message);
+    }
+  };
+
+  if (loading) return <div className="text-center text-gray-500">Loading...</div>;
+  if (!adminProfile?.is_admin) return <div className="text-center text-red-500">Unauthorized</div>;
+
   return (
     <div className="min-h-screen bg-primaryBg py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
@@ -258,9 +499,9 @@ const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Stats Grid */}
+        {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-          <div className="bg-secondaryBg rounded-xl p-6 flex items-center space-x-4 hover:transform hover:scale-[1.02] transition-all">
+          <div className="bg-secondaryBg rounded-xl p-6 flex items-center space-x-4 hover:transform hover:scale-[1.02] transition-all shadow-lg">
             <div className="p-3 rounded-lg bg-tertiaryBg">
               <FaUsers className="text-accentColor text-2xl" />
             </div>
@@ -269,7 +510,7 @@ const AdminDashboard: React.FC = () => {
               <p className="text-sm text-textSecondary">Total Users</p>
             </div>
           </div>
-          <div className="bg-secondaryBg rounded-xl p-6 flex items-center space-x-4 hover:transform hover:scale-[1.02] transition-all">
+          <div className="bg-secondaryBg rounded-xl p-6 flex items-center space-x-4 hover:transform hover:scale-[1.02] transition-all shadow-lg">
             <div className="p-3 rounded-lg bg-tertiaryBg">
               <FaStar className="text-accentColor text-2xl" />
             </div>
@@ -278,7 +519,7 @@ const AdminDashboard: React.FC = () => {
               <p className="text-sm text-textSecondary">Faculty Reviews</p>
             </div>
           </div>
-          <div className="bg-secondaryBg rounded-xl p-6 flex items-center space-x-4 hover:transform hover:scale-[1.02] transition-all">
+          <div className="bg-secondaryBg rounded-xl p-6 flex items-center space-x-4 hover:transform hover:scale-[1.02] transition-all shadow-lg">
             <div className="p-3 rounded-lg bg-tertiaryBg">
               <FaFileAlt className="text-accentColor text-2xl" />
             </div>
@@ -289,7 +530,7 @@ const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Profile Section */}
+        {/* Admin Profile Section */}
         <div className="bg-secondaryBg rounded-2xl p-6 shadow-lg">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-semibold text-textPrimary">Admin Profile</h2>
@@ -359,7 +600,6 @@ const AdminDashboard: React.FC = () => {
                     />
                   </div>
                 </div>
-
                 <div>
                   <label className="block text-sm font-medium text-textSecondary mb-2">Bio</label>
                   <textarea
@@ -375,7 +615,7 @@ const AdminDashboard: React.FC = () => {
               <div className="flex justify-end md:col-span-2 space-x-4 pt-6">
                 <button
                   onClick={handleSaveClick}
-                  className="px-6 py-2 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-accentColorHover transition-colors"
+                  className="px-6 py-2 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-blue-700 transition-colors"
                 >
                   Save Changes
                 </button>
@@ -388,7 +628,7 @@ const AdminDashboard: React.FC = () => {
                   <img
                     src={adminProfile.avatar_url}
                     alt={adminProfile.full_name}
-                    className="w-32 h-32 rounded-full object-cover border-4 border-primaryBg"
+                    className="w-32 h-32 rounded-full object-cover border-4 border-tertiaryBg"
                   />
                 ) : (
                   <div className="w-32 h-32 rounded-full bg-tertiaryBg flex items-center justify-center">
@@ -432,7 +672,7 @@ const AdminDashboard: React.FC = () => {
           )}
         </div>
 
-        {/* Maintenance Section */}
+        {/* Maintenance Mode Section */}
         <div className="bg-secondaryBg rounded-2xl p-6 shadow-lg">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-semibold text-textPrimary flex items-center gap-2">
@@ -448,7 +688,7 @@ const AdminDashboard: React.FC = () => {
           </div>
 
           {maintenanceError && (
-            <div className="mb-6 p-4 rounded-lg bg-errorBg text-errorText">
+            <div className="mb-6 p-4 rounded-lg bg-quaternaryBg border border-accentColor text-accentColor">
               {maintenanceError}
             </div>
           )}
@@ -464,12 +704,12 @@ const AdminDashboard: React.FC = () => {
                   onChange={handleMaintenanceInputChange}
                   className="h-5 w-5 text-accentColor rounded focus:ring-accentColor border-quaternaryBg"
                 />
-                <label htmlFor="maintenance-enabled" className="text-sm font-medium text-textPrimary">
+                <label htmlFor="maintenance-enabled" className="text-sm font-medium text-textSecondary">
                   Enable Maintenance Mode
                 </label>
               </div>
               <div>
-                <label htmlFor="maintenance-message" className="block text-sm font-medium text-textPrimary mb-2">
+                <label htmlFor="maintenance-message" className="block text-sm font-medium text-textSecondary mb-2">
                   Custom Message
                 </label>
                 <textarea
@@ -478,12 +718,12 @@ const AdminDashboard: React.FC = () => {
                   value={maintenanceForm.message}
                   onChange={handleMaintenanceInputChange}
                   rows={4}
-                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary focus:ring-2 focus:ring-accentColor transition-colors"
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg focus:border-accentColor focus:ring-2 focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
                   placeholder="Enter maintenance message..."
                 />
               </div>
               <div>
-                <label htmlFor="maintenance-estimated-time" className="block text-sm font-medium text-textPrimary mb-2">
+                <label htmlFor="maintenance-estimated-time" className="block text-sm font-medium text-textSecondary mb-2">
                   Estimated Downtime
                 </label>
                 <input
@@ -492,7 +732,7 @@ const AdminDashboard: React.FC = () => {
                   name="estimated_time"
                   value={maintenanceForm.estimated_time}
                   onChange={handleMaintenanceInputChange}
-                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary focus:ring-2 focus:ring-accentColor transition-colors"
+                  className="w-full px-4 py-2 rounded-lg border border-quaternaryBg focus:border-accentColor focus:ring-2 focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
                   placeholder="e.g., 2 hours"
                 />
                 <p className="mt-1 text-sm text-textSecondary">
@@ -502,7 +742,7 @@ const AdminDashboard: React.FC = () => {
               <div className="flex justify-end">
                 <button
                   onClick={handleSaveMaintenanceClick}
-                  className="px-6 py-2 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-accentColorHover transition-colors"
+                  className="px-6 py-2 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-blue-700 transition-colors"
                 >
                   Save Settings
                 </button>
@@ -513,15 +753,13 @@ const AdminDashboard: React.FC = () => {
               <div className="flex items-center justify-between p-4 bg-tertiaryBg rounded-lg">
                 <div>
                   <p className="text-sm text-textSecondary">Current Status</p>
-                  <p className={`text-lg font-medium ${maintenanceConfig?.enabled ? 'text-successText' : 'text-errorText'}`}>
+                  <p className={`text-lg font-medium ${maintenanceConfig?.enabled ? 'text-green-600' : 'text-red-600'}`}>
                     {maintenanceConfig?.enabled ? 'Active' : 'Inactive'}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm text-textSecondary">Last Updated</p>
-                  <p className="text-textPrimary">
-                    {maintenanceUpdatedAt ? new Date(maintenanceUpdatedAt).toLocaleString() : 'N/A'}
-                  </p>
+                  <p className="text-textPrimary">{maintenanceUpdatedAt ? new Date(maintenanceUpdatedAt).toLocaleString() : 'N/A'}</p>
                 </div>
               </div>
               <div className="p-4 bg-tertiaryBg rounded-lg">
@@ -536,6 +774,148 @@ const AdminDashboard: React.FC = () => {
                   {maintenanceConfig?.estimated_time || 'Not specified'}
                 </p>
               </div>
+            </div>
+          )}
+        </div>
+
+        {/* Profile Verification Requests Section */}
+        <div className="bg-secondaryBg rounded-2xl p-6 shadow-lg">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-semibold text-textPrimary flex items-center gap-2">
+              <FaIdCard className="text-accentColor" />
+              Profile Verification Requests
+            </h2>
+          </div>
+
+          {actionError && (
+            <div className="mb-6 p-4 rounded-lg bg-quaternaryBg border border-accentColor text-accentColor">
+              {actionError}
+            </div>
+          )}
+
+          {verificationRequests.length === 0 ? (
+            <p className="text-center text-textSecondary">No pending verification requests.</p>
+          ) : (
+            <div className="space-y-6">
+              {verificationRequests.map((request) => (
+                <div key={request.id} className="p-6 bg-tertiaryBg rounded-lg">
+                  <div className="flex justify-between items-center mb-4">
+                    <div>
+                      <p className="text-lg font-medium text-textPrimary">{request.user_full_name}</p>
+                      <p className="text-sm text-textSecondary">Submitted: {new Date(request.submitted_at).toLocaleString()}</p>
+                    </div>
+                    <div>{request.status === 'pending' && <span className="text-yellow-600">Pending</span>}</div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-sm text-textSecondary mb-2">Student Card</p>
+                      {request.student_card_url ? (
+                        <a
+                          href={request.student_card_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accentColor hover:text-blue-700 underline"
+                        >
+                          View Student Card
+                        </a>
+                      ) : (
+                        <p className="text-red-500">Unable to load student card image (file may be missing).</p>
+                      )}
+                    </div>
+                    <div>
+                      <p className="text-sm text-textSecondary mb-2">Registration Number</p>
+                      <p className="text-textPrimary">{request.registration_number}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-textSecondary mb-2">Phone Number</p>
+                      <p className="text-textPrimary">{request.phone_number}</p>
+                    </div>
+                  </div>
+                  <div className="flex justify-end space-x-4 mt-6">
+                    <button
+                      onClick={() => {
+                        const reason = prompt('Enter rejection reason (optional):');
+                        handleVerificationAction(request.id, 'reject', reason || undefined);
+                      }}
+                      className="px-4 py-2 rounded-lg font-medium bg-red-600 text-white hover:bg-red-700 transition-colors"
+                    >
+                      <FaTimesCircle className="inline mr-2" />
+                      Reject
+                    </button>
+                    <button
+                      onClick={() => handleVerificationAction(request.id, 'approve')}
+                      className="px-4 py-2 rounded-lg font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
+                    >
+                      <FaCheckCircle className="inline mr-2" />
+                      Approve
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Pending Faculty Reviews Section */}
+        <div className="bg-secondaryBg rounded-2xl p-6 shadow-lg">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-semibold text-textPrimary flex items-center gap-2">
+              <FaStar className="text-accentColor" />
+              Pending Faculty Reviews
+            </h2>
+          </div>
+
+          {actionError && (
+            <div className="mb-6 p-4 rounded-lg bg-quaternaryBg border border-accentColor text-accentColor">
+              {actionError}
+            </div>
+          )}
+
+          {pendingReviews.length === 0 ? (
+            <p className="text-center text-textSecondary">No pending faculty reviews.</p>
+          ) : (
+            <div className="space-y-6">
+              {pendingReviews.map((review) => (
+                <div key={review.id} className="p-6 bg-tertiaryBg rounded-lg">
+                  <div className="flex justify-between items-center mb-4">
+                    <div>
+                      <p className="text-lg font-medium text-textPrimary">{review.user_full_name}</p>
+                      <p className="text-sm text-textSecondary">Faculty: {review.faculty_name}</p>
+                      <p className="text-sm text-textSecondary">Submitted: {new Date(review.created_at).toLocaleString()}</p>
+                    </div>
+                    <div><span className="text-yellow-600">Pending</span></div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-sm text-textSecondary mb-2">Rating</p>
+                      <p className="text-textPrimary">{review.rating} / 5</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-textSecondary mb-2">Comment</p>
+                      <p className="text-textPrimary">{review.comment}</p>
+                    </div>
+                  </div>
+                  <div className="flex justify-end space-x-4 mt-6">
+                    <button
+                      onClick={() => {
+                        const reason = prompt('Enter rejection reason (optional):');
+                        handleReviewAction(review.id, 'reject', reason || undefined);
+                      }}
+                      className="px-4 py-2 rounded-lg font-medium bg-red-600 text-white hover:bg-red-700 transition-colors"
+                    >
+                      <FaTimesCircle className="inline mr-2" />
+                      Reject
+                    </button>
+                    <button
+                      onClick={() => handleReviewAction(review.id, 'approve')}
+                      className="px-4 py-2 rounded-lg font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
+                    >
+                      <FaCheckCircle className="inline mr-2" />
+                      Approve
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>

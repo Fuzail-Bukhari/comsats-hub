@@ -16,6 +16,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
+import ProfileVerification from './pages/ProfileVerification';
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -194,6 +195,7 @@ function App() {
             <Route path="/faculty/:id" element={<FacultyProfile />} />
             <Route path="/faculty-list" element={<FacultyList />} />
             <Route path="/gpa-calculator" element={<GpaCalculator />} />
+            <Route path="/:id/verification" element={<ProfileVerification />} />
           </Route>
         </Routes>
       </BrowserRouter>

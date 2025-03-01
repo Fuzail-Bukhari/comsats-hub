@@ -70,6 +70,7 @@ export const fetchReviews = async (
       .from('reviews')
       .select('*, profiles(full_name, avatar_url)') // Explicitly specify the join fields
       .eq('faculty_id', id)
+      .eq('status', 'approved')
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -161,14 +162,14 @@ export const handleReviewSubmit = async (
       // Update existing review
       ({ data, error } = await supabase
         .from('reviews')
-        .update({ rating: newReview.rating, comment: newReview.comment })
+        .update({ rating: newReview.rating, comment: newReview.comment, status: 'pending' })
         .eq('id', userReview.id)
         .select());
     } else {
       // Insert new review
       ({ data, error } = await supabase
         .from('reviews')
-        .insert([{ faculty_id: id, user_id: userId, rating: newReview.rating, comment: newReview.comment }])
+        .insert([{ faculty_id: id, user_id: userId, rating: newReview.rating, comment: newReview.comment, status: 'pending' }])
         .select());
     }
 
