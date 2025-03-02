@@ -72,11 +72,8 @@ const FacultyReview = () => {
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-accentColor to-tertiaryBg text-white py-20 px-8 text-center">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Find and Review Your Faculty</h1>
-        <p className="text-lg">
-          Discover top-rated faculties, read reviews, and share your experiences to help others.
-        </p>
         <p className="text-lg mb-8">
-          Reviews are just for <span className="font-bold">Computer Science</span> faculty right now!
+          Discover top-rated faculties, read reviews, and share your experiences to help others.
         </p>
 
         {/* Search Bar */}
