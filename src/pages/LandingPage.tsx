@@ -44,8 +44,15 @@ const LandingPage = () => {
   };
 
   const handleSignOut = async () => {
-    await signOut();
-    navigate('/');
+    try {
+      await signOut();
+      // console.log('handleSignOut function completed');
+      navigate('/login');
+    } catch (err) {
+      console.error('Error during handleSignOut:', err);
+      // Force navigate even if signOut fails
+      navigate('/login');
+    }
   };
 
   const features = [
@@ -117,7 +124,7 @@ const LandingPage = () => {
                   className="text-sm md:text-base sm:hidden px-2 md:px-4"
                   onClick={() => handleButtonClick("/dashboard")}
                 >
-                  <LayoutDashboardIcon className="text-accentColor"/>
+                  <LayoutDashboardIcon className="text-accentColor" />
                 </Button>
                 <Button
                   variant="outline"
