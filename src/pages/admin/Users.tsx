@@ -6,6 +6,7 @@ interface Profile {
   id: string;
   email: string;
   full_name: string;
+  image_url: string;
   is_admin: boolean;
   is_owner: boolean;
   banned: boolean;
@@ -74,7 +75,7 @@ const AdminUsers: React.FC = () => {
   };
 
   const handleSelectUser = (userId: string) => {
-    setSelectedUsers(prev => 
+    setSelectedUsers(prev =>
       prev.includes(userId) ? prev.filter(id => id !== userId) : [...prev, userId]
     );
   };
@@ -98,7 +99,7 @@ const AdminUsers: React.FC = () => {
 
   const performAction = async () => {
     if (!selectedAction) return;
-    
+
     try {
       for (const userId of selectedUsers) {
         switch (selectedAction.action) {
@@ -204,7 +205,15 @@ const AdminUsers: React.FC = () => {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-tertiaryBg flex items-center justify-center">
-                      <User className="w-5 h-5 text-textSecondary" />
+                      {user.image_url ? (
+                        <img
+                          src={user.image_url}
+                          alt={user.full_name}
+                          className="w-5 h-5 text-textSecondary"
+                        />
+                      ) : (
+                        <User className="w-5 h-5 text-textSecondary" />
+                      )}
                     </div>
                     <div>
                       <p className="text-textPrimary font-medium">{user.full_name}</p>

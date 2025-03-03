@@ -5,6 +5,39 @@ import { FaUser } from 'react-icons/fa';
 import { useNavigate, useOutletContext } from 'react-router-dom'; // Add this for navigation
 import { calculateSemester } from '../../components/services/calculateSemester';
 import { useAuthStore } from '../../stores/authStore'; // Import useAuthStore for user ID
+import { FaRobot, FaCode, FaBook, FaGraduationCap } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+
+const aiTools = [
+  {
+    name: "Grok AI",
+    description: "Advanced coding assistant for real-time programming help and code optimization",
+    url: "https://grok.com/chat",
+    icon: <FaCode className="text-2xl" />,
+    color: "bg-blue-100"
+  },
+  {
+    name: "DeepSeek",
+    description: "Intelligent study companion for personalized learning paths and knowledge deepening",
+    url: "https://chat.deepseek.com/a/chat",
+    icon: <FaBook className="text-2xl" />,
+    color: "bg-green-100"
+  },
+  {
+    name: "ChatGPT",
+    description: "General-purpose AI for research, writing assistance, and problem solving",
+    url: "https://chat.openai.com",
+    icon: <FaRobot className="text-2xl" />,
+    color: "bg-purple-100"
+  },
+  {
+    name: "Copilot",
+    description: "AI pair programmer for code completion and software development assistance",
+    url: "https://copilot.github.com",
+    icon: <FaGraduationCap className="text-2xl" />,
+    color: "bg-yellow-100"
+  }
+];
 
 const UserDashboard: React.FC = () => {
   const { handleError } = useOutletContext<{ handleError: (error: any) => Promise<void> }>();
@@ -314,6 +347,38 @@ const UserDashboard: React.FC = () => {
           <div className="text-center text-textPrimary animate-pulse">
             {connectionStatus === 'testing' ? 'Loading profile...' : 'No profile data available.'}
           </div>
+        )}
+
+        {/* AI Tools Section */}
+        {profile && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="bg-secondaryBg rounded-2xl p-6 shadow-xl border border-quaternaryBg"
+          >
+            <h2 className="text-2xl font-semibold text-textPrimary mb-6">AI Study Tools</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {aiTools.map((tool, index) => (
+                <a
+                  key={index}
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group bg-primaryBg p-5 rounded-xl border border-quaternaryBg hover:border-accentColorActive transition-all"
+                >
+                  <div className={`${tool.color} w-fit p-3 rounded-lg mb-4 transition-colors`}>
+                    {React.cloneElement(tool.icon, { className: "text-xl" })}
+                  </div>
+                  <h3 className="text-lg font-semibold text-textPrimary mb-2 group-hover:text-accentColor transition-colors">
+                    {tool.name}
+                  </h3>
+                  <p className="text-sm text-textSecondary leading-relaxed">
+                    {tool.description}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </motion.div>
         )}
       </div>
     </div>

@@ -7,7 +7,6 @@ import AdminDashboard from './pages/admin/Dashboard';
 import AdminPapers from './pages/admin/Papers';
 import AdminUsers from './pages/admin/Users';
 import UserDashboard from './pages/user/Dashboard';
-import UserPapers from './pages/user/Papers';
 import FacultyReview from './pages/FacultyReview';
 import FacultyProfile from './pages/FacultyProfile';
 import FacultyList from './pages/FacultyList';
@@ -17,6 +16,8 @@ import AdminRoute from './components/AdminRoute';
 import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
 import ProfileVerification from './pages/ProfileVerification';
+import ProgrammingNotes from './pages/ProgrammingNotes';
+
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -55,7 +56,7 @@ function App() {
         await initializeAuth();
 
         const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-          // console.log('Auth state changed:', event, session);
+          console.log('Auth state changed:', event, session);
           setSession(session);
 
           if (event === 'SIGNED_IN' && session?.user) {
@@ -76,11 +77,12 @@ function App() {
               }
             }
           } else if (event === 'SIGNED_OUT') {
+            
             setSession(null);
-            setProfile(null);
+            // setProfile(null);
             window.location.href = '/login';
           } else if (event === 'TOKEN_REFRESHED') {
-            // console.log('Token refreshed successfully:', session);
+            console.log('Token refreshed successfully:', session);
             setSession(session);
           }
 
@@ -94,8 +96,8 @@ function App() {
             const timeUntilExpiry = session.expires_at - currentTime;
 
             // Refresh token if it will expire in the next 30 seconds
-            if (timeUntilExpiry < 30) {
-              // console.log('Token nearing expiry, refreshing...');
+            if (timeUntilExpiry < 60) {
+              console.log('Token nearing expiry, refreshing...');
               const { data: { session: refreshedSession }, error } = await supabase.auth.refreshSession();
               if (error) {
                 console.error('Error refreshing token:', error);
@@ -131,9 +133,13 @@ function App() {
     fetchMaintenanceMode();
   }, [session]);
 
-  if (isMaintenanceMode) {
-    return <Maintenance />;
-  }
+  // if (isMaintenanceMode) {
+  //   return <Maintenance />;
+  // }
+
+  // while(true){
+  //   return <Maintenance />;
+  // }
 
   if (authLoading || isMaintenanceMode === null) {
     return (
@@ -186,11 +192,11 @@ function App() {
             </Route>
 
             <Route path="/dashboard" element={<UserDashboard />} />
-            <Route path="/papers" element={<UserPapers />} />
             <Route path="/faculty-review" element={<FacultyReview />} />
             <Route path="/faculty/:id" element={<FacultyProfile />} />
             <Route path="/faculty-list" element={<FacultyList />} />
             <Route path="/gpa-calculator" element={<GpaCalculator />} />
+            <Route path="/programming-notes" element={<ProgrammingNotes />} />
             <Route path="/:id/verification" element={<ProfileVerification />} />
           </Route>
         </Routes>

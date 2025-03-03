@@ -43,7 +43,8 @@ export default function Loader() {
                             </svg>
                         </li>
                     </ul>
-                </div><span>Loading</span></div>
+                </div>
+            </div>
         </div>
     )
 }

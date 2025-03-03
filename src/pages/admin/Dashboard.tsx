@@ -3,6 +3,8 @@ import { supabase } from '../../lib/supabase';
 import { User } from '../../interface/user';
 import { FaUser, FaUsers, FaFileAlt, FaStar, FaWrench, FaCheckCircle, FaIdCard, FaTimesCircle } from 'react-icons/fa';
 import { calculateSemester } from '../../components/services/calculateSemester';
+import { handleImportData } from '../../components/services/handleImportData';
+import ImportButton from '../../components/ImportButton';
 
 interface MaintenanceConfig {
   enabled: boolean;

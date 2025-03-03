@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Python Notes",
+        "icon_url": "https://www.codewithharry.com/img/notes/python.webp",
+        "pdf_link": "https://cwh-full-next-space.fra1.cdn.digitaloceanspaces.com/notes/Python_Complete_Notes.pdf",
+        "category": "Python"
+    },
+    {
+        "name": "C Notes",
+        "icon_url": "https://www.codewithharry.com/img/notes/c.webp",
+        "pdf_link": "https://cwh-full-next-space.fra1.cdn.digitaloceanspaces.com/notes/C_Complete_Notes.pdf",
+        "category": "C"
+    },
+    {
+        "name": "Java Notes",
+        "icon_url": "https://www.codewithharry.com/img/notes/java.webp",
+        "pdf_link": "https://cwh-full-next-space.fra1.cdn.digitaloceanspaces.com/notes/Java_Complete_Notes.pdf",
+        "category": "Java"
+    },
+    {
+        "name": "JavaScript Notes",
+        "icon_url": "https://www.codewithharry.com/img/notes/js.webp",
+        "pdf_link": "https://cwh-full-next-space.fra1.cdn.digitaloceanspaces.com/notes/JS_Chapterwise_Notes.pdf",
+        "category": "JavaScript"
+    },
+    {
+        "name": "HTML Notes",
+        "icon_url": "https://www.codewithharry.com/img/notes/html.webp",
+        "pdf_link": "https://cwh-full-next-space.fra1.cdn.digitaloceanspaces.com/notes/HTML_Notes.pdf",
+        "category": "HTML"
+    },
+    {
+        "name": "CSS Notes",
+        "icon_url": "https://www.codewithharry.com/img/notes/css.webp",
+        "pdf_link": "https://cwh-full-next-space.fra1.cdn.digitaloceanspaces.com/notes/CSS_Notes.pdf",
+        "category": "CSS"
+    }
+]

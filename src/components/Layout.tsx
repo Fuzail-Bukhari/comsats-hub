@@ -5,7 +5,7 @@ import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X } from 'lucide-react'
 import Logo from './ui/Logo';
 import Button from './ui/button';
 import useDarkMode from './services/ThemeController';
-import { FaCalculator } from 'react-icons/fa';
+import { FaCalculator, FaLaptopCode } from 'react-icons/fa';
 
 const Layout: React.FC = () => {
   const { isAdmin, signOut } = useAuthStore();
@@ -115,14 +115,14 @@ const Layout: React.FC = () => {
                   <NavItem to="/dashboard" icon={<LayoutDashboard />} onClick={closeSidebar}>
                     Dashboard
                   </NavItem>
-                  <NavItem to="/papers" icon={<BookOpen />} onClick={closeSidebar}>
-                    Past Papers
-                  </NavItem>
                   <NavItem to="/faculty-review" icon={<Users />} onClick={closeSidebar}>
                     Faculty Review
                   </NavItem>
                   <NavItem to="/gpa-calculator" icon={<FaCalculator />} onClick={closeSidebar}>
                     GPA Calculator
+                  </NavItem>
+                  <NavItem to="/programming-notes" icon={<FaLaptopCode />} onClick={closeSidebar}>
+                    Programming Notes
                   </NavItem>
                 </>
               )}
