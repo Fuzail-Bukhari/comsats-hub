@@ -11,6 +11,8 @@ interface AuthState {
   setProfile: (profile: any) => void;
   signOut: () => Promise<void>;
   initializeAuth: () => Promise<void>;
+  refreshProfile: () => Promise<void>;
+  refreshSession: () => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -37,15 +39,48 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ profile, isAdmin: profile?.is_admin || false });
   },
 
+  refreshSession: async () => {
+    try {
+      const { data: { session: currentSession }, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      if (currentSession) {
+        set({ session: currentSession, user: currentSession.user });
+        localStorage.setItem('session', JSON.stringify(currentSession));
+      }
+    } catch (err) {
+      console.error('Error refreshing session:', err);
+    }
+  },
+
+  refreshProfile: async () => {
+    try {
+      const { data: { session: currentSession } } = await supabase.auth.getSession();
+      if (currentSession?.user) {
+        const { data: profile, error: profileError } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', currentSession.user.id)
+          .single();
+
+        if (profileError) {
+          console.error('Profile refresh error:', profileError);
+        } else {
+          set({ profile, isAdmin: profile?.is_admin || false });
+          localStorage.setItem('profile', JSON.stringify(profile));
+        }
+      }
+    } catch (err) {
+      console.error('Error refreshing profile:', err);
+    }
+  },
+
   signOut: async () => {
-    // console.log('signOut function called');
     localStorage.removeItem('session');
     localStorage.removeItem('profile');
     set({ session: null, profile: null, isAdmin: false, user: null });
     try {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
-      // console.log('Supabase signOut completed');
     } catch (err) {
       console.error('Error during Supabase signOut:', err);
       throw err;
@@ -54,17 +89,18 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   initializeAuth: async (): Promise<void> => {
     try {
-      console.log('Initializing auth...');
+      // First try to get session from localStorage
       const storedSession = localStorage.getItem('session');
       let session: Session | null = null;
 
       if (storedSession) {
-        session = JSON.parse(storedSession) as Session;
+        session = JSON.parse(storedSession);
         set({ session, user: session?.user || null });
       }
 
-      // Fetch the current session from Supabase
+      // Then verify with Supabase
       const { data: { session: currentSession }, error } = await supabase.auth.getSession();
+      
       if (error) {
         console.error('Error fetching session:', error);
         set({ session: null, user: null, profile: null, isAdmin: false });

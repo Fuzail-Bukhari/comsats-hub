@@ -6,7 +6,7 @@ interface Profile {
   id: string;
   email: string;
   full_name: string;
-  image_url: string;
+  avatar_url: string;
   is_admin: boolean;
   is_owner: boolean;
   banned: boolean;
@@ -49,6 +49,8 @@ const AdminUsers: React.FC = () => {
 
       if (error) throw error;
       setUsers(data || []);
+      console.log(data);
+      
       setTotalUsers(count || 0);
     } catch (err: any) {
       setError(err.message);
@@ -204,12 +206,12 @@ const AdminUsers: React.FC = () => {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-tertiaryBg flex items-center justify-center">
-                      {user.image_url ? (
+                    <div className="w-8 h-8 aspect-square rounded-full bg-tertiaryBg flex items-center justify-center">
+                      {user.avatar_url ? (
                         <img
-                          src={user.image_url}
+                          src={user.avatar_url}
                           alt={user.full_name}
-                          className="w-5 h-5 text-textSecondary"
+                          className="rounded-full aspect-square"
                         />
                       ) : (
                         <User className="w-5 h-5 text-textSecondary" />

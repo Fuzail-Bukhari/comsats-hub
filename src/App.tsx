@@ -25,7 +25,7 @@ import Maintenance from './components/Maintenance';
 import React from 'react';
 
 function App() {
-  const { session, setSession, setProfile, initializeAuth } = useAuthStore();
+  const { session, setSession, setProfile, initializeAuth, refreshProfile, refreshSession } = useAuthStore();
   const [isMaintenanceMode, setIsMaintenanceMode] = useState<boolean | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const { user } = session || {};
@@ -50,13 +50,13 @@ function App() {
     }
   };
 
+  // Initialize auth only once when component mounts
   useEffect(() => {
     const setupAuth = async () => {
       try {
         await initializeAuth();
 
         const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-          console.log('Auth state changed:', event, session);
           setSession(session);
 
           if (event === 'SIGNED_IN' && session?.user) {
@@ -77,41 +77,35 @@ function App() {
               }
             }
           } else if (event === 'SIGNED_OUT') {
-            
             setSession(null);
-            // setProfile(null);
             window.location.href = '/login';
           } else if (event === 'TOKEN_REFRESHED') {
-            console.log('Token refreshed successfully:', session);
             setSession(session);
+            await refreshProfile();
           }
 
           setAuthLoading(false);
         });
 
-        // Monitor session expiration and proactively refresh
-        const interval = setInterval(async () => {
-          if (session && session.expires_at) {
-            const currentTime = Math.floor(Date.now() / 1000);
-            const timeUntilExpiry = session.expires_at - currentTime;
-
-            // Refresh token if it will expire in the next 30 seconds
-            if (timeUntilExpiry < 60) {
-              console.log('Token nearing expiry, refreshing...');
-              const { data: { session: refreshedSession }, error } = await supabase.auth.refreshSession();
-              if (error) {
-                console.error('Error refreshing token:', error);
-                window.location.href = '/login'; // Force re-login on failure
-              } else if (refreshedSession) {
-                setSession(refreshedSession);
-              }
-            }
+        // Set up periodic session and profile refresh
+        const refreshInterval = setInterval(async () => {
+          if (session) {
+            await refreshSession();
+            await refreshProfile();
           }
-        }, 10000); // Check every 10 seconds
+        }, 15000); // Refresh every 15 seconds
+
+        // Set up connection monitoring
+        const channel = supabase.channel('system')
+          .on('presence', { event: 'sync' }, () => {
+            console.log('Connection synced');
+          })
+          .subscribe();
 
         return () => {
           authListener.subscription?.unsubscribe();
-          clearInterval(interval);
+          clearInterval(refreshInterval);
+          channel.unsubscribe();
         };
       } catch (err) {
         console.error('Error setting up auth:', err);
@@ -120,9 +114,10 @@ function App() {
     };
 
     setupAuth();
-  }, [setSession, setProfile, initializeAuth]);
+  }, []); // Empty dependency array - only run once on mount
 
-  React.useEffect(() => {
+  // Separate effect for maintenance mode check
+  useEffect(() => {
     const fetchMaintenanceMode = async () => {
       if (session !== undefined) {
         const result = await checkMaintenanceMode();
