@@ -297,7 +297,7 @@ const LandingPage = () => {
           <div>
             <h4 className="text-lg font-semibold text-textPrimary mb-4">Connect</h4>
             <div className="flex gap-4">
-              <a href="https://discord.gg/XtBaByyd" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
+              <a href="https://discord.gg/qsr7HtVyrr" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
                 <FaDiscord className="w-5 h-5 text-textPrimary hover:text-white" />
               </a>
               <a href="linkedin.com/in/salman-ahmad-398274290" className="p-2 rounded-full bg-primaryBg hover:transition-colors">
