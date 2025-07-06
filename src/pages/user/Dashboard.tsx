@@ -1,385 +1,478 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { User } from '../../interface/user';
-import { FaUser } from 'react-icons/fa';
-import { useNavigate, useOutletContext } from 'react-router-dom'; // Add this for navigation
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import { calculateSemester } from '../../components/services/calculateSemester';
-import { useAuthStore } from '../../stores/authStore'; // Import useAuthStore for user ID
-import { FaRobot, FaCode, FaBook, FaGraduationCap } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import { useAuthStore } from '../../stores/authStore';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiEdit, FiSave, FiX, FiExternalLink } from 'react-icons/fi';
+import { FaRobot, FaCode, FaBook, FaGraduationCap, FaUserCircle } from 'react-icons/fa';
+import { IoMdSchool } from 'react-icons/io';
+import { MdEmail, MdPerson, MdCalendarToday } from 'react-icons/md';
 
-const aiTools = [
+const AI_TOOLS = [
   {
     name: "Grok AI",
-    description: "Advanced coding assistant for real-time programming help and code optimization",
+    description: "Advanced coding assistant for real-time programming help",
     url: "https://grok.com/chat",
-    icon: <FaCode className="text-2xl" />,
-    color: "bg-blue-100"
+    icon: <FaCode className="text-indigo-500" />,
+    bg: "bg-indigo-50 dark:bg-indigo-900/20"
   },
   {
     name: "DeepSeek",
-    description: "Intelligent study companion for personalized learning paths and knowledge deepening",
+    description: "Intelligent study companion for personalized learning",
     url: "https://chat.deepseek.com/a/chat",
-    icon: <FaBook className="text-2xl" />,
-    color: "bg-green-100"
+    icon: <FaBook className="text-emerald-500" />,
+    bg: "bg-emerald-50 dark:bg-emerald-900/20"
   },
   {
     name: "ChatGPT",
-    description: "General-purpose AI for research, writing assistance, and problem solving",
+    description: "General-purpose AI for research and writing",
     url: "https://chat.openai.com",
-    icon: <FaRobot className="text-2xl" />,
-    color: "bg-purple-100"
+    icon: <FaRobot className="text-purple-500" />,
+    bg: "bg-purple-50 dark:bg-purple-900/20"
   },
   {
     name: "Copilot",
-    description: "AI pair programmer for code completion and software development assistance",
+    description: "AI pair programmer for code completion",
     url: "https://copilot.github.com",
-    icon: <FaGraduationCap className="text-2xl" />,
-    color: "bg-yellow-100"
+    icon: <FaGraduationCap className="text-amber-500" />,
+    bg: "bg-amber-50 dark:bg-amber-900/20"
   }
 ];
 
-const UserDashboard: React.FC = () => {
+const UserDashboard = () => {
   const { handleError } = useOutletContext<{ handleError: (error: any) => Promise<void> }>();
-  const [connectionStatus, setConnectionStatus] = useState<'testing' | 'success' | 'error'>('testing');
-  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
+  const [error, setError] = useState('');
   const [profile, setProfile] = useState<User | null>(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState<User | null>(null);
+  const [formData, setFormData] = useState<Partial<User>>({});
+  const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
   const navigate = useNavigate();
-  const { user } = useAuthStore(); // Get the authenticated user from authStore
+  const { user } = useAuthStore();
 
-  // Define userId from the authenticated user
-  const userId = user?.id; // Use the user ID from authStore
-
-  const fetchUserProfile = async () => {
+  const fetchProfile = async () => {
     try {
+      setStatus('loading');
       const { data: { user: authUser }, error: authError } = await supabase.auth.getUser();
-      if (authError) {
-        await handleError(authError);
-        navigate('/login');
-        return;
-      }
-      if (!authUser) {
-        setErrorMessage('Please log in to view your dashboard.');
-        navigate('/login');
-        return;
-      }
 
-      // console.log('Fetching profile for user ID:', authUser.id);
+      if (authError || !authUser) {
+        navigate('/login');
+        throw new Error(authError?.message || 'Authentication required');
+      }
 
       const { data, error } = await supabase
         .from('profiles')
-        .select('id, full_name, avatar_url, starting_year, ending_year, department, bio, email, is_admin, is_owner, banned, created_at')
+        .select('*')
         .eq('id', authUser.id)
         .single();
 
-      if (error) {
-        if (error.code === 'PGRST116') { // No rows found
-          console.warn('Profile not found for user:', authUser.id);
-          setErrorMessage('Profile not found. Please complete your profile.');
-          setConnectionStatus('error');
-          setProfile(null); // Ensure profile is null if not found
-          return;
-        }
-        throw error;
-      }
+      if (error) throw error;
 
       setProfile(data);
       setFormData(data);
-      setConnectionStatus('success');
+      setStatus('success');
     } catch (err: any) {
-      console.error('Error fetching profile:', err.message || err);
-      setConnectionStatus('error');
-      setErrorMessage(err.message || 'An unexpected error occurred.');
+      setStatus('error');
+      setError(err.message || 'Failed to load profile');
       await handleError(err);
     }
   };
 
   useEffect(() => {
-    fetchUserProfile();
-  }, []);
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [darkMode]);
 
-  const handleEditClick = () => {
-    setIsEditing(true);
-  };
+  useEffect(() => { fetchProfile(); }, []);
 
-  const handleCancelClick = () => {
-    setIsEditing(false);
-    setFormData(profile);
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData!,
-      [name]: value,
-    }));
-  };
-
-  const handleSaveClick = async () => {
+  const handleSave = async () => {
     try {
-      if (!formData || !userId) {
-        setErrorMessage('User data or ID missing.');
-        console.error('Missing formData or userId:', { formData, userId });
-        return;
-      }
-
-      // console.log('Updating profile for user:', userId, 'with data:', formData);
+      if (!user?.id) throw new Error('User not authenticated');
 
       const { data, error } = await supabase
         .from('profiles')
-        .update({
-          full_name: formData.full_name,
-          avatar_url: formData.avatar_url,
-          starting_year: formData.starting_year ? new Date(formData.starting_year).toISOString() : null,
-          ending_year: formData.ending_year ? new Date(formData.ending_year).toISOString() : null,
-          department: formData.department,
-          bio: formData.bio,
-          email: formData.email, // Update email if allowed, ensure RLS permits
-        })
-        .eq('id', userId)
-        .select(); // Ensure to select the updated data
+        .update(formData)
+        .eq('id', user.id)
+        .select()
+        .single();
 
-      if (error) {
-        console.error('Supabase update error:', error);
-        setErrorMessage('Failed to save profile: ' + error.message);
-        return;
-      }
+      if (error) throw error;
 
-      // console.log('Profile updated successfully:', data);
-
-      setProfile(formData); // Update local state
+      setProfile(data);
       setIsEditing(false);
-      setConnectionStatus('success');
-      setErrorMessage('');
     } catch (err: any) {
-      console.error('Error saving profile:', err);
-      setErrorMessage(err.message || 'An unexpected error occurred.');
+      setError(err.message || 'Update failed');
     }
   };
 
-  return (
-    <div className="min-h-screen bg-primaryBg py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto space-y-8">
-        <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold text-textPrimary">Student Dashboard</h1>
-          <div className={`px-3 py-1 rounded-full text-sm ${connectionStatus === 'success' ? 'bg-green-100 text-green-800' :
-            connectionStatus === 'error' ? 'bg-red-100 text-red-800' :
-              'bg-yellow-100 text-yellow-800'
-            }`}>
-            {connectionStatus === 'success' && 'Connected'}
-            {connectionStatus === 'error' && 'Connection Error'}
-            {connectionStatus === 'testing' && 'Connecting...'}
-          </div>
-        </div>
+  const ConnectionStatus = () => (
+    <span className={`px-3 py-1 rounded-full text-xs font-medium ${status === 'success' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200' :
+      status === 'error' ? 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-200' :
+        'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200'
+      }`}>
+      {status === 'success' ? 'Connected' : status === 'error' ? 'Error' : 'Connecting...'}
+    </span>
+  );
 
-        {errorMessage && (
-          <div className="bg-red-100 text-red-800 p-4 rounded-lg">
-            {errorMessage}
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-gray-900 dark:to-gray-950 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto space-y-8">
+        {/* Header */}
+        <motion.div
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="flex justify-between items-center"
+        >
+          <div>
+            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+              Student Dashboard
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400 mt-1">
+              {profile?.department || 'COMSATS University'}
+            </p>
           </div>
+          <ConnectionStatus />
+        </motion.div>
+
+        {/* Error Alert */}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200 p-4 rounded-xl"
+            >
+              {error}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* verify you profile msg and btn */}
+        {profile ? (
+          <AnimatePresence>
+            {!profile?.is_verified && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                onClick={() => navigate('/profile/verification')}
+                className="bg-status-warning-bg text-status-warning-text p-4 rounded-xl underline leading-4 cursor-pointer"
+              >
+                Please verify your profile to access all features.
+              </motion.div>
+            )}
+          </AnimatePresence>
+        ) : (
+          <>
+          </>
         )}
 
+        {/* Profile Section */}
         {profile ? (
-          <div className="bg-secondaryBg shadow-xl rounded-2xl p-6">
-            <h2 className="text-2xl font-semibold text-textPrimary mb-6 border-b border-quaternaryBg pb-4">
-              {isEditing ? 'Edit Profile' : 'My Profile'}
-            </h2>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700"
+          >
+            <div className="p-6 md:p-8">
+              <div className="flex justify-between items-center mb-8">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  {isEditing ? 'Edit Profile' : 'My Profile'}
+                </h2>
+                {!isEditing ? (
+                  <div className='flex items-center justify-end gap-2'>
+                    <label htmlFor="theme" className="cursor-pointer shrink-0 flex items-center gap-2">
+                      <span className="hidden sm:inline text-sm text-gray-600 dark:text-gray-400">
+                        {darkMode ? "Dark" : "Light"}
+                      </span>
+                      <input
+                        id="theme"
+                        type="checkbox"
+                        checked={darkMode}
+                        onChange={() => setDarkMode(!darkMode)}
+                        className="sr-only"
+                      />
+                      <div className="w-10 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1 transition-colors">
+                        <div className={`w-4 h-4 bg-white rounded-full transition-transform ${darkMode ? "translate-x-4" : ""}`} />
+                      </div>
+                    </label>
+                    <button
+                      onClick={() => setIsEditing(true)}
+                      className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-all"
+                    >
+                      <FiEdit /> Edit
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => setIsEditing(false)}
+                      className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-lg transition-all"
+                    >
+                      <FiX /> Cancel
+                    </button>
+                    <button
+                      onClick={handleSave}
+                      className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-all"
+                    >
+                      <FiSave /> Save
+                    </button>
+                  </div>
+                )}
+              </div>
 
-            {isEditing ? (
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-textSecondary mb-2">Avatar URL</label>
+              {isEditing ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-6">
+                    <div className="flex flex-col items-center">
+                      {profile?.avatar_url ? (
+                        <img
+                          src={profile?.avatar_url || "/default-avatar.png"}
+                          alt={profile.full_name}
+                          className="w-32 h-32 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-lg mb-4"
+                        />
+                      ) : (
+                        <div className="w-32 h-32 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center mb-4">
+                          <FaUserCircle className="text-indigo-500 dark:text-indigo-400 text-5xl" />
+                        </div>
+                      )}
                       <input
                         type="text"
                         name="avatar_url"
-                        value={formData?.avatar_url || ''}
-                        onChange={handleInputChange}
-                        className="mt-1 pl-2 block w-full rounded-lg border-quaternaryBg shadow-sm focus:border-accentColor focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
-                        placeholder="https://example.com/avatar.jpg"
+                        value={formData.avatar_url || ''}
+                        onChange={(e) => setFormData({ ...formData, avatar_url: e.target.value })}
+                        placeholder="Paste avatar URL"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       />
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-textSecondary mb-2">Full Name</label>
-                      <input
-                        type="text"
-                        name="full_name"
-                        value={formData?.full_name || ''}
-                        onChange={handleInputChange}
-                        className="mt-1 pl-2 block w-full rounded-lg border-quaternaryBg shadow-sm focus:border-accentColor focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-textSecondary mb-2">Department</label>
-                      <input
-                        type="text"
-                        name="department"
-                        value={formData?.department || ''}
-                        onChange={handleInputChange}
-                        className="mt-1 pl-2 block w-full rounded-lg border-quaternaryBg shadow-sm focus:border-accentColor focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
-                      />
+
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
+                        <input
+                          type="text"
+                          name="full_name"
+                          value={formData.full_name || ''}
+                          onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                        <input
+                          type="email"
+                          name="email"
+                          value={formData.email || ''}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-textSecondary mb-2">Start Year</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Department</label>
+                        <input
+                          type="text"
+                          name="department"
+                          value={formData.department || ''}
+                          onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Semester</label>
+                        <div className="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                          {calculateSemester(profile.starting_year?.toString(), profile.ending_year?.toString())}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Start Year</label>
                         <input
                           type="month"
                           name="starting_year"
-                          value={formData?.starting_year || ''}
-                          onChange={handleInputChange}
-                          className="mt-1 pl-2 block w-full rounded-lg border-quaternaryBg shadow-sm focus:border-accentColor focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
+                          value={formData.starting_year || ''}
+                          onChange={(e) => setFormData({ ...formData, starting_year: parseInt(e.target.value.replace(/-/g, '')) })}
+                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-textSecondary mb-2">End Year</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">End Year</label>
                         <input
                           type="month"
                           name="ending_year"
-                          value={formData?.ending_year || ''}
-                          onChange={handleInputChange}
-                          className="mt-1 pl-2 block w-full rounded-lg border-quaternaryBg shadow-sm focus:border-accentColor focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
+                          value={formData.ending_year || ''}
+                          onChange={(e) => setFormData({ ...formData, ending_year: parseInt(e.target.value.replace(/-/g, '')) })}
+                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-textSecondary mb-2">Bio</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio</label>
                       <textarea
                         name="bio"
-                        value={formData?.bio || ''}
-                        onChange={handleInputChange}
-                        rows={4}
-                        className="mt-1 pl-2 block w-full rounded-lg border-quaternaryBg shadow-sm focus:border-accentColor focus:ring-accentColor transition duration-200 bg-primaryBg text-textPrimary"
-                        placeholder="Tell us about yourself..."
+                        value={formData.bio || ''}
+                        onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                        rows={3}
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       />
                     </div>
                   </div>
                 </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {/* Profile Card */}
+                  <div className="md:col-span-1">
+                    <div className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-xl p-6 h-full flex flex-col items-center">
+                      {profile.avatar_url ? (
+                        <img
+                          src={profile.avatar_url}
+                          alt={profile.full_name}
+                          className="w-32 h-32 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-lg mb-6"
+                        />
+                      ) : (
+                        <div className="w-32 h-32 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center mb-6">
+                          <FaUserCircle className="text-indigo-500 dark:text-indigo-400 text-5xl" />
+                        </div>
+                      )}
 
-                <div className="flex justify-end space-x-4 border-t border-quaternaryBg pt-6">
-                  <button
-                    onClick={handleCancelClick}
-                    className="px-6 py-2 rounded-lg font-medium bg-tertiaryBg text-textPrimary hover:bg-quaternaryBg transition duration-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={handleSaveClick}
-                    className="px-6 py-2 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-blue-700 transition duration-200"
-                  >
-                    Save Changes
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="md:col-span-1 flex flex-col items-center">
-                  {profile.avatar_url ? (
-                    <img
-                      src={profile.avatar_url}
-                      alt={profile.full_name}
-                      className="w-32 h-32 rounded-full object-cover border-4 border-primaryBg shadow-lg"
-                    />) : (
-                    <div className="w-32 h-32 rounded-full bg-tertiaryBg flex items-center justify-center">
-                      <FaUser className="text-accentColor text-xl" />
-                    </div>
-                  )}
-                  <button
-                    onClick={handleEditClick}
-                    className="mt-6 px-6 py-2 rounded-full bg-accentColor text-textTertiary hover:bg-blue-700 transition duration-200"
-                  >
-                    Edit Profile
-                  </button>
-                </div>
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">{profile.full_name}</h3>
+                      <p className="text-indigo-600 dark:text-indigo-400 mb-4">{profile.department}</p>
 
-                <div className="md:col-span-2 space-y-4">
-                  <div className="bg-tertiaryBg rounded-xl p-6">
-                    <h3 className="text-lg font-semibold text-textPrimary mb-4">Academic Information</h3>
-                    <dl className="grid grid-cols-2 gap-4">
-                      <div>
-                        <dt className="text-sm font-medium text-textSecondary">Current Semester</dt>
-                        <dd className="mt-1 text-lg font-medium text-accentColor">
-                          {calculateSemester(profile.starting_year?.toString() || null, profile.ending_year?.toString() || null)}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-sm font-medium text-textSecondary">Department</dt>
-                        <dd className="mt-1 text-lg text-textPrimary">{profile.department || 'N/A'}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-sm font-medium text-textSecondary">Start Year</dt>
-                        <dd className="mt-1 text-textPrimary">{profile.starting_year || 'N/A'}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-sm font-medium text-textSecondary">End Year</dt>
-                        <dd className="mt-1 text-textPrimary">{profile.ending_year || 'N/A'}</dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  <div className="bg-tertiaryBg rounded-xl p-6">
-                    <h3 className="text-lg font-semibold text-textPrimary mb-4">Personal Details</h3>
-                    <div className="space-y-2">
-                      <div>
-                        <p className="text-sm font-medium text-textSecondary">Full Name</p>
-                        <p className="text-textPrimary">{profile.full_name}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-textSecondary">Email</p>
-                        <p className="text-textPrimary">{profile.email}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-textSecondary">Bio</p>
-                        <p className="text-textPrimary whitespace-pre-line">{profile.bio || 'No bio provided'}</p>
+                      <div className="w-full mt-auto space-y-3">
+                        <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                          <MdEmail className="text-indigo-500 dark:text-indigo-400" />
+                          <span>{profile.email}</span>
+                        </div>
+                        <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                          <IoMdSchool className="text-indigo-500 dark:text-indigo-400" />
+                          <span>Semester {calculateSemester(profile.starting_year?.toString(), profile.ending_year?.toString())}</span>
+                        </div>
                       </div>
                     </div>
                   </div>
+
+                  {/* Academic Info */}
+                  <div className="md:col-span-2 space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="bg-white dark:bg-gray-700/50 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                        <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                          <MdPerson className="text-indigo-500 dark:text-indigo-400" />
+                          Personal Details
+                        </h3>
+                        <div className="space-y-3">
+                          <div>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">Full Name</p>
+                            <p className="text-gray-900 dark:text-white">{profile.full_name}</p>
+                          </div>
+                          <div>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">Bio</p>
+                            <p className="text-gray-900 dark:text-white whitespace-pre-line">
+                              {profile.bio || 'No bio provided'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white dark:bg-gray-700/50 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                        <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                          <MdCalendarToday className="text-indigo-500 dark:text-indigo-400" />
+                          Academic Timeline
+                        </h3>
+                        <div className="space-y-3">
+                          <div>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">Start Year</p>
+                            <p className="text-gray-900 dark:text-white">{profile.starting_year || 'N/A'}</p>
+                          </div>
+                          <div>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">End Year</p>
+                            <p className="text-gray-900 dark:text-white">{profile.ending_year || 'N/A'}</p>
+                          </div>
+                          <div>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">Current Semester</p>
+                            <p className="text-indigo-600 dark:text-indigo-400 font-medium">
+                              {calculateSemester(profile.starting_year?.toString(), profile.ending_year?.toString())}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          </motion.div>
         ) : (
-          <div className="text-center text-textPrimary animate-pulse">
-            {connectionStatus === 'testing' ? 'Loading profile...' : 'No profile data available.'}
+          <div className="text-center py-12">
+            <div className="inline-block p-4 bg-indigo-100 dark:bg-indigo-900/30 rounded-full mb-4">
+              <FaUserCircle className="text-indigo-500 dark:text-indigo-400 text-4xl animate-pulse" />
+            </div>
+            <p className="text-gray-600 dark:text-gray-400">
+              {status === 'loading' ? 'Loading your profile...' : 'Profile not available'}
+            </p>
           </div>
         )}
 
         {/* AI Tools Section */}
-        {profile && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="bg-secondaryBg rounded-2xl p-6 shadow-xl border border-quaternaryBg"
-          >
-            <h2 className="text-2xl font-semibold text-textPrimary mb-6">AI Study Tools</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {aiTools.map((tool, index) => (
-                <a
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700"
+        >
+          <div className="p-6 md:p-8">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+              AI Study Assistants
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl">
+              Supercharge your learning with these powerful AI tools recommended for COMSATS students.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {AI_TOOLS.map((tool, index) => (
+                <motion.a
                   key={index}
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-primaryBg p-5 rounded-xl border border-quaternaryBg hover:border-accentColorActive transition-all"
+                  whileHover={{ y: -5 }}
+                  className="group block"
                 >
-                  <div className={`${tool.color} w-fit p-3 rounded-lg mb-4 transition-colors`}>
-                    {React.cloneElement(tool.icon, { className: "text-xl" })}
+                  <div className={`${tool.bg} p-5 rounded-xl border border-gray-200 dark:border-gray-700 group-hover:border-indigo-300 dark:group-hover:border-indigo-500 transition-all h-full flex flex-col`}>
+                    <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                      {tool.icon}
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      {tool.name}
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-grow">
+                      {tool.description}
+                    </p>
+                    <div className="flex items-center text-indigo-600 dark:text-indigo-400 text-sm font-medium">
+                      Visit tool <FiExternalLink className="ml-1" />
+                    </div>
                   </div>
-                  <h3 className="text-lg font-semibold text-textPrimary mb-2 group-hover:text-accentColor transition-colors">
-                    {tool.name}
-                  </h3>
-                  <p className="text-sm text-textSecondary leading-relaxed">
-                    {tool.description}
-                  </p>
-                </a>
+                </motion.a>
               ))}
             </div>
-          </motion.div>
-        )}
+          </div>
+        </motion.div>
       </div>
     </div>
   );

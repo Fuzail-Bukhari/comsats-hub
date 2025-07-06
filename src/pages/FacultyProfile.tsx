@@ -18,7 +18,7 @@ const FacultyProfile = () => {
   const [hoverRating, setHoverRating] = useState(0);
   const [hasError, setHasError] = useState(false);
   const [showVerificationPrompt, setShowVerificationPrompt] = useState(false);
-  const [successMessage, setSuccessMessage] = useState<string>(''); // New state for success message
+  const [successMessage, setSuccessMessage] = useState<string>('');
   const { user, profile } = useAuthStore();
 
   useEffect(() => {
@@ -101,10 +101,14 @@ const FacultyProfile = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-primaryBg">
+      <div className="flex items-center justify-center min-h-screen bg-bg-primary">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-accentColor/30 border-t-accentColor rounded-full animate-spin" />
-          <span className="text-textLoader">Loading faculty profile...</span>
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+            className="w-12 h-12 border-4 border-accent border-t-accent rounded-full"
+          />
+          <span className="text-text-loader animate-pulse">Loading faculty profile...</span>
         </div>
       </div>
     );
@@ -112,8 +116,14 @@ const FacultyProfile = () => {
 
   if (!faculty) {
     return (
-      <div className="text-center text-textPrimary pt-20">
-        Faculty not found or an error occurred.
+      <div className="flex items-center justify-center min-h-screen bg-bg-primary">
+        <div className="text-center text-text-primary p-8 bg-bg-secondary rounded-xl shadow-sm max-w-md mx-4">
+          <h2 className="text-2xl font-semibold mb-4">Faculty Not Found</h2>
+          <p className="text-text-secondary mb-6">The faculty profile you're looking for doesn't exist or an error occurred.</p>
+          <Link to="/" className="inline-block bg-accent hover:bg-accent-hover text-text-tertiary font-medium px-6 py-2 rounded-lg transition-colors">
+            Return Home
+          </Link>
+        </div>
       </div>
     );
   }
@@ -122,38 +132,47 @@ const FacultyProfile = () => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="min-h-screen bg-primaryBg"
+      transition={{ duration: 0.5 }}
+      className="min-h-screen bg-bg-primary"
     >
       {/* Profile Header */}
-      <div className="py-8 bg-secondaryBg shadow-sm">
+      <div className="py-8 bg-bg-secondary shadow-sm">
         <div className="max-w-6xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-primaryBg p-4 sm:p-6 rounded-2xl shadow-md flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="bg-bg-primary p-4 sm:p-6 rounded-2xl shadow-md flex flex-col sm:flex-row items-center gap-4 sm:gap-6 border border-bg-tertiary"
           >
-            <motion.div whileHover={{ scale: 1.05 }} className="relative flex-shrink-0">
-              <img
-                src={faculty.image_url || '/default-avatar.png'}
-                alt={faculty.name}
-                className="w-20 h-20 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-accentColor shadow-sm"
-              />
+            <motion.div 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative flex-shrink-0"
+            >
+              <div className="relative">
+                <img
+                  src={faculty.image_url || '/default-avatar.png'}
+                  alt={faculty.name}
+                  className="w-20 h-20 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-accent shadow-sm"
+                />
+                <div className="absolute inset-0 rounded-full border-4 border-transparent hover:border-accent transition-all duration-300 pointer-events-none" />
+              </div>
             </motion.div>
-            <div className="text-center sm:text-left space-y-3">
+            <div className="text-center sm:text-left space-y-3 flex-1">
               <div className="flex flex-col items-center sm:flex-row gap-2">
                 <div className="flex flex-col sm:flex-row items-center gap-2">
-                  <h1 className="text-xl sm:text-3xl font-semibold text-textPrimary">{faculty.name}</h1>
-                  <span className="bg-blue-100 text-accentColor text-xs sm:text-sm font-medium px-2 py-1 rounded-full shadow-sm max-w-[150px] truncate">
+                  <h1 className="text-xl sm:text-3xl font-semibold text-text-primary">{faculty.name}</h1>
+                  <span className="bg-accent/10 text-accent text-xs sm:text-sm font-medium px-3 py-1 rounded-full shadow-sm max-w-[150px] truncate">
                     {faculty.department}
                   </span>
                 </div>
                 {faculty.hecapproved && (
-                  <span className="bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm">
+                  <span className="bg-status-success-bg text-status-success-text text-xs font-semibold px-2 py-1 rounded-full shadow-sm">
                     HEC Approved
                   </span>
                 )}
               </div>
-              <p className="text-sm sm:text-base text-textSecondary">{faculty.designation}</p>
+              <p className="text-sm sm:text-base text-text-secondary">{faculty.designation}</p>
               <div className="flex items-center gap-1 sm:gap-2">
                 {[...Array(5)].map((_, i) => {
                   const position = i + 1;
@@ -164,25 +183,27 @@ const FacultyProfile = () => {
                   } else if (position === Math.ceil(roundedRating) && roundedRating % 1 !== 0) {
                     return <FaStarHalf key={i} className="text-base sm:text-lg text-yellow-400" />;
                   } else {
-                    return <FaRegStar key={i} className="text-base sm:text-lg text-textSecondary" />;
+                    return <FaRegStar key={i} className="text-base sm:text-lg text-text-midgray" />;
                   }
                 })}
-                <span className="text-base sm:text-lg font-semibold text-textPrimary">
+                <span className="text-base sm:text-lg font-semibold text-text-primary">
                   {faculty.faculty_ratings?.avg_rating?.toFixed(2) || '0.00'}
                 </span>
-                <span className="text-textSecondary text-xs sm:text-sm ml-2">
+                <span className="text-text-secondary text-xs sm:text-sm ml-2">
                   ({faculty.faculty_ratings?.review_count || 0} reviews)
                 </span>
               </div>
               {faculty.profilelink && (
-                <a
+                <motion.a
                   href={faculty.profilelink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-accentColor text-white font-medium px-4 py-2 rounded-lg hover:bg-accentColorHover transition-colors w-full sm:w-auto mt-2 sm:mt-0"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-block bg-accent text-text-tertiary font-medium px-4 py-2 rounded-lg hover:bg-accent-hover transition-colors shadow-sm w-full sm:w-auto mt-2 sm:mt-0"
                 >
                   View Profile
-                </a>
+                </motion.a>
               )}
             </div>
           </motion.div>
@@ -190,26 +211,35 @@ const FacultyProfile = () => {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {hasError && (
-          <div className="bg-red-100 text-red-700 p-4 rounded-lg mb-8">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-status-error-bg text-status-error-text p-4 rounded-lg shadow-sm border border-status-error-hover"
+          >
             {successMessage || 'There are some issues with the page. Please try again later.'}
-          </div>
+          </motion.div>
         )}
         {!hasError && successMessage && (
-          <div className="bg-green-100 text-green-700 p-4 rounded-lg mb-8">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-status-success-bg text-status-success-text p-4 rounded-lg shadow-sm border border-status-success-hover"
+          >
             {successMessage}
-          </div>
+          </motion.div>
         )}
 
         {/* Research Interests */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="bg-bg-secondary rounded-2xl p-6 shadow-sm border border-bg-tertiary"
         >
-          <h2 className="text-2xl font-semibold text-textPrimary mb-4 flex items-center gap-2">
-            <FaFlask className="text-accentColor" />
+          <h2 className="text-2xl font-semibold text-text-primary mb-4 flex items-center gap-2">
+            <FaFlask className="text-accent" />
             Research Interests
           </h2>
           <div className="flex flex-wrap gap-3">
@@ -219,8 +249,11 @@ const FacultyProfile = () => {
               .map((interest, index) => (
                 <motion.div
                   key={index}
-                  whileHover={{ scale: 1.05 }}
-                  className="px-3 py-1.5 bg-accentColor/10 text-accentColor rounded-full text-sm flex items-center gap-2"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.1 * index }}
+                  whileHover={{ scale: 1.05, backgroundColor: 'var(--accent-color-hover)' }}
+                  className="px-3 py-1.5 bg-accent/10 text-accent rounded-full text-sm flex items-center gap-2 hover:text-text-tertiary transition-all cursor-default"
                 >
                   <FaMicroscope className="text-xs" />
                   {interest}
@@ -231,48 +264,51 @@ const FacultyProfile = () => {
 
         {/* Review Form */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-2xl p-6 mb-8 shadow-sm"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="bg-bg-secondary rounded-2xl p-6 shadow-sm border border-bg-tertiary"
         >
-          <h2 className="text-2xl font-semibold text-textPrimary mb-6">
+          <h2 className="text-2xl font-semibold text-text-primary mb-6">
             Share Your Experience
           </h2>
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-textSecondary mb-3">
+              <label className="block text-sm font-medium text-text-secondary mb-3">
                 Rating
               </label>
               <div className="flex gap-1">
                 {[...Array(5)].map((_, i) => {
                   const ratingValue = i + 1;
                   return (
-                    <button
+                    <motion.button
                       key={i}
                       onClick={() => handleStarClick(ratingValue)}
                       onMouseEnter={() => setHoverRating(ratingValue)}
                       onMouseLeave={() => setHoverRating(0)}
-                      className="text-2xl transition-transform duration-150 hover:scale-110"
+                      whileHover={{ scale: 1.2 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="text-2xl transition-all duration-150"
                     >
                       {ratingValue <= (hoverRating || newReview.rating) ? (
-                        <FaStar className="text-yellow-400" />
+                        <FaStar className="text-yellow-400 drop-shadow-sm" />
                       ) : (
-                        <FaRegStar className="text-textTertiary" />
+                        <FaRegStar className="text-text-midgray hover:text-yellow-400/80" />
                       )}
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-textSecondary mb-3">
+              <label className="block text-sm font-medium text-text-secondary mb-3">
                 Review
               </label>
               <textarea
                 value={newReview.comment}
                 onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
-                className="w-full p-3 border border-quaternaryBg rounded-lg focus:ring-2 focus:ring-accentColor/50 focus:border-accentColor/50 bg-secondaryBg transition-all text-textPrimary placeholder:text-textSecondary"
+                className="w-full p-3 border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent/50 focus:border-accent/50 bg-bg-primary transition-all text-text-primary placeholder:text-text-secondary shadow-inner"
                 rows={4}
                 placeholder="Share your detailed experience with this faculty..."
               />
@@ -282,7 +318,7 @@ const FacultyProfile = () => {
               <Button
                 onClick={handleReviewSubmission}
                 variant="primary"
-                className="gap-2"
+                className="gap-2 shadow-md hover:shadow-accent-lg"
               >
                 {userReview ? 'Update Review' : 'Submit Review'}
               </Button>
@@ -290,7 +326,7 @@ const FacultyProfile = () => {
                 <Button
                   variant="danger"
                   onClick={handleDeleteReview}
-                  className="gap-2"
+                  className="gap-2 shadow-md"
                 >
                   Delete Review
                 </Button>
@@ -306,17 +342,18 @@ const FacultyProfile = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+              className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm"
             >
               <motion.div
-                initial={{ scale: 0.9 }}
-                animate={{ scale: 1 }}
-                className="bg-secondaryBg p-6 rounded-2xl shadow-lg max-w-md w-full mx-4"
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.9, opacity: 0 }}
+                className="bg-bg-secondary p-6 rounded-2xl shadow-lg max-w-md w-full mx-4 border border-bg-tertiary"
               >
-                <h2 className="text-2xl font-semibold text-textPrimary mb-4">
+                <h2 className="text-2xl font-semibold text-text-primary mb-4">
                   Profile Verification Required
                 </h2>
-                <p className="text-textSecondary mb-6">
+                <p className="text-text-secondary mb-6">
                   Your profile must be verified to submit faculty reviews. Please complete the verification process.
                 </p>
                 <div className="flex justify-end gap-3">
@@ -329,7 +366,7 @@ const FacultyProfile = () => {
                   <Link to={`/profile/verification`}>
                     <Button
                       variant="primary"
-                      className="bg-accentColor text-textTertiary hover:bg-accentColorHover"
+                      className="shadow-md hover:shadow-accent-lg"
                     >
                       Verify Profile
                     </Button>
@@ -342,73 +379,84 @@ const FacultyProfile = () => {
 
         {/* Reviews Section */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="bg-tertiaryBg rounded-2xl p-6 shadow-sm"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="bg-bg-secondary rounded-2xl p-6 shadow-sm border border-bg-tertiary"
         >
-          <h2 className="text-2xl font-semibold text-textPrimary mb-6">
+          <h2 className="text-2xl font-semibold text-text-primary mb-6">
             Student Experiences
           </h2>
           <AnimatePresence>
             {reviews.length > 0 ? (
-              reviews.map((review) => (
-                <motion.div
-                  key={review.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="p-4 mb-4 bg-secondaryBg rounded-lg transition-all hover:shadow-xs"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="relative shrink-0">
-                      {review.profiles?.avatar_url ? (
-                        <img
-                          src={review.profiles.avatar_url}
-                          alt={review.profiles?.full_name || 'Anonymous'}
-                          className="w-10 h-10 rounded-full object-cover border border-quaternaryBg"
-                        />
-                      ) : (
-                        <div className="w-10 h-10 rounded-full bg-accentColor/10 flex items-center justify-center border border-quaternaryBg">
-                          <FaUser className="text-accentColor" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-baseline justify-between gap-2 mb-2">
-                        <h3 className="font-medium text-textPrimary">
-                          {review.profiles?.full_name || 'Anonymous'}
-                        </h3>
-                        <div className="flex items-center gap-1 text-sm text-textSecondary">
-                          <span>
-                            {new Date(review.created_at).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'short',
-                              day: 'numeric'
-                            })}
-                          </span>
-                        </div>
+              <div className="space-y-4">
+                {reviews.map((review) => (
+                  <motion.div
+                    key={review.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    whileHover={{ 
+                      translateY: -2,
+                      boxShadow: '0 4px 14px 0 rgba(0, 0, 0, 0.1)'
+                    }}
+                    className="p-4 bg-bg-primary rounded-lg transition-all border border-bg-tertiary"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="relative shrink-0">
+                        {review.profiles?.avatar_url ? (
+                          <img
+                            src={review.profiles.avatar_url}
+                            alt={review.profiles?.full_name || 'Anonymous'}
+                            className="w-10 h-10 rounded-full object-cover border border-bg-tertiary shadow-sm"
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center border border-bg-tertiary">
+                            <FaUser className="text-accent" />
+                          </div>
+                        )}
                       </div>
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="flex items-center gap-1">
-                          {[...Array(5)].map((_, i) => (
-                            <FaStar
-                              key={i}
-                              className={`text-sm ${i < review.rating ? 'text-yellow-400' : 'text-textTertiary'}`}
-                            />
-                          ))}
+                      <div className="flex-1">
+                        <div className="flex items-baseline justify-between gap-2 mb-2">
+                          <h3 className="font-medium text-text-primary">
+                            {review.profiles?.full_name || 'Anonymous'}
+                          </h3>
+                          <div className="flex items-center gap-1 text-sm text-text-secondary">
+                            <span>
+                              {new Date(review.created_at).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                              })}
+                            </span>
+                          </div>
                         </div>
+                        <div className="flex items-center gap-2 mb-3">
+                          <div className="flex items-center gap-1">
+                            {[...Array(5)].map((_, i) => (
+                              <FaStar
+                                key={i}
+                                className={`text-sm ${i < review.rating ? 'text-yellow-400' : 'text-text-midgray'}`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        <p className="text-text-primary leading-relaxed">
+                          {review.comment}
+                        </p>
                       </div>
-                      <p className="text-textPrimary leading-relaxed">
-                        {review.comment}
-                      </p>
                     </div>
-                  </div>
-                </motion.div>
-              ))
-            ) : (
-              <div className="text-center text-textSecondary p-4">
-                No reviews available for this faculty.
+                  </motion.div>
+                ))}
               </div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center text-text-secondary p-8 bg-bg-primary rounded-lg border border-dashed border-bg-tertiary"
+              >
+                No reviews available for this faculty yet. Be the first to share your experience!
+              </motion.div>
             )}
           </AnimatePresence>
         </motion.div>

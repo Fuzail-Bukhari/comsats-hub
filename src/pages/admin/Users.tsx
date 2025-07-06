@@ -1,6 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
-import { User, Mail, Shield, Lock, Trash, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  User, Mail, Shield, Lock, Trash, 
+  ChevronLeft, ChevronRight, Search, 
+  Check, X, AlertTriangle
+} from 'lucide-react';
 
 interface Profile {
   id: string;
@@ -15,7 +20,7 @@ interface Profile {
 
 const ITEMS_PER_PAGE = 10;
 
-const AdminUsers: React.FC = () => {
+const AdminUsers = () => {
   const [users, setUsers] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -23,12 +28,14 @@ const AdminUsers: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalUsers, setTotalUsers] = useState(0);
   const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
-  const [showDialog, setShowDialog] = useState(false);
-  const [selectedAction, setSelectedAction] = useState<{ action: string; label: string } | null>(null);
+  const [actionDialog, setActionDialog] = useState<{
+    show: boolean;
+    action: string;
+    label: string;
+  } | null>(null);
 
   useEffect(() => {
     fetchUsers();
-    fetchCurrentUser();
   }, [currentPage, searchTerm]);
 
   const fetchUsers = async () => {
@@ -40,8 +47,7 @@ const AdminUsers: React.FC = () => {
         .order('created_at', { ascending: false });
 
       if (searchTerm) {
-        query = query
-          .or(`email.ilike.%${searchTerm}%,full_name.ilike.%${searchTerm}%`)
+        query = query.or(`email.ilike.%${searchTerm}%,full_name.ilike.%${searchTerm}%`);
       }
 
       const { data, error, count } = await query
@@ -49,30 +55,11 @@ const AdminUsers: React.FC = () => {
 
       if (error) throw error;
       setUsers(data || []);
-      console.log(data);
-      
       setTotalUsers(count || 0);
     } catch (err: any) {
       setError(err.message);
     } finally {
       setLoading(false);
-    }
-  };
-
-  const fetchCurrentUser = async () => {
-    try {
-      const { data: user } = await supabase.auth.getUser();
-      if (!user) return;
-
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', user.user?.id)
-        .single();
-
-      return profile;
-    } catch (err: any) {
-      setError(err.message);
     }
   };
 
@@ -90,21 +77,20 @@ const AdminUsers: React.FC = () => {
     }
   };
 
-  const confirmAction = async (action: string, label: string) => {
+  const showActionDialog = (action: string, label: string) => {
     if (selectedUsers.length === 0) {
-      alert("Please select at least one user!");
+      setError('Please select at least one user');
       return;
     }
-    setSelectedAction({ action, label });
-    setShowDialog(true);
+    setActionDialog({ show: true, action, label });
   };
 
   const performAction = async () => {
-    if (!selectedAction) return;
+    if (!actionDialog) return;
 
     try {
       for (const userId of selectedUsers) {
-        switch (selectedAction.action) {
+        switch (actionDialog.action) {
           case 'delete':
             await supabase.from('profiles').delete().eq('id', userId);
             break;
@@ -123,204 +109,287 @@ const AdminUsers: React.FC = () => {
     } catch (err: any) {
       setError(err.message);
     } finally {
-      setShowDialog(false);
+      setActionDialog(null);
     }
   };
 
   const totalPages = Math.ceil(totalUsers / ITEMS_PER_PAGE);
 
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  };
+
   return (
-    <div className="space-y-6 p-4 md:p-6">
-      {/* Header and Search */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h1 className="text-2xl font-bold text-textPrimary">User Management</h1>
-        <div className="relative max-w-md w-full">
-          <Search className="absolute left-3 top-3 h-5 w-5 text-textSecondary" />
-          <input
-            type="text"
-            placeholder="Search users..."
-            className="w-full pl-10 pr-4 py-2 rounded-lg border border-secondaryBg bg-primaryBg text-textPrimary placeholder-textSecondary focus:outline-none focus:ring-2 focus:ring-accentColor"
-            value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              setCurrentPage(1);
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Bulk Actions */}
-      <div className={`flex flex-wrap gap-3 transition-opacity ${selectedUsers.length > 0 ? 'opacity-100' : 'opacity-0'}`}>
-        <button
-          onClick={() => confirmAction('toggleAdmin', 'Update Admin Status')}
-          className="px-4 py-2 bg-successBg text-successText rounded-md hover:bg-successHoverBg transition-colors flex items-center gap-2"
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-gray-900 dark:to-gray-950 p-4 sm:p-6 lg:p-8">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Header */}
+        <motion.div
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         >
-          <Shield className="h-5 w-5" />
-          Toggle Admin
-        </button>
-        <button
-          onClick={() => confirmAction('toggleBan', 'Update Ban Status')}
-          className="px-4 py-2 bg-warningBg text-warningText rounded-md hover:bg-warningHoverBg transition-colors flex items-center gap-2"
-        >
-          <Lock className="h-5 w-5" />
-          Toggle Ban
-        </button>
-        <button
-          onClick={() => confirmAction('delete', 'Delete Users')}
-          className="px-4 py-2 bg-errorBg text-errorText rounded-md hover:bg-errorHoverBg transition-colors flex items-center gap-2"
-        >
-          <Trash className="h-5 w-5" />
-          Delete Selected
-        </button>
-      </div>
-
-      {/* Users Table */}
-      <div className="rounded-lg border border-secondaryBg overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-secondaryBg">
-            <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">
-                <input
-                  type="checkbox"
-                  checked={selectedUsers.length === users.length && users.length > 0}
-                  onChange={handleSelectAll}
-                  className="rounded border-secondaryBg text-accentColor focus:ring-accentColor"
-                />
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">User</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">Email</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">Status</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-textSecondary">Joined</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-secondaryBg">
-            {users.map((user) => (
-              <tr key={user.id} className="hover:bg-secondaryBg/20 transition-colors">
-                <td className="px-4 py-3">
-                  <input
-                    type="checkbox"
-                    checked={selectedUsers.includes(user.id)}
-                    onChange={() => handleSelectUser(user.id)}
-                    className="rounded border-secondaryBg text-accentColor focus:ring-accentColor"
-                  />
-                </td>
-                <td className="px-4 py-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 aspect-square rounded-full bg-tertiaryBg flex items-center justify-center">
-                      {user.avatar_url ? (
-                        <img
-                          src={user.avatar_url}
-                          alt={user.full_name}
-                          className="rounded-full aspect-square"
-                        />
-                      ) : (
-                        <User className="w-5 h-5 text-textSecondary" />
-                      )}
-                    </div>
-                    <div>
-                      <p className="text-textPrimary font-medium">{user.full_name}</p>
-                      {user.is_owner && (
-                        <span className="text-xs px-2 py-1 bg-accentColor/10 text-accentColor rounded-full">
-                          Owner
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </td>
-                <td className="px-4 py-3 text-textPrimary">
-                  <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-textSecondary" />
-                    {user.email}
-                  </div>
-                </td>
-                <td className="px-4 py-3">
-                  <div className="flex flex-wrap gap-2">
-                    {user.is_admin && (
-                      <span className="px-2 py-1 bg-successBg/20 text-successText text-sm rounded-full flex items-center gap-1">
-                        <Shield className="w-4 h-4" />
-                        Admin
-                      </span>
-                    )}
-                    {user.banned && (
-                      <span className="px-2 py-1 bg-errorBg/20 text-errorText text-sm rounded-full flex items-center gap-1">
-                        <Lock className="w-4 h-4" />
-                        Banned
-                      </span>
-                    )}
-                  </div>
-                </td>
-                <td className="px-4 py-3 text-textSecondary text-sm">
-                  {new Date(user.created_at).toLocaleDateString()}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        {/* Loading/Empty States */}
-        {loading && (
-          <div className="p-6 text-center text-textLoader">
-            Loading users...
-          </div>
-        )}
-        {!loading && users.length === 0 && (
-          <div className="p-6 text-center text-textSecondary">
-            No users found
-          </div>
-        )}
-      </div>
-
-      {/* Pagination */}
-      <div className="flex items-center justify-between px-4 py-3 border-t border-secondaryBg">
-        <p className="text-sm text-textSecondary">
-          Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1} to{' '}
-          {Math.min(currentPage * ITEMS_PER_PAGE, totalUsers)} of {totalUsers} users
-        </p>
-        <div className="flex gap-2">
-          <button
-            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            className="p-2 rounded-md border border-secondaryBg hover:bg-secondaryBg disabled:opacity-50"
-          >
-            <ChevronLeft className="w-5 h-5 text-textPrimary" />
-          </button>
-          <button
-            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-            className="p-2 rounded-md border border-secondaryBg hover:bg-secondaryBg disabled:opacity-50"
-          >
-            <ChevronRight className="w-5 h-5 text-textPrimary" />
-          </button>
-        </div>
-      </div>
-
-      {/* Confirmation Dialog */}
-      {showDialog && selectedAction && (
-        <div className="fixed inset-0 bg-quaternaryBg/50 backdrop-blur-sm flex items-center justify-center">
-          <div className="bg-primaryBg p-6 rounded-lg max-w-md w-full mx-4 border border-secondaryBg">
-            <h3 className="text-lg font-medium text-textPrimary mb-4">
-              Confirm {selectedAction.label}
-            </h3>
-            <p className="text-textSecondary mb-6">
-              Are you sure you want to {selectedAction.label.toLowerCase()} for {selectedUsers.length} selected users?
+          <div>
+            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+              User Management
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400">
+              Manage all system users and permissions
             </p>
-            <div className="flex justify-end gap-3">
+          </div>
+          
+          <div className="relative max-w-md w-full">
+            <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search users..."
+              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              value={searchTerm}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
+            />
+          </div>
+        </motion.div>
+
+        {/* Error Message */}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="p-4 rounded-lg bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200 flex items-start gap-3"
+            >
+              <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-medium">Error</p>
+                <p>{error}</p>
+              </div>
               <button
-                onClick={() => setShowDialog(false)}
-                className="px-4 py-2 text-textSecondary hover:bg-secondaryBg rounded-md transition-colors"
+                onClick={() => setError(null)}
+                className="ml-auto text-rose-500 hover:text-rose-700"
               >
-                Cancel
+                <X className="h-5 w-5" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Bulk Actions */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className={`flex flex-wrap gap-3 transition-all duration-300 ${selectedUsers.length > 0 ? 'opacity-100 h-auto' : 'opacity-0 h-0 overflow-hidden'}`}
+        >
+          <button
+            onClick={() => showActionDialog('toggleAdmin', 'Update Admin Status')}
+            className="flex items-center gap-2 px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-800/50 rounded-lg transition-colors"
+          >
+            <Shield className="h-5 w-5" />
+            Toggle Admin
+          </button>
+          <button
+            onClick={() => showActionDialog('toggleBan', 'Update Ban Status')}
+            className="flex items-center gap-2 px-4 py-2 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-800/50 rounded-lg transition-colors"
+          >
+            <Lock className="h-5 w-5" />
+            Toggle Ban
+          </button>
+          <button
+            onClick={() => showActionDialog('delete', 'Delete Users')}
+            className="flex items-center gap-2 px-4 py-2 bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 hover:bg-rose-200 dark:hover:bg-rose-800/50 rounded-lg transition-colors"
+          >
+            <Trash className="h-5 w-5" />
+            Delete Selected
+          </button>
+        </motion.div>
+
+        {/* Users Table */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700"
+        >
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+              <thead className="bg-gray-50 dark:bg-gray-700/50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <input
+                      type="checkbox"
+                      checked={selectedUsers.length === users.length && users.length > 0}
+                      onChange={handleSelectAll}
+                      className="rounded border-gray-300 dark:border-gray-600 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500 dark:focus:ring-indigo-400 bg-white dark:bg-gray-800"
+                    />
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">User</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Email</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Joined</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                {users.map((user) => (
+                  <motion.tr
+                    key={user.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    whileHover={{ backgroundColor: 'rgba(243, 244, 246, 0.5)' }}
+                    className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors"
+                  >
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <input
+                        type="checkbox"
+                        checked={selectedUsers.includes(user.id)}
+                        onChange={() => handleSelectUser(user.id)}
+                        className="rounded border-gray-300 dark:border-gray-600 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500 dark:focus:ring-indigo-400 bg-white dark:bg-gray-800"
+                      />
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center gap-3">
+                        <div className="h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+                          {user.avatar_url ? (
+                            <img
+                              src={user.avatar_url}
+                              alt={user.full_name}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <User className="h-5 w-5 text-gray-400" />
+                          )}
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white">
+                            {user.full_name || 'No name'}
+                          </p>
+                          {user.is_owner && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
+                              Owner
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                        <Mail className="h-4 w-4 flex-shrink-0" />
+                        {user.email}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex flex-wrap gap-2">
+                        {user.is_admin && (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-200">
+                            <Shield className="mr-1 h-3 w-3" />
+                            Admin
+                          </span>
+                        )}
+                        {user.banned && (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200">
+                            <Lock className="mr-1 h-3 w-3" />
+                            Banned
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                      {formatDate(user.created_at)}
+                    </td>
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+
+            {/* Loading/Empty States */}
+            {loading && (
+              <div className="flex justify-center py-12">
+                <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-indigo-500"></div>
+              </div>
+            )}
+            {!loading && users.length === 0 && (
+              <div className="text-center py-12">
+                <User className="mx-auto h-12 w-12 text-gray-400" />
+                <p className="mt-4 text-gray-600 dark:text-gray-400">
+                  No users found
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Pagination */}
+          <div className="px-6 py-3 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1} to{' '}
+              {Math.min(currentPage * ITEMS_PER_PAGE, totalUsers)} of {totalUsers} users
+            </p>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="p-2 rounded-md border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50 disabled:opacity-50 transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5 text-gray-700 dark:text-gray-300" />
               </button>
               <button
-                onClick={performAction}
-                className="px-4 py-2 bg-accentColor text-textTertiary rounded-md hover:bg-accentColorHover transition-colors"
+                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="p-2 rounded-md border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50 disabled:opacity-50 transition-colors"
               >
-                Confirm
+                <ChevronRight className="w-5 h-5 text-gray-700 dark:text-gray-300" />
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </motion.div>
+      </div>
+
+      {/* Action Confirmation Dialog */}
+      <AnimatePresence>
+        {actionDialog && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl max-w-md w-full p-6 border border-gray-200 dark:border-gray-700"
+            >
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
+                Confirm {actionDialog.label}
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
+                Are you sure you want to {actionDialog.label.toLowerCase()} for {selectedUsers.length} selected user(s)?
+                This action cannot be undone.
+              </p>
+              <div className="flex justify-end gap-3">
+                <button
+                  onClick={() => setActionDialog(null)}
+                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 rounded-lg transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={performAction}
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors flex items-center gap-2"
+                >
+                  <Check className="h-5 w-5" />
+                  Confirm
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

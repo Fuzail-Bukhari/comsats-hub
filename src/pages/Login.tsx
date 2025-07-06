@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from '../stores/authStore';
-import { Eye, EyeOff, LogIn } from 'lucide-react';
+import { Eye, EyeOff, LogIn, Mail, Lock, ArrowLeft } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
+import { motion, AnimatePresence } from 'framer-motion';
+import Logo from '../components/ui/Logo';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -14,7 +16,7 @@ const Login: React.FC = () => {
   const [resetMode, setResetMode] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [countdown, setCountdown] = useState(0);
-  const [showPassword, setShowPassword] = useState(false); // Show password toggle
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const { session, setSession, setProfile } = useAuthStore();
 
@@ -31,13 +33,11 @@ const Login: React.FC = () => {
   }, [countdown]);
 
   useEffect(() => {
-    // Redirect if already signed in (e.g., after Google OAuth sign-in)
     if (session) {
       navigate('/');
     }
   }, [session, navigate]);
 
-  // login.tsx
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -52,7 +52,6 @@ const Login: React.FC = () => {
       if (authError) throw authError;
       if (!authData.user) throw new Error('No user returned');
 
-      // Fetch profile after successful login
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
         .select('*')
@@ -61,15 +60,12 @@ const Login: React.FC = () => {
 
       if (profileError) throw profileError;
 
-      // Set profile and session in the auth store
       setProfile(profile);
       setSession(authData.session);
 
       if (profile.banned) {
         throw new Error('Your account is banned.');
       }
-
-      // Redirect will be handled by app.tsx's onAuthStateChange
     } catch (err: any) {
       console.error('Login error:', err);
       setError(err.message);
@@ -78,7 +74,6 @@ const Login: React.FC = () => {
     }
   };
 
-  // login.tsx - Google Sign-In
   const handleGoogleSignIn = async () => {
     setError('');
     setLoadingGoogle(true);
@@ -92,8 +87,6 @@ const Login: React.FC = () => {
       });
 
       if (error) throw error;
-
-      // Profile fetch and redirect will be handled by app.tsx
     } catch (err: any) {
       console.error('Google sign-in error:', err);
       setError(err.message || 'Failed to sign in with Google');
@@ -118,14 +111,14 @@ const Login: React.FC = () => {
 
       if (error) {
         if (error.status === 429) {
-          setCountdown(12); // Set countdown for 12 seconds as per the error message
+          setCountdown(12);
           throw new Error('Please wait before requesting another reset link.');
         }
         throw error;
       }
 
       setResetSent(true);
-      setCountdown(12); // Set cooldown period after successful send
+      setCountdown(12);
     } catch (err: any) {
       console.error('Password reset error:', err);
       setError(err.message);
@@ -135,122 +128,256 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-primaryBg flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md z-20">
-        <div className="flex justify-center">
-          <LogIn className="h-12 w-12 text-accentColor" />
-        </div>
-        <h2 className="mt-6 text-center text-2xl sm:text-3xl font-bold text-textPrimary">
-          {resetMode ? 'Reset your password' : 'Sign in to your account'}
-        </h2>
-        <p className="mt-2 text-center text-sm text-textSecondary">
-          Or{' '}
-          <Link
-            to="/register"
-            className="font-medium text-accentColor hover:text-accentColorHover transition-colors"
-          >
-            create a new account
-          </Link>
-        </p>
+    <div className="min-h-screen bg-bg-primary flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 left-0 w-64 h-64 bg-accent rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-accent rounded-full filter blur-3xl translate-x-1/2 translate-y-1/2"></div>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md z-20">
-        <div className="bg-secondaryBg py-8 px-4 shadow-xl sm:rounded-2xl sm:px-10">
-          {resetMode ? (
-            <form className="space-y-6" onSubmit={handlePasswordReset}>
-              {/* ... [keep reset password form] ... */}
-            </form>
-          ) : (
-            <>
-              <form className="space-y-6" onSubmit={handleLogin}>
-                {error && (
-                  <div className="bg-errorBg border border-errorBg text-errorText px-4 py-3 rounded-lg text-sm">
-                    {error}
-                  </div>
-                )}
+      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
+        {/* Logo and Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col items-center"
+        >
+          <Logo className="h-12 mb-4" />
+          <h2 className="text-center text-2xl sm:text-3xl font-bold text-text-primary">
+            {resetMode ? 'Reset Password' : 'Welcome Back'}
+          </h2>
+          <p className="mt-2 text-center text-sm text-text-secondary">
+            {resetMode 
+              ? "Enter your email to receive a reset link"
+              : "Sign in to access your account"}
+          </p>
+        </motion.div>
 
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-textSecondary mb-2">
-                    Email address
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary placeholder-textSecondary focus:outline-none focus:ring-2 focus:ring-accentColor transition-all"
-                    placeholder="your@email.com"
-                  />
-                </div>
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.1 }}
+          className="mt-8 bg-bg-secondary backdrop-blur-sm border border-bg-tertiary shadow-xl rounded-2xl p-6 sm:p-8"
+        >
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-6 bg-status-error-bg text-status-error-text p-3 rounded-lg text-sm border border-status-error-hover"
+            >
+              {error}
+            </motion.div>
+          )}
 
-                <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-textSecondary mb-2">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full px-4 py-3 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary placeholder-textSecondary focus:outline-none focus:ring-2 focus:ring-accentColor transition-all"
-                      placeholder="••••••••"
-                    />
+          <AnimatePresence mode="wait">
+            {resetMode ? (
+              <motion.div
+                key="reset-form"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.2 }}
+              >
+                {resetSent ? (
+                  <div className="text-center space-y-4">
+                    <div className="mx-auto w-16 h-16 bg-status-success-bg rounded-full flex items-center justify-center border border-status-success-hover">
+                      <Mail className="h-8 w-8 text-status-success-text" />
+                    </div>
+                    <h3 className="text-lg font-medium text-text-primary">Reset Email Sent</h3>
+                    <p className="text-text-secondary">
+                      We've sent a password reset link to <span className="font-medium">{email}</span>.
+                      Please check your inbox.
+                    </p>
                     <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-textSecondary hover:text-textPrimary transition-colors"
+                      onClick={() => {
+                        setResetMode(false);
+                        setResetSent(false);
+                      }}
+                      className="mt-4 text-sm font-medium text-accent hover:text-accent-hover flex items-center justify-center gap-1 mx-auto"
                     >
-                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                      <ArrowLeft className="h-4 w-4" />
+                      Back to login
                     </button>
                   </div>
-                </div>
+                ) : (
+                  <form onSubmit={handlePasswordReset} className="space-y-6">
+                    <div>
+                      <label htmlFor="reset-email" className="block text-sm font-medium text-text-secondary mb-2">
+                        Email address
+                      </label>
+                      <div className="relative">
+                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                          <Mail className="h-5 w-5 text-text-secondary" />
+                        </div>
+                        <input
+                          id="reset-email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className="w-full pl-10 pr-4 py-3 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary placeholder-text-secondary focus:ring-2 focus:ring-accent focus:border-accent transition-all"
+                          placeholder="your@email.com"
+                        />
+                      </div>
+                    </div>
 
-                <div className="flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setResetMode(true);
-                      setError('');
-                    }}
-                    className="text-sm font-medium text-accentColor hover:text-accentColorHover transition-colors"
-                  >
-                    Forgot password?
-                  </button>
-                </div>
+                    <div className="flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={() => setResetMode(false)}
+                        className="text-sm font-medium text-text-secondary hover:text-text-primary flex items-center gap-1"
+                      >
+                        <ArrowLeft className="h-4 w-4" />
+                        Back to login
+                      </button>
+                    </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3 px-4 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-accentColorHover focus:ring-2 focus:ring-offset-2 focus:ring-accentColor disabled:opacity-50 transition-colors"
-                >
-                  {loading ? 'Signing in...' : 'Sign in'}
-                </button>
-              </form>
-
-              {/* Divider */}
-              <div className="relative my-8">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-quaternaryBg"></div>
-                </div>
-                <div className="relative flex justify-center">
-                  <span className="px-2 bg-secondaryBg text-sm text-textSecondary">Or continue with</span>
-                </div>
-              </div>
-
-              {/* Google Sign-In */}
-              <button
-                onClick={handleGoogleSignIn}
-                disabled={loadingGoogle}
-                className="w-full py-3 px-4 rounded-lg font-medium bg-primaryBg text-textPrimary border border-quaternaryBg hover:border-accentColor focus:ring-2 focus:ring-accentColor disabled:opacity-50 transition-all flex items-center justify-center gap-3"
+                    <button
+                      type="submit"
+                      disabled={loading || countdown > 0}
+                      className="w-full py-3 px-4 rounded-lg font-medium bg-accent text-text-tertiary hover:bg-accent-hover focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+                    >
+                      {loading ? (
+                        <>
+                          <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                          Sending...
+                        </>
+                      ) : countdown > 0 ? (
+                        `Resend in ${countdown}s`
+                      ) : (
+                        'Send Reset Link'
+                      )}
+                    </button>
+                  </form>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="login-form"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-6"
               >
-                <FcGoogle className="h-5 w-5 sm:h-6 sm:w-6" />
-                <span>{loadingGoogle ? 'Processing...' : 'Google Sign In'}</span>
-              </button>
-            </>
-          )}
+                <form onSubmit={handleLogin} className="space-y-6">
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-text-secondary mb-2">
+                      Email address
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <Mail className="h-5 w-5 text-text-secondary" />
+                      </div>
+                      <input
+                        id="email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary placeholder-text-secondary focus:ring-2 focus:ring-accent focus:border-accent transition-all"
+                        placeholder="your@email.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="password" className="block text-sm font-medium text-text-secondary mb-2">
+                      Password
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <Lock className="h-5 w-5 text-text-secondary" />
+                      </div>
+                      <input
+                        id="password"
+                        type={showPassword ? 'text' : 'password'}
+                        required
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="w-full pl-10 pr-10 py-3 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary placeholder-text-secondary focus:ring-2 focus:ring-accent focus:border-accent transition-all"
+                        placeholder="••••••••"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute inset-y-0 right-0 pr-3 flex items-center text-text-secondary hover:text-text-primary transition-colors"
+                      >
+                        {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setResetMode(true);
+                        setError('');
+                      }}
+                      className="text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-3 px-4 rounded-lg font-medium bg-accent text-text-tertiary hover:bg-accent-hover focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+                  >
+                    {loading ? (
+                      <>
+                        <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Signing in...
+                      </>
+                    ) : (
+                      <>
+                        <LogIn className="h-5 w-5" />
+                        Sign in
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                <div className="relative my-6">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-bg-tertiary/30"></div>
+                  </div>
+                  <div className="relative flex justify-center">
+                    <span className="px-2 bg-bg-secondary text-sm text-text-secondary">Or continue with</span>
+                  </div>
+                </div>
+
+                <motion.button
+                  onClick={handleGoogleSignIn}
+                  disabled={loadingGoogle}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full py-3 px-4 rounded-lg font-medium bg-bg-primary text-text-primary border border-bg-tertiary hover:border-accent focus:ring-2 focus:ring-accent disabled:opacity-50 transition-all flex items-center justify-center gap-3"
+                >
+                  <FcGoogle className="h-5 w-5 sm:h-6 sm:w-6" />
+                  <span>{loadingGoogle ? 'Processing...' : 'Continue with Google'}</span>
+                </motion.button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        <div className="mt-6 text-center text-sm text-text-secondary">
+          Don't have an account?{' '}
+          <Link
+            to="/register"
+            className="font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            Sign up here
+          </Link>
         </div>
       </div>
     </div>

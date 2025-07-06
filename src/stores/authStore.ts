@@ -15,6 +15,49 @@ interface AuthState {
   refreshSession: () => Promise<void>;
 }
 
+// Helper function to fetch and set user profile
+async function fetchAndSetProfile(userId: string) {
+  try {
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', userId)
+      .single();
+
+    if (profileError) {
+      console.error('Profile fetch error:', profileError);
+      // Try to use cached profile
+      const storedProfile = localStorage.getItem('profile');
+      if (storedProfile) {
+        try {
+          const parsedProfile = JSON.parse(storedProfile);
+          if (parsedProfile.id === userId) {
+            useAuthStore.setState({ 
+              profile: parsedProfile, 
+              isAdmin: parsedProfile?.is_admin || false 
+            });
+            return parsedProfile;
+          }
+        } catch (e) {
+          console.error('Error parsing stored profile:', e);
+        }
+      }
+      useAuthStore.setState({ profile: null, isAdmin: false });
+      return null;
+    } else {
+      localStorage.setItem('profile', JSON.stringify(profile));
+      useAuthStore.setState({ 
+        profile, 
+        isAdmin: profile?.is_admin || false 
+      });
+      return profile;
+    }
+  } catch (err) {
+    console.error('Error in fetchAndSetProfile:', err);
+    return null;
+  }
+}
+
 export const useAuthStore = create<AuthState>((set) => ({
   session: null,
   profile: null,
@@ -41,20 +84,58 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   refreshSession: async () => {
     try {
-      const { data: { session: currentSession }, error } = await supabase.auth.getSession();
-      if (error) throw error;
-      if (currentSession) {
-        set({ session: currentSession, user: currentSession.user });
-        localStorage.setItem('session', JSON.stringify(currentSession));
+      // First try to refresh the token
+      const { data: refreshData, error: refreshError } = await supabase.auth.refreshSession();
+      
+      if (refreshData?.session) {
+        set({ session: refreshData.session, user: refreshData.session.user });
+        localStorage.setItem('session', JSON.stringify(refreshData.session));
+        return;
+      }
+      
+      if (refreshError) {
+        console.warn('Session refresh failed, falling back to getSession:', refreshError.message);
+        // If refresh fails, try to get the current session as fallback
+        const { data: { session: currentSession }, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        if (currentSession) {
+          set({ session: currentSession, user: currentSession.user });
+          localStorage.setItem('session', JSON.stringify(currentSession));
+        } else {
+          // If we can't get a session, check if we have one in localStorage
+          const storedSession = localStorage.getItem('session');
+          if (storedSession) {
+            try {
+              const parsedSession = JSON.parse(storedSession);
+              // Verify the token hasn't expired
+              const expiryTime = new Date(parsedSession.expires_at * 1000);
+              if (expiryTime > new Date()) {
+                console.log('Using stored session as fallback');
+                set({ session: parsedSession, user: parsedSession.user });
+              } else {
+                console.warn('Stored session has expired');
+                localStorage.removeItem('session');
+                set({ session: null, user: null });
+              }
+            } catch (parseError) {
+              console.error('Error parsing stored session:', parseError);
+              localStorage.removeItem('session');
+            }
+          }
+        }
       }
     } catch (err) {
       console.error('Error refreshing session:', err);
+      // Don't clear the session on error - let the app try to recover
     }
   },
 
   refreshProfile: async () => {
     try {
+      // Get the current session
       const { data: { session: currentSession } } = await supabase.auth.getSession();
+      
+      // If we have a session with a user, fetch their profile
       if (currentSession?.user) {
         const { data: profile, error: profileError } = await supabase
           .from('profiles')
@@ -64,13 +145,38 @@ export const useAuthStore = create<AuthState>((set) => ({
 
         if (profileError) {
           console.error('Profile refresh error:', profileError);
+          
+          // Try to use cached profile if available
+          const storedProfile = localStorage.getItem('profile');
+          if (storedProfile) {
+            try {
+              const parsedProfile = JSON.parse(storedProfile);
+              if (parsedProfile.id === currentSession.user.id) {
+                console.log('Using cached profile as fallback');
+                set({ profile: parsedProfile, isAdmin: parsedProfile?.is_admin || false });
+              }
+            } catch (parseError) {
+              console.error('Error parsing stored profile:', parseError);
+            }
+          }
         } else {
           set({ profile, isAdmin: profile?.is_admin || false });
           localStorage.setItem('profile', JSON.stringify(profile));
         }
+      } else {
+        // If we don't have a session but have a stored profile, check if we should keep it
+        const storedSession = localStorage.getItem('session');
+        const storedProfile = localStorage.getItem('profile');
+        
+        if (!storedSession && storedProfile) {
+          // If we have a profile but no session, clear the profile
+          localStorage.removeItem('profile');
+          set({ profile: null, isAdmin: false });
+        }
       }
     } catch (err) {
       console.error('Error refreshing profile:', err);
+      // Don't clear the profile on error - let the app try to recover
     }
   },
 
@@ -89,47 +195,74 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   initializeAuth: async (): Promise<void> => {
     try {
-      // First try to get session from localStorage
+      // First try to get session from localStorage for immediate UI update
       const storedSession = localStorage.getItem('session');
       let session: Session | null = null;
 
       if (storedSession) {
-        session = JSON.parse(storedSession);
-        set({ session, user: session?.user || null });
+        try {
+          session = JSON.parse(storedSession);
+          // Check if the stored session is expired
+          const expiryTime = new Date((session?.expires_at || 0) * 1000);
+          if (expiryTime > new Date()) {
+            // Session is still valid, use it temporarily while we verify with server
+            set({ session, user: session?.user || null });
+          } else {
+            console.log('Stored session has expired, will fetch new one');
+            localStorage.removeItem('session');
+            session = null;
+          }
+        } catch (parseError) {
+          console.error('Error parsing stored session:', parseError);
+          localStorage.removeItem('session');
+          session = null;
+        }
       }
 
-      // Then verify with Supabase
+      // Try to refresh the session first for better reliability
+      const { data: refreshData } = await supabase.auth.refreshSession();
+      
+      if (refreshData?.session) {
+        // Successfully refreshed the session
+        set({ session: refreshData.session, user: refreshData.session.user });
+        localStorage.setItem('session', JSON.stringify(refreshData.session));
+        
+        // Fetch the user profile
+        await fetchAndSetProfile(refreshData.session.user.id);
+        return;
+      }
+      
+      // If refresh failed, get the current session
       const { data: { session: currentSession }, error } = await supabase.auth.getSession();
       
       if (error) {
         console.error('Error fetching session:', error);
-        set({ session: null, user: null, profile: null, isAdmin: false });
+        // Only clear if we don't have a valid stored session
+        if (!session) {
+          set({ session: null, user: null, profile: null, isAdmin: false });
+        }
         return;
       }
 
       if (currentSession) {
         set({ session: currentSession, user: currentSession.user });
         localStorage.setItem('session', JSON.stringify(currentSession));
-
-        const { data: profile, error: profileError } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', currentSession.user.id)
-          .single();
-
-        if (profileError) {
-          console.error('Profile fetch error:', profileError);
-          set({ profile: null, isAdmin: false });
-        } else {
-          set({ profile, isAdmin: profile?.is_admin || false });
-          localStorage.setItem('profile', JSON.stringify(profile));
-        }
+        
+        // Fetch the user profile
+        await fetchAndSetProfile(currentSession.user.id);
       } else {
+        // No active session found
+        localStorage.removeItem('session');
+        localStorage.removeItem('profile');
         set({ session: null, user: null, profile: null, isAdmin: false });
       }
     } catch (err) {
       console.error('Auth initialization error:', err);
-      set({ session: null, user: null, profile: null, isAdmin: false });
+      // Don't clear everything on error if we have a stored session
+      const storedSession = localStorage.getItem('session');
+      if (!storedSession) {
+        set({ session: null, user: null, profile: null, isAdmin: false });
+      }
     }
   },
 }));

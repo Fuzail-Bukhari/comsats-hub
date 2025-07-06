@@ -7,6 +7,7 @@ import AdminDashboard from './pages/admin/Dashboard';
 import AdminPapers from './pages/admin/Papers';
 import AdminUsers from './pages/admin/Users';
 import UserDashboard from './pages/user/Dashboard';
+import UserPapers from './pages/user/Papers';
 import FacultyReview from './pages/FacultyReview';
 import FacultyProfile from './pages/FacultyProfile';
 import FacultyList from './pages/FacultyList';
@@ -22,7 +23,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import ErrorBoundary from './components/ErrorBoundary';
 import Maintenance from './components/Maintenance';
-import React from 'react';
+// import React from 'react';
 
 function App() {
   const { session, setSession, setProfile, initializeAuth, refreshProfile, refreshSession } = useAuthStore();
@@ -56,10 +57,13 @@ function App() {
       try {
         await initializeAuth();
 
+        // Set up auth state change listener
         const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-          setSession(session);
+          console.log('Auth state changed:', event);
 
           if (event === 'SIGNED_IN' && session?.user) {
+            setSession(session);
+
             const { data: profile, error: profileError } = await supabase
               .from('profiles')
               .select('*')
@@ -80,6 +84,11 @@ function App() {
             setSession(null);
             window.location.href = '/login';
           } else if (event === 'TOKEN_REFRESHED') {
+            console.log('Token refreshed successfully');
+            setSession(session);
+            await refreshProfile();
+          } else if (event === 'USER_UPDATED') {
+            console.log('User updated');
             setSession(session);
             await refreshProfile();
           }
@@ -87,25 +96,52 @@ function App() {
           setAuthLoading(false);
         });
 
-        // Set up periodic session and profile refresh
-        const refreshInterval = setInterval(async () => {
-          if (session) {
-            await refreshSession();
-            await refreshProfile();
-          }
-        }, 15000); // Refresh every 15 seconds
+        // Import the connection monitoring function
+        const { setupConnectionMonitoring } = await import('./lib/supabase');
 
         // Set up connection monitoring
+        const cleanupConnectionMonitoring = setupConnectionMonitoring();
+
+        // Set up more frequent session refresh for better reliability
+        const refreshInterval = setInterval(async () => {
+          if (session) {
+            try {
+              await refreshSession();
+              await refreshProfile();
+            } catch (error) {
+              console.error('Error during periodic refresh:', error);
+              // Try to recover the session if refresh fails
+              const { data } = await supabase.auth.getSession();
+              if (data?.session) {
+                setSession(data.session);
+              }
+            }
+          }
+        }, 10000); // Refresh every 10 seconds (more frequent than before)
+
+        // Set up a backup channel for connection monitoring
         const channel = supabase.channel('system')
           .on('presence', { event: 'sync' }, () => {
-            console.log('Connection synced');
+            console.log('Connection synced via presence channel');
           })
-          .subscribe();
+          .on('presence', { event: 'join' }, () => {
+            console.log('Joined presence channel');
+          })
+          .on('presence', { event: 'leave' }, () => {
+            console.log('Left presence channel - may indicate connection issues');
+          })
+          .on('broadcast', { event: 'system' }, (payload) => {
+            console.log('System broadcast received:', payload);
+          })
+          .subscribe((status) => {
+            console.log('Channel status:', status);
+          });
 
         return () => {
           authListener.subscription?.unsubscribe();
           clearInterval(refreshInterval);
           channel.unsubscribe();
+          cleanupConnectionMonitoring();
         };
       } catch (err) {
         console.error('Error setting up auth:', err);
@@ -132,9 +168,9 @@ function App() {
     return <Maintenance />;
   }
 
-  while(true){
-    return <Maintenance />;
-  }
+  // while(true){
+  //   return <Maintenance />;
+  // }
 
   if (authLoading || isMaintenanceMode === null) {
     return (
@@ -187,6 +223,7 @@ function App() {
             </Route>
 
             <Route path="/dashboard" element={<UserDashboard />} />
+            <Route path="/papers" element={<UserPapers />} />
             <Route path="/faculty-review" element={<FacultyReview />} />
             <Route path="/faculty/:id" element={<FacultyProfile />} />
             <Route path="/faculty-list" element={<FacultyList />} />

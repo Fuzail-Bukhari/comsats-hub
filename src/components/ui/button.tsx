@@ -13,13 +13,14 @@ const Button: React.FC<ButtonProps> = ({
   children,
   ...props
 }) => {
-  const baseStyles = "font-medium rounded-lg transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseStyles = "font-medium inline-flex items-center justify-center rounded-lg transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+
 
   const variantStyles = {
-    primary: "bg-accentColor text-textTertiary hover:bg-accentHoverColor focus:ring-accentColor",
-    secondary: "bg-secondaryBg text-textPrimary hover:bg-tertiaryBg focus:ring-secondaryBg",
-    outline: "border border-tertiaryBg text-textPrimary hover:bg-secondaryBg focus:ring-tertiaryBg",
-    ghost: "text-textPrimary hover:bg-secondaryBg focus:ring-secondaryBg",
+    primary: "bg-accent text-white hover:bg-accent-hover focus:ring-accent",
+    secondary: "bg-bg-secondary text-text-primary hover:bg-bg-tertiary focus:ring-bg-secondary",
+    outline: "border border-bg-tertiary text-text-primary hover:bg-bg-secondary focus:ring-bg-tertiary",
+    ghost: "text-text-primary hover:bg-bg-secondary focus:ring-bg-secondary",
     danger: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500",
   };
 

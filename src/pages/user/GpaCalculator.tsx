@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useAuthStore } from '../../stores/authStore';
-import { FaCalculator, FaPlus, FaSave, FaTrash } from 'react-icons/fa';
+import { Calculator, Plus, Save, Trash2, ArrowLeft, Loader } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Button from '../../components/ui/button';
 import { Link } from 'react-router-dom';
 
 interface Course {
     courseName: string;
-    gpa: number; // Changed from grade to gpa
+    gpa: number;
     creditHours: number;
 }
 
@@ -18,61 +19,58 @@ interface SemesterGpa {
 }
 
 const GpaCalculator: React.FC = () => {
-    const { user } = useAuthStore(); // Assuming authStore provides user data
+    const { user } = useAuthStore();
     const [currentCourses, setCurrentCourses] = useState<Course[]>([{ courseName: '', gpa: 4.0, creditHours: 3 }]);
     const [semester, setSemester] = useState<number>(1);
     const [pastGpas, setPastGpas] = useState<SemesterGpa[]>([]);
     const [currentGpa, setCurrentGpa] = useState<number | null>(null);
     const [cgpa, setCgpa] = useState<number | null>(null);
     const [error, setError] = useState<string>('');
-    const [loading, setLoading] = useState(true); // Add loading state
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+    const [deleting, setDeleting] = useState<number | null>(null);
+
     const gpaOptions: number[] = [4.0, 3.66, 3.33, 3.0, 2.66, 2.33, 2.0, 1.66, 1.33, 1.0, 0.0];
 
     useEffect(() => {
-        // Wait for user to be available
         if (user?.id) {
             fetchPastGpas();
-            setLoading(false);
         } else {
-            setLoading(true);
+            setLoading(false);
         }
     }, [user?.id]);
 
-    // Fetch past GPAs from Supabase
-    useEffect(() => {
-        const fetchPastGpas = async () => {
-            if (!user?.id) {
-                setError('User not authenticated. Please log in.');
-                return;
-            }
+    const fetchPastGpas = async () => {
+        if (!user?.id) return;
+        
+        setLoading(true);
+        try {
             const { data, error } = await supabase
                 .from('semester_gpas')
                 .select('semester, gpa, credit_hours')
                 .eq('student_id', user.id)
                 .order('semester', { ascending: true });
 
-            if (error) {
-                setError('Failed to fetch past GPAs: ' + error.message);
-                console.error('Supabase fetch error:', error);
-                return;
-            }
+            if (error) throw error;
+            
             setPastGpas(data?.map(gpa => ({
                 semester: gpa.semester,
                 gpa: gpa.gpa,
                 creditHours: gpa.credit_hours,
             })) || []);
-        };
-        fetchPastGpas();
-    }, [user?.id]);
+        } catch (err: any) {
+            setError('Failed to fetch past GPAs: ' + err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-    // Calculate GPA for current semester
     const calculateGpa = () => {
         let totalPoints = 0;
         let totalCredits = 0;
 
         currentCourses.forEach(course => {
-            const points = course.gpa || 0; // Use the direct GPA value
-            totalPoints += points * course.creditHours;
+            totalPoints += course.gpa * course.creditHours;
             totalCredits += course.creditHours;
         });
 
@@ -84,7 +82,7 @@ const GpaCalculator: React.FC = () => {
         }
 
         const gpa = totalPoints / totalCredits;
-        setCurrentGpa(typeof gpa === 'number' ? Number(gpa.toFixed(2)) : null); // Ensure gpa is a number before toFixed
+        setCurrentGpa(Number(gpa.toFixed(2)));
 
         // Calculate CGPA
         let totalGpaPoints = totalPoints;
@@ -94,11 +92,9 @@ const GpaCalculator: React.FC = () => {
             totalGpaCredits += past.creditHours;
         });
 
-        const calculatedCgpa = totalGpaCredits > 0 ? Number((totalGpaPoints / totalGpaCredits).toFixed(2)) : null;
-        setCgpa(calculatedCgpa);
+        setCgpa(totalGpaCredits > 0 ? Number((totalGpaPoints / totalGpaCredits).toFixed(2)) : null);
     };
 
-    // Check if user can save more GPAs (max 8)
     const canSaveGpa = async () => {
         if (!user?.id) return false;
         const { data, error } = await supabase
@@ -107,7 +103,6 @@ const GpaCalculator: React.FC = () => {
             .eq('student_id', user.id);
 
         if (error) {
-            console.error('Error checking GPA limit:', error);
             setError('Failed to check GPA limit: ' + error.message);
             return false;
         }
@@ -115,153 +110,140 @@ const GpaCalculator: React.FC = () => {
         return data?.length < 8;
     };
 
-    // Save current semester's GPA to Supabase
     const saveGpa = async () => {
-        if (!user?.id) {
-            setError('User not authenticated. Please log in.');
-            return;
-        }
-        if (!currentGpa || typeof currentGpa !== 'number') {
-            setError('Please calculate GPA before saving or ensure GPA is valid.');
-            return;
-        }
+        if (!user?.id || !currentGpa) return;
 
-        const canSave = await canSaveGpa();
-        if (!canSave) {
-            setError('You have reached the maximum limit of 8 semesters. Cannot save more GPAs.');
-            return;
+        setSaving(true);
+        try {
+            const canSave = await canSaveGpa();
+            if (!canSave) {
+                setError('Maximum of 8 semesters reached. Delete old ones to save new.');
+                return;
+            }
+
+            const { error } = await supabase
+                .from('semester_gpas')
+                .upsert({
+                    student_id: user.id,
+                    semester,
+                    gpa: currentGpa,
+                    credit_hours: currentCourses.reduce((sum, course) => sum + course.creditHours, 0),
+                }, { onConflict: 'student_id,semester' });
+
+            if (error) throw error;
+
+            setError('');
+            fetchPastGpas();
+        } catch (err: any) {
+            setError('Failed to save GPA: ' + err.message);
+        } finally {
+            setSaving(false);
         }
-
-        const { data, error } = await supabase
-            .from('semester_gpas')
-            .upsert({
-                student_id: user.id,
-                semester,
-                gpa: currentGpa,
-                credit_hours: currentCourses.reduce((sum, course) => sum + course.creditHours, 0),
-            }, { onConflict: 'student_id,semester' });
-
-        if (error) {
-            setError('Failed to save GPA: ' + error.message);
-            console.error('Supabase save error:', error);
-            return;
-        }
-
-        // console.log('GPA saved successfully, response:', data);
-        setError('');
-        alert('GPA saved successfully!');
-        fetchPastGpas(); // Refresh past GPAs without full page reload
     };
 
-    // Delete past GPA
     const deleteGpa = async (semesterToDelete: number) => {
-        if (!user?.id) {
-            setError('User not authenticated. Please log in.');
-            return;
+        if (!user?.id) return;
+
+        setDeleting(semesterToDelete);
+        try {
+            const { error } = await supabase
+                .from('semester_gpas')
+                .delete()
+                .eq('student_id', user.id)
+                .eq('semester', semesterToDelete);
+
+            if (error) throw error;
+
+            setError('');
+            fetchPastGpas();
+        } catch (err: any) {
+            setError('Failed to delete GPA: ' + err.message);
+        } finally {
+            setDeleting(null);
         }
-
-        // console.log('Deleting GPA for semester:', semesterToDelete, 'for user:', user.id);
-
-        const { error } = await supabase
-            .from('semester_gpas')
-            .delete()
-            .eq('student_id', user.id)
-            .eq('semester', semesterToDelete);
-
-        if (error) {
-            setError('Failed to delete GPA: ' + error.message);
-            console.error('Supabase delete error:', error);
-            return;
-        }
-
-        setError('');
-        alert('GPA deleted successfully!');
-        fetchPastGpas(); // Refresh past GPAs after deletion
     };
 
-    // Fetch past GPAs (helper function for reuse)
-    const fetchPastGpas = async () => {
-        if (!user?.id) {
-            setError('User not authenticated. Please log in.');
-            return;
-        }
-        const { data, error } = await supabase
-            .from('semester_gpas')
-            .select('semester, gpa, credit_hours')
-            .eq('student_id', user.id)
-            .order('semester', { ascending: true });
-
-        if (error) {
-            setError('Failed to fetch past GPAs: ' + error.message);
-            console.error('Supabase fetch error:', error);
-            return;
-        }
-        setPastGpas(data?.map(gpa => ({
-            semester: gpa.semester,
-            gpa: gpa.gpa,
-            creditHours: gpa.credit_hours,
-        })) || []);
-    };
-
-    // Handle course changes
     const handleCourseChange = (index: number, field: keyof Course, value: string | number) => {
         const newCourses = [...currentCourses];
-        if (field === 'gpa' && typeof value === 'number') {
-            newCourses[index] = { ...newCourses[index], [field]: value };
-        } else if (field === 'courseName' && typeof value === 'string') {
-            newCourses[index] = { ...newCourses[index], [field]: value };
-        } else if (field === 'creditHours' && typeof value === 'number') {
-            newCourses[index] = { ...newCourses[index], [field]: value };
-        }
+        newCourses[index] = { ...newCourses[index], [field]: value };
         setCurrentCourses(newCourses);
     };
 
-    // Add new course
     const addCourse = () => {
         setCurrentCourses([...currentCourses, { courseName: '', gpa: 4.0, creditHours: 3 }]);
     };
 
-    // Remove course
     const removeCourse = (index: number) => {
-        const newCourses = currentCourses.filter((_, i) => i !== index);
-        setCurrentCourses(newCourses);
+        if (currentCourses.length <= 1) return;
+        setCurrentCourses(currentCourses.filter((_, i) => i !== index));
     };
 
     if (loading) {
-        return <div className="text-center text-gray-500">Loading...</div>;
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-bg-primary">
+                <Loader className="h-8 w-8 animate-spin text-accent" />
+            </div>
+        );
     }
 
     if (!user?.id) {
         return (
-            <div className="text-center text-red-500">
-                User not authenticated. Please <Link to="/login" className="text-blue-500 hover:underline">log in</Link>.
+            <div className="min-h-screen flex items-center justify-center bg-bg-primary">
+                <div className="text-center max-w-md p-6 bg-bg-secondary rounded-xl border border-bg-tertiary">
+                    <h2 className="text-xl font-semibold text-text-primary mb-4">Authentication Required</h2>
+                    <p className="text-text-secondary mb-6">Please sign in to access the GPA calculator</p>
+                    <Link to="/login">
+                        <Button variant="primary" className="w-full">
+                            Sign In
+                        </Button>
+                    </Link>
+                </div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-primaryBg py-8 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-bg-primary py-8 px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto space-y-8">
-                <div className="flex items-center gap-3">
-                    <FaCalculator className="text-3xl text-accentColor" />
-                    <h1 className="text-3xl font-bold text-textPrimary">GPA Calculator</h1>
-                </div>
+                {/* Header */}
+                <motion.div 
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-3"
+                >
+                    <Calculator className="h-8 w-8 text-accent" />
+                    <h1 className="text-3xl font-bold text-text-primary">GPA Calculator</h1>
+                </motion.div>
 
-                {error && (
-                    <div className="p-3 bg-quaternaryBg border border-accentColor text-accentColor rounded-lg">
-                        {error}
-                    </div>
-                )}
+                {/* Error Message */}
+                <AnimatePresence>
+                    {error && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0 }}
+                            className="p-3 bg-status-error-bg text-status-error-text rounded-lg border border-status-error-hover"
+                        >
+                            {error}
+                        </motion.div>
+                    )}
+                </AnimatePresence>
 
-                <div className="bg-secondaryBg shadow-xl rounded-2xl p-6">
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-quaternaryBg">
-                        <h2 className="text-xl font-semibold text-textPrimary mb-2 md:mb-0">
-                            Current Semester (Semester {semester})
+                {/* Current Semester Card */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
+                    className="bg-bg-secondary backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-bg-tertiary"
+                >
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-bg-tertiary">
+                        <h2 className="text-xl font-semibold text-text-primary mb-2 md:mb-0">
+                            Semester {semester}
                         </h2>
                         <select
                             value={semester}
-                            onChange={(e) => setSemester(parseInt(e.target.value))}
-                            className="px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary"
+                            onChange={(e) => setSemester(Number(e.target.value))}
+                            className="px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accent focus:border-accent"
                         >
                             {[...Array(8)].map((_, i) => (
                                 <option key={i + 1} value={i + 1}>Semester {i + 1}</option>
@@ -270,37 +252,55 @@ const GpaCalculator: React.FC = () => {
                     </div>
 
                     <div className="space-y-6">
+                        {/* Course Inputs */}
                         {currentCourses.map((course, index) => (
-                            <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                            <motion.div
+                                key={index}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: index * 0.05 }}
+                                className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
+                            >
                                 <div className="md:col-span-5">
+                                    <label className="block text-sm font-medium text-text-secondary mb-1">
+                                        Course Name
+                                    </label>
                                     <input
                                         type="text"
                                         value={course.courseName}
                                         onChange={(e) => handleCourseChange(index, 'courseName', e.target.value)}
-                                        className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary"
-                                        placeholder="Course name"
+                                        className="w-full px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accent focus:border-accent"
+                                        placeholder="e.g. Computer Science 101"
                                     />
                                 </div>
 
                                 <div className="md:col-span-3">
+                                    <label className="block text-sm font-medium text-text-secondary mb-1">
+                                        Grade
+                                    </label>
                                     <select
                                         value={course.gpa}
-                                        onChange={(e) => handleCourseChange(index, 'gpa', parseFloat(e.target.value))}
-                                        className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary"
+                                        onChange={(e) => handleCourseChange(index, 'gpa', Number(e.target.value))}
+                                        className="w-full px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accent focus:border-accent"
                                     >
                                         {gpaOptions.map(gpa => (
-                                            <option key={gpa} value={gpa}>{gpa.toFixed(2)}</option>
+                                            <option key={gpa} value={gpa}>
+                                                {gpa.toFixed(2)} ({getGradeLetter(gpa)})
+                                            </option>
                                         ))}
                                     </select>
                                 </div>
 
                                 <div className="md:col-span-2">
+                                    <label className="block text-sm font-medium text-text-secondary mb-1">
+                                        Credits
+                                    </label>
                                     <input
                                         type="number"
                                         value={course.creditHours}
-                                        onChange={(e) => handleCourseChange(index, 'creditHours', parseInt(e.target.value) || 1)}
+                                        onChange={(e) => handleCourseChange(index, 'creditHours', Number(e.target.value) || 1)}
                                         min="1"
-                                        className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary"
+                                        className="w-full px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accent focus:border-accent"
                                     />
                                 </div>
 
@@ -308,83 +308,147 @@ const GpaCalculator: React.FC = () => {
                                     <Button
                                         onClick={() => removeCourse(index)}
                                         variant="danger"
-                                        className="w-full h-full"
-                                        disabled={currentCourses.length === 1}
+                                        size="sm"
+                                        className="w-full"
+                                        disabled={currentCourses.length <= 1}
                                     >
-                                        <FaTrash className="inline mr-2" /> Remove
+                                        <Trash2 className="h-4 w-4" />
                                     </Button>
                                 </div>
-                            </div>
+                            </motion.div>
                         ))}
 
-                        <Button onClick={addCourse} variant="ghost" className="w-full">
-                            <FaPlus className="inline mr-2" /> Add Course
+                        <Button 
+                            onClick={addCourse}
+                            variant="ghost"
+                            className="w-full border border-dashed border-bg-tertiary hover:border-accent"
+                        >
+                            <Plus className="h-4 w-4 mr-2" />
+                            Add Course
                         </Button>
 
+                        {/* Action Buttons */}
                         <div className="mt-8 space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <Button onClick={calculateGpa} variant="primary" className="w-full">
+                                <Button 
+                                    onClick={calculateGpa}
+                                    variant="primary"
+                                    className="w-full"
+                                >
                                     Calculate GPA
                                 </Button>
-                                <Button onClick={saveGpa} variant="secondary" className="w-full" disabled={!currentGpa || typeof currentGpa !== 'number'}>
-                                    <FaSave className="inline mr-2" /> Save GPA
+                                <Button 
+                                    onClick={saveGpa}
+                                    variant="secondary"
+                                    className="w-full"
+                                    disabled={!currentGpa}
+                                >
+                                    {saving ? (
+                                        <Loader className="h-4 w-4 animate-spin" />
+                                    ) : (
+                                        <>
+                                            <Save className="h-4 w-4 mr-2" />
+                                            Save Semester
+                                        </>
+                                    )}
                                 </Button>
                             </div>
 
-                            {(currentGpa && typeof currentGpa === 'number' || cgpa && typeof cgpa === 'number') && (
-                                <div className="bg-tertiaryBg p-6 rounded-xl space-y-3">
-                                    {currentGpa && typeof currentGpa === 'number' && (
-                                        <div className="flex justify-between items-center">
-                                            <span className="text-textSecondary">Semester GPA:</span>
-                                            <span className="text-2xl font-bold text-accentColor">
-                                                {currentGpa.toFixed(2)}
-                                            </span>
+                            {/* Results */}
+                            <AnimatePresence>
+                                {(currentGpa || cgpa) && (
+                                    <motion.div
+                                        initial={{ opacity: 0, height: 0 }}
+                                        animate={{ opacity: 1, height: 'auto' }}
+                                        exit={{ opacity: 0, height: 0 }}
+                                        className="bg-bg-primary p-6 rounded-xl border border-bg-tertiary"
+                                    >
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            {currentGpa && (
+                                                <div className="text-center p-4 bg-accent rounded-lg">
+                                                    <p className="text-sm text-white">Semester GPA</p>
+                                                    <p className="text-3xl font-bold text-white/80">
+                                                        {currentGpa.toFixed(2)}
+                                                    </p>
+                                                </div>
+                                            )}
+                                            {cgpa && (
+                                                <div className="text-center p-4 bg-accent rounded-lg">
+                                                    <p className="text-sm text-white">Cumulative GPA</p>
+                                                    <p className="text-3xl font-bold text-white/80">
+                                                        {cgpa.toFixed(2)}
+                                                    </p>
+                                                </div>
+                                            )}
                                         </div>
-                                    )}
-                                    {cgpa && typeof cgpa === 'number' && (
-                                        <div className="flex justify-between items-center">
-                                            <span className="text-textSecondary">Cumulative GPA:</span>
-                                            <span className="text-2xl font-bold text-accentColor">
-                                                {cgpa.toFixed(2)}
-                                            </span>
-                                        </div>
-                                    )}
-                                </div>
-                            )}
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
                         </div>
                     </div>
-                </div>
+                </motion.div>
 
+                {/* Past Semesters */}
                 {pastGpas.length > 0 && (
-                    <div className="bg-secondaryBg shadow-xl rounded-2xl p-6">
-                        <h2 className="text-xl font-semibold text-textPrimary mb-6 border-b border-quaternaryBg pb-4">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="bg-bg-secondary backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-bg-tertiary"
+                    >
+                        <h2 className="text-xl font-semibold text-text-primary mb-6 pb-4 border-b border-bg-tertiary">
                             Past Semesters
                         </h2>
-                        <div className="space-y-4">
-                            {pastGpas.map((gpa, index) => (
-                                <div key={index} className="bg-primaryBg p-4 rounded-lg flex justify-between items-center">
-                                    <div className="space-y-1">
-                                        <p className="text-textPrimary font-medium">Semester {gpa.semester}</p>
-                                        <p className="text-sm text-textSecondary">
-                                            {gpa.creditHours} Credit Hours · GPA {gpa.gpa.toFixed(2)}
+                        <div className="space-y-3">
+                            {pastGpas.map((gpa) => (
+                                <motion.div
+                                    key={gpa.semester}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    whileHover={{ scale: 1.01 }}
+                                    className="bg-bg-primary p-4 rounded-lg flex justify-between items-center border border-bg-tertiary"
+                                >
+                                    <div>
+                                        <p className="text-text-primary font-medium">Semester {gpa.semester}</p>
+                                        <p className="text-sm text-text-secondary">
+                                            {gpa.creditHours} Credit Hours · GPA: {gpa.gpa.toFixed(2)} ({getGradeLetter(gpa.gpa)})
                                         </p>
                                     </div>
                                     <Button
                                         onClick={() => deleteGpa(gpa.semester)}
                                         variant="danger"
                                         size="sm"
-                                        className="ml-4"
+                                        disabled={deleting === gpa.semester}
                                     >
-                                        <FaTrash className="h-4 w-4" />
+                                        {deleting === gpa.semester ? (
+                                            <Loader className="h-4 w-4 animate-spin" />
+                                        ) : (
+                                            <Trash2 className="h-4 w-4" />
+                                        )}
                                     </Button>
-                                </div>
+                                </motion.div>
                             ))}
                         </div>
-                    </div>
+                    </motion.div>
                 )}
             </div>
         </div>
     );
 };
+
+// Helper function to convert GPA to letter grade
+function getGradeLetter(gpa: number): string {
+    if (gpa >= 3.66) return 'A';
+    if (gpa >= 3.33) return 'A-';
+    if (gpa >= 3.0) return 'B+';
+    if (gpa >= 2.66) return 'B';
+    if (gpa >= 2.33) return 'B-';
+    if (gpa >= 2.0) return 'C+';
+    if (gpa >= 1.66) return 'C';
+    if (gpa >= 1.33) return 'C-';
+    if (gpa >= 1.0) return 'D+';
+    if (gpa >= 0.66) return 'D';
+    return 'F';
+}
 
 export default GpaCalculator;

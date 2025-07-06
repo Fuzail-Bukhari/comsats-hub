@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from '../stores/authStore';
-import { Eye, EyeOff, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, UserPlus, Mail, User, ArrowLeft, Lock } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
+import { motion, AnimatePresence } from 'framer-motion';
+import Logo from '../components/ui/Logo';
 
 const Register: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -12,22 +14,38 @@ const Register: React.FC = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [verificationSent, setVerificationSent] = useState(false);
-  const [showPassword, setShowPassword] = useState(false); // Show password toggle
-  const [passwordStrength, setPasswordStrength] = useState(''); // Password strength indicator
+  const [showPassword, setShowPassword] = useState(false);
+  const [passwordStrength, setPasswordStrength] = useState<number>(0);
   const navigate = useNavigate();
   const { session } = useAuthStore();
 
   const checkPasswordStrength = (password: string) => {
-    const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    const mediumRegex = /^(?=.*[a-zA-Z])(?=.*\d)[A-Za-z\d]{8,}$/;
+    let strength = 0;
+    
+    // Length check
+    if (password.length >= 8) strength += 1;
+    if (password.length >= 12) strength += 1;
+    
+    // Complexity checks
+    if (/[A-Z]/.test(password)) strength += 1;
+    if (/[a-z]/.test(password)) strength += 1;
+    if (/[0-9]/.test(password)) strength += 1;
+    if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+    
+    setPasswordStrength(Math.min(strength, 5));
+  };
 
-    if (strongRegex.test(password)) {
-      setPasswordStrength('strong');
-    } else if (mediumRegex.test(password)) {
-      setPasswordStrength('medium');
-    } else {
-      setPasswordStrength('weak');
-    }
+  const getPasswordStrengthColor = () => {
+    if (passwordStrength >= 4) return 'bg-status-success-bg';
+    if (passwordStrength >= 3) return 'bg-status-warning-bg';
+    return 'bg-status-error-bg';
+  };
+
+  const getPasswordStrengthText = () => {
+    if (passwordStrength >= 4) return 'Strong';
+    if (passwordStrength >= 3) return 'Medium';
+    if (passwordStrength >= 1) return 'Weak';
+    return 'Very Weak';
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -41,7 +59,6 @@ const Register: React.FC = () => {
     setLoading(true);
 
     try {
-      // Register the user and send a verification email
       const { data: authData, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
@@ -49,13 +66,13 @@ const Register: React.FC = () => {
           data: {
             full_name: fullName,
           },
+          emailRedirectTo: window.location.origin,
         },
       });
 
       if (signUpError) throw signUpError;
       if (!authData.user) throw new Error('Registration failed');
 
-      // Show a message to the user to verify their email
       setVerificationSent(true);
     } catch (err: any) {
       console.error('Registration error:', err);
@@ -65,23 +82,19 @@ const Register: React.FC = () => {
     }
   };
 
-    const handleGoogleSignup = async () => {
+  const handleGoogleSignup = async () => {
     setError('');
     setLoading(true);
   
     try {
-      // Sign up with Google OAuth
-      const { data, error } = await supabase.auth.signInWithOAuth({
+      const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: window.location.origin, // Redirect to the current origin after login
+          redirectTo: window.location.origin,
         },
       });
   
       if (error) throw error;
-  
-      // The user will be redirected to Google for authentication.
-      // After authentication, Supabase will redirect back to your app, and App.tsx will handle the session and profile creation.
     } catch (err: any) {
       console.error('Google signup error:', err);
       setError(err.message || 'Failed to sign up with Google');
@@ -90,152 +103,231 @@ const Register: React.FC = () => {
     }
   };
 
-  // Redirect to home if already signed in (handled by App.tsx)
   if (session && !verificationSent) {
     navigate('/');
     return null;
   }
 
   return (
-    <div className="min-h-screen bg-primaryBg flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md z-20">
-        <div className="flex justify-center">
-          <UserPlus className="h-12 w-12 text-accentColor" />
-        </div>
-        <h2 className="mt-6 text-center text-2xl sm:text-3xl font-bold text-textPrimary">
-          Create a new account
-        </h2>
-        <p className="mt-2 text-center text-sm text-textSecondary">
-          Or{' '}
-          <Link
-            to="/login"
-            className="font-medium text-accentColor hover:text-accentColorHover transition-colors"
-          >
-            sign in to your account
-          </Link>
-        </p>
+    <div className="min-h-screen bg-bg-primary flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 left-0 w-64 h-64 bg-accent rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-accent rounded-full filter blur-3xl translate-x-1/2 translate-y-1/2"></div>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md z-20">
-        <div className="bg-secondaryBg py-8 px-4 shadow-xl sm:rounded-2xl sm:px-10">
-          {verificationSent ? (
-            <div className="space-y-6">
-              <div className="bg-successBg border border-successBg text-successText px-4 py-3 rounded-lg text-sm">
-                A verification email has been sent to <span className="font-medium">{email}</span>.
-              </div>
-              <p className="text-center text-sm text-textSecondary">
-                Please verify your email to complete the registration.
-              </p>
-            </div>
-          ) : (
-            <>
-              <form className="space-y-6" onSubmit={handleRegister}>
+      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
+        {/* Logo and Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col items-center"
+        >
+          <Logo className="h-12 mb-4" />
+          <h2 className="text-center text-2xl sm:text-3xl font-bold text-text-primary">
+            Create Your Account
+          </h2>
+          <p className="mt-2 text-center text-sm text-text-secondary">
+            Join us to get started
+          </p>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.1 }}
+          className="mt-8 bg-bg-secondary backdrop-blur-sm border border-bg-tertiary shadow-xl rounded-2xl p-6 sm:p-8"
+        >
+          <AnimatePresence mode="wait">
+            {verificationSent ? (
+              <motion.div
+                key="verification-sent"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.2 }}
+                className="text-center space-y-6"
+              >
+                <div className="mx-auto w-16 h-16 bg-status-success-bg rounded-full flex items-center justify-center border border-status-success-hover">
+                  <Mail className="h-8 w-8 text-status-success-text" />
+                </div>
+                <h3 className="text-lg font-medium text-text-primary">Verification Email Sent</h3>
+                <p className="text-text-secondary">
+                  We've sent a verification link to <span className="font-medium">{email}</span>.
+                  Please check your inbox to complete registration.
+                </p>
+                <button
+                  onClick={() => {
+                    setVerificationSent(false);
+                    setEmail('');
+                    setPassword('');
+                    setFullName('');
+                  }}
+                  className="text-sm font-medium text-accent hover:text-accent-hover flex items-center justify-center gap-1 mx-auto"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Back to registration
+                </button>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="registration-form"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-6"
+              >
                 {error && (
-                  <div className="bg-errorBg border border-errorBg text-errorText px-4 py-3 rounded-lg text-sm">
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-status-error-bg text-status-error-text p-3 rounded-lg text-sm border border-status-error-hover"
+                  >
                     {error}
-                  </div>
+                  </motion.div>
                 )}
 
-                <div>
-                  <label htmlFor="fullName" className="block text-sm font-medium text-textSecondary mb-2">
-                    Full name
-                  </label>
-                  <input
-                    id="fullName"
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary placeholder-textSecondary focus:outline-none focus:ring-2 focus:ring-accentColor transition-all"
-                    placeholder="John Doe"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-textSecondary mb-2">
-                    Email address
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary placeholder-textSecondary focus:outline-none focus:ring-2 focus:ring-accentColor transition-all"
-                    placeholder="your@email.com"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-textSecondary mb-2">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      value={password}
-                      onChange={handlePasswordChange}
-                      className="w-full px-4 py-3 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary placeholder-textSecondary focus:outline-none focus:ring-2 focus:ring-accentColor transition-all"
-                      placeholder="••••••••"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-textSecondary hover:text-textPrimary transition-colors"
-                    >
-                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                    </button>
-                  </div>
-                  {password && (
-                    <div className="mt-2 text-sm text-textSecondary">
-                      Password strength:{" "}
-                      <span
-                        className={`font-medium ${
-                          passwordStrength === 'strong'
-                            ? 'text-successText'
-                            : passwordStrength === 'medium'
-                            ? 'text-warningText'
-                            : 'text-errorText'
-                        }`}
-                      >
-                        {passwordStrength}
-                      </span>
+                <form onSubmit={handleRegister} className="space-y-6">
+                  <div>
+                    <label htmlFor="fullName" className="block text-sm font-medium text-text-secondary mb-2">
+                      Full Name
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <User className="h-5 w-5 text-text-secondary" />
+                      </div>
+                      <input
+                        id="fullName"
+                        type="text"
+                        required
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary placeholder-text-secondary focus:ring-2 focus:ring-accent focus:border-accent transition-all"
+                        placeholder="John Doe"
+                      />
                     </div>
-                  )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-text-secondary mb-2">
+                      Email Address
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <Mail className="h-5 w-5 text-text-secondary" />
+                      </div>
+                      <input
+                        id="email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary placeholder-text-secondary focus:ring-2 focus:ring-accent focus:border-accent transition-all"
+                        placeholder="your@email.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="password" className="block text-sm font-medium text-text-secondary mb-2">
+                      Password
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <Lock className="h-5 w-5 text-text-secondary" />
+                      </div>
+                      <input
+                        id="password"
+                        type={showPassword ? 'text' : 'password'}
+                        required
+                        value={password}
+                        onChange={handlePasswordChange}
+                        className="w-full pl-10 pr-10 py-3 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary placeholder-text-secondary focus:ring-2 focus:ring-accent focus:border-accent transition-all"
+                        placeholder="••••••••"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute inset-y-0 right-0 pr-3 flex items-center text-text-secondary hover:text-text-primary transition-colors"
+                      >
+                        {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                      </button>
+                    </div>
+                    {password && (
+                      <div className="mt-3">
+                        <div className="flex justify-between text-xs text-text-secondary mb-1">
+                          <span>Password Strength:</span>
+                          <span className={`font-medium ${getPasswordStrengthColor().replace('bg-', 'text-')}`}>
+                            {getPasswordStrengthText()}
+                          </span>
+                        </div>
+                        <div className="w-full bg-bg-tertiary rounded-full h-2">
+                          <div
+                            className={`h-2 rounded-full ${getPasswordStrengthColor()}`}
+                            style={{ width: `${(passwordStrength / 5) * 100}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <motion.button
+                    type="submit"
+                    disabled={loading || passwordStrength < 3}
+                    whileHover={{ scale: passwordStrength >= 3 && !loading ? 1.02 : 1 }}
+                    whileTap={{ scale: passwordStrength >= 3 && !loading ? 0.98 : 1 }}
+                    className="w-full py-3 px-4 rounded-lg font-medium bg-accent text-text-tertiary hover:bg-accent-hover focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  >
+                    {loading ? (
+                      <>
+                        <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Creating Account...
+                      </>
+                    ) : (
+                      <>
+                        <UserPlus className="h-5 w-5" />
+                        Create Account
+                      </>
+                    )}
+                  </motion.button>
+                </form>
+
+                <div className="relative my-6">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-bg-tertiary"></div>
+                  </div>
+                  <div className="relative flex justify-center">
+                    <span className="px-2 bg-bg-secondary text-sm text-text-secondary">Or sign up with</span>
+                  </div>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={loading || passwordStrength === 'weak'}
-                  className="w-full py-3 px-4 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-accentColorHover focus:ring-2 focus:ring-offset-2 focus:ring-accentColor disabled:opacity-50 transition-colors"
+                <motion.button
+                  onClick={handleGoogleSignup}
+                  disabled={loading}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full py-3 px-4 rounded-lg font-medium bg-bg-primary text-text-primary border border-bg-tertiary hover:border-accent focus:ring-2 focus:ring-accent disabled:opacity-50 transition-all flex items-center justify-center gap-3"
                 >
-                  {loading ? 'Creating account...' : 'Create account'}
-                </button>
-              </form>
+                  <FcGoogle className="h-5 w-5 sm:h-6 sm:w-6" />
+                  <span>{loading ? 'Processing...' : 'Continue with Google'}</span>
+                </motion.button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
 
-              {/* Divider */}
-              <div className="relative my-8">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-quaternaryBg"></div>
-                </div>
-                <div className="relative flex justify-center">
-                  <span className="px-2 bg-secondaryBg text-sm text-textSecondary">Or continue with</span>
-                </div>
-              </div>
-
-              {/* Google Sign-Up */}
-              <button
-                onClick={handleGoogleSignup}
-                disabled={loading}
-                className="w-full py-3 px-4 rounded-lg font-medium bg-primaryBg text-textPrimary border border-quaternaryBg hover:border-accentColor focus:ring-2 focus:ring-accentColor disabled:opacity-50 transition-all flex items-center justify-center gap-3"
-              >
-                <FcGoogle className="h-5 w-5 sm:h-6 sm:w-6" />
-                <span>{loading ? 'Processing...' : 'Google Sign Up'}</span>
-              </button>
-            </>
-          )}
+        <div className="mt-6 text-center text-sm text-text-secondary">
+          Already have an account?{' '}
+          <Link
+            to="/login"
+            className="font-medium text-accent hover:text-accent-hover transition-colors"
+          >
+            Sign in here
+          </Link>
         </div>
       </div>
     </div>

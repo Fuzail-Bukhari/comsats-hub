@@ -4,6 +4,7 @@ export interface User {
   email: string;
   full_name: string;
   avatar_url: string;
+  is_verified: boolean;
   is_admin: boolean;
   is_owner: boolean;
   banned: boolean;

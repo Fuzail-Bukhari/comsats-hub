@@ -91,6 +91,7 @@ const UserPapers: React.FC = () => {
 
   const fetchPapers = async () => {
     try {
+      setLoading(true);
       const { data, error } = await supabase
         .from('papers')
         .select('*')
@@ -166,25 +167,26 @@ const UserPapers: React.FC = () => {
     const iconMap: { [key: string]: JSX.Element } = {
       'pdf': <FileText className="h-8 w-8 text-red-600" />,
       'docx': <FileText className="h-8 w-8 text-blue-600" />,
-      'txt': <FileText className="h-8 w-8 text-gray-600" />,
-      'default': <FileText className="h-8 w-8 text-accentColor" />,
+      'txt': <FileText className="h-8 w-8 text-text-midgray" />,
+      'default': <FileText className="h-8 w-8 text-accent" />,
     };
     const fileExtension = (fileType || '').split('.')?.pop()?.toLowerCase() || 'default';
     return iconMap[fileExtension] || iconMap['default'];
   };
 
   return (
-    <div className="min-h-screen bg-primaryBg text-textPrimary p-8">
+    <div className="min-h-screen bg-bg-primary text-text-primary p-4 sm:p-8">
       {/* Header Section */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="space-y-2 mb-2"
+        transition={{ duration: 0.4 }}
+        className="space-y-2 mb-6"
       >
-        <h1 className="text-3xl md:text-4xl font-bold">
+        <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-accent to-accent-hover bg-clip-text text-transparent">
           Academic Papers Repository
         </h1>
-        <p className="text-lg text-textSecondary">Explore and download course materials shared by the community</p>
+        <p className="text-lg text-text-secondary">Explore and download course materials shared by the community</p>
       </motion.div>
 
       {/* Error Message */}
@@ -194,92 +196,104 @@ const UserPapers: React.FC = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="flex items-center p-4 bg-red-50 border border-red-200 rounded-xl"
+            transition={{ duration: 0.3 }}
+            className="flex items-center p-4 bg-status-error-bg text-status-error-text rounded-xl border border-status-error-hover mb-6"
           >
-            <X className="h-5 w-5 text-red-600 mr-3" />
-            <span className="text-red-600">{error}</span>
+            <X className="h-5 w-5 mr-3" />
+            <span>{error}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Filters Section */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="bg-secondaryBg/80 backdrop-blur-sm border border-tertiaryBg rounded-2xl shadow-sm"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.1 }}
+        className="bg-bg-secondary/80 backdrop-blur-sm rounded-2xl shadow-sm border border-bg-tertiary mb-8"
       >
         <div className="px-6 py-5">
           <details className="group">
-            <summary className="flex items-center justify-between cursor-pointer">
+            <summary className="flex items-center justify-between cursor-pointer list-none">
               <div className="flex items-center space-x-2">
-                <Filter className="h-5 w-5 text-accentColor" />
-                <span className="text-lg font-medium text-textPrimary">Filter Papers</span>
+                <Filter className="h-5 w-5 text-accent" />
+                <span className="text-lg font-medium text-text-primary">Filter Papers</span>
               </div>
-              <ChevronDown className="h-5 w-5 text-textSecondary transform group-open:-rotate-180 transition-transform" />
+              <ChevronDown className="h-5 w-5 text-text-secondary transform group-open:-rotate-180 transition-transform duration-200" />
             </summary>
 
-            <div className="mt-6 space-y-6">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Search className="h-5 w-5 text-textSecondary" />
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="overflow-hidden"
+            >
+              <div className="mt-6 space-y-6">
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <Search className="h-5 w-5 text-text-secondary" />
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Search papers by title, course, or teacher..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full pl-10 pr-4 py-3 border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent/50 focus:border-accent/50 bg-bg-primary text-text-primary placeholder:text-text-secondary shadow-inner"
+                  />
                 </div>
-                <input
-                  type="text"
-                  placeholder="Search papers by title, course, or teacher..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border border-tertiaryBg rounded-lg focus:ring-2 focus:ring-accentColor focus:border-accentColor bg-primaryBg text-textPrimary"
-                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                  <Select
+                    value={selectedCourse}
+                    onChange={(e) => setSelectedCourse(e.target.value)}
+                    icon={<BookOpen className="h-5 w-5 text-text-secondary" />}
+                    options={courses}
+                    placeholder="All Courses"
+                  />
+
+                  <Select
+                    value={selectedTeacher}
+                    onChange={(e) => setSelectedTeacher(e.target.value)}
+                    icon={<User className="h-5 w-5 text-text-secondary" />}
+                    options={teachers}
+                    placeholder="All Teachers"
+                  />
+
+                  <Select
+                    value={selectedYear}
+                    onChange={(e) => setSelectedYear(e.target.value)}
+                    icon={<Calendar className="h-5 w-5 text-text-secondary" />}
+                    options={years}
+                    placeholder="All Years"
+                  />
+
+                  <Select
+                    value={selectedSemester}
+                    onChange={(e) => setSelectedSemester(e.target.value)}
+                    icon={<TerminalSquare className="h-5 w-5 text-text-secondary" />}
+                    options={['Spring', 'Summer', 'Fall', 'Winter']}
+                    placeholder="All Semesters"
+                  />
+
+                  <motion.button
+                    onClick={resetFilters}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="h-[42px] flex items-center justify-center space-x-2 px-4 border border-bg-tertiary rounded-lg hover:border-accent/50 transition-all text-text-primary bg-bg-primary"
+                  >
+                    <X className="h-4 w-4 text-text-secondary" />
+                    <span>Clear Filters</span>
+                  </motion.button>
+                </div>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <Select
-                  value={selectedCourse}
-                  onChange={(e) => setSelectedCourse(e.target.value)}
-                  icon={<BookOpen className="h-5 w-5 text-textSecondary" />}
-                  options={courses}
-                  placeholder="All Courses"
-                />
-
-                <Select
-                  value={selectedTeacher}
-                  onChange={(e) => setSelectedTeacher(e.target.value)}
-                  icon={<User className="h-5 w-5 text-textSecondary" />}
-                  options={teachers}
-                  placeholder="All Teachers"
-                />
-
-                <Select
-                  value={selectedYear}
-                  onChange={(e) => setSelectedYear(e.target.value)}
-                  icon={<Calendar className="h-5 w-5 text-textSecondary" />}
-                  options={years}
-                  placeholder="All Years"
-                />
-
-                <Select
-                  value={selectedSemester}
-                  onChange={(e) => setSelectedSemester(e.target.value)}
-                  icon={<TerminalSquare className="h-5 w-5 text-textSecondary" />}
-                  options={['Spring', 'Summer', 'Fall', 'Winter']}
-                  placeholder="All Semesters"
-                />
-
-                <button
-                  onClick={resetFilters}
-                  className="h-[42px] flex items-center justify-center space-x-2 px-4 border border-tertiaryBg rounded-lg hover:border-tertiaryBg transition-colors text-textPrimary"
-                >
-                  <X className="h-4 w-4 text-textSecondary" />
-                  <span>Clear Filters</span>
-                </button>
-              </div>
-            </div>
+            </motion.div>
           </details>
         </div>
       </motion.div>
 
       {/* Papers Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <AnimatePresence>
           {loading ? (
             Array(6).fill(0).map((_, i) => (
@@ -287,7 +301,8 @@ const UserPapers: React.FC = () => {
                 key={i}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="bg-secondaryBg rounded-xl shadow-sm border border-tertiaryBg p-6"
+                transition={{ delay: i * 0.05 }}
+                className="bg-bg-secondary rounded-xl shadow-sm border border-bg-tertiary p-6"
               >
                 <Skeleton height={120} className="mb-4 rounded-lg" />
                 <Skeleton count={3} className="mb-2" />
@@ -297,15 +312,17 @@ const UserPapers: React.FC = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="col-span-full text-center py-16"
+              className="col-span-full text-center py-16 bg-bg-secondary rounded-xl border border-dashed border-bg-tertiary/50"
             >
-              <div className="text-textSecondary mb-4">No papers found matching your criteria</div>
-              <button
+              <div className="text-text-secondary mb-4">No papers found matching your criteria</div>
+              <motion.button
                 onClick={resetFilters}
-                className="text-accentColor hover:text-accentColor/90 font-medium"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="text-accent hover:text-accent-hover font-medium"
               >
                 Clear all filters
-              </button>
+              </motion.button>
             </motion.div>
           ) : (
             filteredPapers.map((paper, index) => (
@@ -314,28 +331,35 @@ const UserPapers: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ delay: index * 0.05 }}
-                className="group bg-secondaryBg rounded-xl shadow-sm hover:shadow-md transition-all border border-tertiaryBg"
+                transition={{ delay: index * 0.05, type: 'spring', stiffness: 100 }}
+                whileHover={{ 
+                  y: -4,
+                  boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
+                }}
+                className="group bg-bg-secondary rounded-xl shadow-sm hover:shadow-md transition-all border border-bg-tertiary overflow-hidden"
               >
                 <div className="p-6 space-y-4">
-                  <div className="flex justify-center">
-                    <div className="p-3 bg-accentColor/10 rounded-xl">
+                  <motion.div 
+                    whileHover={{ scale: 1.1 }}
+                    className="flex justify-center"
+                  >
+                    <div className="p-3 bg-accent/10 rounded-xl">
                       {getFileIcon(paper.file_type)}
                     </div>
-                  </div>
+                  </motion.div>
 
-                  <h3 className="text-lg font-medium text-textPrimary text-center group-hover:text-accentColor transition-colors">
+                  <h3 className="text-lg font-medium text-text-primary text-center group-hover:text-accent transition-colors line-clamp-2">
                     {paper.title}
                   </h3>
 
-                  <div className="flex flex-col items-center space-y-2 text-sm text-textSecondary">
+                  <div className="flex flex-col items-center space-y-2 text-sm text-text-secondary">
                     <div className="flex items-center space-x-2">
                       <BookOpen className="h-4 w-4" />
-                      <span>{paper.course}</span>
+                      <span className="line-clamp-1">{paper.course}</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <User className="h-4 w-4" />
-                      <span>{paper.teacher}</span>
+                      <span className="line-clamp-1">{paper.teacher}</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <Calendar className="h-4 w-4" />
@@ -343,19 +367,21 @@ const UserPapers: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-tertiaryBg">
-                    <div className="flex items-center space-x-1 text-sm text-textSecondary">
+                  <div className="flex items-center justify-between pt-4 border-t border-bg-tertiary">
+                    <div className="flex items-center space-x-1 text-sm text-text-secondary">
                       <Download className="h-4 w-4" />
                       <span>{paper.download_count || 0}</span>
                     </div>
-                    <button
+                    <motion.button
                       onClick={() => handleDownload(paper)}
-                      className="flex items-center space-x-2 px-4 py-2 bg-accentColor text-textTertiary rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="flex items-center space-x-2 px-4 py-2 bg-accent text-text-tertiary rounded-lg hover:bg-accent-hover transition-colors disabled:opacity-50 shadow-sm"
                       disabled={!session}
                     >
                       <Download className="h-4 w-4" />
                       <span>Download</span>
-                    </button>
+                    </motion.button>
                   </div>
                 </div>
               </motion.div>
@@ -376,7 +402,7 @@ const Select: React.FC<SelectProps> = ({ value, onChange, icon, options, placeho
     <select
       value={value}
       onChange={onChange}
-      className="w-full pl-10 pr-3 py-2.5 text-sm border border-tertiaryBg rounded-lg focus:ring-2 focus:ring-accentColor focus:border-accentColor appearance-none bg-primaryBg text-textPrimary"
+      className="w-full pl-10 pr-3 py-2.5 text-sm border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent focus:border-accent appearance-none bg-bg-primary text-text-primary shadow-inner"
     >
       <option value="">{placeholder}</option>
       {options.map((option) => (
@@ -386,7 +412,7 @@ const Select: React.FC<SelectProps> = ({ value, onChange, icon, options, placeho
       ))}
     </select>
     <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-      <ChevronDown className="h-4 w-4 text-textSecondary" />
+      <ChevronDown className="h-4 w-4 text-text-secondary" />
     </div>
   </div>
 );

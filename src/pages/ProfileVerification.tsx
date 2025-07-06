@@ -78,7 +78,7 @@ const ProfileVerification: React.FC = () => {
         return;
       }
       if (file.size > 5 * 1024 * 1024) {
-        setError('File size exceeds 5MB. Please upload a smaller image.');
+        setError('File size exceeds 250KB. Please upload a smaller image.');
         return;
       }
       setStudentCard(file);
@@ -120,6 +120,10 @@ const ProfileVerification: React.FC = () => {
         if (uploadError.message.includes('Bucket not found')) {
           setError('Storage bucket not found. Please contact support at salmanahmadyt@gmail.com.');
         } else {
+          if (uploadError.message == "The object exceeded the maximum allowed size") {
+            setError('File size exceeds 250KB. Please upload a smaller image.');
+            return;
+          }
           setError('Failed to upload student card: ' + uploadError.message);
         }
         return;
@@ -157,10 +161,10 @@ const ProfileVerification: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-primaryBg text-textPrimary px-4">
+      <div className="min-h-screen flex items-center justify-center bg-bg-primary text-text-primary px-4">
         <div className="text-center">
           <svg
-            className="animate-spin h-12 w-12 text-accentColor mx-auto mb-4"
+            className="animate-spin h-12 w-12 text-accbg-accent mx-auto mb-4"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -179,7 +183,7 @@ const ProfileVerification: React.FC = () => {
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             ></path>
           </svg>
-          <p className="text-textSecondary text-lg">Loading...</p>
+          <p className="text-text-secondary text-lg">Loading...</p>
         </div>
       </div>
     );
@@ -187,16 +191,16 @@ const ProfileVerification: React.FC = () => {
 
   if (!user?.id) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-primaryBg text-textPrimary px-4">
+      <div className="min-h-screen flex items-center justify-center bg-bg-primary text-text-primary px-4">
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-textPrimary mb-4">Please Log In</h1>
-          <p className="text-textSecondary mb-6">
+          <h1 className="text-3xl font-bold text-text-primary mb-4">Please Log In</h1>
+          <p className="text-text-secondary mb-6">
             You must be logged in to submit a verification request. Please log in to continue.
           </p>
           <Link to="/login">
             <Button
               variant="primary"
-              className="px-6 py-3 bg-accentColor text-textTertiary hover:bg-accentColorHover transition-colors"
+              className="px-6 py-3 bg-accent text-text-tertiary hover:bg-accent-hover transition-colors"
             >
               Log In
             </Button>
@@ -207,9 +211,9 @@ const ProfileVerification: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-primaryBg py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-bg-primary py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-8">
-        <h1 className="text-3xl font-bold text-textPrimary">Profile Verification</h1>
+        <h1 className="text-3xl font-bold text-text-primary">Profile Verification</h1>
 
         {error && (
           <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg">
@@ -223,20 +227,20 @@ const ProfileVerification: React.FC = () => {
         )}
 
         {profile?.is_verified ? (
-          <div className="bg-secondaryBg rounded-2xl p-6 shadow-lg text-center">
+          <div className="bg-bg-secondary rounded-2xl p-6 shadow-lg text-center">
             <FaCheckCircle className="text-green-500 text-4xl mx-auto mb-4" />
-            <h2 className="text-2xl font-semibold text-textPrimary">Profile Verified</h2>
-            <p className="mt-2 text-textSecondary">
+            <h2 className="text-2xl font-semibold text-text-primary">Profile Verified</h2>
+            <p className="mt-2 text-text-secondary">
               Your profile has been verified! You can now submit faculty reviews.
             </p>
           </div>
         ) : verificationRequest ? (
-          <div className="bg-secondaryBg rounded-2xl p-6 shadow-lg">
-            <h2 className="text-2xl font-semibold text-textPrimary mb-4">Verification Status</h2>
+          <div className="bg-bg-secondary rounded-2xl p-6 shadow-lg">
+            <h2 className="text-2xl font-semibold text-text-primary mb-4">Verification Status</h2>
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-4 bg-tertiaryBg rounded-lg">
+              <div className="flex items-center justify-between p-4 bg-bg-tertiary rounded-lg">
                 <div>
-                  <p className="text-sm text-textSecondary">Status</p>
+                  <p className="text-sm text-text-secondary">Status</p>
                   <p
                     className={`text-lg font-medium ${
                       verificationRequest.status === 'approved'
@@ -251,19 +255,19 @@ const ProfileVerification: React.FC = () => {
                 </div>
               </div>
               {verificationRequest.status === 'rejected' && (
-                <div className="p-4 bg-tertiaryBg rounded-lg">
-                  <p className="text-sm text-textSecondary mb-2">Rejection Reason</p>
-                  <p className="text-textPrimary">{verificationRequest.rejection_reason || 'No reason provided'}</p>
+                <div className="p-4 bg-bg-tertiary rounded-lg">
+                  <p className="text-sm text-text-secondary mb-2">Rejection Reason</p>
+                  <p className="text-text-primary">{verificationRequest.rejection_reason || 'No reason provided'}</p>
                 </div>
               )}
-              <div className="p-4 bg-tertiaryBg rounded-lg">
-                <p className="text-sm text-textSecondary mb-2">Student Card</p>
+              <div className="p-4 bg-bg-tertiary rounded-lg">
+                <p className="text-sm text-text-secondary mb-2">Student Card</p>
                 {verificationRequest.student_card_url ? (
                   <a
                     href={verificationRequest.student_card_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accentColor hover:text-accentColorHover underline"
+                    className="text-accent hover:text-accent-hover underline"
                   >
                     View Uploaded Card
                   </a>
@@ -271,39 +275,39 @@ const ProfileVerification: React.FC = () => {
                   <p className="text-red-500">Unable to load student card image.</p>
                 )}
               </div>
-              <div className="p-4 bg-tertiaryBg rounded-lg">
-                <p className="text-sm text-textSecondary mb-2">Registration Number</p>
-                <p className="text-textPrimary">{verificationRequest.registration_number}</p>
+              <div className="p-4 bg-bg-tertiary rounded-lg">
+                <p className="text-sm text-text-secondary mb-2">Registration Number</p>
+                <p className="text-text-primary">{verificationRequest.registration_number}</p>
               </div>
-              <div className="p-4 bg-tertiaryBg rounded-lg">
-                <p className="text-sm text-textSecondary mb-2">Phone Number</p>
-                <p className="text-textPrimary">{verificationRequest.phone_number}</p>
+              <div className="p-4 bg-bg-tertiary rounded-lg">
+                <p className="text-sm text-text-secondary mb-2">Phone Number</p>
+                <p className="text-text-primary">{verificationRequest.phone_number}</p>
               </div>
             </div>
             {verificationRequest.status === 'rejected' && (
               <button
                 onClick={() => setVerificationRequest(null)}
-                className="mt-6 px-6 py-2 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-accentColorHover transition-colors"
+                className="mt-6 px-6 py-2 rounded-lg font-medium bg-accent text-text-tertiary hover:bg-accent-hover transition-colors"
               >
                 Submit New Request
               </button>
             )}
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="bg-secondaryBg rounded-2xl p-6 shadow-lg space-y-6">
-            <h2 className="text-2xl font-semibold text-textPrimary mb-4">Submit Verification Request</h2>
+          <form onSubmit={handleSubmit} className="bg-bg-secondary rounded-2xl p-6 shadow-lg space-y-6">
+            <h2 className="text-2xl font-semibold text-text-primary mb-4">Submit Verification Request</h2>
             <div>
-              <label htmlFor="student-card" className="block text-sm font-medium text-textSecondary mb-2">
+              <label htmlFor="student-card" className="block text-sm font-medium text-text-secondary mb-2">
                 University Student Card
               </label>
               <div className="flex items-center justify-center w-full">
                 <label
                   htmlFor="student-card"
-                  className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-quaternaryBg rounded-lg cursor-pointer bg-primaryBg hover:bg-tertiaryBg transition-colors"
+                  className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-bg-quaternary rounded-lg cursor-pointer bg-bg-primary hover:bg-bg-tertiary transition-colors"
                 >
                   <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                    <FaUpload className="w-8 h-8 text-textSecondary mb-2" />
-                    <p className="text-sm text-textSecondary">
+                    <FaUpload className="w-8 h-8 text-text-secondary mb-2" />
+                    <p className="text-sm text-text-secondary">
                       {studentCard ? studentCard.name : 'Upload your student card'}
                     </p>
                   </div>
@@ -322,7 +326,7 @@ const ProfileVerification: React.FC = () => {
               )}
             </div>
             <div>
-              <label htmlFor="registration-number" className="block text-sm font-medium text-textSecondary mb-2">
+              <label htmlFor="registration-number" className="block text-sm font-medium text-text-secondary mb-2">
                 University Registration Number
               </label>
               <input
@@ -330,13 +334,13 @@ const ProfileVerification: React.FC = () => {
                 id="registration-number"
                 value={registrationNumber}
                 onChange={(e) => setRegistrationNumber(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary focus:ring-2 focus:ring-accentColor transition-colors"
+                className="w-full px-4 py-2 rounded-lg border border-bg-quaternary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accbg-accent transition-colors"
                 placeholder="e.g., FA23-BSE-098"
                 disabled={uploading}
               />
             </div>
             <div>
-              <label htmlFor="phone-number" className="block text-sm font-medium text-textSecondary mb-2">
+              <label htmlFor="phone-number" className="block text-sm font-medium text-text-secondary mb-2">
                 Phone Number
               </label>
               <input
@@ -344,7 +348,7 @@ const ProfileVerification: React.FC = () => {
                 id="phone-number"
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg border border-quaternaryBg bg-primaryBg text-textPrimary focus:ring-2 focus:ring-accentColor transition-colors"
+                className="w-full px-4 py-2 rounded-lg border border-bg-quaternary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accbg-accent transition-colors"
                 placeholder="e.g., +1234567890"
                 disabled={uploading}
               />
@@ -352,7 +356,7 @@ const ProfileVerification: React.FC = () => {
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="px-6 py-2 rounded-lg font-medium bg-accentColor text-textTertiary hover:bg-accentColorHover transition-colors disabled:opacity-50"
+                className="px-6 py-2 rounded-lg font-medium bg-accent text-text-tertiary hover:bg-accent-hover transition-colors disabled:opacity-50"
                 disabled={uploading}
               >
                 Submit Request

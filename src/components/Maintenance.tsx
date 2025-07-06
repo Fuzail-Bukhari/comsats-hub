@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Wrench, Clock } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Wrench, Clock, Mail, RefreshCw } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../lib/supabase';
 import { MaintenanceConfig } from '../interface/website';
 
@@ -9,10 +9,7 @@ const Maintenance: React.FC = () => {
   const [maintenanceUpdatedAt, setMaintenanceUpdatedAt] = useState<string | null>(null);
   const [maintenanceError, setMaintenanceError] = useState<string>('');
   const [loading, setLoading] = useState(true);
-
-  React.useEffect(() => {
-    fetchMaintenanceMode();
-  }, []);
+  const [retryCount, setRetryCount] = useState(0);
 
   const fetchMaintenanceMode = async () => {
     try {
@@ -25,7 +22,7 @@ const Maintenance: React.FC = () => {
 
       if (error) {
         console.error('Error fetching maintenance mode:', error);
-        setMaintenanceError('Failed to fetch maintenance mode: ' + error.message);
+        setMaintenanceError('Failed to fetch maintenance status. ' + error.message);
         return;
       }
 
@@ -35,115 +32,197 @@ const Maintenance: React.FC = () => {
       } else {
         setMaintenanceConfig({
           enabled: false,
-          message: 'The website is currently under maintenance. Please check back later.',
-          estimated_time: 'N/A',
+          message: 'The website is currently undergoing maintenance. We appreciate your patience.',
+          estimated_time: 'Soon',
         });
         setMaintenanceUpdatedAt(null);
       }
     } catch (err: any) {
-      console.error('Unexpected error fetching maintenance mode:', err);
-      setMaintenanceError('Unexpected error fetching maintenance mode: ' + err.message);
+      console.error('Unexpected error:', err);
+      setMaintenanceError('An unexpected error occurred. Please try again later.');
     } finally {
       setLoading(false);
     }
   };
 
+  const handleRetry = () => {
+    setRetryCount(prev => prev + 1);
+    fetchMaintenanceMode();
+  };
+
+  useEffect(() => {
+    fetchMaintenanceMode();
+
+    // Auto-refresh every 5 minutes if in maintenance mode
+    const interval = setInterval(() => {
+      if (maintenanceConfig?.enabled) {
+        fetchMaintenanceMode();
+      }
+    }, 300000);
+
+    return () => clearInterval(interval);
+  }, [retryCount]);
+
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-primaryBg text-textPrimary px-4">
-        <div className="text-center">
-          <svg
-            className="animate-spin h-12 w-12 text-accentColor mx-auto mb-4"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
+      <div className="min-h-screen flex items-center justify-center bg-bg-primary text-text-primary px-4">
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+            className="mx-auto mb-6"
           >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-            ></circle>
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-          <p className="text-textSecondary text-lg">Loading...</p>
-        </div>
+            <Wrench className="h-16 w-16 text-accent" />
+          </motion.div>
+          <h2 className="text-2xl font-semibold mb-2">Checking Status</h2>
+          <p className="text-text-secondary">We're verifying the current system status...</p>
+        </motion.div>
       </div>
     );
   }
 
   if (maintenanceError) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-primaryBg text-textPrimary px-4">
-        <div className="text-center">
-          <p className="text-red-500 text-lg">{maintenanceError}</p>
-          <p className="mt-4 text-textSecondary">
-            Please try again later or contact{' '}
+      <div className="min-h-screen flex items-center justify-center bg-bg-primary text-text-primary px-4">
+        <motion.div
+          className="text-center max-w-md"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="bg-status-error-bg/30 border border-status-error-hover/50 rounded-xl p-6 mb-6">
+            <h2 className="text-2xl font-semibold mb-4 text-status-error-text">Connection Error</h2>
+            <p className="text-text-primary mb-6">{maintenanceError}</p>
+            <motion.button
+              onClick={handleRetry}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center justify-center gap-2 px-6 py-2 bg-accent text-text-tertiary rounded-lg mx-auto"
+            >
+              <RefreshCw className="h-4 w-4" />
+              Try Again
+            </motion.button>
+          </div>
+          <p className="text-text-secondary">
+            Need immediate help? Contact{' '}
             <a
               href="mailto:salmanahmadyt@gmail.com"
-              className="text-accentColor hover:text-accentColorHover underline"
+              className="text-accent hover:text-accent-hover underline flex items-center justify-center gap-1"
             >
+              <Mail className="h-4 w-4" />
               salmanahmadyt@gmail.com
             </a>
-            .
           </p>
-        </div>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-primaryBg text-textPrimary px-4">
+    <div className="min-h-screen flex items-center justify-center bg-bg-primary text-text-primary px-4 py-12">
       <motion.div
-        className="text-center max-w-2xl"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        className="text-center max-w-3xl w-full"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        {/* Icon with animation */}
+        {/* Animated Wrench Icon */}
         <motion.div
-          className="flex justify-center mb-6"
-          animate={{ rotate: [0, 10, -10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          className="flex justify-center mb-8"
+          animate={{
+            rotate: [0, 5, -5, 0],
+            y: [0, -10, 0]
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            repeatType: "reverse",
+            ease: "easeInOut"
+          }}
         >
-          <Wrench className="h-16 w-16 text-accentColor" />
+          <Wrench className="h-20 w-20 text-accent" strokeWidth={1.5} />
         </motion.div>
 
-        {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl font-bold mb-6">Site Under Maintenance</h1>
+        {/* Main Content */}
+        <div className="bg-bg-secondary/80 backdrop-blur-sm border border-bg-tertiary/30 rounded-2xl shadow-xl p-8 sm:p-10">
+          <motion.h1 
+            className="text-3xl sm:text-4xl font-bold mb-6 bg-gradient-to-r from-accent to-accent-hover bg-clip-text text-transparent"
+            initial={{ y: -20 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            Maintenance In Progress
+          </motion.h1>
 
-        {/* Description */}
-        <p className="text-lg sm:text-xl text-textSecondary mb-8">
-          {maintenanceConfig?.message || 'The website is currently under maintenance. Please check back later.'}
-        </p>
+          <motion.p 
+            className="text-lg sm:text-xl text-text-secondary mb-8 leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+          >
+            {maintenanceConfig?.message || 'We are performing scheduled maintenance to improve your experience.'}
+          </motion.p>
 
-        {/* Status and Estimated Time */}
-        <div className="bg-secondaryBg p-6 rounded-lg shadow-md inline-block space-y-4">
-          <div className="flex items-center justify-center gap-3">
-            <Clock className="h-6 w-6 text-textSecondary" />
-            <span className="text-lg font-medium text-textPrimary">
-              Estimated Time: {maintenanceConfig?.estimated_time || 'N/A'}
-            </span>
+          {/* Status Card */}
+          <motion.div
+            className="bg-bg-primary border border-bg-tertiary/30 rounded-xl p-6 max-w-md mx-auto mb-8 shadow-inner"
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.3, type: "spring" }}
+          >
+            <div className="flex items-center justify-center gap-4">
+              <div className="p-3 bg-accent/10 rounded-full">
+                <Clock className="h-6 w-6 text-accent" />
+              </div>
+              <div className="text-left">
+                <h3 className="font-medium text-text-secondary">Estimated Completion</h3>
+                <p className="text-xl font-semibold text-text-primary">
+                  {maintenanceConfig?.estimated_time || 'Checking...'}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Last Updated & Refresh */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+            {maintenanceUpdatedAt && (
+              <p className="text-sm text-text-secondary">
+                Last updated: {new Date(maintenanceUpdatedAt).toLocaleString()}
+              </p>
+            )}
+            <motion.button
+              onClick={handleRetry}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2 px-4 py-2 text-sm bg-bg-tertiary/20 hover:bg-bg-tertiary/30 rounded-lg transition-colors"
+            >
+              <RefreshCw className="h-4 w-4" />
+              Refresh Status
+            </motion.button>
           </div>
         </div>
 
-        {/* Additional Info */}
-        <p className="mt-8 text-sm text-textSecondary">
-          For urgent inquiries, please contact{' '}
+        {/* Contact Information */}
+        <motion.div
+          className="mt-12 text-text-secondary"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          <p className="mb-2">Need immediate assistance?</p>
           <a
             href="mailto:salmanahmadyt@gmail.com"
-            className="text-accentColor hover:text-accentColorHover underline"
+            className="inline-flex items-center gap-2 text-accent hover:text-accent-hover font-medium"
           >
-            salmanahmadyt@gmail.com
+            <Mail className="h-5 w-5" />
+            Contact Support
           </a>
-          .
-        </p>
+        </motion.div>
       </motion.div>
     </div>
   );
