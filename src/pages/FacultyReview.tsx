@@ -107,7 +107,7 @@ const FacultyReview = () => {
                 }}
                 onClick={() => setIsDropdownOpen(true)}
                 ref={searchRef}
-                className="w-full px-5 py-4 pr-12 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-lg"
+                className="w-full px-5 py-4 pr-12 rounded-xl text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-lg"
               />
               <FaSearch className="absolute right-5 top-1/2 transform -translate-y-1/2 text-gray-500" />
             </div>
@@ -126,8 +126,7 @@ const FacultyReview = () => {
                     filteredFaculties.map((faculty: Faculty) => (
                       <motion.div
                         key={faculty.id}
-                        whileHover={{ backgroundColor: 'rgba(243, 244, 246, 0.5)' }}
-                        className="p-4 cursor-pointer transition-colors"
+                        className="p-4 cursor-pointer transition-colors hover:bg-gray-100 dark:hover:bg-gray-900"
                         onClick={() => {
                           navigate(`/faculty/${faculty.id}`);
                           setIsDropdownOpen(false);
