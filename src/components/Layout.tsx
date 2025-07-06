@@ -253,7 +253,7 @@ const Layout: React.FC = () => {
         
         {/* Footer */}
         <footer className="py-4 px-6 border-t border-bg-tertiary text-center text-sm text-text-secondary">
-          <p>© {new Date().getFullYear()} Academic Portal. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ComsatsHub. All rights reserved.</p>
         </footer>
       </div>
     </div>
