@@ -398,7 +398,6 @@ const AdminPapers = () => {
                         key={paper.id}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        whileHover={{ backgroundColor: 'rgba(243, 244, 246, 0.5)' }}
                         className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors"
                       >
                         <td className="px-6 py-4 whitespace-nowrap">
