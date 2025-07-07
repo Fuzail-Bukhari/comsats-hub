@@ -4,7 +4,7 @@ import { User } from '../../interface/user';
 import { motion } from 'framer-motion';
 import { 
   FiUsers, FiFileText, FiStar, FiUser, FiSettings, 
-  FiCheckCircle, FiXCircle, 
+  FiCheckCircle, FiXCircle, FiUserCheck, FiUserX, FiBookOpen,
   FiAlertCircle, FiExternalLink 
 } from 'react-icons/fi';
 
@@ -45,8 +45,11 @@ const AdminDashboard = () => {
   const [adminProfile, setAdminProfile] = useState<User | null>(null);
   const [stats, setStats] = useState({
     users: 0,
+    verifiedUsers: 0,
+    unverifiedUsers: 0,
+    faculties: 0,
     reviews: 0,
-    papers: 0
+    papers: 0,
   });
   const [loading, setLoading] = useState(true);
   const [maintenance, setMaintenance] = useState<MaintenanceConfig>({
@@ -105,16 +108,25 @@ const AdminDashboard = () => {
     try {
       const [
         { count: users },
+        { count: verifiedUsers },
+        { count: unverifiedUsers },
+        { count: faculties },
         { count: reviews },
         { count: papers }
       ] = await Promise.all([
         supabase.from('profiles').select('*', { count: 'exact' }),
+        supabase.from('profiles').select('*', { count: 'exact' }).eq('is_verified', true),
+        supabase.from('profiles').select('*', { count: 'exact' }).eq('is_verified', false),
+        supabase.from('faculties').select('*', { count: 'exact' }),
         supabase.from('reviews').select('*', { count: 'exact' }).eq('status', 'approved'),
         supabase.from('papers').select('*', { count: 'exact' })
       ]);
 
       setStats({
         users: users || 0,
+        verifiedUsers: verifiedUsers || 0,
+        unverifiedUsers: unverifiedUsers || 0,
+        faculties: faculties || 0,
         reviews: reviews || 0,
         papers: papers || 0
       });
@@ -318,7 +330,7 @@ const AdminDashboard = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3  gap-6"
         >
           {[
             { 
@@ -326,6 +338,24 @@ const AdminDashboard = () => {
               value: stats.users,
               label: 'Total Users',
               bg: 'bg-indigo-50 dark:bg-indigo-900/20'
+            },
+            { 
+              icon: <FiUserCheck className="text-green-600 dark:text-green-400" />,
+              value: stats.verifiedUsers,
+              label: 'Verified Users',
+              bg: 'bg-green-50 dark:bg-green-900/20'
+            },
+            { 
+              icon: <FiUserX className="text-orange-600 dark:text-orange-400" />,
+              value: stats.unverifiedUsers,
+              label: 'Unverified Users',
+              bg: 'bg-orange-50 dark:bg-orange-900/20'
+            },
+            { 
+              icon: <FiBookOpen className="text-purple-600 dark:text-purple-400" />,
+              value: stats.faculties,
+              label: 'Faculties',
+              bg: 'bg-purple-50 dark:bg-purple-900/20'
             },
             { 
               icon: <FiStar className="text-amber-600 dark:text-amber-400" />,
