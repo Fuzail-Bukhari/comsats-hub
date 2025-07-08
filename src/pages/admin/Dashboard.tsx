@@ -25,7 +25,9 @@ interface VerificationRequest {
   status: 'pending' | 'approved' | 'rejected';
   submitted_at: string;
   rejection_reason?: string;
-  user_full_name?: string;
+  profiles?: {
+    full_name: string;
+  };
   student_card_url?: string;
 }
 
@@ -204,6 +206,7 @@ const AdminDashboard = () => {
         })
       );
 
+      console.log('Fetched verifications:', withUrls);
       setVerifications(withUrls);
     } catch (err: any) {
       console.error('Verifications error:', err);
@@ -644,7 +647,7 @@ const AdminDashboard = () => {
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
                       <div>
                         <h3 className="font-medium text-gray-900 dark:text-white">
-                          {request.user_full_name || 'Unknown User'}
+                          {request.profiles?.full_name || 'Unknown User'}
                         </h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
                           Submitted: {new Date(request.submitted_at).toLocaleString()}
