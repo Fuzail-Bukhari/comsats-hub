@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
-import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, User } from 'lucide-react';
+import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight } from 'lucide-react';
+import { RiAdminLine } from "react-icons/ri";
 import Logo from './ui/Logo';
 import Button from './ui/button';
-import useDarkMode from './services/ThemeController';
 import { FaCalculator, FaLaptopCode } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiUser } from 'react-icons/fi';
@@ -14,7 +14,6 @@ const Layout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [darkmode] = useDarkMode();
   const [activePath, setActivePath] = useState(location.pathname);
 
   useEffect(() => {
@@ -172,8 +171,16 @@ const Layout: React.FC = () => {
                 <>
                   <NavItem
                     to="/admin/dashboard"
-                    icon={<LayoutDashboard />}
+                    icon={<RiAdminLine />}
                     isActive={activePath.startsWith('/admin/dashboard')}
+                    onClick={closeSidebar}
+                  >
+                    Admin Dashboard
+                  </NavItem>
+                  <NavItem
+                    to="/dashboard"
+                    icon={<LayoutDashboard />}
+                    isActive={activePath.startsWith('/dashboard')}
                     onClick={closeSidebar}
                   >
                     Dashboard
@@ -297,8 +304,8 @@ const NavItem: React.FC<{
         to={to}
         onClick={onClick}
         className={`flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${isActive
-            ? 'bg-accent-transparent text-accent border-l-4 border-accent'
-            : 'text-text-primary hover:bg-bg-primary/50'
+          ? 'bg-accent-transparent text-accent border-l-4 border-accent'
+          : 'text-text-primary hover:bg-bg-primary/50'
           }`}
       >
         <div className="flex items-center">
