@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
-import { User } from '../../interface/user';
+import { Profile } from '../../interface/profile';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { calculateSemester } from '../../components/services/calculateSemester';
 import { useAuthStore } from '../../stores/authStore';
@@ -45,9 +45,9 @@ const UserDashboard = () => {
   const { handleError } = useOutletContext<{ handleError: (error: any) => Promise<void> }>();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [error, setError] = useState('');
-  const [profile, setProfile] = useState<User | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState<Partial<User>>({});
+  const [formData, setFormData] = useState<Partial<Profile>>({});
   const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
   const navigate = useNavigate();
   const { user } = useAuthStore();

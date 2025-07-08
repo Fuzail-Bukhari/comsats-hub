@@ -238,8 +238,8 @@ const ProgrammingNotes = () => {
             <AnimatePresence>
                 {showDialog && (
                     <DialogBox
-                        handleCancelRedirect={handleCancelRedirect}
-                        handleConfirmRedirect={handleConfirmRedirect}
+                        handleCancel={handleCancelRedirect}
+                        handleConfirm={handleConfirmRedirect}
                         title="External Link Warning"
                         msg="You are about to visit an external website. Do you want to continue?"
                     />

@@ -7,6 +7,7 @@ import Button from './ui/button';
 import useDarkMode from './services/ThemeController';
 import { FaCalculator, FaLaptopCode } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FiUser } from 'react-icons/fi';
 
 const Layout: React.FC = () => {
   const { isAdmin, signOut, profile } = useAuthStore();
@@ -31,8 +32,11 @@ const Layout: React.FC = () => {
   };
 
   const handleError = async (error: any) => {
-    if (error?.message?.includes("Invalid Refresh Token")) {
-      console.error('Invalid refresh token detected, signing out...');
+    if (error?.message?.includes("Invalid Refresh Token") ||
+      error?.message?.includes("JWT expired") ||
+      error?.message?.includes("refresh_token_not_found") ||
+      error?.code === 'PGRST301') {
+      console.error('Session expired or invalid token detected, signing out...');
       await handleSignOut();
     } else {
       console.error('Error:', error);
@@ -41,13 +45,29 @@ const Layout: React.FC = () => {
 
   useEffect(() => {
     const handleAuthError = (event: any) => {
-      if (event.detail?.message?.includes("Invalid Refresh Token")) {
+      if (event.detail?.message?.includes("Invalid Refresh Token") ||
+        event.detail?.message?.includes("JWT expired") ||
+        event.detail?.message?.includes("refresh_token_not_found") ||
+        event.detail?.code === 'PGRST301') {
         handleError(event.detail);
       }
     };
 
+    const handleBeforeUnload = () => {
+      // Save current session state before page unload
+      const currentSession = useAuthStore.getState().session;
+      if (currentSession) {
+        localStorage.setItem('session', JSON.stringify(currentSession));
+      }
+    };
+
     window.addEventListener('authError', handleAuthError);
-    return () => window.removeEventListener('authError', handleAuthError);
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('authError', handleAuthError);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
   }, []);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
@@ -118,12 +138,16 @@ const Layout: React.FC = () => {
             {profile && (
               <div className="flex items-center w-full p-3 rounded-lg bg-bg-primary border border-bg-secondary">
                 <div className="relative mr-3">
-                  <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center border border-accent">
-                    <img
-                          src={profile?.avatar_url || "/default-avatar.png"}
-                          alt={profile?.full_name || "User"}
-                          className="w-10 h-10 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-lg"
-                        />
+                  <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center border border-accent">
+                    {profile?.avatar_url ? (
+                      <img
+                        src={profile?.avatar_url}
+                        alt={profile?.full_name || "User"}
+                        className="w-10 h-10 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-lg"
+                      />
+                    ) : (
+                      <FiUser className="text-indigo-600 dark:text-indigo-400 w-6 h-6" />
+                    )}
                   </div>
                   {profile.is_verified && (
                     <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-status-success-bg rounded-full border-2 border-bg-secondary flex items-center justify-center">
@@ -146,33 +170,33 @@ const Layout: React.FC = () => {
             <ul className="space-y-1">
               {isAdmin ? (
                 <>
-                  <NavItem 
-                    to="/admin/dashboard" 
-                    icon={<LayoutDashboard />} 
+                  <NavItem
+                    to="/admin/dashboard"
+                    icon={<LayoutDashboard />}
                     isActive={activePath.startsWith('/admin/dashboard')}
                     onClick={closeSidebar}
                   >
                     Dashboard
                   </NavItem>
-                  <NavItem 
-                    to="/admin/papers" 
-                    icon={<BookOpen />} 
+                  <NavItem
+                    to="/admin/papers"
+                    icon={<BookOpen />}
                     isActive={activePath.startsWith('/admin/papers')}
                     onClick={closeSidebar}
                   >
                     Past Papers
                   </NavItem>
-                  <NavItem 
-                    to="/admin/users" 
-                    icon={<Users />} 
+                  <NavItem
+                    to="/admin/users"
+                    icon={<Users />}
                     isActive={activePath.startsWith('/admin/users')}
                     onClick={closeSidebar}
                   >
                     User Management
                   </NavItem>
-                  <NavItem 
-                    to="/faculty-review" 
-                    icon={<Users />} 
+                  <NavItem
+                    to="/faculty-review"
+                    icon={<Users />}
                     isActive={activePath.startsWith('/faculty-review')}
                     onClick={closeSidebar}
                   >
@@ -181,41 +205,41 @@ const Layout: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <NavItem 
-                    to="/dashboard" 
-                    icon={<LayoutDashboard />} 
+                  <NavItem
+                    to="/dashboard"
+                    icon={<LayoutDashboard />}
                     isActive={activePath === '/dashboard'}
                     onClick={closeSidebar}
                   >
                     Dashboard
                   </NavItem>
-                  <NavItem 
-                    to="/papers" 
-                    icon={<BookOpen />} 
+                  <NavItem
+                    to="/papers"
+                    icon={<BookOpen />}
                     isActive={activePath.startsWith('/papers')}
                     onClick={closeSidebar}
                   >
                     Past Papers
                   </NavItem>
-                  <NavItem 
-                    to="/faculty-review" 
-                    icon={<Users />} 
+                  <NavItem
+                    to="/faculty-review"
+                    icon={<Users />}
                     isActive={activePath.startsWith('/faculty-review')}
                     onClick={closeSidebar}
                   >
                     Faculty Reviews
                   </NavItem>
-                  <NavItem 
-                    to="/gpa-calculator" 
-                    icon={<FaCalculator />} 
+                  <NavItem
+                    to="/gpa-calculator"
+                    icon={<FaCalculator />}
                     isActive={activePath.startsWith('/gpa-calculator')}
                     onClick={closeSidebar}
                   >
                     GPA Calculator
                   </NavItem>
-                  <NavItem 
-                    to="/programming-notes" 
-                    icon={<FaLaptopCode />} 
+                  <NavItem
+                    to="/programming-notes"
+                    icon={<FaLaptopCode />}
                     isActive={activePath.startsWith('/programming-notes')}
                     onClick={closeSidebar}
                   >
@@ -250,7 +274,7 @@ const Layout: React.FC = () => {
         <main className="py-6 px-4 sm:px-6 lg:px-8 flex-grow">
           <Outlet context={{ handleError }} />
         </main>
-        
+
         {/* Footer */}
         <footer className="py-4 px-6 border-t border-bg-tertiary text-center text-sm text-text-secondary">
           <p>© {new Date().getFullYear()} ComsatsHub. All rights reserved.</p>
@@ -272,14 +296,13 @@ const NavItem: React.FC<{
       <Link
         to={to}
         onClick={onClick}
-        className={`flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${
-          isActive
+        className={`flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${isActive
             ? 'bg-accent-transparent text-accent border-l-4 border-accent'
             : 'text-text-primary hover:bg-bg-primary/50'
-        }`}
+          }`}
       >
         <div className="flex items-center">
-          {React.cloneElement(icon as React.ReactElement, { 
+          {React.cloneElement(icon as React.ReactElement, {
             className: `h-5 w-5 mr-3 ${isActive ? 'text-accent' : 'text-text-secondary'}`
           })}
           {children}

@@ -7,12 +7,14 @@ interface AuthState {
   profile: any | null;
   user: User | null;
   isAdmin: boolean;
+  isRefreshing: boolean;
   setSession: (session: Session | null) => void;
   setProfile: (profile: any) => void;
   signOut: () => Promise<void>;
   initializeAuth: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   refreshSession: () => Promise<void>;
+  handleSessionRefresh: (session: Session) => Promise<void>;
 }
 
 // Helper function to fetch and set user profile
@@ -63,6 +65,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   profile: null,
   user: null,
   isAdmin: false,
+  isRefreshing: false,
 
   setSession: (session) => {
     if (session) {
@@ -82,51 +85,112 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ profile, isAdmin: profile?.is_admin || false });
   },
 
+  handleSessionRefresh: async (session: Session) => {
+    try {
+      set({ isRefreshing: true });
+      
+      // Update session
+      localStorage.setItem('session', JSON.stringify(session));
+      set({ session, user: session.user });
+      
+      // Refresh profile if we have a user
+      if (session.user) {
+        const { data: profile, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', session.user.id)
+          .single();
+          
+        if (!error && profile) {
+          localStorage.setItem('profile', JSON.stringify(profile));
+          set({ profile, isAdmin: profile?.is_admin || false });
+        }
+      }
+      
+      console.log('Session refreshed successfully in auth store');
+    } catch (error) {
+      console.error('Error handling session refresh:', error);
+    } finally {
+      set({ isRefreshing: false });
+    }
+  },
+
   refreshSession: async () => {
     try {
+      set({ isRefreshing: true });
+      
       // First try to refresh the token
       const { data: refreshData, error: refreshError } = await supabase.auth.refreshSession();
       
       if (refreshData?.session) {
-        set({ session: refreshData.session, user: refreshData.session.user });
         localStorage.setItem('session', JSON.stringify(refreshData.session));
+        set({ session: refreshData.session, user: refreshData.session.user });
+        
+        // Also refresh the profile
+        if (refreshData.session.user) {
+          const { data: profile, error: profileError } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', refreshData.session.user.id)
+            .single();
+            
+          if (!profileError && profile) {
+            localStorage.setItem('profile', JSON.stringify(profile));
+            set({ profile, isAdmin: profile?.is_admin || false });
+          }
+        }
+        
+        console.log('Session and profile refreshed successfully');
         return;
       }
       
       if (refreshError) {
         console.warn('Session refresh failed, falling back to getSession:', refreshError.message);
+        
         // If refresh fails, try to get the current session as fallback
         const { data: { session: currentSession }, error } = await supabase.auth.getSession();
-        if (error) throw error;
-        if (currentSession) {
-          set({ session: currentSession, user: currentSession.user });
-          localStorage.setItem('session', JSON.stringify(currentSession));
-        } else {
-          // If we can't get a session, check if we have one in localStorage
+        
+        if (error) {
+          console.error('Failed to get current session:', error);
+          // Check if we have a valid stored session
           const storedSession = localStorage.getItem('session');
           if (storedSession) {
             try {
               const parsedSession = JSON.parse(storedSession);
-              // Verify the token hasn't expired
               const expiryTime = new Date(parsedSession.expires_at * 1000);
               if (expiryTime > new Date()) {
-                console.log('Using stored session as fallback');
+                console.log('Using valid stored session as fallback');
                 set({ session: parsedSession, user: parsedSession.user });
+                return;
               } else {
                 console.warn('Stored session has expired');
                 localStorage.removeItem('session');
-                set({ session: null, user: null });
+                localStorage.removeItem('profile');
+                set({ session: null, user: null, profile: null, isAdmin: false });
               }
             } catch (parseError) {
               console.error('Error parsing stored session:', parseError);
               localStorage.removeItem('session');
             }
           }
+          return;
+        }
+        
+        if (currentSession) {
+          localStorage.setItem('session', JSON.stringify(currentSession));
+          set({ session: currentSession, user: currentSession.user });
+        } else {
+          // No active session found, clear everything
+          localStorage.removeItem('session');
+          localStorage.removeItem('profile');
+          set({ session: null, user: null, profile: null, isAdmin: false });
         }
       }
     } catch (err) {
       console.error('Error refreshing session:', err);
       // Don't clear the session on error - let the app try to recover
+    } finally {
+      set({ isRefreshing: false });
     }
   },
 

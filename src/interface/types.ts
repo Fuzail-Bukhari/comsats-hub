@@ -1,3 +1,5 @@
+import { Profile } from '.././interface/profile.ts';
+
 export interface Faculty {
   id: string;
   name: string;
@@ -11,11 +13,6 @@ export interface Faculty {
     avg_rating: number;
     review_count: number;
   };
-}
-
-export interface Profile {
-  full_name: string;
-  avatar_url: string;
 }
 
 export interface Review {

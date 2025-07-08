@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
-import { User } from '../../interface/user';
-import { motion } from 'framer-motion';
-import { 
-  FiUsers, FiFileText, FiStar, FiUser, FiSettings, 
+import { Profile } from '../../interface/profile';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  FiUsers, FiFileText, FiStar, FiUser, FiSettings,
   FiCheckCircle, FiXCircle, FiUserCheck, FiUserX, FiBookOpen,
-  FiAlertCircle, FiExternalLink 
+  FiAlertCircle, FiExternalLink
 } from 'react-icons/fi';
+import DialogBox from '../../components/ui/DailogBox';
 
 interface MaintenanceConfig {
   enabled: boolean;
@@ -42,7 +43,7 @@ interface PendingReview {
 }
 
 const AdminDashboard = () => {
-  const [adminProfile, setAdminProfile] = useState<User | null>(null);
+  const [adminProfile, setAdminProfile] = useState<Profile | null>(null);
   const [stats, setStats] = useState({
     users: 0,
     verifiedUsers: 0,
@@ -52,6 +53,9 @@ const AdminDashboard = () => {
     papers: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [showDialog, setShowDialog] = useState(false);
+  const [pendingMaintenanceToggle, setPendingMaintenanceToggle] = useState<boolean | null>(null);
+  const [dialogMessage, setDialogMessage] = useState('');
   const [maintenance, setMaintenance] = useState<MaintenanceConfig>({
     enabled: false,
     message: '',
@@ -62,6 +66,20 @@ const AdminDashboard = () => {
   const [errors, setErrors] = useState({
     maintenance: '',
     action: ''
+  });
+  const [maintenanceForm, setMaintenanceForm] = useState<MaintenanceConfig>({
+    enabled: false,
+    message: '',
+    estimated_time: ''
+  });
+  const [maintenanceStatus, setMaintenanceStatus] = useState<{
+    saving: boolean;
+    saved: boolean;
+    hasChanges: boolean;
+  }>({
+    saving: false,
+    saved: false,
+    hasChanges: false
   });
 
   // Fetch all data on mount
@@ -150,6 +168,14 @@ const AdminDashboard = () => {
         message: 'The website is currently under maintenance',
         estimated_time: '2 hours'
       });
+      
+      // Initialize form with current maintenance data
+      const maintenanceData = data?.config_value || {
+        enabled: false,
+        message: 'The website is currently under maintenance',
+        estimated_time: '2 hours'
+      };
+      setMaintenanceForm(maintenanceData);
     } catch (err: any) {
       console.error('Maintenance error:', err);
       setErrors(prev => ({ ...prev, maintenance: err.message }));
@@ -169,7 +195,7 @@ const AdminDashboard = () => {
       const withUrls = await Promise.all(
         data.map(async (req: any) => {
           if (!req.student_card_path) return req;
-          
+
           const { data: signedUrl } = await supabase.storage
             .from('student-cards')
             .createSignedUrl(req.student_card_path, 3600);
@@ -203,8 +229,8 @@ const AdminDashboard = () => {
 
   const handleVerificationAction = async (id: number, action: 'approve' | 'reject') => {
     try {
-      const rejectionReason = action === 'reject' 
-        ? prompt('Rejection reason (optional):') || undefined 
+      const rejectionReason = action === 'reject'
+        ? prompt('Rejection reason (optional):') || undefined
         : undefined;
 
       await supabase
@@ -237,8 +263,8 @@ const AdminDashboard = () => {
 
   const handleReviewAction = async (id: number, action: 'approve' | 'reject') => {
     try {
-      const rejectionReason = action === 'reject' 
-        ? prompt('Rejection reason (optional):') || undefined 
+      const rejectionReason = action === 'reject'
+        ? prompt('Rejection reason (optional):') || undefined
         : undefined;
 
       await supabase
@@ -260,6 +286,8 @@ const AdminDashboard = () => {
 
   const updateMaintenance = async (newConfig: MaintenanceConfig) => {
     try {
+      setMaintenanceStatus({ saving: true, saved: false, hasChanges: false });
+      
       await supabase
         .from('website_config')
         .upsert({
@@ -269,11 +297,46 @@ const AdminDashboard = () => {
         }, { onConflict: 'config_key' });
 
       setMaintenance(newConfig);
+      setMaintenanceForm(newConfig);
       setErrors(prev => ({ ...prev, maintenance: '' }));
+      
+      // Show success message
+      setMaintenanceStatus({ saving: false, saved: true, hasChanges: false });
+      
+      // Hide success message after 3 seconds
+      setTimeout(() => {
+        setMaintenanceStatus(prev => ({ ...prev, saved: false }));
+      }, 3000);
+      
     } catch (err: any) {
       console.error('Maintenance update error:', err);
       setErrors(prev => ({ ...prev, maintenance: err.message }));
+      setMaintenanceStatus({ saving: false, saved: false, hasChanges: false });
     }
+  };
+
+  const updateMaintenanceForm = (field: keyof MaintenanceConfig, value: string) => {
+    setMaintenanceForm(prev => ({ ...prev, [field]: value }));
+    setMaintenanceStatus(prev => ({ ...prev, hasChanges: true, saved: false }));
+  };
+
+  const saveMaintenanceSettings = () => {
+    updateMaintenance(maintenanceForm);
+  };
+
+  const resetMaintenanceForm = () => {
+    setMaintenanceForm(maintenance);
+    setMaintenanceStatus({ saving: false, saved: false, hasChanges: false });
+  };
+
+  const handleMaintenanceToggle = (enabled: boolean) => {
+    const message = enabled
+      ? 'Are you sure you want to enable maintenance mode? This will prevent users from accessing the website.'
+      : 'Are you sure you want to disable maintenance mode? This will allow users to access the website again.';
+    
+    setDialogMessage(message);
+    setPendingMaintenanceToggle(enabled);
+    setShowDialog(true);
   };
 
   if (loading) return (
@@ -294,6 +357,22 @@ const AdminDashboard = () => {
     </div>
   );
 
+  function handleCancel(): void {
+    setShowDialog(false);
+    setPendingMaintenanceToggle(null);
+  }
+  
+  function handleConfirm(): void {
+    setShowDialog(false);
+    if (pendingMaintenanceToggle !== null) {
+      const newConfig = {
+        ...maintenanceForm,
+        enabled: pendingMaintenanceToggle
+      };
+      updateMaintenance(newConfig);
+      setPendingMaintenanceToggle(null);
+    }
+  }
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-gray-900 dark:to-gray-950 p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto space-y-8">
@@ -311,7 +390,7 @@ const AdminDashboard = () => {
               Welcome back, {adminProfile?.full_name || 'Admin'}
             </p>
           </div>
-          
+
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center">
               <FiUser className="text-indigo-600 dark:text-indigo-400" />
@@ -333,37 +412,37 @@ const AdminDashboard = () => {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3  gap-6"
         >
           {[
-            { 
+            {
               icon: <FiUsers className="text-indigo-600 dark:text-indigo-400" />,
               value: stats.users,
               label: 'Total Users',
               bg: 'bg-indigo-50 dark:bg-indigo-900/20'
             },
-            { 
+            {
               icon: <FiUserCheck className="text-green-600 dark:text-green-400" />,
               value: stats.verifiedUsers,
               label: 'Verified Users',
               bg: 'bg-green-50 dark:bg-green-900/20'
             },
-            { 
+            {
               icon: <FiUserX className="text-orange-600 dark:text-orange-400" />,
               value: stats.unverifiedUsers,
               label: 'Unverified Users',
               bg: 'bg-orange-50 dark:bg-orange-900/20'
             },
-            { 
+            {
               icon: <FiBookOpen className="text-purple-600 dark:text-purple-400" />,
               value: stats.faculties,
               label: 'Faculties',
               bg: 'bg-purple-50 dark:bg-purple-900/20'
             },
-            { 
+            {
               icon: <FiStar className="text-amber-600 dark:text-amber-400" />,
               value: stats.reviews,
               label: 'Approved Reviews',
               bg: 'bg-amber-50 dark:bg-amber-900/20'
             },
-            { 
+            {
               icon: <FiFileText className="text-emerald-600 dark:text-emerald-400" />,
               value: stats.papers,
               label: 'Study Papers',
@@ -413,27 +492,35 @@ const AdminDashboard = () => {
               </motion.div>
             )}
 
+            {maintenanceStatus.saved && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="mb-6 p-4 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 flex items-center gap-2"
+              >
+                <FiCheckCircle className="h-5 w-5" />
+                Maintenance settings saved successfully!
+              </motion.div>
+            )}
+
             <div className="space-y-6">
               <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
                 <div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">Current Status</p>
-                  <p className={`text-lg font-medium ${
-                    maintenance.enabled 
-                      ? 'text-green-600 dark:text-green-400' 
+                  <p className={`text-lg font-medium ${maintenance.enabled
+                      ? 'text-green-600 dark:text-green-400'
                       : 'text-gray-600 dark:text-gray-400'
-                  }`}>
+                    }`}>
                     {maintenance.enabled ? 'Active' : 'Inactive'}
                   </p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
-                  <input 
-                    type="checkbox" 
-                    className="sr-only peer" 
+                  <input
+                    type="checkbox"
+                    className="sr-only peer"
                     checked={maintenance.enabled}
-                    onChange={(e) => updateMaintenance({
-                      ...maintenance,
-                      enabled: e.target.checked
-                    })}
+                    onChange={(e) => handleMaintenanceToggle(e.target.checked)}
                   />
                   <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                 </label>
@@ -444,11 +531,8 @@ const AdminDashboard = () => {
                   Maintenance Message
                 </label>
                 <textarea
-                  value={maintenance.message}
-                  onChange={(e) => updateMaintenance({
-                    ...maintenance,
-                    message: e.target.value
-                  })}
+                  value={maintenanceForm.message}
+                  onChange={(e) => updateMaintenanceForm('message', e.target.value)}
                   rows={3}
                   className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="The website is currently under maintenance..."
@@ -461,15 +545,52 @@ const AdminDashboard = () => {
                 </label>
                 <input
                   type="text"
-                  value={maintenance.estimated_time}
-                  onChange={(e) => updateMaintenance({
-                    ...maintenance,
-                    estimated_time: e.target.value
-                  })}
+                  value={maintenanceForm.estimated_time}
+                  onChange={(e) => updateMaintenanceForm('estimated_time', e.target.value)}
                   className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="e.g., 2 hours"
                 />
               </div>
+
+              {/* Save buttons */}
+              {maintenanceStatus.hasChanges && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center justify-between p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg border border-amber-200 dark:border-amber-700"
+                >
+                  <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
+                    <FiAlertCircle className="h-5 w-5" />
+                    <span className="text-sm font-medium">You have unsaved changes</span>
+                  </div>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={resetMaintenanceForm}
+                      disabled={maintenanceStatus.saving}
+                      className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                    >
+                      Discard
+                    </button>
+                    <button
+                      onClick={saveMaintenanceSettings}
+                      disabled={maintenanceStatus.saving}
+                      className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {maintenanceStatus.saving ? (
+                        <>
+                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                          Saving...
+                        </>
+                      ) : (
+                        <>
+                          <FiCheckCircle className="h-4 w-4" />
+                          Save Changes
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
             </div>
           </div>
         </motion.div>
@@ -668,6 +789,17 @@ const AdminDashboard = () => {
           </div>
         </motion.div>
       </div>
+
+      <AnimatePresence>
+        {showDialog && (
+          <DialogBox
+            handleCancel={handleCancel}
+            handleConfirm={handleConfirm}
+            title="Maintenance Mode Confirmation"
+            msg={dialogMessage}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

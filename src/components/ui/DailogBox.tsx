@@ -3,8 +3,8 @@ import Button from "./button";
 import { X } from 'lucide-react';
 
 interface DialogBoxProps {
-    handleCancelRedirect: () => void;
-    handleConfirmRedirect: () => void;
+    handleCancel: () => void;
+    handleConfirm: () => void;
     msg: string;
     title: string;
     confirmText?: string;
@@ -13,8 +13,8 @@ interface DialogBoxProps {
 }
 
 export default function DialogBox({ 
-    handleCancelRedirect, 
-    handleConfirmRedirect, 
+    handleCancel, 
+    handleConfirm, 
     msg, 
     title,
     confirmText = 'Continue',
@@ -35,7 +35,7 @@ export default function DialogBox({
                     animate={{ opacity: 0.5 }}
                     exit={{ opacity: 0 }}
                     className="fixed inset-0 bg-black"
-                    onClick={handleCancelRedirect}
+                    onClick={handleCancel}
                 />
 
                 {/* Dialog */}
@@ -52,7 +52,7 @@ export default function DialogBox({
                 >
                     {/* Close Button */}
                     <button
-                        onClick={handleCancelRedirect}
+                        onClick={handleCancel}
                         className="absolute top-4 right-4 p-1 rounded-full text-text-secondary hover:text-text-primary hover:bg-bg-tertiary transition-colors"
                         aria-label="Close dialog"
                     >
@@ -79,14 +79,14 @@ export default function DialogBox({
                     <div className="flex justify-end gap-3">
                         <Button
                             variant="secondary"
-                            onClick={handleCancelRedirect}
+                            onClick={handleCancel}
                             className="px-4 py-2"
                         >
                             {cancelText}
                         </Button>
                         <Button
                             variant={dangerAction ? "danger" : "primary"}
-                            onClick={handleConfirmRedirect}
+                            onClick={handleConfirm}
                             className="px-4 py-2"
                         >
                             {confirmText}

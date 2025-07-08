@@ -26,10 +26,9 @@ import Maintenance from './components/Maintenance';
 // import React from 'react';
 
 function App() {
-  const { session, setSession, setProfile, initializeAuth, refreshProfile, refreshSession } = useAuthStore();
+  const { session, setSession, setProfile, initializeAuth, refreshProfile, refreshSession, handleSessionRefresh } = useAuthStore();
   const [isMaintenanceMode, setIsMaintenanceMode] = useState<boolean | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const { user } = session || {};
 
   const checkMaintenanceMode = async () => {
     try {
@@ -57,6 +56,22 @@ function App() {
       try {
         await initializeAuth();
 
+        // Set up custom event listeners for session management
+        const handleSessionRefreshed = (event: CustomEvent) => {
+          console.log('Session refreshed event received');
+          handleSessionRefresh(event.detail.session);
+        };
+
+        const handleSessionInvalid = () => {
+          console.log('Session invalid event received');
+          setSession(null);
+          setProfile(null);
+          window.location.href = '/login';
+        };
+
+        window.addEventListener('sessionRefreshed', handleSessionRefreshed as EventListener);
+        window.addEventListener('sessionInvalid', handleSessionInvalid);
+
         // Set up auth state change listener
         const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
           console.log('Auth state changed:', event);
@@ -82,15 +97,20 @@ function App() {
             }
           } else if (event === 'SIGNED_OUT') {
             setSession(null);
+            setProfile(null);
             window.location.href = '/login';
           } else if (event === 'TOKEN_REFRESHED') {
             console.log('Token refreshed successfully');
             setSession(session);
-            await refreshProfile();
+            if (session?.user) {
+              await refreshProfile();
+            }
           } else if (event === 'USER_UPDATED') {
             console.log('User updated');
             setSession(session);
-            await refreshProfile();
+            if (session?.user) {
+              await refreshProfile();
+            }
           }
 
           setAuthLoading(false);
@@ -102,22 +122,16 @@ function App() {
         // Set up connection monitoring
         const cleanupConnectionMonitoring = setupConnectionMonitoring();
 
-        // Set up more frequent session refresh for better reliability
+        // Set up periodic session refresh (less frequent than before)
         const refreshInterval = setInterval(async () => {
-          if (session) {
+          if (session && !document.hidden) {
             try {
               await refreshSession();
-              await refreshProfile();
             } catch (error) {
               console.error('Error during periodic refresh:', error);
-              // Try to recover the session if refresh fails
-              const { data } = await supabase.auth.getSession();
-              if (data?.session) {
-                setSession(data.session);
-              }
             }
           }
-        }, 10000); // Refresh every 10 seconds (more frequent than before)
+        }, 5 * 60 * 1000); // Refresh every 5 minutes instead of 10 seconds
 
         // Set up a backup channel for connection monitoring
         const channel = supabase.channel('system')
@@ -142,6 +156,8 @@ function App() {
           clearInterval(refreshInterval);
           channel.unsubscribe();
           cleanupConnectionMonitoring();
+          window.removeEventListener('sessionRefreshed', handleSessionRefreshed as EventListener);
+          window.removeEventListener('sessionInvalid', handleSessionInvalid);
         };
       } catch (err) {
         console.error('Error setting up auth:', err);
@@ -164,9 +180,9 @@ function App() {
     fetchMaintenanceMode();
   }, [session]);
 
-  if (isMaintenanceMode) {
-    return <Maintenance />;
-  }
+  // if (isMaintenanceMode) {
+  //   return <Maintenance />;
+  // }
 
   // while(true){
   //   return <Maintenance />;

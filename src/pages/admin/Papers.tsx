@@ -12,8 +12,10 @@ interface Paper {
   title: string;
   course: string;
   teacher: string;
+  faculty_id: string;
   year: number;
   semester: string;
+  paper_type: string;
   file_url: string;
   file_type: string;
   file_size: number;
@@ -21,18 +23,29 @@ interface Paper {
   created_at: string;
 }
 
+interface Faculty {
+  id: string;
+  name: string;
+  department: string;
+  designation: string;
+}
+
 const AdminPapers = () => {
   const [papers, setPapers] = useState<Paper[]>([]);
+  const [faculties, setFaculties] = useState<Faculty[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [databaseReady, setDatabaseReady] = useState(false);
 
   // Form state
   const [formData, setFormData] = useState({
     title: '',
     course: '',
     teacher: '',
+    faculty_id: '',
     year: new Date().getFullYear(),
-    semester: 'Spring'
+    semester: 'Spring',
+    paper_type: 'Mid'
   });
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -43,13 +56,73 @@ const AdminPapers = () => {
     title: '',
     course: '',
     teacher: '',
+    faculty_id: '',
     year: new Date().getFullYear(),
-    semester: 'Spring'
+    semester: 'Spring',
+    paper_type: 'Mid'
   });
 
   useEffect(() => {
     fetchPapers();
+    fetchFaculties();
+    testDatabaseSetup();
   }, []);
+
+  const testDatabaseSetup = async () => {
+    try {
+      console.log('Testing database setup...');
+      
+      // Test if new columns exist
+      const { error } = await supabase
+        .from('papers')
+        .select('id, faculty_id, paper_type')
+        .limit(1);
+
+      if (error) {
+        console.error('Database columns missing:', error);
+        console.log('Will proceed with legacy mode (without new columns)');
+        setDatabaseReady(false);
+        return;
+      }
+
+      console.log('Database columns check passed');
+      
+      // Test faculties table
+      const { error: facultiesError } = await supabase
+        .from('faculties')
+        .select('id, name')
+        .limit(1);
+
+      if (facultiesError) {
+        console.error('Faculties table error:', facultiesError);
+        console.log('Will proceed with legacy mode (without faculties)');
+        setDatabaseReady(false);
+        return;
+      }
+
+      console.log('Database setup test completed successfully');
+      setDatabaseReady(true);
+      
+    } catch (err: any) {
+      console.error('Database setup test failed:', err);
+      console.log('Will proceed with legacy mode');
+      setDatabaseReady(false);
+    }
+  };
+
+  const fetchFaculties = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('faculties')
+        .select('id, name, department, designation')
+        .order('name');
+
+      if (error) throw error;
+      setFaculties(data || []);
+    } catch (err: any) {
+      console.error('Error fetching faculties:', err.message);
+    }
+  };
 
   const fetchPapers = async () => {
     try {
@@ -74,6 +147,31 @@ const AdminPapers = () => {
     }
   };
 
+  const checkDuplicatePaper = async (faculty_id: string, year: number, semester: string, paper_type: string) => {
+    try {
+      console.log('Checking duplicate with params:', { faculty_id, year, semester, paper_type });
+      
+      const { data, error } = await supabase
+        .from('papers')
+        .select('id, title, course')
+        .eq('faculty_id', faculty_id)
+        .eq('year', year)
+        .eq('semester', semester)
+        .eq('paper_type', paper_type);
+
+      if (error) {
+        console.error('Duplicate check error:', error);
+        throw error;
+      }
+
+      console.log('Duplicate check result:', data);
+      return data && data.length > 0 ? data[0] : null;
+    } catch (err: any) {
+      console.error('Error checking duplicate paper:', err.message);
+      throw err; // Re-throw to be caught by the calling function
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) return;
@@ -82,47 +180,111 @@ const AdminPapers = () => {
     setError(null);
 
     try {
+      console.log('Starting upload process...');
+      console.log('Form data:', formData);
+      console.log('Database ready:', databaseReady);
+      
+      // Only check for duplicates if database is ready
+      if (databaseReady) {
+        console.log('Checking for duplicate papers...');
+        const duplicatePaper = await checkDuplicatePaper(
+          formData.faculty_id,
+          formData.year,
+          formData.semester,
+          formData.paper_type
+        );
+
+        if (duplicatePaper) {
+          const facultyName = faculties.find(f => f.id === formData.faculty_id)?.name || 'this faculty';
+          throw new Error(`A ${formData.paper_type} paper for ${facultyName} already exists for ${formData.year} ${formData.semester}. (Existing paper: "${duplicatePaper.title}" - ${duplicatePaper.course})`);
+        }
+      } else {
+        console.log('Skipping duplicate check (database not ready)');
+      }
+
+      console.log('Proceeding with upload...');
+      
       // Upload file
       const fileExt = file.name.split('.').pop();
       const fileName = `${Math.random().toString(36).slice(2)}_${Date.now()}.${fileExt}`;
       
+      console.log('Uploading file to storage...', fileName);
       const { error: uploadError } = await supabase.storage
         .from('papers')
         .upload(fileName, file);
 
-      if (uploadError) throw uploadError;
+      if (uploadError) {
+        console.error('File upload error:', uploadError);
+        throw uploadError;
+      }
 
+      console.log('File uploaded successfully, getting public URL...');
+      
       // Get public URL
       const { data: { publicUrl } } = supabase.storage
         .from('papers')
         .getPublicUrl(fileName);
 
-      // Create record
+      console.log('Public URL obtained:', publicUrl);
+      
+      // Create record - use different data based on database readiness
+      let insertData: any = {
+        title: formData.title,
+        course: formData.course,
+        teacher: formData.teacher,
+        year: formData.year,
+        semester: formData.semester,
+        file_url: publicUrl,
+        file_type: fileExt,
+        file_size: file.size,
+      };
+
+      // Add new fields only if database is ready
+      if (databaseReady) {
+        insertData.faculty_id = formData.faculty_id;
+        insertData.paper_type = formData.paper_type;
+      }
+      
+      console.log('Inserting paper record into database...', insertData);
+      
       const { error: insertError } = await supabase
         .from('papers')
-        .insert([{
-          ...formData,
-          file_url: publicUrl,
-          file_type: fileExt,
-          file_size: file.size,
-        }]);
+        .insert([insertData]);
 
-      if (insertError) throw insertError;
+      if (insertError) {
+        console.error('Database insert error:', insertError);
+        throw insertError;
+      }
+
+      console.log('Paper record inserted successfully');
 
       // Reset form
       setFormData({
         title: '',
         course: '',
         teacher: '',
+        faculty_id: '',
         year: new Date().getFullYear(),
-        semester: 'Spring'
+        semester: 'Spring',
+        paper_type: 'Mid'
       });
       setFile(null);
       (document.getElementById('file') as HTMLInputElement).value = '';
       
+      console.log('Form reset, fetching updated papers...');
       fetchPapers();
+      console.log('Upload process completed successfully');
+      
     } catch (err: any) {
-      setError(err.message);
+      console.error('Upload error:', err);
+      
+      // Handle HTTP 409 Conflict errors (from Supabase REST API) and database constraint errors
+      if (err.message?.includes('409') || err.status === 409 || err.code === '23505') {
+        const facultyName = faculties.find(f => f.id === formData.faculty_id)?.name || 'this faculty';
+        setError(`Cannot upload: A ${formData.paper_type} paper for ${facultyName} already exists for ${formData.year} ${formData.semester}. Please choose a different paper type, year, or semester.`);
+      } else {
+        setError(err.message);
+      }
     } finally {
       setUploading(false);
     }
@@ -154,8 +316,10 @@ const AdminPapers = () => {
       title: paper.title,
       course: paper.course,
       teacher: paper.teacher,
+      faculty_id: paper.faculty_id,
       year: paper.year,
-      semester: paper.semester
+      semester: paper.semester,
+      paper_type: paper.paper_type
     });
   };
 
@@ -165,17 +329,49 @@ const AdminPapers = () => {
 
   const handleUpdate = async (id: string) => {
     try {
+      // Check for duplicates before updating (only if database is ready)
+      if (databaseReady) {
+        console.log('Checking for duplicate papers before update...');
+        const duplicatePaper = await checkDuplicatePaper(
+          editData.faculty_id,
+          editData.year,
+          editData.semester,
+          editData.paper_type
+        );
+
+        // If duplicate exists and it's not the same paper we're updating
+        if (duplicatePaper && duplicatePaper.id !== id) {
+          const facultyName = faculties.find(f => f.id === editData.faculty_id)?.name || 'this faculty';
+          throw new Error(`Cannot update: A ${editData.paper_type} paper for ${facultyName} already exists for ${editData.year} ${editData.semester}. (Existing paper: "${duplicatePaper.title}" - ${duplicatePaper.course})`);
+        }
+      }
+
       const { error } = await supabase
         .from('papers')
         .update(editData)
         .eq('id', id);
 
-      if (error) throw error;
+      if (error) {
+        // Handle specific database constraint errors
+        if (error.code === '23505') { // Unique constraint violation
+          const facultyName = faculties.find(f => f.id === editData.faculty_id)?.name || 'this faculty';
+          throw new Error(`Cannot update: A ${editData.paper_type} paper for ${facultyName} already exists for ${editData.year} ${editData.semester}.`);
+        }
+        throw error;
+      }
 
       setEditingId(null);
       fetchPapers();
     } catch (err: any) {
-      setError(err.message);
+      console.error('Update error:', err);
+      
+      // Handle HTTP 409 Conflict errors (from Supabase REST API)
+      if (err.message?.includes('409') || err.status === 409 || err.code === '23505') {
+        const facultyName = faculties.find(f => f.id === editData.faculty_id)?.name || 'this faculty';
+        setError(`Cannot update: A ${editData.paper_type} paper for ${facultyName} already exists for ${editData.year} ${editData.semester}. Please choose a different paper type, year, or semester.`);
+      } else {
+        setError(err.message);
+      }
     }
   };
 
@@ -201,6 +397,14 @@ const AdminPapers = () => {
             <p className="text-gray-600 dark:text-gray-400">
               Upload and manage academic papers
             </p>
+            {!databaseReady && (
+              <button
+                onClick={testDatabaseSetup}
+                className="mt-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+              >
+                Retry Database Check
+              </button>
+            )}
           </div>
         </motion.div>
 
@@ -228,10 +432,21 @@ const AdminPapers = () => {
                   {error}
                 </motion.div>
               )}
+              
+              {!databaseReady && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mb-6 p-4 rounded-lg bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200"
+                >
+                  <strong>Notice:</strong> Database migration pending. Faculty and paper type features are disabled. 
+                  Please run the migration script to enable duplicate prevention.
+                </motion.div>
+              )}
             </AnimatePresence>
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${databaseReady ? 'lg:grid-cols-5' : 'lg:grid-cols-3'}`}>
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     Title
@@ -270,6 +485,44 @@ const AdminPapers = () => {
                     className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   />
                 </div>
+
+                {databaseReady && (
+                  <>
+                    <div className="space-y-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Faculty
+                      </label>
+                      <select
+                        value={formData.faculty_id}
+                        onChange={(e) => setFormData({...formData, faculty_id: e.target.value})}
+                        required
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      >
+                        <option value="">Select Faculty</option>
+                        {faculties.map((faculty) => (
+                          <option key={faculty.id} value={faculty.id}>
+                            {faculty.name} - {faculty.department}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Paper Type
+                      </label>
+                      <select
+                        value={formData.paper_type}
+                        onChange={(e) => setFormData({...formData, paper_type: e.target.value})}
+                        required
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      >
+                        <option value="Mid">Mid Paper</option>
+                        <option value="Terminal">Terminal Paper</option>
+                      </select>
+                    </div>
+                  </>
+                )}
 
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -388,6 +641,9 @@ const AdminPapers = () => {
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Title</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Details</th>
+                      {databaseReady && (
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Faculty & Type</th>
+                      )}
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">File Info</th>
                       <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
                     </tr>
@@ -466,6 +722,46 @@ const AdminPapers = () => {
                             </div>
                           </div>
                         </td>
+                        {databaseReady && (
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <div className="space-y-1">
+                              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                <User className="mr-2 h-4 w-4 flex-shrink-0" />
+                                {editingId === paper.id ? (
+                                  <select
+                                    value={editData.faculty_id}
+                                    onChange={(e) => setEditData({...editData, faculty_id: e.target.value})}
+                                    className="px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-transparent"
+                                  >
+                                    <option value="">Select Faculty</option>
+                                    {faculties.map((faculty) => (
+                                      <option key={faculty.id} value={faculty.id}>
+                                        {faculty.name}
+                                      </option>
+                                    ))}
+                                  </select>
+                                ) : (
+                                  faculties.find(f => f.id === paper.faculty_id)?.name || 'Unknown Faculty'
+                                )}
+                              </div>
+                              <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                <FileText className="mr-2 h-4 w-4 flex-shrink-0" />
+                                {editingId === paper.id ? (
+                                  <select
+                                    value={editData.paper_type}
+                                    onChange={(e) => setEditData({...editData, paper_type: e.target.value})}
+                                    className="px-3 py-1 rounded border border-gray-300 dark:border-gray-600 bg-transparent"
+                                  >
+                                    <option value="Mid">Mid Paper</option>
+                                    <option value="Terminal">Terminal Paper</option>
+                                  </select>
+                                ) : (
+                                  `${paper.paper_type || 'Mid'} Paper`
+                                )}
+                              </div>
+                            </div>
+                          </td>
+                        )}
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="space-y-1">
                             <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">

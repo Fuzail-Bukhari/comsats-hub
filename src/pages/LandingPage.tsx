@@ -213,6 +213,45 @@ const LandingPage = () => {
         </div>
       </motion.nav>
 
+      {/* Prototype Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 dark:from-amber-500 dark:via-orange-500 dark:to-red-500 text-white py-3 px-4 text-center relative overflow-hidden"
+      >
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <motion.div
+            className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4"
+            initial={{ scale: 0.95 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.4, type: "spring", stiffness: 100 }}
+          >
+            <div className="flex items-center gap-2">
+              <motion.div
+                className="w-3 h-3 bg-white rounded-full"
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+              <span className="font-bold text-sm sm:text-base">🚧 PROTOTYPE VERSION</span>
+              <motion.div
+                className="w-3 h-3 bg-white rounded-full"
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity, delay: 1 }}
+              />
+            </div>
+            <span className="text-xs sm:text-sm font-medium opacity-90">
+              This website is currently in development. Features and content are being actively improved.
+            </span>
+          </motion.div>
+        </div>
+      </motion.div>
+
       {/* Responsive Hero Section */}
       <section className="relative pt-20 md:pt-32 pb-16 md:pb-28 px-4 sm:px-6 z-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
@@ -235,13 +274,27 @@ const LandingPage = () => {
             </motion.h1>
 
             <motion.p
-              className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-2xl mb-8 md:mb-10 mx-auto md:mx-0"
+              className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-2xl mb-4 mx-auto md:mx-0"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
             >
               Share your academic insights and get access to valuable resources for a successful journey at COMSATS.
             </motion.p>
+
+            <motion.div
+              className="mb-8 md:mb-10"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-full text-amber-800 dark:text-amber-200 text-sm">
+                <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+                <span className="font-medium">Currently in Beta</span>
+                <span className="text-amber-600 dark:text-amber-300">•</span>
+                <span>More features coming soon!</span>
+              </div>
+            </motion.div>
 
             <motion.div
               className="flex flex-col sm:flex-row justify-center md:justify-start gap-3 sm:gap-4"
@@ -659,8 +712,20 @@ const LandingPage = () => {
         </div>
 
         {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-gray-300 dark:border-gray-800 text-center text-sm text-gray-500 dark:text-gray-400">
-          © {new Date().getFullYear()} ComsatsHub. All rights reserved.
+        <div className="mt-12 pt-8 border-t border-gray-300 dark:border-gray-800">
+          <div className="text-center space-y-3">
+            {/* Prototype Notice */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg text-amber-800 dark:text-amber-200 text-sm">
+              <span className="w-2 h-2 bg-amber-500 rounded-full"></span>
+              <span className="font-medium">🚧 Prototype Version</span>
+              <span className="text-amber-600 dark:text-amber-300">•</span>
+              <span>This platform is actively being developed and improved</span>
+            </div>
+            
+            <div className="text-sm text-gray-500 dark:text-gray-400">
+              © {new Date().getFullYear()} ComsatsHub. All rights reserved.
+            </div>
+          </div>
         </div>
       </footer>
     </div>

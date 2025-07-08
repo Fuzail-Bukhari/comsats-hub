@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
-import { User } from '../../interface/user';
+import { User } from '../../interface/profile';
 
 export default function getCurrentUser() {
     const [currentUser, setCurrentUser] = useState<User | null>(null);

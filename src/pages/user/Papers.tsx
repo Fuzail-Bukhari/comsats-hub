@@ -22,8 +22,10 @@ interface Paper {
   title: string;
   course: string;
   teacher: string;
+  faculty_id: string;
   year: number;
   semester: string;
+  paper_type: string;
   file_url: string;
   file_type: string;
   download_count: number;
@@ -51,6 +53,7 @@ const UserPapers: React.FC = () => {
   const [selectedTeacher, setSelectedTeacher] = useState('');
   const [selectedYear, setSelectedYear] = useState('');
   const [selectedSemester, setSelectedSemester] = useState('');
+  const [selectedPaperType, setSelectedPaperType] = useState('');
 
   // Unique values for filters
   const [courses, setCourses] = useState<string[]>([]);
@@ -85,9 +88,10 @@ const UserPapers: React.FC = () => {
     if (selectedTeacher) filtered = filtered.filter(paper => paper.teacher === selectedTeacher);
     if (selectedYear) filtered = filtered.filter(paper => paper.year === parseInt(selectedYear));
     if (selectedSemester) filtered = filtered.filter(paper => paper.semester === selectedSemester);
+    if (selectedPaperType) filtered = filtered.filter(paper => paper.paper_type === selectedPaperType);
 
     setFilteredPapers(filtered);
-  }, [papers, searchTerm, selectedCourse, selectedTeacher, selectedYear, selectedSemester]);
+  }, [papers, searchTerm, selectedCourse, selectedTeacher, selectedYear, selectedSemester, selectedPaperType]);
 
   const fetchPapers = async () => {
     try {
@@ -161,6 +165,7 @@ const UserPapers: React.FC = () => {
     setSelectedTeacher('');
     setSelectedYear('');
     setSelectedSemester('');
+    setSelectedPaperType('');
   };
 
   const getFileIcon = (fileType: string) => {
@@ -243,7 +248,7 @@ const UserPapers: React.FC = () => {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
                   <Select
                     value={selectedCourse}
                     onChange={(e) => setSelectedCourse(e.target.value)}
@@ -274,6 +279,14 @@ const UserPapers: React.FC = () => {
                     icon={<TerminalSquare className="h-5 w-5 text-text-secondary" />}
                     options={['Spring', 'Summer', 'Fall', 'Winter']}
                     placeholder="All Semesters"
+                  />
+
+                  <Select
+                    value={selectedPaperType}
+                    onChange={(e) => setSelectedPaperType(e.target.value)}
+                    icon={<FileText className="h-5 w-5 text-text-secondary" />}
+                    options={['Mid', 'Terminal']}
+                    placeholder="All Paper Types"
                   />
 
                   <motion.button
@@ -364,6 +377,10 @@ const UserPapers: React.FC = () => {
                     <div className="flex items-center space-x-2">
                       <Calendar className="h-4 w-4" />
                       <span>{paper.year} {paper.semester}</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <FileText className="h-4 w-4" />
+                      <span className="font-medium text-accent">{paper.paper_type} Paper</span>
                     </div>
                   </div>
 

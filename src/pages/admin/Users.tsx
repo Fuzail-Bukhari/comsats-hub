@@ -4,19 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   User, Mail, Shield, Lock, Trash, 
   ChevronLeft, ChevronRight, Search, 
-  Check, X, AlertTriangle
+  Check, X, AlertTriangle, Eye, Filter,
+  CheckCircle, XCircle
 } from 'lucide-react';
+import { Profile } from '../../interface/profile'
 
-interface Profile {
-  id: string;
-  email: string;
-  full_name: string;
-  avatar_url: string;
-  is_admin: boolean;
-  is_owner: boolean;
-  banned: boolean;
-  created_at: string;
-}
+
 
 const ITEMS_PER_PAGE = 10;
 
@@ -33,10 +26,25 @@ const AdminUsers = () => {
     action: string;
     label: string;
   } | null>(null);
+  
+  // Filter states
+  const [filters, setFilters] = useState({
+    verified: 'all', // 'all', 'verified', 'unverified'
+    admin: 'all', // 'all', 'admin', 'user'
+    banned: 'all', // 'all', 'banned', 'active'
+    owner: 'all' // 'all', 'owner', 'regular'
+  });
+  const [showFilters, setShowFilters] = useState(false);
+  
+  // View user modal state
+  const [viewUserModal, setViewUserModal] = useState<{
+    show: boolean;
+    user: Profile | null;
+  }>({ show: false, user: null });
 
   useEffect(() => {
     fetchUsers();
-  }, [currentPage, searchTerm]);
+  }, [currentPage, searchTerm, filters]);
 
   const fetchUsers = async () => {
     try {
@@ -48,6 +56,20 @@ const AdminUsers = () => {
 
       if (searchTerm) {
         query = query.or(`email.ilike.%${searchTerm}%,full_name.ilike.%${searchTerm}%`);
+      }
+
+      // Apply filters
+      if (filters.verified !== 'all') {
+        query = query.eq('is_verified', filters.verified === 'verified');
+      }
+      if (filters.admin !== 'all') {
+        query = query.eq('is_admin', filters.admin === 'admin');
+      }
+      if (filters.banned !== 'all') {
+        query = query.eq('banned', filters.banned === 'banned');
+      }
+      if (filters.owner !== 'all') {
+        query = query.eq('is_owner', filters.owner === 'owner');
       }
 
       const { data, error, count } = await query
@@ -75,6 +97,24 @@ const AdminUsers = () => {
     } else {
       setSelectedUsers(users.map(user => user.id));
     }
+  };
+
+  const resetFilters = () => {
+    setFilters({
+      verified: 'all',
+      admin: 'all',
+      banned: 'all',
+      owner: 'all'
+    });
+    setCurrentPage(1);
+  };
+
+  const hasActiveFilters = () => {
+    return Object.values(filters).some(filter => filter !== 'all');
+  };
+
+  const viewUser = (user: Profile) => {
+    setViewUserModal({ show: true, user });
   };
 
   const showActionDialog = (action: string, label: string) => {
@@ -142,18 +182,36 @@ const AdminUsers = () => {
             </p>
           </div>
           
-          <div className="relative max-w-md w-full">
-            <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search users..."
-              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setCurrentPage(1);
-              }}
-            />
+          <div className="flex gap-3 max-w-md w-full">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search users..."
+                className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setCurrentPage(1);
+                }}
+              />
+            </div>
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-2 ${
+                hasActiveFilters() 
+                  ? 'border-indigo-300 dark:border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300' 
+                  : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+              }`}
+            >
+              <Filter className="h-5 w-5" />
+              Filters
+              {hasActiveFilters() && (
+                <span className="ml-1 bg-indigo-600 dark:bg-indigo-400 text-white dark:text-indigo-900 text-xs rounded-full px-2 py-0.5">
+                  {Object.values(filters).filter(f => f !== 'all').length}
+                </span>
+              )}
+            </button>
           </div>
         </motion.div>
 
@@ -177,6 +235,92 @@ const AdminUsers = () => {
               >
                 <X className="h-5 w-5" />
               </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Filter Panel */}
+        <AnimatePresence>
+          {showFilters && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+            >
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Filters</h3>
+                  <button
+                    onClick={resetFilters}
+                    className="text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors"
+                  >
+                    Reset All
+                  </button>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      Verification Status
+                    </label>
+                    <select
+                      value={filters.verified}
+                      onChange={(e) => setFilters({...filters, verified: e.target.value})}
+                      className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    >
+                      <option value="all">All Users</option>
+                      <option value="verified">Verified Only</option>
+                      <option value="unverified">Unverified Only</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      Admin Status
+                    </label>
+                    <select
+                      value={filters.admin}
+                      onChange={(e) => setFilters({...filters, admin: e.target.value})}
+                      className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    >
+                      <option value="all">All Users</option>
+                      <option value="admin">Admins Only</option>
+                      <option value="user">Regular Users</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      Ban Status
+                    </label>
+                    <select
+                      value={filters.banned}
+                      onChange={(e) => setFilters({...filters, banned: e.target.value})}
+                      className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    >
+                      <option value="all">All Users</option>
+                      <option value="active">Active Users</option>
+                      <option value="banned">Banned Users</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      Owner Status
+                    </label>
+                    <select
+                      value={filters.owner}
+                      onChange={(e) => setFilters({...filters, owner: e.target.value})}
+                      className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    >
+                      <option value="all">All Users</option>
+                      <option value="owner">Owners Only</option>
+                      <option value="regular">Regular Users</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -234,6 +378,7 @@ const AdminUsers = () => {
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Email</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Joined</th>
+                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
@@ -270,11 +415,24 @@ const AdminUsers = () => {
                           <p className="text-sm font-medium text-gray-900 dark:text-white">
                             {user.full_name || 'No name'}
                           </p>
-                          {user.is_owner && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
-                              Owner
-                            </span>
-                          )}
+                          <div className="flex items-center gap-2 mt-1">
+                            {user.is_owner && (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
+                                Owner
+                              </span>
+                            )}
+                            {user.is_verified ? (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">
+                                <CheckCircle className="mr-1 h-3 w-3" />
+                                Verified
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-900/30 text-gray-800 dark:text-gray-200">
+                                <XCircle className="mr-1 h-3 w-3" />
+                                Unverified
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </td>
@@ -302,6 +460,14 @@ const AdminUsers = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                       {formatDate(user.created_at)}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                      <button
+                        onClick={() => viewUser(user)}
+                        className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors"
+                      >
+                        <Eye className="h-5 w-5" />
+                      </button>
                     </td>
                   </motion.tr>
                 ))}
@@ -385,6 +551,146 @@ const AdminUsers = () => {
                   <Check className="h-5 w-5" />
                   Confirm
                 </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* View User Modal */}
+      <AnimatePresence>
+        {viewUserModal.show && viewUserModal.user && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-gray-200 dark:border-gray-700"
+            >
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                    User Details
+                  </h3>
+                  <button
+                    onClick={() => setViewUserModal({ show: false, user: null })}
+                    className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                  >
+                    <X className="h-6 w-6" />
+                  </button>
+                </div>
+
+                <div className="space-y-6">
+                  {/* User Avatar and Basic Info */}
+                  <div className="flex items-center gap-4">
+                    <div className="h-20 w-20 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+                      {viewUserModal.user.avatar_url ? (
+                        <img
+                          src={viewUserModal.user.avatar_url}
+                          alt={viewUserModal.user.full_name}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <User className="h-10 w-10 text-gray-400" />
+                      )}
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-semibold text-gray-900 dark:text-white">
+                        {viewUserModal.user.full_name || 'No name provided'}
+                      </h4>
+                      <p className="text-gray-600 dark:text-gray-400">
+                        {viewUserModal.user.email}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* User Info Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+                      <h5 className="font-medium text-gray-900 dark:text-white mb-2">User ID</h5>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 font-mono">
+                        {viewUserModal.user.id}
+                      </p>
+                    </div>
+                    
+                    <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+                      <h5 className="font-medium text-gray-900 dark:text-white mb-2">Account Created</h5>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {formatDate(viewUserModal.user.created_at)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Status Badges */}
+                  <div>
+                    <h5 className="font-medium text-gray-900 dark:text-white mb-3">Account Status</h5>
+                    <div className="flex flex-wrap gap-2">
+                      {viewUserModal.user.is_verified ? (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">
+                          <CheckCircle className="mr-2 h-4 w-4" />
+                          Verified
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-900/30 text-gray-800 dark:text-gray-200">
+                          <XCircle className="mr-2 h-4 w-4" />
+                          Unverified
+                        </span>
+                      )}
+                      
+                      {viewUserModal.user.is_owner && (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
+                          <Shield className="mr-2 h-4 w-4" />
+                          Owner
+                        </span>
+                      )}
+                      
+                      {viewUserModal.user.is_admin && (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-200">
+                          <Shield className="mr-2 h-4 w-4" />
+                          Admin
+                        </span>
+                      )}
+                      
+                      {viewUserModal.user.banned && (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200">
+                          <Lock className="mr-2 h-4 w-4" />
+                          Banned
+                        </span>
+                      )}
+                      
+                      {!viewUserModal.user.is_admin && !viewUserModal.user.is_owner && !viewUserModal.user.banned && (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200">
+                          <User className="mr-2 h-4 w-4" />
+                          Regular User
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Contact Information */}
+                  <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+                    <h5 className="font-medium text-gray-900 dark:text-white mb-3">Contact Information</h5>
+                    <div className="flex items-center gap-3">
+                      <Mail className="h-5 w-5 text-gray-400 flex-shrink-0" />
+                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                        {viewUserModal.user.email}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex justify-end">
+                  <button
+                    onClick={() => setViewUserModal({ show: false, user: null })}
+                    className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>
