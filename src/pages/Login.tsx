@@ -7,6 +7,13 @@ import { FcGoogle } from 'react-icons/fc';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../components/ui/Logo';
 
+// Rate limiting constants
+const RATE_LIMIT = {
+  PASSWORD_RESET_COOLDOWN: 60, // 1 minute instead of 12 seconds
+  MAX_LOGIN_ATTEMPTS: 5,
+  LOGIN_LOCKOUT_DURATION: 15 * 60 * 1000 // 15 minutes
+};
+
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -111,14 +118,14 @@ const Login: React.FC = () => {
 
       if (error) {
         if (error.status === 429) {
-          setCountdown(12);
-          throw new Error('Please wait before requesting another reset link.');
+          setCountdown(RATE_LIMIT.PASSWORD_RESET_COOLDOWN);
+          throw new Error('Too many requests. Please wait before requesting another reset link.');
         }
         throw error;
       }
 
       setResetSent(true);
-      setCountdown(12);
+      setCountdown(RATE_LIMIT.PASSWORD_RESET_COOLDOWN);
     } catch (err: any) {
       console.error('Password reset error:', err);
       setError(err.message);

@@ -3,7 +3,6 @@ import { supabase } from '../lib/supabase';
 
 export const testDatabaseColumns = async () => {
   try {
-    console.log('Testing database connection and columns...');
     
     // Test basic connection
     const { data: connectionTest, error: connectionError } = await supabase
@@ -16,8 +15,6 @@ export const testDatabaseColumns = async () => {
       return false;
     }
 
-    console.log('Database connection successful');
-
     // Test if new columns exist by trying to select them
     const { data: columnTest, error: columnError } = await supabase
       .from('papers')
@@ -26,11 +23,8 @@ export const testDatabaseColumns = async () => {
 
     if (columnError) {
       console.error('Column test error:', columnError);
-      console.log('This suggests the new columns (faculty_id, paper_type) do not exist yet');
       return false;
     }
-
-    console.log('All columns exist:', columnTest);
     return true;
 
   } catch (error) {
@@ -42,7 +36,6 @@ export const testDatabaseColumns = async () => {
 // Test faculties table
 export const testFacultiesTable = async () => {
   try {
-    console.log('Testing faculties table...');
     
     const { data, error } = await supabase
       .from('faculties')
@@ -53,8 +46,6 @@ export const testFacultiesTable = async () => {
       console.error('Faculties table error:', error);
       return false;
     }
-
-    console.log('Faculties data:', data);
     return true;
 
   } catch (error) {

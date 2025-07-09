@@ -57,20 +57,26 @@ export const setupConnectionMonitoring = () => {
         clearInterval(connectionTimer);
     }
     
-    // Set up a simple periodic check
+    // Set up a less aggressive periodic check (every 5 minutes instead of 2)
     connectionTimer = window.setInterval(async () => {
         try {
             // Simple ping to check connection
             const { error } = await supabase.from('profiles').select('id').limit(1);
             
             if (error && error.code === 'PGRST301') {
-                console.log('Auth token needs refresh');
+                // Only log in development
+                if (import.meta.env.DEV) {
+                    console.log('Auth token needs refresh');
+                }
                 await supabase.auth.refreshSession();
             }
         } catch (err) {
-            console.error('Connection monitoring error:', err);
+            // Only log in development
+            if (import.meta.env.DEV) {
+                console.error('Connection monitoring error:', err);
+            }
         }
-    }, 2 * 60 * 1000); // Check every 2 minutes
+    }, 5 * 60 * 1000); // Check every 5 minutes instead of 2
     
     return () => {
         if (connectionTimer) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Profile } from '../../interface/profile';
 import { useNavigate, useOutletContext } from 'react-router-dom';
@@ -9,6 +9,11 @@ import { FiEdit, FiSave, FiX, FiExternalLink } from 'react-icons/fi';
 import { FaRobot, FaCode, FaBook, FaGraduationCap, FaUserCircle } from 'react-icons/fa';
 import { IoMdSchool } from 'react-icons/io';
 import { MdEmail, MdPerson, MdCalendarToday } from 'react-icons/md';
+import { Mail, Settings, User } from 'lucide-react';
+import { sanitizeInput, isValidEmail } from '../../utils/validation';
+import { logger } from '../../utils/logger';
+import ProfileCompletion from '../../components/ui/ProfileCompletion';
+import { EnhancedProfile, mergeProfileData } from '../../interface/enhancedProfile';
 
 const AI_TOOLS = [
   {
@@ -41,16 +46,78 @@ const AI_TOOLS = [
   }
 ];
 
+// Form validation interface
+interface FormErrors {
+  full_name?: string;
+  email?: string;
+  avatar_url?: string;
+  department?: string;
+  bio?: string;
+}
+
+// Validate URL format
+const isValidURL = (url: string): boolean => {
+  try {
+    new URL(url);
+    return url.startsWith('http://') || url.startsWith('https://');
+  } catch {
+    return false;
+  }
+};
+
+// Validate form data
+const validateFormData = (data: Partial<Profile>): FormErrors => {
+  const errors: FormErrors = {};
+
+  if (data.full_name && data.full_name.trim().length < 2) {
+    errors.full_name = 'Full name must be at least 2 characters';
+  }
+
+  if (data.email && !isValidEmail(data.email)) {
+    errors.email = 'Please enter a valid email address';
+  }
+
+  if (data.avatar_url && data.avatar_url.trim() && !isValidURL(data.avatar_url)) {
+    errors.avatar_url = 'Please enter a valid URL';
+  }
+
+  if (data.bio && data.bio.length > 500) {
+    errors.bio = 'Bio must be less than 500 characters';
+  }
+
+  return errors;
+};
+
 const UserDashboard = () => {
   const { handleError } = useOutletContext<{ handleError: (error: any) => Promise<void> }>();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [error, setError] = useState('');
   const [profile, setProfile] = useState<Profile | null>(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [formData, setFormData] = useState<Partial<Profile>>({});
+  const [formErrors, setFormErrors] = useState<FormErrors>({});
   const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
   const navigate = useNavigate();
   const { user } = useAuthStore();
+
+  // Memoized semester calculation
+  const currentSemester = useMemo(() => {
+    if (!profile?.starting_year || !profile?.ending_year) return 'N/A';
+    return calculateSemester(profile.starting_year, profile.ending_year);
+  }, [profile?.starting_year, profile?.ending_year]);
+
+  // Handle form input changes with validation
+  const handleInputChange = useCallback((field: keyof Profile, value: string | number) => {
+    const sanitizedValue = typeof value === 'string' ? sanitizeInput(value) : value;
+    
+    setFormData(prev => ({ ...prev, [field]: sanitizedValue }));
+    
+    // Clear specific field error when user starts typing
+    if (formErrors[field as keyof FormErrors]) {
+      setFormErrors(prev => ({ ...prev, [field]: undefined }));
+    }
+  }, [formErrors]);
 
   const fetchProfile = async () => {
     try {
@@ -96,9 +163,29 @@ const UserDashboard = () => {
     try {
       if (!user?.id) throw new Error('User not authenticated');
 
+      // Validate form data
+      const errors = validateFormData(formData);
+      if (Object.keys(errors).length > 0) {
+        setFormErrors(errors);
+        return;
+      }
+
+      setIsSaving(true);
+      setError('');
+
+      // Sanitize all string inputs before saving
+      const sanitizedData = {
+        ...formData,
+        full_name: formData.full_name ? sanitizeInput(formData.full_name) : undefined,
+        email: formData.email ? sanitizeInput(formData.email.toLowerCase()) : undefined,
+        department: formData.department ? sanitizeInput(formData.department) : undefined,
+        bio: formData.bio ? sanitizeInput(formData.bio) : undefined,
+        avatar_url: formData.avatar_url ? formData.avatar_url.trim() : undefined,
+      };
+
       const { data, error } = await supabase
         .from('profiles')
-        .update(formData)
+        .update(sanitizedData)
         .eq('id', user.id)
         .select()
         .single();
@@ -107,9 +194,68 @@ const UserDashboard = () => {
 
       setProfile(data);
       setIsEditing(false);
+      setFormErrors({});
+      
+      // Success feedback could be added here
+      
     } catch (err: any) {
-      setError(err.message || 'Update failed');
+      logger.error('Profile update failed', err);
+      setError(err.message || 'Update failed. Please try again.');
+    } finally {
+      setIsSaving(false);
     }
+  };
+
+  // Form field component with validation
+  const FormField = ({ 
+    label, 
+    name, 
+    type = 'text', 
+    value, 
+    error, 
+    placeholder,
+    as = 'input',
+    rows 
+  }: {
+    label: string;
+    name: keyof Profile;
+    type?: string;
+    value: string | number | undefined;
+    error?: string;
+    placeholder?: string;
+    as?: 'input' | 'textarea';
+    rows?: number;
+  }) => {
+    const Component = as;
+    return (
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          {label}
+        </label>
+        <Component
+          type={as === 'input' ? type : undefined}
+          name={name}
+          value={value || ''}
+          onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => 
+            handleInputChange(name, type === 'number' ? parseInt(e.target.value) || 0 : e.target.value)
+          }
+          placeholder={placeholder}
+          rows={rows}
+          className={`w-full px-4 py-2 rounded-lg border ${
+            error 
+              ? 'border-red-500 dark:border-red-400 focus:ring-red-500' 
+              : 'border-gray-300 dark:border-gray-600 focus:ring-indigo-500'
+          } bg-transparent focus:ring-2 focus:border-transparent transition-colors`}
+          aria-invalid={error ? 'true' : 'false'}
+          aria-describedby={error ? `${name}-error` : undefined}
+        />
+        {error && (
+          <p id={`${name}-error`} className="mt-1 text-sm text-red-600 dark:text-red-400" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+    );
   };
 
   const ConnectionStatus = () => (
@@ -154,6 +300,72 @@ const UserDashboard = () => {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Profile Completion */}
+        {profile && (
+          <ProfileCompletion 
+            profile={mergeProfileData(profile, null)}
+          />
+        )}
+
+        {/* Quick Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/inbox')}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all duration-200 text-left"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-lg">
+                <Mail className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Inbox</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Check your messages</p>
+              </div>
+            </div>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/profile')}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-emerald-300 dark:hover:border-emerald-600 transition-all duration-200 text-left"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="bg-emerald-100 dark:bg-emerald-900/30 p-3 rounded-lg">
+                <User className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Profile</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Edit your profile</p>
+              </div>
+            </div>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/settings')}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-600 transition-all duration-200 text-left"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="bg-amber-100 dark:bg-amber-900/30 p-3 rounded-lg">
+                <Settings className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Settings</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Manage preferences</p>
+              </div>
+            </div>
+          </motion.button>
+        </motion.div>
 
         {/* verify you profile msg and btn */}
         {profile ? (
@@ -200,8 +412,13 @@ const UserDashboard = () => {
                         checked={darkMode}
                         onChange={() => setDarkMode(!darkMode)}
                         className="sr-only"
+                        aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
                       />
-                      <div className="w-10 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1 transition-colors">
+                      <div 
+                        className="w-10 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1 transition-colors focus-within:ring-2 focus-within:ring-indigo-500"
+                        role="switch"
+                        aria-checked={darkMode}
+                      >
                         <div className={`w-4 h-4 bg-white rounded-full transition-transform ${darkMode ? "translate-x-4" : ""}`} />
                       </div>
                     </label>
@@ -222,9 +439,10 @@ const UserDashboard = () => {
                     </button>
                     <button
                       onClick={handleSave}
-                      className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-all"
+                      disabled={isSaving}
+                      className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-all"
                     >
-                      <FiSave /> Save
+                      <FiSave /> {isSaving ? 'Saving...' : 'Save'}
                     </button>
                   </div>
                 )}
@@ -249,53 +467,55 @@ const UserDashboard = () => {
                         type="text"
                         name="avatar_url"
                         value={formData.avatar_url || ''}
-                        onChange={(e) => setFormData({ ...formData, avatar_url: e.target.value })}
-                        placeholder="Paste avatar URL"
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        onChange={(e) => handleInputChange('avatar_url', e.target.value)}
+                        placeholder="https://example.com/avatar.jpg"
+                        className={`w-full px-4 py-2 rounded-lg border ${
+                          formErrors.avatar_url 
+                            ? 'border-red-500 dark:border-red-400' 
+                            : 'border-gray-300 dark:border-gray-600'
+                        } bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent`}
+                        aria-invalid={formErrors.avatar_url ? 'true' : 'false'}
                       />
+                      {formErrors.avatar_url && (
+                        <p className="mt-1 text-sm text-red-600 dark:text-red-400" role="alert">
+                          {formErrors.avatar_url}
+                        </p>
+                      )}
                     </div>
 
                     <div className="space-y-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
-                        <input
-                          type="text"
-                          name="full_name"
-                          value={formData.full_name || ''}
-                          onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        />
-                      </div>
+                      <FormField
+                        label="Full Name"
+                        name="full_name"
+                        value={formData.full_name}
+                        error={formErrors.full_name}
+                        placeholder="Enter your full name"
+                      />
 
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
-                        <input
-                          type="email"
-                          name="email"
-                          value={formData.email || ''}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        />
-                      </div>
+                      <FormField
+                        label="Email"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        error={formErrors.email}
+                        placeholder="your@email.com"
+                      />
                     </div>
                   </div>
 
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        label="Department"
+                        name="department"
+                        value={formData.department}
+                        error={formErrors.department}
+                        placeholder="e.g., Computer Science"
+                      />
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Department</label>
-                        <input
-                          type="text"
-                          name="department"
-                          value={formData.department || ''}
-                          onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Semester</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Current Semester</label>
                         <div className="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
-                          {calculateSemester(profile.starting_year?.toString(), profile.ending_year?.toString())}
+                          {currentSemester}
                         </div>
                       </div>
                     </div>
@@ -306,8 +526,8 @@ const UserDashboard = () => {
                         <input
                           type="month"
                           name="starting_year"
-                          value={formData.starting_year || ''}
-                          onChange={(e) => setFormData({ ...formData, starting_year: parseInt(e.target.value.replace(/-/g, '')) })}
+                          value={formData.starting_year ? new Date(formData.starting_year).toISOString().slice(0, 7) : ''}
+                          onChange={(e) => setFormData({ ...formData, starting_year: e.target.value ? new Date(e.target.value + '-01').toISOString().split('T')[0] : undefined })}
                           className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                       </div>
@@ -316,23 +536,22 @@ const UserDashboard = () => {
                         <input
                           type="month"
                           name="ending_year"
-                          value={formData.ending_year || ''}
-                          onChange={(e) => setFormData({ ...formData, ending_year: parseInt(e.target.value.replace(/-/g, '')) })}
+                          value={formData.ending_year ? new Date(formData.ending_year).toISOString().slice(0, 7) : ''}
+                          onChange={(e) => setFormData({ ...formData, ending_year: e.target.value ? new Date(e.target.value + '-01').toISOString().split('T')[0] : undefined })}
                           className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio</label>
-                      <textarea
-                        name="bio"
-                        value={formData.bio || ''}
-                        onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                        rows={3}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                      />
-                    </div>
+                    <FormField
+                      label="Bio"
+                      name="bio"
+                      value={formData.bio}
+                      error={formErrors.bio}
+                      placeholder="Tell us about yourself... (max 500 characters)"
+                      as="textarea"
+                      rows={3}
+                    />
                   </div>
                 </div>
               ) : (
@@ -362,7 +581,7 @@ const UserDashboard = () => {
                         </div>
                         <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                           <IoMdSchool className="text-indigo-500 dark:text-indigo-400" />
-                          <span>Semester {calculateSemester(profile.starting_year?.toString(), profile.ending_year?.toString())}</span>
+                          <span>Semester {currentSemester}</span>
                         </div>
                       </div>
                     </div>
@@ -398,16 +617,20 @@ const UserDashboard = () => {
                         <div className="space-y-3">
                           <div>
                             <p className="text-sm text-gray-500 dark:text-gray-400">Start Year</p>
-                            <p className="text-gray-900 dark:text-white">{profile.starting_year || 'N/A'}</p>
+                            <p className="text-gray-900 dark:text-white">
+                              {profile.starting_year ? new Date(profile.starting_year).toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) : 'N/A'}
+                            </p>
                           </div>
                           <div>
                             <p className="text-sm text-gray-500 dark:text-gray-400">End Year</p>
-                            <p className="text-gray-900 dark:text-white">{profile.ending_year || 'N/A'}</p>
+                            <p className="text-gray-900 dark:text-white">
+                              {profile.ending_year ? new Date(profile.ending_year).toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) : 'N/A'}
+                            </p>
                           </div>
                           <div>
                             <p className="text-sm text-gray-500 dark:text-gray-400">Current Semester</p>
                             <p className="text-indigo-600 dark:text-indigo-400 font-medium">
-                              {calculateSemester(profile.starting_year?.toString(), profile.ending_year?.toString())}
+                              {currentSemester}
                             </p>
                           </div>
                         </div>

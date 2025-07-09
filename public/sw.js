@@ -6,13 +6,13 @@ let refreshTimer = null;
 
 // Handle installation
 self.addEventListener('install', (event) => {
-  console.log('Service Worker installed');
+  // console.log('Service Worker installed');
   self.skipWaiting();
 });
 
 // Handle activation
 self.addEventListener('activate', (event) => {
-  console.log('Service Worker activated');
+  // console.log('Service Worker activated');
   event.waitUntil(self.clients.claim());
 });
 
@@ -41,7 +41,7 @@ function startSessionMonitoring() {
       
       // Only refresh if no clients are visible (all tabs are hidden/inactive)
       if (visibleClients.length === 0) {
-        console.log('All tabs inactive, checking session validity');
+        // console.log('All tabs inactive, checking session validity');
         checkSessionValidity();
       }
     });
@@ -63,7 +63,7 @@ async function checkSessionValidity() {
     const sessionData = await getStoredSession();
     
     if (!sessionData) {
-      console.log('No session found in storage');
+      // console.log('No session found in storage');
       return;
     }
     
@@ -73,7 +73,7 @@ async function checkSessionValidity() {
     const timeUntilExpiry = expiryTime.getTime() - now.getTime();
     
     if (timeUntilExpiry < 10 * 60 * 1000) { // 10 minutes
-      console.log('Session expiring soon, notifying main thread');
+      // console.log('Session expiring soon, notifying main thread');
       
       // Notify all clients about session expiry
       self.clients.matchAll().then(clients => {

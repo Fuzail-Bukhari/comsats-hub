@@ -54,10 +54,6 @@ const FacultyList = () => {
     const currentFaculties = filteredFaculties.slice(indexOfFirstFaculty, indexOfLastFaculty);
     const totalPages = Math.ceil(filteredFaculties.length / facultiesPerPage);
 
-    const handlePageChange = (page: number) => {
-        setCurrentPage(page);
-    };
-
     const handlePreviousPage = () => {
         setCurrentPage(prev => Math.max(prev - 1, 1));
     };
@@ -158,63 +154,69 @@ const FacultyList = () => {
                 ) : (
                     <>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {currentFaculties.map((faculty, index) => (
-                                    <motion.div
-                                        key={faculty.id}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0 }}
-                                        transition={{ delay: index * 0.05 }}
-                                        whileHover={{ scale: 1.02 }}
-                                        className="group min-w-fit bg-tertiaryBg rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
-                                        onClick={() => navigate(`/faculty/${faculty.id}`)}
-                                    >
-                                        <div className="p-6">
-                                            <div className="flex items-start gap-4">
-                                                <div className="relative">
-                                                    <img
-                                                        src={faculty.image_url || '/default-avatar.png'}
-                                                        alt={faculty.name}
-                                                        className="min-w-16 h-16 rounded-xl object-cover border-2 border-quaternaryBg shadow-md"
-                                                    />
+                            {currentFaculties.map((faculty, index) => (
+                                <motion.div
+                                    key={faculty.id}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ delay: index * 0.05 }}
+                                    whileHover={{ scale: 1.02 }}
+                                    className="group min-w-fit bg-tertiaryBg rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                                    onClick={() => navigate(`/faculty/${faculty.id}`)}
+                                >
+                                    <div className="p-6">
+                                        <div className="flex items-start gap-4">
+                                            <div className="relative">
+                                                <img
+                                                    src={faculty.image_url || '/default-avatar.png'}
+                                                    alt={faculty.name}
+                                                    className="min-w-16 h-16 rounded-xl object-cover border-2 border-quaternaryBg shadow-md"
+                                                    onError={e => {
+                                                        const target = e.currentTarget;
+                                                        if (target.src !== '/default-avatar.png') {
+                                                            target.src = '/default-avatar.png';
+                                                        }
+                                                    }}
+                                                />
+                                                {faculty.hecapproved && (
+                                                    <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                        HEC <span className="ml-1"><FaCheckCircle /></span>
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div className="flex-1">
+                                                <h3 className="text-xl font-semibold text-textPrimary group-hover:text-accentColor transition-colors">
+                                                    {faculty.name}
+                                                </h3>
+                                                <p className="text-sm text-textSecondary">{faculty.department}</p>
+                                                <p className="text-sm text-textSecondary">{faculty.designation}</p>
+                                                <div className="flex items-center gap-2 mt-2">
+                                                    <div className="flex items-center gap-1">
+                                                        {[...Array(5)].map((_, i) => (
+                                                            <FaStar
+                                                                key={i}
+                                                                className={`text-sm ${i < (faculty.faculty_ratings?.avg_rating || 0)
+                                                                    ? 'text-yellow-400'
+                                                                    : 'text-gray-300'
+                                                                    }`}
+                                                            />
+                                                        ))}
+                                                    </div>
+                                                    <span className="text-sm text-textSecondary">
+                                                        ({faculty.faculty_ratings?.review_count || 0})
+                                                    </span>
                                                     {faculty.hecapproved && (
-                                                        <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                        <span className="w-fit hidden md:flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
                                                             HEC <span className="ml-1"><FaCheckCircle /></span>
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="flex-1">
-                                                    <h3 className="text-xl font-semibold text-textPrimary group-hover:text-accentColor transition-colors">
-                                                        {faculty.name}
-                                                    </h3>
-                                                    <p className="text-sm text-textSecondary">{faculty.department}</p>
-                                                    <p className="text-sm text-textSecondary">{faculty.designation}</p>
-                                                    <div className="flex items-center gap-2 mt-2">
-                                                        <div className="flex items-center gap-1">
-                                                            {[...Array(5)].map((_, i) => (
-                                                                <FaStar
-                                                                    key={i}
-                                                                    className={`text-sm ${i < (faculty.faculty_ratings?.avg_rating || 0)
-                                                                        ? 'text-yellow-400'
-                                                                        : 'text-gray-300'
-                                                                        }`}
-                                                                />
-                                                            ))}
-                                                        </div>
-                                                        <span className="text-sm text-textSecondary">
-                                                            ({faculty.faculty_ratings?.review_count || 0})
-                                                        </span>
-                                                        {faculty.hecapproved && (
-                                                            <span className="w-fit hidden md:flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
-                                                                HEC <span className="ml-1"><FaCheckCircle /></span>
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                </div>
                                             </div>
                                         </div>
-                                    </motion.div>
-                                ))}
+                                    </div>
+                                </motion.div>
+                            ))}
                         </div>
 
                         {/* Pagination Controls */}

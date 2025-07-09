@@ -70,7 +70,7 @@ const AdminPapers = () => {
 
   const testDatabaseSetup = async () => {
     try {
-      console.log('Testing database setup...');
+      // console.log('Testing database setup...');
       
       // Test if new columns exist
       const { error } = await supabase
@@ -80,12 +80,12 @@ const AdminPapers = () => {
 
       if (error) {
         console.error('Database columns missing:', error);
-        console.log('Will proceed with legacy mode (without new columns)');
+        // console.log('Will proceed with legacy mode (without new columns)');
         setDatabaseReady(false);
         return;
       }
 
-      console.log('Database columns check passed');
+      // console.log('Database columns check passed');
       
       // Test faculties table
       const { error: facultiesError } = await supabase
@@ -95,17 +95,17 @@ const AdminPapers = () => {
 
       if (facultiesError) {
         console.error('Faculties table error:', facultiesError);
-        console.log('Will proceed with legacy mode (without faculties)');
+        // console.log('Will proceed with legacy mode (without faculties)');
         setDatabaseReady(false);
         return;
       }
 
-      console.log('Database setup test completed successfully');
+      // console.log('Database setup test completed successfully');
       setDatabaseReady(true);
       
     } catch (err: any) {
       console.error('Database setup test failed:', err);
-      console.log('Will proceed with legacy mode');
+      // console.log('Will proceed with legacy mode');
       setDatabaseReady(false);
     }
   };
@@ -149,7 +149,7 @@ const AdminPapers = () => {
 
   const checkDuplicatePaper = async (faculty_id: string, year: number, semester: string, paper_type: string) => {
     try {
-      console.log('Checking duplicate with params:', { faculty_id, year, semester, paper_type });
+      // console.log('Checking duplicate with params:', { faculty_id, year, semester, paper_type });
       
       const { data, error } = await supabase
         .from('papers')
@@ -164,7 +164,7 @@ const AdminPapers = () => {
         throw error;
       }
 
-      console.log('Duplicate check result:', data);
+      // console.log('Duplicate check result:', data);
       return data && data.length > 0 ? data[0] : null;
     } catch (err: any) {
       console.error('Error checking duplicate paper:', err.message);
@@ -180,13 +180,13 @@ const AdminPapers = () => {
     setError(null);
 
     try {
-      console.log('Starting upload process...');
-      console.log('Form data:', formData);
-      console.log('Database ready:', databaseReady);
+      // console.log('Starting upload process...');
+      // console.log('Form data:', formData);
+      // console.log('Database ready:', databaseReady);
       
       // Only check for duplicates if database is ready
       if (databaseReady) {
-        console.log('Checking for duplicate papers...');
+        // console.log('Checking for duplicate papers...');
         const duplicatePaper = await checkDuplicatePaper(
           formData.faculty_id,
           formData.year,
@@ -199,16 +199,16 @@ const AdminPapers = () => {
           throw new Error(`A ${formData.paper_type} paper for ${facultyName} already exists for ${formData.year} ${formData.semester}. (Existing paper: "${duplicatePaper.title}" - ${duplicatePaper.course})`);
         }
       } else {
-        console.log('Skipping duplicate check (database not ready)');
+        // console.log('Skipping duplicate check (database not ready)');
       }
 
-      console.log('Proceeding with upload...');
+      // console.log('Proceeding with upload...');
       
       // Upload file
       const fileExt = file.name.split('.').pop();
       const fileName = `${Math.random().toString(36).slice(2)}_${Date.now()}.${fileExt}`;
       
-      console.log('Uploading file to storage...', fileName);
+      // console.log('Uploading file to storage...', fileName);
       const { error: uploadError } = await supabase.storage
         .from('papers')
         .upload(fileName, file);
@@ -218,14 +218,14 @@ const AdminPapers = () => {
         throw uploadError;
       }
 
-      console.log('File uploaded successfully, getting public URL...');
+      // console.log('File uploaded successfully, getting public URL...');
       
       // Get public URL
       const { data: { publicUrl } } = supabase.storage
         .from('papers')
         .getPublicUrl(fileName);
 
-      console.log('Public URL obtained:', publicUrl);
+      // console.log('Public URL obtained:', publicUrl);
       
       // Create record - use different data based on database readiness
       let insertData: any = {
@@ -245,7 +245,7 @@ const AdminPapers = () => {
         insertData.paper_type = formData.paper_type;
       }
       
-      console.log('Inserting paper record into database...', insertData);
+      // console.log('Inserting paper record into database...', insertData);
       
       const { error: insertError } = await supabase
         .from('papers')
@@ -256,7 +256,7 @@ const AdminPapers = () => {
         throw insertError;
       }
 
-      console.log('Paper record inserted successfully');
+      // console.log('Paper record inserted successfully');
 
       // Reset form
       setFormData({
@@ -271,9 +271,9 @@ const AdminPapers = () => {
       setFile(null);
       (document.getElementById('file') as HTMLInputElement).value = '';
       
-      console.log('Form reset, fetching updated papers...');
+      // console.log('Form reset, fetching updated papers...');
       fetchPapers();
-      console.log('Upload process completed successfully');
+      // console.log('Upload process completed successfully');
       
     } catch (err: any) {
       console.error('Upload error:', err);
@@ -331,7 +331,7 @@ const AdminPapers = () => {
     try {
       // Check for duplicates before updating (only if database is ready)
       if (databaseReady) {
-        console.log('Checking for duplicate papers before update...');
+        // console.log('Checking for duplicate papers before update...');
         const duplicatePaper = await checkDuplicatePaper(
           editData.faculty_id,
           editData.year,

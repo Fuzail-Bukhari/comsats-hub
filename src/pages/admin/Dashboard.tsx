@@ -25,7 +25,9 @@ interface VerificationRequest {
   status: 'pending' | 'approved' | 'rejected';
   submitted_at: string;
   rejection_reason?: string;
-  user_full_name?: string;
+  profiles?: {
+    full_name: string;
+  };
   student_card_url?: string;
 }
 
@@ -203,7 +205,6 @@ const AdminDashboard = () => {
           return { ...req, student_card_url: signedUrl?.signedUrl };
         })
       );
-
       setVerifications(withUrls);
     } catch (err: any) {
       console.error('Verifications error:', err);
@@ -515,14 +516,16 @@ const AdminDashboard = () => {
                     {maintenance.enabled ? 'Active' : 'Inactive'}
                   </p>
                 </div>
-                <label className="relative inline-flex items-center cursor-pointer">
+                <label className="cursor-pointer shrink-0 flex items-center gap-2">
                   <input
                     type="checkbox"
-                    className="sr-only peer"
+                    className="sr-only"
                     checked={maintenance.enabled}
                     onChange={(e) => handleMaintenanceToggle(e.target.checked)}
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                  <div className="w-10 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1 transition-colors">
+                    <div className={`w-4 h-4 bg-white rounded-full transition-transform ${maintenance.enabled ? "translate-x-4" : ""}`} />
+                  </div>
                 </label>
               </div>
 
@@ -534,7 +537,7 @@ const AdminDashboard = () => {
                   value={maintenanceForm.message}
                   onChange={(e) => updateMaintenanceForm('message', e.target.value)}
                   rows={3}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="The website is currently under maintenance..."
                 />
               </div>
@@ -547,7 +550,7 @@ const AdminDashboard = () => {
                   type="text"
                   value={maintenanceForm.estimated_time}
                   onChange={(e) => updateMaintenanceForm('estimated_time', e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="e.g., 2 hours"
                 />
               </div>
@@ -644,7 +647,7 @@ const AdminDashboard = () => {
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
                       <div>
                         <h3 className="font-medium text-gray-900 dark:text-white">
-                          {request.user_full_name || 'Unknown User'}
+                          {request.profiles?.full_name || 'Unknown User'}
                         </h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400">
                           Submitted: {new Date(request.submitted_at).toLocaleString()}

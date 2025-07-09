@@ -8,6 +8,8 @@ import AdminPapers from './pages/admin/Papers';
 import AdminUsers from './pages/admin/Users';
 import UserDashboard from './pages/user/Dashboard';
 import UserPapers from './pages/user/Papers';
+import UserInbox from './pages/user/Inbox';
+import UserSettings from './pages/user/Settings';
 import FacultyReview from './pages/FacultyReview';
 import FacultyProfile from './pages/FacultyProfile';
 import FacultyList from './pages/FacultyList';
@@ -18,6 +20,7 @@ import LandingPage from './pages/LandingPage';
 import GpaCalculator from './pages/user/GpaCalculator';
 import ProfileVerification from './pages/ProfileVerification';
 import ProgrammingNotes from './pages/ProgrammingNotes';
+import UserProfile from './pages/user/Profile';
 
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
@@ -58,12 +61,12 @@ function App() {
 
         // Set up custom event listeners for session management
         const handleSessionRefreshed = (event: CustomEvent) => {
-          console.log('Session refreshed event received');
+          // console.log('Session refreshed event received');
           handleSessionRefresh(event.detail.session);
         };
 
         const handleSessionInvalid = () => {
-          console.log('Session invalid event received');
+          // console.log('Session invalid event received');
           setSession(null);
           setProfile(null);
           window.location.href = '/login';
@@ -74,7 +77,7 @@ function App() {
 
         // Set up auth state change listener
         const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-          console.log('Auth state changed:', event);
+          // console.log('Auth state changed:', event);
 
           if (event === 'SIGNED_IN' && session?.user) {
             setSession(session);
@@ -100,13 +103,13 @@ function App() {
             setProfile(null);
             window.location.href = '/login';
           } else if (event === 'TOKEN_REFRESHED') {
-            console.log('Token refreshed successfully');
+            // console.log('Token refreshed successfully');
             setSession(session);
             if (session?.user) {
               await refreshProfile();
             }
           } else if (event === 'USER_UPDATED') {
-            console.log('User updated');
+            // console.log('User updated');
             setSession(session);
             if (session?.user) {
               await refreshProfile();
@@ -136,19 +139,19 @@ function App() {
         // Set up a backup channel for connection monitoring
         const channel = supabase.channel('system')
           .on('presence', { event: 'sync' }, () => {
-            console.log('Connection synced via presence channel');
+            // console.log('Connection synced via presence channel');
           })
           .on('presence', { event: 'join' }, () => {
-            console.log('Joined presence channel');
+            // console.log('Joined presence channel');
           })
           .on('presence', { event: 'leave' }, () => {
-            console.log('Left presence channel - may indicate connection issues');
+            // console.log('Left presence channel - may indicate connection issues');
           })
           .on('broadcast', { event: 'system' }, (payload) => {
-            console.log('System broadcast received:', payload);
+            // console.log('System broadcast received:', payload);
           })
           .subscribe((status) => {
-            console.log('Channel status:', status);
+            // console.log('Channel status:', status);
           });
 
         return () => {
@@ -239,6 +242,9 @@ function App() {
             </Route>
 
             <Route path="/dashboard" element={<UserDashboard />} />
+            <Route path="/inbox" element={<UserInbox />} />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/settings" element={<UserSettings />} />
             <Route path="/papers" element={<UserPapers />} />
             <Route path="/faculty-review" element={<FacultyReview />} />
             <Route path="/faculty/:id" element={<FacultyProfile />} />
