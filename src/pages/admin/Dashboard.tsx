@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { Profile } from '../../interface/profile';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   FiUsers, FiFileText, FiStar, FiUser, FiSettings,
   FiCheckCircle, FiXCircle, FiUserCheck, FiUserX, FiBookOpen,
-  FiAlertCircle, FiExternalLink
+  FiAlertCircle, FiExternalLink, FiBell
 } from 'react-icons/fi';
 import DialogBox from '../../components/ui/DailogBox';
 
@@ -31,20 +32,8 @@ interface VerificationRequest {
   student_card_url?: string;
 }
 
-interface PendingReview {
-  id: number;
-  user_id: string;
-  faculty_id: string;
-  rating: number;
-  comment: string;
-  status: 'pending' | 'approved' | 'rejected';
-  created_at: string;
-  user_full_name?: string;
-  faculty_name?: string;
-  rejection_reason?: string;
-}
-
 const AdminDashboard = () => {
+  const navigate = useNavigate();
   const [adminProfile, setAdminProfile] = useState<Profile | null>(null);
   const [stats, setStats] = useState({
     users: 0,
@@ -64,7 +53,6 @@ const AdminDashboard = () => {
     estimated_time: ''
   });
   const [verifications, setVerifications] = useState<VerificationRequest[]>([]);
-  const [reviews, setReviews] = useState<PendingReview[]>([]);
   const [errors, setErrors] = useState({
     maintenance: '',
     action: ''
@@ -92,8 +80,7 @@ const AdminDashboard = () => {
           fetchAdminProfile(),
           fetchStatistics(),
           fetchMaintenance(),
-          fetchVerifications(),
-          fetchReviews()
+          fetchVerifications()
         ]);
       } catch (err) {
         console.error('Initialization error:', err);
@@ -138,7 +125,7 @@ const AdminDashboard = () => {
         supabase.from('profiles').select('*', { count: 'exact' }).eq('is_verified', true),
         supabase.from('profiles').select('*', { count: 'exact' }).eq('is_verified', false),
         supabase.from('faculties').select('*', { count: 'exact' }),
-        supabase.from('reviews').select('*', { count: 'exact' }).eq('status', 'approved'),
+        supabase.from('reviews').select('*', { count: 'exact' }),
         supabase.from('papers').select('*', { count: 'exact' })
       ]);
 
@@ -205,27 +192,9 @@ const AdminDashboard = () => {
           return { ...req, student_card_url: signedUrl?.signedUrl };
         })
       );
-
-      console.log('Fetched verifications:', withUrls);
       setVerifications(withUrls);
     } catch (err: any) {
       console.error('Verifications error:', err);
-      setErrors(prev => ({ ...prev, action: err.message }));
-    }
-  };
-
-  const fetchReviews = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('reviews')
-        .select('*, profiles(full_name), faculties(name)')
-        .eq('status', 'pending')
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      setReviews(data);
-    } catch (err: any) {
-      console.error('Reviews error:', err);
       setErrors(prev => ({ ...prev, action: err.message }));
     }
   };
@@ -257,29 +226,6 @@ const AdminDashboard = () => {
       }
 
       fetchVerifications();
-      fetchStatistics();
-    } catch (err: any) {
-      console.error('Action error:', err);
-      setErrors(prev => ({ ...prev, action: err.message }));
-    }
-  };
-
-  const handleReviewAction = async (id: number, action: 'approve' | 'reject') => {
-    try {
-      const rejectionReason = action === 'reject'
-        ? prompt('Rejection reason (optional):') || undefined
-        : undefined;
-
-      await supabase
-        .from('reviews')
-        .update({
-          status: action === 'approve' ? 'approved' : 'rejected',
-          updated_at: new Date().toISOString(),
-          rejection_reason: rejectionReason
-        })
-        .eq('id', id);
-
-      fetchReviews();
       fetchStatistics();
     } catch (err: any) {
       console.error('Action error:', err);
@@ -442,7 +388,7 @@ const AdminDashboard = () => {
             {
               icon: <FiStar className="text-amber-600 dark:text-amber-400" />,
               value: stats.reviews,
-              label: 'Approved Reviews',
+              label: 'Faculty Reviews',
               bg: 'bg-amber-50 dark:bg-amber-900/20'
             },
             {
@@ -468,6 +414,65 @@ const AdminDashboard = () => {
               </div>
             </motion.div>
           ))}
+        </motion.div>
+
+        {/* Quick Actions */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.25 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/admin/notifications')}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all duration-200 text-left shadow-sm hover:shadow-md"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-lg">
+                <FiBell className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Notifications</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Manage system notifications</p>
+              </div>
+            </div>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/admin/users')}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-200 text-left shadow-sm hover:shadow-md"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="bg-purple-100 dark:bg-purple-900/30 p-3 rounded-lg">
+                <FiUsers className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Users</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Manage user accounts</p>
+              </div>
+            </div>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/admin/papers')}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-emerald-300 dark:hover:border-emerald-600 transition-all duration-200 text-left shadow-sm hover:shadow-md"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="bg-emerald-100 dark:bg-emerald-900/30 p-3 rounded-lg">
+                <FiFileText className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Papers</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Manage study papers</p>
+              </div>
+            </div>
+          </motion.button>
         </motion.div>
 
         {/* Maintenance Section */}
@@ -518,14 +523,16 @@ const AdminDashboard = () => {
                     {maintenance.enabled ? 'Active' : 'Inactive'}
                   </p>
                 </div>
-                <label className="relative inline-flex items-center cursor-pointer">
+                <label className="cursor-pointer shrink-0 flex items-center gap-2">
                   <input
                     type="checkbox"
-                    className="sr-only peer"
+                    className="sr-only"
                     checked={maintenance.enabled}
                     onChange={(e) => handleMaintenanceToggle(e.target.checked)}
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                  <div className="w-10 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1 transition-colors">
+                    <div className={`w-4 h-4 bg-white rounded-full transition-transform ${maintenance.enabled ? "translate-x-4" : ""}`} />
+                  </div>
                 </label>
               </div>
 
@@ -537,7 +544,7 @@ const AdminDashboard = () => {
                   value={maintenanceForm.message}
                   onChange={(e) => updateMaintenanceForm('message', e.target.value)}
                   rows={3}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="The website is currently under maintenance..."
                 />
               </div>
@@ -550,7 +557,7 @@ const AdminDashboard = () => {
                   type="text"
                   value={maintenanceForm.estimated_time}
                   onChange={(e) => updateMaintenanceForm('estimated_time', e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="e.g., 2 hours"
                 />
               </div>
@@ -693,93 +700,6 @@ const AdminDashboard = () => {
                       </button>
                       <button
                         onClick={() => handleVerificationAction(request.id, 'approve')}
-                        className="flex items-center gap-2 px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-800/50 rounded-lg transition-all"
-                      >
-                        <FiCheckCircle /> Approve
-                      </button>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Pending Reviews */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700"
-        >
-          <div className="p-6 md:p-8">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
-                <FiStar className="text-amber-600 dark:text-amber-400" />
-                Pending Reviews
-                {reviews.length > 0 && (
-                  <span className="px-2 py-1 text-xs font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 rounded-full">
-                    {reviews.length} pending
-                  </span>
-                )}
-              </h2>
-            </div>
-
-            {reviews.length === 0 ? (
-              <div className="text-center py-8">
-                <FiCheckCircle className="mx-auto h-12 w-12 text-gray-400" />
-                <p className="mt-4 text-gray-600 dark:text-gray-400">
-                  No pending faculty reviews
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {reviews.map((review) => (
-                  <motion.div
-                    key={review.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="p-5 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-700"
-                  >
-                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
-                      <div>
-                        <h3 className="font-medium text-gray-900 dark:text-white">
-                          {review.user_full_name || 'Anonymous'}
-                        </h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                          {review.faculty_name} • {new Date(review.created_at).toLocaleString()}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <div className="flex">
-                          {[...Array(5)].map((_, i) => (
-                            <FiStar
-                              key={i}
-                              className={`${i < review.rating ? 'text-amber-400 fill-current' : 'text-gray-300 dark:text-gray-600'}`}
-                            />
-                          ))}
-                        </div>
-                        <span className="px-2 py-1 text-xs font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 rounded-full">
-                          Pending
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mb-4">
-                      <p className="text-gray-700 dark:text-gray-300 whitespace-pre-line">
-                        {review.comment}
-                      </p>
-                    </div>
-
-                    <div className="flex justify-end gap-3">
-                      <button
-                        onClick={() => handleReviewAction(review.id, 'reject')}
-                        className="flex items-center gap-2 px-4 py-2 bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 hover:bg-rose-200 dark:hover:bg-rose-800/50 rounded-lg transition-all"
-                      >
-                        <FiXCircle /> Reject
-                      </button>
-                      <button
-                        onClick={() => handleReviewAction(review.id, 'approve')}
                         className="flex items-center gap-2 px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-800/50 rounded-lg transition-all"
                       >
                         <FiCheckCircle /> Approve

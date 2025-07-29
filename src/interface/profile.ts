@@ -9,8 +9,9 @@ export interface Profile {
   is_owner: boolean;
   banned: boolean;
   created_at: string;
-  starting_year: number;
-  ending_year: number;
+  starting_year: string | null;
+  ending_year: string | null;
+  updated_at: string;
   department: string;
   bio: string;
 }

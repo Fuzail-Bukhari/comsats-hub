@@ -3,11 +3,11 @@ import { To, useNavigate } from "react-router-dom";
 import Button from "../components/ui/button";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload, FiLogOut, FiChevronRight } from "react-icons/fi";
+import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload, FiLogOut, FiChevronRight, FiZap } from "react-icons/fi";
 import { FaLinkedin, FaGithub, FaDiscord } from "react-icons/fa";
 import { LayoutDashboardIcon } from "lucide-react";
 import Loader from "../components/ui/loader";
-import { useAuthStore } from '../stores/authStore';
+import { useAuth } from '../components/AuthContext';
 import getCurrentUser from "../components/services/getCurrentUser";
 import Logo from "../components/ui/Logo";
 
@@ -16,8 +16,7 @@ const LandingPage = () => {
   const controls = useAnimation();
   const [_, inView] = useInView();
   const [loading, setLoading] = useState(false);
-  const { session, signOut } = useAuthStore();
-  const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
+  const { user, signOut } = useAuth();
   const { currentUser } = getCurrentUser();
 
   useEffect(() => {
@@ -25,16 +24,6 @@ const LandingPage = () => {
       controls.start("visible");
     }
   }, [controls, inView]);
-
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
-  }, [darkMode]);
 
   const handleButtonClick = (path: To) => {
     setLoading(true);
@@ -72,6 +61,7 @@ const LandingPage = () => {
       id: 1,
       initials: 'SA',
       name: 'Salman Ahmad',
+      avatar: '/avatars/avatar6.PNG',
       semester: 'Computer Science - Semester 6',
       rating: 5,
       comment: "ComsatsHub completely transformed my study approach. The past papers and notes helped me improve my grades significantly!"
@@ -80,6 +70,7 @@ const LandingPage = () => {
       id: 2,
       initials: 'AR',
       name: 'Ayesha Riaz',
+      avatar: '/avatars/avatar2.PNG',
       semester: 'Electrical Engineering - Semester 4',
       rating: 4,
       comment: "The faculty reviews saved me from choosing the wrong professors. This platform is a lifesaver for COMSATS students!"
@@ -88,6 +79,7 @@ const LandingPage = () => {
       id: 3,
       initials: 'MK',
       name: 'Muhammad Kamran',
+      avatar: '/avatars/avatar3.PNG',
       semester: 'Software Engineering - Semester 8',
       rating: 5,
       comment: "I contributed my notes and got so much in return. The community here is amazing and very supportive."
@@ -135,32 +127,13 @@ const LandingPage = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <img
-              src={darkMode ? '/images/DarkLogo.png' : '/images/circleLogo.png'}
-              alt="Logo"
-              className="w-12 h-12 rounded-full"
-            />
+            <Logo iconOnly={true} />
             <span className="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
               ComsatsHub
             </span>
           </div>
           <div className="flex items-center gap-2 md:gap-4">
-            <label htmlFor="theme" className="cursor-pointer shrink-0 flex items-center gap-2">
-              <span className="hidden sm:inline text-sm text-gray-600 dark:text-gray-400">
-                {darkMode ? "Dark" : "Light"}
-              </span>
-              <input
-                id="theme"
-                type="checkbox"
-                checked={darkMode}
-                onChange={() => setDarkMode(!darkMode)}
-                className="sr-only"
-              />
-              <div className="w-10 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1 transition-colors">
-                <div className={`w-4 h-4 bg-white rounded-full transition-transform ${darkMode ? "translate-x-4" : ""}`} />
-              </div>
-            </label>
-            {!session ? (
+            {!user ? (
               <>
                 <Button
                   variant="ghost"
@@ -213,188 +186,221 @@ const LandingPage = () => {
         </div>
       </motion.nav>
 
-      {/* Prototype Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 dark:from-amber-500 dark:via-orange-500 dark:to-red-500 text-white py-3 px-4 text-center relative overflow-hidden"
-      >
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <motion.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4"
-            initial={{ scale: 0.95 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.4, type: "spring", stiffness: 100 }}
-          >
-            <div className="flex items-center gap-2">
-              <motion.div
-                className="w-3 h-3 bg-white rounded-full"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              <span className="font-bold text-sm sm:text-base">🚧 PROTOTYPE VERSION</span>
-              <motion.div
-                className="w-3 h-3 bg-white rounded-full"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-              />
-            </div>
-            <span className="text-xs sm:text-sm font-medium opacity-90">
-              This website is currently in development. Features and content are being actively improved.
-            </span>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* Responsive Hero Section */}
+      {/* Hero Section with Glow Effect */}
       <section className="relative pt-20 md:pt-32 pb-16 md:pb-28 px-4 sm:px-6 z-10">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           <motion.div
-            className="md:w-1/2 text-center md:text-left"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            className="lg:w-1/2 text-center lg:text-left"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <motion.h1
-              className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
+            <motion.div
+              className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-purple-500 text-sm font-medium"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
             >
-              <span className="block">Your Ultimate</span>
-              <span className="block mt-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
-                COMSATS Resource Hub
+              <FiZap className="w-4 h-4" />
+              <span>TRENDING NOW</span>
+            </motion.div>
+
+            <motion.h1
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              <span className="block">Level Up Your</span>
+              <span className="block mt-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
+                Academic Game
               </span>
             </motion.h1>
 
             <motion.p
-              className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-2xl mb-4 mx-auto md:mx-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
+              className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-2xl mb-6 mx-auto lg:mx-0 leading-relaxed"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
             >
-              Share your academic insights and get access to valuable resources for a successful journey at COMSATS.
+              The ultimate study hub with AI smarts, dope resources, and lit community vibes to help you slay your courses.
             </motion.p>
 
             <motion.div
-              className="mb-8 md:mb-10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-full text-amber-800 dark:text-amber-200 text-sm">
-                <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
-                <span className="font-medium">Currently in Beta</span>
-                <span className="text-amber-600 dark:text-amber-300">•</span>
-                <span>More features coming soon!</span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="flex flex-col sm:flex-row justify-center md:justify-start gap-3 sm:gap-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4 mb-10"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-              {!session ? (
+              {!user ? (
                 <Button
                   variant="primary"
                   size="lg"
-                  className="w-full sm:w-auto text-sm md:text-base px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg transition-all group"
+                  className="group relative overflow-hidden shadow-lg hover:shadow-cyan-500/20"
                   onClick={() => handleButtonClick("/register")}
                 >
-                  <span className="flex items-center">
-                    Start Learning Free
+                  <span className="relative z-10 flex items-center">
+                    Start Free Trial
                     <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </span>
+                  <span className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 group-hover:from-cyan-600 group-hover:to-blue-600 transition-all"></span>
                 </Button>
               ) : (
                 <Button
                   variant="primary"
                   size="lg"
-                  className="w-full sm:w-auto text-sm md:text-base px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg transition-all group"
+                  className="group relative overflow-hidden shadow-lg hover:shadow-indigo-500/20"
                   onClick={() => handleButtonClick("/dashboard")}
                 >
-                  <span className="flex items-center">
+                  <span className="relative z-10 flex items-center">
                     Go to Dashboard
                     <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </span>
+                  <span className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 group-hover:from-indigo-700 group-hover:to-purple-700 transition-all"></span>
                 </Button>
               )}
               <Button
                 variant="secondary"
                 size="lg"
-                className="w-full sm:w-auto text-sm md:text-base px-8 py-4 border border-indigo-600 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
+                className="border border-indigo-500 text-purple-500 hover:bg-indigo-500/5 hover:shadow-lg"
                 onClick={() => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })}
               >
-                Explore Features
+                See Features
               </Button>
+            </motion.div>
+
+            <motion.div
+              className="flex flex-wrap justify-center lg:justify-start gap-4 text-sm text-gray-600 dark:text-gray-400"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+            >
+              <div className="flex items-center gap-2">
+                <div className="flex -space-x-2">
+                  {['/avatars/avatar1.PNG', '/avatars/avatar2.PNG', '/avatars/avatar3.PNG'].map((img, i) => (
+                    <img
+                      key={i}
+                      src={img}
+                      alt="Student"
+                      className="w-6 h-6 rounded-full border-2 border-white dark:border-gray-800"
+                    />
+                  ))}
+                </div>
+                <span>1.5K+ Students Active</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                  <FiStar className="w-3 h-3 text-green-500 dark:text-green-400" />
+                </div>
+                <span>4.9/5 Rating</span>
+              </div>
             </motion.div>
           </motion.div>
 
           <motion.div
-            className="md:w-1/2 mt-10 md:mt-0"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            className="lg:w-1/2 mt-10 lg:mt-0 relative"
+            initial={{ opacity: 0, scale: 0.9, x: 20 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
           >
             <div className="relative">
-              <div className="absolute -top-6 -right-6 w-full h-full rounded-2xl bg-indigo-200 dark:bg-indigo-900/30 z-0"></div>
-              <div className="relative z-10 bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+              {/* Floating card effect */}
+              <motion.div
+                className="absolute -top-6 -right-6 w-full h-full rounded-3xl bg-indigo-500/10 z-0"
+                animate={{
+                  y: [0, -10, 0],
+                  rotate: [0, 2, -2, 0]
+                }}
+                transition={{
+                  duration: 8,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              />
+
+              {/* Main dashboard card */}
+              <div className="relative z-10 bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden border border-gray-200 dark:border-gray-700">
                 <div className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center gap-3 mb-6">
                     <div className="w-3 h-3 rounded-full bg-red-400"></div>
                     <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
                     <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                    <div className="flex-1 text-center text-sm font-medium text-gray-500">Dashboard Preview</div>
+                    <div className="flex-1 text-center text-sm font-medium text-gray-500">AI Dashboard</div>
+                    <div className="w-3 h-3"></div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4 mb-4">
-                    <div className="bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/40 dark:to-indigo-900/40 rounded-lg p-4">
-                      <div className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">1,250+</div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">Resources</div>
+                  {/* AI Recommendation Section */}
+                  <div className="mb-6">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Your Weekly Study Plan</h3>
+                      <span className="text-xs text-cyan-500 flex justify-center items-center gap-1">
+                        <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                        AI Updated
+                      </span>
                     </div>
-                    <div className="bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/40 dark:to-pink-900/40 rounded-lg p-4">
-                      <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">98%</div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">Satisfaction</div>
-                    </div>
-                    <div className="bg-gradient-to-br from-green-100 to-teal-100 dark:from-green-900/40 dark:to-teal-900/40 rounded-lg p-4">
-                      <div className="text-2xl font-bold text-green-600 dark:text-green-400">24/7</div>
-                      <div className="text-xs text-gray-600 dark:text-gray-400">Access</div>
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="bg-gradient-to-br from-cyan-100 to-blue-100 dark:from-cyan-900/30 dark:to-blue-900/30 rounded-lg p-3">
+                        <div className="text-lg font-bold text-cyan-600 dark:text-cyan-400">CS-201</div>
+                        <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Data Structures</div>
+                      </div>
+                      <div className="bg-gradient-to-br from-purple-100 to-indigo-100 dark:from-purple-900/30 dark:to-indigo-900/30 rounded-lg p-3">
+                        <div className="text-lg font-bold text-purple-600 dark:text-purple-400">MTH-101</div>
+                        <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Calculus</div>
+                      </div>
+                      <div className="bg-gradient-to-br from-pink-100 to-rose-100 dark:from-pink-900/30 dark:to-rose-900/30 rounded-lg p-3">
+                        <div className="text-lg font-bold text-pink-600 dark:text-pink-400">EE-201</div>
+                        <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">Circuits</div>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="bg-gradient-to-r from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20 rounded-lg p-4 mb-4">
-                    <div className="text-sm font-medium mb-2">Top Resources This Week</div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-3">
-                        <div className="bg-indigo-500/10 w-8 h-8 rounded-lg flex items-center justify-center">
-                          <FiBookOpen className="text-indigo-600 dark:text-indigo-400" />
+                  {/* AI Study Plan */}
+                  <div className="mb-6">
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Progress Tracker</h3>
+                    <div className="bg-gradient-to-r from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/20 rounded-lg p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="text-sm font-medium">Midterm Preparation</div>
+                        <div className="text-xs bg-indigo-500/10 text-white px-2 py-1 rounded">3 days left</div>
+                      </div>
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mb-2">
+                        <div
+                          className="bg-gradient-to-r from-indigo-500 to-purple-500 h-1.5 rounded-full"
+                          style={{ width: '65%' }}
+                        ></div>
+                      </div>
+                      <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
+                        <span>Completed: 65%</span>
+                        <span>Estimated: 4h 30m</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Top Resources */}
+                  <div>
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Top Resources For You</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-lg transition-colors">
+                        <div className="bg-cyan-500/10 w-8 h-8 rounded-lg flex items-center justify-center">
+                          <FiBookOpen className="text-cyan-600 dark:text-cyan-400" />
                         </div>
                         <div className="flex-1">
                           <div className="text-sm">Data Structures Notes</div>
-                          <div className="text-xs text-gray-500">CS-201</div>
+                          <div className="text-xs text-gray-500">CS-201 • Prof. Ali</div>
                         </div>
-                        <div className="text-xs bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 px-2 py-1 rounded">
-                          128 downloads
+                        <div className="text-xs bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-300 px-2 py-1 rounded">
+                          128 ★
                         </div>
                       </div>
-                      <div className="flex items-center gap-3">
-                        <div className="bg-purple-500/10 w-8 h-8 rounded-lg flex items-center justify-center">
-                          <FiFileText className="text-purple-600 dark:text-purple-400" />
+                      <div className="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-lg transition-colors">
+                        <div className="bg-blue-500/10 w-8 h-8 rounded-lg flex items-center justify-center">
+                          <FiFileText className="text-blue-600 dark:text-blue-400" />
                         </div>
                         <div className="flex-1">
                           <div className="text-sm">Calculus Past Papers</div>
-                          <div className="text-xs text-gray-500">MTH-101</div>
+                          <div className="text-xs text-gray-500">MTH-101 • Prof. Khan</div>
                         </div>
-                        <div className="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-2 py-1 rounded">
-                          94 downloads
+                        <div className="text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-2 py-1 rounded">
+                          94 ★
                         </div>
                       </div>
                     </div>
@@ -402,6 +408,38 @@ const LandingPage = () => {
                 </div>
               </div>
             </div>
+
+            {/* Floating AI Assistant Bubble */}
+            <motion.div
+              className="absolute -bottom-6 -left-6 bg-white dark:bg-gray-800 p-3 rounded-full shadow-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center z-20"
+              animate={{
+                y: [0, -15, 0],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <div className="relative">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 8V4H8"></path>
+                    <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                    <path d="M2 14h2"></path>
+                    <path d="M20 14h2"></path>
+                    <path d="M15 13v2"></path>
+                    <path d="M9 13v2"></path>
+                  </svg>
+                </div>
+                <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-400 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -483,7 +521,7 @@ const LandingPage = () => {
             <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-purple-700/30"></div>
 
             <div className="relative z-10 text-center">
-              {!session ? (
+              {!user ? (
                 <>
                   <h2 className="text-3xl font-bold text-white mb-6">Ready to Boost Your Academic Journey?</h2>
                   <p className="text-indigo-100 mb-8 text-lg max-w-xl mx-auto">
@@ -568,7 +606,7 @@ const LandingPage = () => {
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
-                    <img src="/default-avatar.png" alt={review.initials} />
+                    <img src={review.avatar} alt={review.initials} />
                   </div>
                   <div>
                     <div className="font-medium text-gray-900 dark:text-white">{review.name}</div>
@@ -603,11 +641,7 @@ const LandingPage = () => {
           {/* Brand column */}
           <div>
             <div className="mb-4 inline-flex items-center gap-2">
-              <img
-                src={darkMode ? '/images/DarkLogo.png' : '/images/circleLogo.png'}
-                alt="Logo"
-                className="w-12 h-12 rounded-full"
-              />
+              <Logo iconOnly={true} />
               <span className="text-2xl font-bold text-gray-900 dark:text-white">
                 Comsats<span className="text-indigo-600 dark:text-indigo-400 rounded-md p-1 text-xl">hub</span>
               </span>
@@ -721,7 +755,7 @@ const LandingPage = () => {
               <span className="text-amber-600 dark:text-amber-300">•</span>
               <span>This platform is actively being developed and improved</span>
             </div>
-            
+
             <div className="text-sm text-gray-500 dark:text-gray-400">
               © {new Date().getFullYear()} ComsatsHub. All rights reserved.
             </div>

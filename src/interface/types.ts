@@ -19,7 +19,17 @@ export interface Review {
   id: string;
   user_id: string;
   rating: number;
-  comment: string;
+  comment?: string;
+  teaching_clarity?: number;
+  grading_fairness?: number;
+  course_engagement?: number;
+  availability_support?: number;
+  punctuality?: number;
+  assignment_load?: number;
+  exam_relevance?: number;
+  tags?: string[];
+  is_anonymous?: boolean;
   created_at: string;
-  profiles: Profile;
+  status: 'pending' | 'approved' | 'rejected';
+  profiles?: Profile;
 }

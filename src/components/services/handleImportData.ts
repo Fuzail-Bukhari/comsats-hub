@@ -21,8 +21,6 @@ export const handleImportData = async () => {
             console.error('Error inserting data:', error);
             throw error;
         }
-
-        console.log('Data imported successfully:', data);
     } catch (err: any) {
         console.error('Error importing data:', err);
     }

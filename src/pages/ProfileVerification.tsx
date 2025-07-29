@@ -1,9 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { useAuthStore } from '../stores/authStore';
-import { FaUpload, FaIdCard, FaPhone, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { useAuth } from '../components/AuthContext';
+import { FaUpload, FaCheckCircle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import Button from '../components/ui/button';
+import { 
+  isValidRegistrationNumber, 
+  isValidPhoneNumber, 
+  isValidImageFile, 
+  isValidFileSize 
+} from '../utils/validation';
+
+// File upload constants
+const MAX_FILE_SIZE_MB = 2; // 2MB limit
+const ACCEPTED_FILE_TYPES = ['image/jpeg', 'image/jpg', 'image/png'];
 
 interface VerificationRequest {
   student_card_path: string; // Changed from student_card_url to student_card_path
@@ -15,7 +25,7 @@ interface VerificationRequest {
 }
 
 const ProfileVerification: React.FC = () => {
-  const { user, profile } = useAuthStore();
+  const { user } = useAuth();
   const [studentCard, setStudentCard] = useState<File | null>(null);
   const [registrationNumber, setRegistrationNumber] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -24,10 +34,34 @@ const ProfileVerification: React.FC = () => {
   const [verificationRequest, setVerificationRequest] = useState<VerificationRequest | null>(null);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
 
   useEffect(() => {
     fetchVerificationRequest();
+    fetchUserProfile();
   }, [user?.id]);
+
+  const fetchUserProfile = async () => {
+    if (!user?.id) return;
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('is_verified')
+        .eq('id', user.id)
+        .single();
+
+      if (error) {
+        console.error('Error fetching user profile:', error);
+        return;
+      }
+
+      if (data) {
+        setIsVerified(data.is_verified);
+      }
+    } catch (err) {
+      console.error('Error fetching user profile:', err);
+    }
+  };
 
   const fetchVerificationRequest = async () => {
     if (!user?.id) return;
@@ -40,7 +74,10 @@ const ProfileVerification: React.FC = () => {
         .maybeSingle();
 
       if (error) {
-        console.error('Error fetching verification request:', error);
+        // Log error for debugging in development only
+        if (import.meta.env.DEV) {
+          console.error('Error fetching verification request:', error);
+        }
         setError('Failed to fetch verification status: ' + error.message);
         return;
       }
@@ -96,12 +133,23 @@ const ProfileVerification: React.FC = () => {
       setError('Please upload your student card.');
       return;
     }
-    if (!registrationNumber.match(/^[A-Z]{2}\d{2}-[A-Z]{3}-\d{3}$/)) {
+    if (!isValidRegistrationNumber(registrationNumber)) {
       setError('Invalid registration number. Format: FA23-BSE-098');
       return;
     }
-    if (!phoneNumber.match(/^\+\d{10,15}$/)) {
+    if (!isValidPhoneNumber(phoneNumber)) {
       setError('Invalid phone number. Format: +1234567890');
+      return;
+    }
+    
+    // Validate file
+    if (!isValidImageFile(studentCard)) {
+      setError(`Invalid file type. Please upload: ${ACCEPTED_FILE_TYPES.join(', ')}`);
+      return;
+    }
+    
+    if (!isValidFileSize(studentCard, MAX_FILE_SIZE_MB)) {
+      setError(`File size exceeds ${MAX_FILE_SIZE_MB}MB. Please upload a smaller image.`);
       return;
     }
 
@@ -111,19 +159,21 @@ const ProfileVerification: React.FC = () => {
 
     try {
       const fileName = `${user.id}-${Date.now()}-${studentCard.name}`;
-      const { data: uploadData, error: uploadError } = await supabase.storage
+      const { error: uploadError } = await supabase.storage
         .from('student-cards')
         .upload(fileName, studentCard);
 
       if (uploadError) {
-        console.error('Upload error:', uploadError);
+        // Log error for debugging in development only
+        if (import.meta.env.DEV) {
+          console.error('Upload error:', uploadError);
+        }
         if (uploadError.message.includes('Bucket not found')) {
           setError('Storage bucket not found. Please contact support at salmanahmadyt@gmail.com.');
+        } else if (uploadError.message.includes("The object exceeded the maximum allowed size")) {
+          setError(`File size exceeds ${MAX_FILE_SIZE_MB}MB. Please upload a smaller image.`);
+          return;
         } else {
-          if (uploadError.message == "The object exceeded the maximum allowed size") {
-            setError('File size exceeds 250KB. Please upload a smaller image.');
-            return;
-          }
           setError('Failed to upload student card: ' + uploadError.message);
         }
         return;
@@ -140,7 +190,10 @@ const ProfileVerification: React.FC = () => {
         });
 
       if (insertError) {
-        console.error('Insert error:', insertError);
+        // Log error for debugging in development only
+        if (import.meta.env.DEV) {
+          console.error('Insert error:', insertError);
+        }
         setError('Failed to submit verification request: ' + insertError.message);
         await supabase.storage.from('student-cards').remove([fileName]);
         return;
@@ -152,7 +205,10 @@ const ProfileVerification: React.FC = () => {
       setPhoneNumber('');
       fetchVerificationRequest();
     } catch (err: any) {
-      console.error('Unexpected error submitting verification request:', err);
+      // Log error for debugging in development only
+      if (import.meta.env.DEV) {
+        console.error('Unexpected error submitting verification request:', err);
+      }
       setError('Unexpected error: ' + err.message);
     } finally {
       setUploading(false);
@@ -226,7 +282,7 @@ const ProfileVerification: React.FC = () => {
           </div>
         )}
 
-        {profile?.is_verified ? (
+        {isVerified ? (
           <div className="bg-bg-secondary rounded-2xl p-6 shadow-lg text-center">
             <FaCheckCircle className="text-green-500 text-4xl mx-auto mb-4" />
             <h2 className="text-2xl font-semibold text-text-primary">Profile Verified</h2>
@@ -335,7 +391,7 @@ const ProfileVerification: React.FC = () => {
                 value={registrationNumber}
                 onChange={(e) => setRegistrationNumber(e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border border-bg-quaternary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accbg-accent transition-colors"
-                placeholder="e.g., FA23-BSE-098"
+                placeholder="e.g., FA21-BCS-000"
                 disabled={uploading}
               />
             </div>
