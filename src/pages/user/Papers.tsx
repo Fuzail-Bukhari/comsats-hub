@@ -12,7 +12,7 @@ import {
   TerminalSquare,
   ChevronDown 
 } from 'lucide-react';
-import { useAuthStore } from '../../stores/authStore';
+import { useAuth } from '../../components/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
@@ -45,7 +45,7 @@ const UserPapers: React.FC = () => {
   const [filteredPapers, setFilteredPapers] = useState<Paper[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const { session } = useAuthStore();
+  const { session } = useAuth();
 
   // Search and filter state
   const [searchTerm, setSearchTerm] = useState('');

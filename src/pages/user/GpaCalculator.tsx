@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
-import { useAuthStore } from '../../stores/authStore';
-import { Calculator, Plus, Save, Trash2, ArrowLeft, Loader } from 'lucide-react';
+import { useAuth } from '../../components/AuthContext';
+import { Calculator, Plus, Save, Trash2, Loader } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Button from '../../components/ui/button';
 import { Link } from 'react-router-dom';
@@ -19,7 +19,7 @@ interface SemesterGpa {
 }
 
 const GpaCalculator: React.FC = () => {
-    const { user } = useAuthStore();
+    const { user } = useAuth();
     const [currentCourses, setCurrentCourses] = useState<Course[]>([{ courseName: '', gpa: 4.0, creditHours: 3 }]);
     const [semester, setSemester] = useState<number>(1);
     const [pastGpas, setPastGpas] = useState<SemesterGpa[]>([]);

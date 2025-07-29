@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../lib/supabase';
-import { useAuthStore } from '../stores/authStore';
+import { useAuth } from './AuthContext';
 import { EnhancedProfile, Skill, Achievement, SocialLink, splitProfileData } from '../interface/enhancedProfile';
 import { 
   FaPlus, 
@@ -35,7 +35,7 @@ interface AdvancedProfileProps {
 }
 
 const AdvancedProfile: React.FC<AdvancedProfileProps> = ({ profile, onUpdate }) => {
-  const { user } = useAuthStore();
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('skills');
   const [skills, setSkills] = useState<Skill[]>(profile.skills || []);
   const [achievements, setAchievements] = useState<Achievement[]>(profile.achievements || []);

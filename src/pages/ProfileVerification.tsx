@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { useAuthStore } from '../stores/authStore';
+import { useAuth } from '../components/AuthContext';
 import { FaUpload, FaCheckCircle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import Button from '../components/ui/button';
@@ -25,7 +25,7 @@ interface VerificationRequest {
 }
 
 const ProfileVerification: React.FC = () => {
-  const { user, profile } = useAuthStore();
+  const { user } = useAuth();
   const [studentCard, setStudentCard] = useState<File | null>(null);
   const [registrationNumber, setRegistrationNumber] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -34,10 +34,34 @@ const ProfileVerification: React.FC = () => {
   const [verificationRequest, setVerificationRequest] = useState<VerificationRequest | null>(null);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
 
   useEffect(() => {
     fetchVerificationRequest();
+    fetchUserProfile();
   }, [user?.id]);
+
+  const fetchUserProfile = async () => {
+    if (!user?.id) return;
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('is_verified')
+        .eq('id', user.id)
+        .single();
+
+      if (error) {
+        console.error('Error fetching user profile:', error);
+        return;
+      }
+
+      if (data) {
+        setIsVerified(data.is_verified);
+      }
+    } catch (err) {
+      console.error('Error fetching user profile:', err);
+    }
+  };
 
   const fetchVerificationRequest = async () => {
     if (!user?.id) return;
@@ -258,7 +282,7 @@ const ProfileVerification: React.FC = () => {
           </div>
         )}
 
-        {profile?.is_verified ? (
+        {isVerified ? (
           <div className="bg-bg-secondary rounded-2xl p-6 shadow-lg text-center">
             <FaCheckCircle className="text-green-500 text-4xl mx-auto mb-4" />
             <h2 className="text-2xl font-semibold text-text-primary">Profile Verified</h2>
@@ -367,7 +391,7 @@ const ProfileVerification: React.FC = () => {
                 value={registrationNumber}
                 onChange={(e) => setRegistrationNumber(e.target.value)}
                 className="w-full px-4 py-2 rounded-lg border border-bg-quaternary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accbg-accent transition-colors"
-                placeholder="e.g., FA23-BSE-098"
+                placeholder="e.g., FA21-BCS-000"
                 disabled={uploading}
               />
             </div>

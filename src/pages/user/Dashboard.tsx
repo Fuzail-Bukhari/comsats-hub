@@ -3,17 +3,19 @@ import { supabase } from '../../lib/supabase';
 import { Profile } from '../../interface/profile';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { calculateSemester } from '../../components/services/calculateSemester';
-import { useAuthStore } from '../../stores/authStore';
+import { useAuth } from '../../components/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiEdit, FiSave, FiX, FiExternalLink } from 'react-icons/fi';
 import { FaRobot, FaCode, FaBook, FaGraduationCap, FaUserCircle } from 'react-icons/fa';
 import { IoMdSchool } from 'react-icons/io';
 import { MdEmail, MdPerson, MdCalendarToday } from 'react-icons/md';
-import { Mail, Settings, User } from 'lucide-react';
+import { Settings, User, Users, MessageSquare } from 'lucide-react';
 import { sanitizeInput, isValidEmail } from '../../utils/validation';
 import { logger } from '../../utils/logger';
 import ProfileCompletion from '../../components/ui/ProfileCompletion';
-import { EnhancedProfile, mergeProfileData } from '../../interface/enhancedProfile';
+import { mergeProfileData, EnhancedProfileTableData } from '../../interface/enhancedProfile';
+import NotificationsPanel from '../../components/NotificationsPanel';
+import TeamDashboard from '../../components/TeamDashboard';
 
 const AI_TOOLS = [
   {
@@ -93,13 +95,14 @@ const UserDashboard = () => {
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [error, setError] = useState('');
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [enhancedProfile, setEnhancedProfile] = useState<EnhancedProfileTableData | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [formData, setFormData] = useState<Partial<Profile>>({});
   const [formErrors, setFormErrors] = useState<FormErrors>({});
-  const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
+  const [showVerificationMessage, setShowVerificationMessage] = useState(false);
   const navigate = useNavigate();
-  const { user } = useAuthStore();
+  const { user } = useAuth();
 
   // Memoized semester calculation
   const currentSemester = useMemo(() => {
@@ -129,16 +132,30 @@ const UserDashboard = () => {
         throw new Error(authError?.message || 'Authentication required');
       }
 
-      const { data, error } = await supabase
+      // Fetch basic profile data
+      const { data: profileData, error: profileError } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', authUser.id)
         .single();
 
-      if (error) throw error;
+      if (profileError) throw profileError;
 
-      setProfile(data);
-      setFormData(data);
+      // Fetch enhanced profile data
+      const { data: enhancedData, error: enhancedError } = await supabase
+        .from('enhanced_profiles')
+        .select('*')
+        .eq('user_id', authUser.id)
+        .single();
+
+      // Enhanced profile is optional, so we don't throw error if it doesn't exist
+      if (enhancedError && enhancedError.code !== 'PGRST116') {
+        console.warn('Enhanced profile fetch warning:', enhancedError.message);
+      }
+
+      setProfile(profileData);
+      setEnhancedProfile(enhancedData || null);
+      setFormData(profileData);
       setStatus('success');
     } catch (err: any) {
       setStatus('error');
@@ -146,16 +163,6 @@ const UserDashboard = () => {
       await handleError(err);
     }
   };
-
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
-  }, [darkMode]);
 
   useEffect(() => { fetchProfile(); }, []);
 
@@ -203,6 +210,17 @@ const UserDashboard = () => {
       setError(err.message || 'Update failed. Please try again.');
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  // Handle team management button click
+  const handleTeamManagementClick = () => {
+    if (!profile?.is_verified) {
+      setShowVerificationMessage(true);
+      // Hide the message after 3 seconds
+      setTimeout(() => setShowVerificationMessage(false), 3000);
+    } else {
+      navigate('/team-management');
     }
   };
 
@@ -284,7 +302,10 @@ const UserDashboard = () => {
               {profile?.department || 'COMSATS University'}
             </p>
           </div>
-          <ConnectionStatus />
+          <div className="flex items-center gap-4">
+            <NotificationsPanel />
+            <ConnectionStatus />
+          </div>
         </motion.div>
 
         {/* Error Alert */}
@@ -304,7 +325,7 @@ const UserDashboard = () => {
         {/* Profile Completion */}
         {profile && (
           <ProfileCompletion 
-            profile={mergeProfileData(profile, null)}
+            profile={mergeProfileData(profile, enhancedProfile)}
           />
         )}
 
@@ -313,38 +334,58 @@ const UserDashboard = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('/inbox')}
+            onClick={() => navigate('/profile')}
             className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all duration-200 text-left"
           >
             <div className="flex items-center space-x-3">
               <div className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-lg">
-                <Mail className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+                <User className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white">Inbox</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Check your messages</p>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Profile</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Manage your profile</p>
               </div>
             </div>
           </motion.button>
 
           <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => navigate('/profile')}
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-emerald-300 dark:hover:border-emerald-600 transition-all duration-200 text-left"
+            whileHover={{ scale: profile?.is_verified ? 1.02 : 1 }}
+            whileTap={{ scale: profile?.is_verified ? 0.98 : 1 }}
+            onClick={handleTeamManagementClick}
+            disabled={!profile?.is_verified}
+            className={`bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 transition-all duration-200 text-left relative ${
+              profile?.is_verified 
+                ? 'hover:border-emerald-300 dark:hover:border-emerald-600 cursor-pointer' 
+                : 'opacity-60 cursor-not-allowed'
+            }`}
           >
             <div className="flex items-center space-x-3">
-              <div className="bg-emerald-100 dark:bg-emerald-900/30 p-3 rounded-lg">
-                <User className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+              <div className={`p-3 rounded-lg ${
+                profile?.is_verified 
+                  ? 'bg-emerald-100 dark:bg-emerald-900/30' 
+                  : 'bg-gray-100 dark:bg-gray-700'
+              }`}>
+                <Users className={`h-6 w-6 ${
+                  profile?.is_verified 
+                    ? 'text-emerald-600 dark:text-emerald-400' 
+                    : 'text-gray-400'
+                }`} />
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white">Profile</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Edit your profile</p>
+                <h3 className={`font-semibold ${
+                  profile?.is_verified 
+                    ? 'text-gray-900 dark:text-white' 
+                    : 'text-gray-500 dark:text-gray-400'
+                }`}>
+                  Team Up
+                  {!profile?.is_verified && <span className="text-xs ml-2 text-gray-400">(Verification Required)</span>}
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Find teammates & create teams</p>
               </div>
             </div>
           </motion.button>
@@ -353,15 +394,32 @@ const UserDashboard = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => navigate('/settings')}
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-600 transition-all duration-200 text-left"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all duration-200 text-left"
           >
             <div className="flex items-center space-x-3">
-              <div className="bg-amber-100 dark:bg-amber-900/30 p-3 rounded-lg">
-                <Settings className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+              <div className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-lg">
+                <Settings className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900 dark:text-white">Settings</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Manage preferences</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Adjust your preferences</p>
+              </div>
+            </div>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate('/feedback')}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-orange-300 dark:hover:border-orange-600 transition-all duration-200 text-left"
+          >
+            <div className="flex items-center space-x-3">
+              <div className="bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg">
+                <MessageSquare className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Feedback</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Share your thoughts</p>
               </div>
             </div>
           </motion.button>
@@ -402,26 +460,6 @@ const UserDashboard = () => {
                 </h2>
                 {!isEditing ? (
                   <div className='flex items-center justify-end gap-2'>
-                    <label htmlFor="theme" className="cursor-pointer shrink-0 flex items-center gap-2">
-                      <span className="hidden sm:inline text-sm text-gray-600 dark:text-gray-400">
-                        {darkMode ? "Dark" : "Light"}
-                      </span>
-                      <input
-                        id="theme"
-                        type="checkbox"
-                        checked={darkMode}
-                        onChange={() => setDarkMode(!darkMode)}
-                        className="sr-only"
-                        aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
-                      />
-                      <div 
-                        className="w-10 h-6 bg-gray-300 dark:bg-gray-700 rounded-full p-1 transition-colors focus-within:ring-2 focus-within:ring-indigo-500"
-                        role="switch"
-                        aria-checked={darkMode}
-                      >
-                        <div className={`w-4 h-4 bg-white rounded-full transition-transform ${darkMode ? "translate-x-4" : ""}`} />
-                      </div>
-                    </label>
                     <button
                       onClick={() => setIsEditing(true)}
                       className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-all"
@@ -696,6 +734,76 @@ const UserDashboard = () => {
             </div>
           </div>
         </motion.div>
+
+        {/* Team Dashboard Section */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          <TeamDashboard />
+        </motion.div>
+
+        {/* Feedback Widget */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="mt-12"
+        >
+          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-2xl border border-indigo-200 dark:border-indigo-800 p-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-lg">
+                  <MessageSquare className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 dark:text-white">
+                    Help us improve ComsatsHub
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm">
+                    Your feedback shapes our future features and improvements
+                  </p>
+                </div>
+              </div>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => navigate('/feedback')}
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors flex items-center gap-2"
+              >
+                <MessageSquare className="h-4 w-4" />
+                Give Feedback
+              </motion.button>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Verification Message Toast */}
+        <AnimatePresence>
+          {showVerificationMessage && (
+            <motion.div
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 50, scale: 0.9 }}
+              onClick={() => {
+                setShowVerificationMessage(false);
+                navigate('/profile/verification');
+              }}
+              className="fixed bottom-4 right-4 bg-amber-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-sm cursor-pointer hover:bg-amber-600 transition-colors"
+            >
+              <div className="flex items-center space-x-2">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                </svg>
+                <div>
+                  <p className="font-medium">Verification Required</p>
+                  <p className="text-sm opacity-90">Click to verify your profile and access team features</p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

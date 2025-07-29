@@ -6,10 +6,62 @@ import { EnhancedProfile, calculateProfileCompletion } from '../../interface/enh
 interface ProfileCompletionProps {
   profile: Partial<EnhancedProfile>;
   onSectionClick?: (section: string) => void;
+  className?: string;
 }
 
-const ProfileCompletion: React.FC<ProfileCompletionProps> = ({ profile, onSectionClick }) => {
+const ProfileCompletion: React.FC<ProfileCompletionProps> = ({ profile, onSectionClick, className }) => {
   const completionPercentage = calculateProfileCompletion(profile);
+  
+  // Don't show the completion widget if profile is 100% complete
+  if (completionPercentage === 100) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className={`bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl p-6 border border-green-200 dark:border-green-800 ${className || ''}`}
+      >
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex-shrink-0">
+              <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+                <FaCheckCircle className="text-green-600 dark:text-green-400 text-2xl" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-green-800 dark:text-green-200 mb-1">
+                🎉 Profile Complete!
+              </h3>
+              <p className="text-green-700 dark:text-green-300 text-sm">
+                Your profile is fully optimized and ready to showcase your skills and achievements.
+              </p>
+            </div>
+          </div>
+          
+          {/* Profile Stats */}
+          <div className="hidden md:flex items-center gap-6 text-sm">
+            <div className="text-center">
+              <div className="font-semibold text-green-800 dark:text-green-200">
+                {profile?.skills?.length || 0}
+              </div>
+              <div className="text-green-600 dark:text-green-400">Skills</div>
+            </div>
+            <div className="text-center">
+              <div className="font-semibold text-green-800 dark:text-green-200">
+                {profile?.achievements?.length || 0}
+              </div>
+              <div className="text-green-600 dark:text-green-400">Achievements</div>
+            </div>
+            <div className="text-center">
+              <div className="font-semibold text-green-800 dark:text-green-200">
+                {profile?.social_links?.length || 0}
+              </div>
+              <div className="text-green-600 dark:text-green-400">Links</div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    );
+  }
   
   const sections = [
     {
@@ -30,22 +82,22 @@ const ProfileCompletion: React.FC<ProfileCompletionProps> = ({ profile, onSectio
       id: 'skills',
       title: 'Skills & Expertise',
       icon: <FaStar className="text-yellow-500" />,
-      completed: !!(profile.skills && profile.skills.length > 0),
-      items: ['Programming Skills', 'Technical Skills', 'Soft Skills']
+      completed: !!(profile.skills && profile.skills.length > 0) && !!(profile.interests && profile.interests.length > 0),
+      items: ['Programming Skills', 'Technical Skills', 'Interests']
     },
     {
       id: 'social',
       title: 'Social & Portfolio',
       icon: <FaGlobe className="text-purple-500" />,
-      completed: !!(profile.social_links && profile.social_links.length > 0) || !!(profile.portfolio_url),
-      items: ['Social Links', 'Portfolio', 'GitHub Profile']
+      completed: !!(profile.social_links && profile.social_links.length > 0) && !!(profile.achievements && profile.achievements.length > 0),
+      items: ['Social Links', 'Portfolio', 'Achievements']
     }
   ];
 
   const completedSections = sections.filter(section => section.completed).length;
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 border border-gray-200 dark:border-gray-700">
+    <div className={`bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 border border-gray-200 dark:border-gray-700 ${className || ''}`}>
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Profile Completion

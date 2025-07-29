@@ -57,7 +57,7 @@ export const AI_TOOLS: AITool[] = [
 ];
 
 // Function to get icon component by name
-export const getIconComponent = (iconName: string, className: string = "") => {
+export const getIconComponent = (iconName: string) => {
   const iconMap: { [key: string]: string } = {
     FaCode: "code",
     FaBook: "book", 

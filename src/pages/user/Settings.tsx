@@ -1,20 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
-import { useAuthStore } from '../../stores/authStore';
-import { 
-  FaCog, 
-  FaUser, 
-  FaLock, 
-  FaBell, 
+import { useAuth } from '../../components/AuthContext';
+import {
+  FaCog,
+  FaUser,
+  FaLock,
+  FaBell,
   FaEye,
   FaDownload,
   FaTrash,
   FaSave,
   FaCheck,
-  FaShieldAlt
+  FaShieldAlt,
+  FaExclamationTriangle
 } from 'react-icons/fa';
 import { logger } from '../../utils/logger';
+import { applyTheme, getInitialTheme } from '../../utils/theme';
 
 interface UserSettings {
   privacy_settings: {
@@ -24,14 +26,13 @@ interface UserSettings {
     show_achievements: boolean;
     show_skills: boolean;
     show_interests: boolean;
-    profile_visibility: 'public' | 'university' | 'private';
+    profile_visibility: 'public' | 'private';
   };
   notification_settings: {
     email_notifications: boolean;
     push_notifications: boolean;
     marketing_emails: boolean;
     security_alerts: boolean;
-    new_messages: boolean;
     system_updates: boolean;
   };
   security_settings: {
@@ -48,7 +49,7 @@ interface UserSettings {
 }
 
 const Settings: React.FC = () => {
-  const { user } = useAuthStore();
+  const { user } = useAuth();
   const [settings, setSettings] = useState<UserSettings>({
     privacy_settings: {
       show_email: false,
@@ -64,7 +65,6 @@ const Settings: React.FC = () => {
       push_notifications: true,
       marketing_emails: false,
       security_alerts: true,
-      new_messages: true,
       system_updates: true
     },
     security_settings: {
@@ -73,7 +73,7 @@ const Settings: React.FC = () => {
       session_timeout: 30
     },
     preference_settings: {
-      theme: 'system',
+      theme: getInitialTheme(),
       language: 'en',
       timezone: 'UTC',
       items_per_page: 10
@@ -158,16 +158,28 @@ const Settings: React.FC = () => {
 
       if (profileError) throw profileError;
 
-      const { data: messagesData, error: messagesError } = await supabase
-        .from('messages')
+      // Get user-specific notifications
+      const { data: userNotifications, error: userNotifError } = await supabase
+        .from('notifications')
         .select('*')
-        .or(`sender_id.eq.${user?.id},recipient_id.eq.${user?.id}`);
+        .eq('user_id', user?.id);
 
-      if (messagesError) throw messagesError;
+      if (userNotifError) throw userNotifError;
+
+      // Get user notification states
+      const { data: userNotificationStates, error: statesError } = await supabase
+        .from('user_notifications')
+        .select('*, notifications(*)')
+        .eq('user_id', user?.id);
+
+      if (statesError) throw statesError;
 
       const exportData = {
         profile: profileData,
-        messages: messagesData,
+        notifications: {
+          user_specific: userNotifications || [],
+          interaction_states: userNotificationStates || []
+        },
         settings: settings,
         exportDate: new Date().toISOString()
       };
@@ -219,6 +231,11 @@ const Settings: React.FC = () => {
         [key]: value
       }
     }));
+
+    // Apply theme changes immediately
+    if (category === 'preference_settings' && key === 'theme') {
+      applyTheme(value);
+    }
   };
 
   useEffect(() => {
@@ -229,59 +246,147 @@ const Settings: React.FC = () => {
     }
   }, [user?.id]);
 
+  useEffect(() => {
+    const initialTheme = getInitialTheme();
+    applyTheme(initialTheme);
+  }, []);
+
+  const ToggleSwitch = ({
+    checked,
+    onChange,
+    label,
+    description,
+    id
+  }: {
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+    label: string;
+    description: string;
+    id: string;
+  }) => (
+    <div className="flex items-center justify-between py-3">
+      <div className="flex-1">
+        <label htmlFor={id} className="font-medium text-text-primary cursor-pointer">
+          {label}
+        </label>
+        <p className="text-sm text-text-secondary mt-1">{description}</p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        id={id}
+        onClick={() => onChange(!checked)}
+        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 ${checked ? 'bg-accent' : 'bg-bg-tertiary'
+          }`}
+      >
+        <span
+          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${checked ? 'translate-x-6' : 'translate-x-1'
+            }`}
+        />
+      </button>
+    </div>
+  );
+
+  const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
+    <div className="mb-6">
+      <h3 className="text-xl font-semibold text-text-primary">{title}</h3>
+      {subtitle && <p className="text-sm text-text-secondary mt-1">{subtitle}</p>}
+    </div>
+  );
+
+  const SelectInput = ({
+    id,
+    label,
+    description,
+    value,
+    onChange,
+    options,
+  }: {
+    id: string;
+    label: string;
+    description: string;
+    value: string;
+    onChange: (value: string) => void;
+    options: { value: string; label: string }[];
+  }) => (
+    <div className="mb-4">
+      <label htmlFor={id} className="block text-sm font-medium text-text-primary mb-1">
+        {label}
+      </label>
+      <p className="text-sm text-text-secondary mb-2">{description}</p>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accent focus:border-transparent"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
       </div>
     );
   }
 
   const tabs = [
-    { id: 'privacy', label: 'Privacy', icon: <FaEye /> },
-    { id: 'notifications', label: 'Notifications', icon: <FaBell /> },
-    { id: 'security', label: 'Security', icon: <FaShieldAlt /> },
-    { id: 'preferences', label: 'Preferences', icon: <FaCog /> },
-    { id: 'data', label: 'Data & Account', icon: <FaUser /> }
+    { id: 'privacy', label: 'Privacy', icon: <FaEye className="text-base" /> },
+    { id: 'notifications', label: 'Notifications', icon: <FaBell className="text-base" /> },
+    { id: 'security', label: 'Security', icon: <FaShieldAlt className="text-base" /> },
+    { id: 'preferences', label: 'Preferences', icon: <FaCog className="text-base" /> },
+    { id: 'data', label: 'Data & Account', icon: <FaUser className="text-base" /> }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-gray-900 dark:to-gray-950 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-bg-primary py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="flex items-center justify-between mb-8"
+          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8"
         >
           <div>
-            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
-              Settings
+            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent to-accent-hover">
+              Account Settings
             </h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">
-              Manage your account preferences and privacy settings
+            <p className="text-text-secondary mt-1">
+              Manage your preferences and privacy settings
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
             {saved && (
-              <div className="flex items-center gap-2 text-green-600 dark:text-green-400">
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="flex items-center gap-2 text-status-success-text bg-status-success-bg px-3 py-1.5 rounded-lg"
+              >
                 <FaCheck className="text-sm" />
-                <span className="text-sm">Saved</span>
-              </div>
+                <span className="text-sm">Changes saved</span>
+              </motion.div>
             )}
             <button
               onClick={saveSettings}
               disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-text-tertiary rounded-lg transition-all shadow-sm hover:shadow-accent"
             >
               {saving ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  Saving...
+                  <span>Saving...</span>
                 </>
               ) : (
                 <>
-                  <FaSave /> Save Settings
+                  <FaSave /> <span>Save Settings</span>
                 </>
               )}
             </button>
@@ -293,21 +398,20 @@ const Settings: React.FC = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+          className="bg-bg-secondary rounded-xl shadow-sm border border-bg-tertiary overflow-hidden"
         >
-          <div className="flex">
+          <div className="flex flex-col md:flex-row">
             {/* Sidebar */}
-            <div className="w-64 bg-gray-50 dark:bg-gray-700/50 p-6 border-r border-gray-200 dark:border-gray-700">
-              <nav className="space-y-2">
+            <div className="w-full md:w-56 bg-bg-tertiary p-4 md:p-6 border-b md:border-b-0 md:border-r border-bg-tertiary">
+              <nav className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:gap-1 md:overflow-visible">
                 {tabs.map(tab => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 text-left rounded-lg transition-colors ${
-                      activeTab === tab.id
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
-                    }`}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all whitespace-nowrap ${activeTab === tab.id
+                      ? 'bg-accent text-text-tertiary shadow-sm'
+                      : 'text-text-secondary hover:bg-bg-quaternary'
+                      }`}
                   >
                     {tab.icon}
                     {tab.label}
@@ -318,336 +422,223 @@ const Settings: React.FC = () => {
 
             {/* Content */}
             <div className="flex-1 p-6">
+              {/* Privacy Tab */}
               {activeTab === 'privacy' && (
                 <div className="space-y-6">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                      Privacy Settings
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Show Email</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Allow others to see your email address
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.privacy_settings.show_email}
-                            onChange={(e) => updateSetting('privacy_settings', 'show_email', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                  <SectionHeader
+                    title="Privacy Settings"
+                    subtitle="Control what information is visible on your profile"
+                  />
 
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Show Phone</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Allow others to see your phone number
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.privacy_settings.show_phone}
-                            onChange={(e) => updateSetting('privacy_settings', 'show_phone', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                  <div className="space-y-4">
+                    <ToggleSwitch
+                      id="show-email"
+                      checked={settings.privacy_settings.show_email}
+                      onChange={(val) => updateSetting('privacy_settings', 'show_email', val)}
+                      label="Show Email Address"
+                      description="Allow others to see your email address"
+                    />
 
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Show Social Links</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Display your social media links on your profile
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.privacy_settings.show_social_links}
-                            onChange={(e) => updateSetting('privacy_settings', 'show_social_links', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                    <ToggleSwitch
+                      id="show-phone"
+                      checked={settings.privacy_settings.show_phone}
+                      onChange={(val) => updateSetting('privacy_settings', 'show_phone', val)}
+                      label="Show Phone Number"
+                      description="Allow others to see your phone number"
+                    />
 
-                      <div>
-                        <p className="font-medium text-gray-900 dark:text-white mb-2">Profile Visibility</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                          Control who can see your profile
-                        </p>
-                        <select
-                          value={settings.privacy_settings.profile_visibility}
-                          onChange={(e) => updateSetting('privacy_settings', 'profile_visibility', e.target.value)}
-                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        >
-                          <option value="public">Public - Anyone can see</option>
-                          <option value="university">University - Only COMSATS students</option>
-                          <option value="private">Private - Only you can see</option>
-                        </select>
-                      </div>
-                    </div>
+                    <ToggleSwitch
+                      id="show-social-links"
+                      checked={settings.privacy_settings.show_social_links}
+                      onChange={(val) => updateSetting('privacy_settings', 'show_social_links', val)}
+                      label="Show Social Links"
+                      description="Display your social media links on your profile"
+                    />
+
+                    <SelectInput
+                      id="profile-visibility"
+                      label="Profile Visibility"
+                      description="Control who can see your profile"
+                      value={settings.privacy_settings.profile_visibility}
+                      onChange={(val) => updateSetting('privacy_settings', 'profile_visibility', val)}
+                      options={[
+                        { value: 'public', label: 'Public - Anyone can see' },
+                        { value: 'private', label: 'Private - Only you can see' }
+                      ]}
+                    />
                   </div>
                 </div>
               )}
 
+              {/* Notifications Tab */}
               {activeTab === 'notifications' && (
                 <div className="space-y-6">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                      Notification Preferences
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Email Notifications</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Receive notifications via email
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.notification_settings.email_notifications}
-                            onChange={(e) => updateSetting('notification_settings', 'email_notifications', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                  <SectionHeader
+                    title="Notification Preferences"
+                    subtitle="Choose how you want to receive notifications"
+                  />
 
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Push Notifications</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Receive browser push notifications
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.notification_settings.push_notifications}
-                            onChange={(e) => updateSetting('notification_settings', 'push_notifications', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                  <div className="space-y-4">
+                    <ToggleSwitch
+                      id="email-notifications"
+                      checked={settings.notification_settings.email_notifications}
+                      onChange={(val) => updateSetting('notification_settings', 'email_notifications', val)}
+                      label="Email Notifications"
+                      description="Receive important updates via email"
+                    />
 
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Announcements</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Important announcements and updates
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.notification_settings.system_updates}
-                            onChange={(e) => updateSetting('notification_settings', 'system_updates', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                    <ToggleSwitch
+                      id="push-notifications"
+                      checked={settings.notification_settings.push_notifications}
+                      onChange={(val) => updateSetting('notification_settings', 'push_notifications', val)}
+                      label="Push Notifications"
+                      description="Get real-time updates in your browser"
+                    />
 
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Reviews</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Notifications about faculty reviews
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.notification_settings.security_alerts}
-                            onChange={(e) => updateSetting('notification_settings', 'security_alerts', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                    <ToggleSwitch
+                      id="marketing-emails"
+                      checked={settings.notification_settings.marketing_emails}
+                      onChange={(val) => updateSetting('notification_settings', 'marketing_emails', val)}
+                      label="Marketing Emails"
+                      description="Receive promotional offers and updates"
+                    />
 
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Messages</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            New message notifications
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.notification_settings.new_messages}
-                            onChange={(e) => updateSetting('notification_settings', 'new_messages', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
-                    </div>
+                    <ToggleSwitch
+                      id="security-alerts"
+                      checked={settings.notification_settings.security_alerts}
+                      onChange={(val) => updateSetting('notification_settings', 'security_alerts', val)}
+                      label="Security Alerts"
+                      description="Get notified about important security events"
+                    />
                   </div>
                 </div>
               )}
 
+              {/* Security Tab */}
               {activeTab === 'security' && (
                 <div className="space-y-6">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                      Security Settings
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Two-Factor Authentication</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Add an extra layer of security to your account
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.security_settings.two_factor_enabled}
-                            onChange={(e) => updateSetting('security_settings', 'two_factor_enabled', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                  <SectionHeader
+                    title="Security Settings"
+                    subtitle="Manage your account security preferences"
+                  />
 
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-white">Login Alerts</p>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Get notified when someone logs into your account
-                          </p>
-                        </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={settings.security_settings.login_alerts}
-                            onChange={(e) => updateSetting('security_settings', 'login_alerts', e.target.checked)}
-                            className="sr-only peer"
-                          />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 dark:peer-focus:ring-indigo-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
-                        </label>
-                      </div>
+                  <div className="space-y-4">
+                    <ToggleSwitch
+                      id="two-factor"
+                      checked={settings.security_settings.two_factor_enabled}
+                      onChange={(val) => updateSetting('security_settings', 'two_factor_enabled', val)}
+                      label="Two-Factor Authentication"
+                      description="Add an extra layer of security to your account"
+                    />
 
-                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                        <h4 className="font-medium text-gray-900 dark:text-white mb-3">Change Password</h4>
-                        <button
-                          onClick={() => window.location.href = '/reset-password'}
-                          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
-                        >
-                          <FaLock /> Change Password
-                        </button>
-                      </div>
+                    <ToggleSwitch
+                      id="login-alerts"
+                      checked={settings.security_settings.login_alerts}
+                      onChange={(val) => updateSetting('security_settings', 'login_alerts', val)}
+                      label="Login Alerts"
+                      description="Get notified when someone logs into your account"
+                    />
+
+                    <div className="pt-4 border-t border-bg-tertiary">
+                      <h4 className="font-medium text-text-primary mb-3">Change Password</h4>
+                      <button
+                        onClick={() => window.location.href = '/reset-password'}
+                        className="flex items-center gap-2 px-4 py-2 bg-bg-tertiary hover:bg-bg-quaternary text-text-primary rounded-lg transition-colors"
+                      >
+                        <FaLock /> Change Password
+                      </button>
                     </div>
                   </div>
                 </div>
               )}
 
+              {/* Preferences Tab */}
               {activeTab === 'preferences' && (
                 <div className="space-y-6">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                      Preferences
-                    </h3>
-                    <div className="space-y-4">
-                      <div>
-                        <p className="font-medium text-gray-900 dark:text-white mb-2">Theme</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                          Choose your preferred color scheme
-                        </p>
-                        <select
-                          value={settings.preference_settings.theme}
-                          onChange={(e) => updateSetting('preference_settings', 'theme', e.target.value)}
-                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        >
-                          <option value="light">Light</option>
-                          <option value="dark">Dark</option>
-                          <option value="system">System</option>
-                        </select>
-                      </div>
+                  <SectionHeader
+                    title="Preferences"
+                    subtitle="Customize your experience"
+                  />
 
-                      <div>
-                        <p className="font-medium text-gray-900 dark:text-white mb-2">Language</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                          Select your preferred language
-                        </p>
-                        <select
-                          value={settings.preference_settings.language}
-                          onChange={(e) => updateSetting('preference_settings', 'language', e.target.value)}
-                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        >
-                          <option value="en">English</option>
-                          <option value="ur">Urdu</option>
-                        </select>
-                      </div>
+                  <div className="space-y-4">
+                    <SelectInput
+                      id="theme-preference"
+                      label="Theme"
+                      description="Choose your preferred color scheme"
+                      value={settings.preference_settings.theme}
+                      onChange={(val) => updateSetting('preference_settings', 'theme', val)}
+                      options={[
+                        { value: 'light', label: 'Light' },
+                        { value: 'dark', label: 'Dark' },
+                        { value: 'system', label: 'System Default' }
+                      ]}
+                    />
 
-                      <div>
-                        <p className="font-medium text-gray-900 dark:text-white mb-2">Timezone</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                          Set your local timezone
-                        </p>
-                        <select
-                          value={settings.preference_settings.timezone}
-                          onChange={(e) => updateSetting('preference_settings', 'timezone', e.target.value)}
-                          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                        >
-                          <option value="UTC">UTC</option>
-                          <option value="Asia/Karachi">Asia/Karachi</option>
-                          <option value="America/New_York">America/New_York</option>
-                          <option value="Europe/London">Europe/London</option>
-                        </select>
-                      </div>
-                    </div>
+                    <SelectInput
+                      id="language-preference"
+                      label="Language"
+                      description="Select your preferred language"
+                      value={settings.preference_settings.language}
+                      onChange={(val) => updateSetting('preference_settings', 'language', val)}
+                      options={[
+                        { value: 'en', label: 'English' },
+                        { value: 'ur', label: 'Urdu' }
+                      ]}
+                    />
+
+                    <SelectInput
+                      id="timezone-preference"
+                      label="Timezone"
+                      description="Set your local timezone"
+                      value={settings.preference_settings.timezone}
+                      onChange={(val) => updateSetting('preference_settings', 'timezone', val)}
+                      options={[
+                        { value: 'UTC', label: 'UTC' },
+                        { value: 'Asia/Karachi', label: 'Asia/Karachi (PKT)' },
+                        { value: 'America/New_York', label: 'America/New York (EST)' },
+                        { value: 'Europe/London', label: 'Europe/London (GMT)' }
+                      ]}
+                    />
                   </div>
                 </div>
               )}
 
+              {/* Data & Account Tab */}
               {activeTab === 'data' && (
                 <div className="space-y-6">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                      Account Management
-                    </h3>
-                    <div className="space-y-6">
-                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                        <h4 className="font-medium text-gray-900 dark:text-white mb-3">Export Data</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                          Download all your data in JSON format
-                        </p>
-                        <button
-                          onClick={exportUserData}
-                          className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors"
-                        >
-                          <FaDownload /> Export My Data
-                        </button>
-                      </div>
+                  <SectionHeader
+                    title="Account Management"
+                    subtitle="Manage your data and account settings"
+                  />
 
-                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                        <h4 className="font-medium text-red-600 dark:text-red-400 mb-3">Danger Zone</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                          This action cannot be undone. All your data will be permanently deleted.
-                        </p>
-                        <button
-                          onClick={() => setShowDeleteDialog(true)}
-                          className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
-                        >
-                          <FaTrash /> Delete Account
-                        </button>
+                  <div className="space-y-6">
+                    <div className="p-4 bg-bg-primary rounded-lg border border-bg-tertiary">
+                      <h4 className="font-medium text-text-primary mb-2">Export Data</h4>
+                      <p className="text-sm text-text-secondary mb-4">
+                        Download all your data in JSON format
+                      </p>
+                      <button
+                        onClick={exportUserData}
+                        className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-text-tertiary rounded-lg transition-colors"
+                      >
+                        <FaDownload /> Export My Data
+                      </button>
+                    </div>
+
+                    <div className="p-4 bg-status-error-bg rounded-lg border border-status-error-hover">
+                      <div className="flex items-center gap-2 text-status-error-text mb-2">
+                        <FaExclamationTriangle />
+                        <h4 className="font-medium">Danger Zone</h4>
                       </div>
+                      <p className="text-sm text-text-secondary mb-4">
+                        This action cannot be undone. All your data will be permanently deleted.
+                      </p>
+                      <button
+                        onClick={() => setShowDeleteDialog(true)}
+                        className="flex items-center gap-2 px-4 py-2 bg-status-error-text hover:bg-red-700 text-white rounded-lg transition-colors"
+                      >
+                        <FaTrash /> Delete Account
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -658,51 +649,55 @@ const Settings: React.FC = () => {
 
         {/* Delete Account Dialog */}
         {showDeleteDialog && (
-          <div className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl max-w-md w-full p-6 border border-gray-200 dark:border-gray-700">
+          <div className="fixed inset-0 bg-gray-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="bg-bg-secondary rounded-xl shadow-lg max-w-md w-full p-6 border border-status-error-hover"
+            >
               <div className="flex items-center gap-3 mb-4">
-                <FaTrash className="text-red-500 text-xl" />
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                <FaExclamationTriangle className="text-status-error-text text-xl" />
+                <h3 className="text-lg font-bold text-text-primary">
                   Delete Account
                 </h3>
               </div>
-              
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
+
+              <p className="text-text-secondary mb-4">
                 This action cannot be undone. All your data, messages, and settings will be permanently deleted.
               </p>
-              
+
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-text-primary mb-2">
                   Type "DELETE" to confirm
                 </label>
                 <input
                   type="text"
                   value={deleteConfirmation}
                   onChange={(e) => setDeleteConfirmation(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-status-error-text focus:border-transparent"
                   placeholder="DELETE"
                 />
               </div>
-              
+
               <div className="flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowDeleteDialog(false);
                     setDeleteConfirmation('');
                   }}
-                  className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+                  className="px-4 py-2 bg-bg-tertiary hover:bg-bg-quaternary text-text-primary rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={deleteAccount}
                   disabled={deleteConfirmation !== 'DELETE'}
-                  className="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
+                  className="px-4 py-2 bg-status-error-text hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
                 >
                   Delete Account
                 </button>
               </div>
-            </div>
+            </motion.div>
           </div>
         )}
       </div>

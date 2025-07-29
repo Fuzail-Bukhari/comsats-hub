@@ -85,7 +85,6 @@ export interface EnhancedProfileTableData {
   social_links: SocialLink[];
   achievements: Achievement[];
   interests: string[];
-  location?: string;
   phone?: string;
   website_url?: string;
   github_url?: string;
@@ -130,7 +129,6 @@ export const mergeProfileData = (
     social_links: enhancedData?.social_links || [],
     achievements: enhancedData?.achievements || [],
     interests: enhancedData?.interests || [],
-    location: enhancedData?.location,
     phone: enhancedData?.phone,
     website_url: enhancedData?.website_url || '',
     github_url: enhancedData?.github_url || '',
@@ -167,7 +165,6 @@ export const splitProfileData = (enhancedProfile: EnhancedProfile) => {
     social_links: enhancedProfile.social_links,
     achievements: enhancedProfile.achievements,
     interests: enhancedProfile.interests,
-    location: enhancedProfile.location,
     phone: enhancedProfile.phone,
     website_url: enhancedProfile.website_url,
     github_url: enhancedProfile.github_url,
@@ -190,8 +187,7 @@ export const calculateProfileCompletion = (profile: Partial<EnhancedProfile>): n
     'department',
     'avatar_url',
     'starting_year',
-    'ending_year',
-    'location'
+    'ending_year'
   ];
   
   const additionalFields = [
