@@ -20,10 +20,8 @@ import {
   FaGraduationCap, 
   FaPaperPlane, 
   FaSave, 
-  FaShieldAlt, 
   FaTags, 
-  FaTrash, 
-  FaUserCheck,
+  FaTrash,
   FaChevronDown,
   FaChevronUp,
   FaSpinner
@@ -31,7 +29,6 @@ import {
 import { Faculty, Review } from '../../interface/types';
 import { fetchFaculty, fetchReviews, fetchUserId, handleReviewSubmit, handleReviewDelete } from '../../components/services/faculty';
 import { useAuth } from '../../components/AuthContext';
-import { supabase } from '../../lib/supabase';
 
 const RATING_FACTORS = [
   {
@@ -100,8 +97,6 @@ const FacultyProfile = () => {
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
   const [userReview, setUserReview] = useState<Review | null>(null);
-  const [isVerified, setIsVerified] = useState(false);
-  const [showVerificationPrompt, setShowVerificationPrompt] = useState(false);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
@@ -117,24 +112,6 @@ const FacultyProfile = () => {
     is_anonymous: false
   });
 
-  // Fetch verification status
-  const fetchUserVerificationStatus = async () => {
-    if (!user?.id) return;
-    try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('is_verified')
-        .eq('id', user.id)
-        .single();
-
-      if (!error && data) {
-        setIsVerified(data.is_verified);
-      }
-    } catch (err) {
-      console.error('Error fetching verification status:', err);
-    }
-  };
-
   // Fetch initial data
   useEffect(() => {
     if (id) {
@@ -142,7 +119,6 @@ const FacultyProfile = () => {
         try {
           await fetchFaculty(id, setFaculty, setLoading);
           await fetchUserId(setUserId);
-          if (user?.id) await fetchUserVerificationStatus();
         } catch (err) {
           console.error('Error loading data:', err);
           toast.error('Failed to load data. Please refresh the page.');
@@ -205,7 +181,7 @@ const FacultyProfile = () => {
     ].filter(r => r > 0);
 
     return ratings.length > 0 
-      ? Math.round(ratings.reduce((sum, r) => sum + r, 0) / ratings.length * 10) / 10
+      ? Math.round(ratings.reduce((sum, r) => sum + r, 0) / ratings.length)
       : 0;
   };
 
@@ -239,11 +215,6 @@ const FacultyProfile = () => {
   };
 
   const handleReviewSubmission = async () => {
-    if (!isVerified) {
-      setShowVerificationPrompt(true);
-      return;
-    }
-
     const overallRating = calculateOverallRating();
     if (overallRating === 0) {
       toast.error('Please provide at least one rating');
@@ -442,12 +413,44 @@ const FacultyProfile = () => {
             <span>Research Interests</span>
           </h2>
           
-          {Array.isArray(faculty.research_interests) && faculty.research_interests.length > 0 ? (
-            <div className="flex flex-wrap gap-3">
-              {faculty.research_interests
-                .map(interest => interest.replace('Area of Interest:', '').replace('and', '').trim())
-                .filter(interest => interest)
-                .map((interest, index) => (
+          {(() => {
+            // Handle different data formats
+            let interests: string[] = [];
+            
+            const researchInterests = faculty.research_interests as any;
+            
+            if (Array.isArray(researchInterests)) {
+              interests = researchInterests.map((item: any) => String(item));
+            } else if (researchInterests && typeof researchInterests === 'string') {
+              // If it's a string, try to split it
+              interests = researchInterests.split(',').map((s: string) => s.trim()).filter((s: string) => s);
+            } else if (researchInterests) {
+              // If it exists but not array/string, convert to string and split
+              const stringValue = String(researchInterests);
+              interests = stringValue.split(',').map((s: string) => s.trim()).filter((s: string) => s);
+            }
+            
+            // console.log('Processed Interests:', interests);
+            
+            // Clean up interests
+            const cleanedInterests: string[] = interests
+              .map((interest: string) => {
+                if (typeof interest === 'string') {
+                  return interest
+                    .replace(/Area of Interest:/gi, '')
+                    .replace(/\band\b/gi, ',')
+                    .split(',')
+                    .map((s: string) => s.trim())
+                    .filter((s: string) => s && s.length > 0);
+                }
+                return String(interest).trim();
+              })
+              .flat()
+              .filter((interest: string) => interest && interest.length > 0);
+            
+            return cleanedInterests.length > 0 ? (
+              <div className="flex flex-wrap gap-3">
+                {cleanedInterests.map((interest: string, index: number) => (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, scale: 0.9 }}
@@ -461,13 +464,22 @@ const FacultyProfile = () => {
                     className="px-4 py-2 bg-accent-transparent text-accent rounded-full text-sm flex items-center gap-2 transition-all cursor-default hover:shadow-sm"
                   >
                     <FaMicroscope className="text-xs flex-shrink-0" />
-                    <span className="truncate max-w-[200px]">{interest}</span>
+                    <span className="truncate max-w-[200px]" title={interest}>{interest}</span>
                   </motion.div>
                 ))}
-            </div>
-          ) : (
-            <p className="text-text-secondary italic">No research interests specified</p>
-          )}
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-text-secondary italic">No research interests specified</p>
+                <div className="text-xs text-text-secondary bg-bg-primary p-3 rounded-lg border border-bg-tertiary">
+                  <strong>Debug Info:</strong><br />
+                  Raw data: {JSON.stringify(faculty.research_interests)}<br />
+                  Type: {typeof faculty.research_interests}<br />
+                  Is Array: {Array.isArray(faculty.research_interests) ? 'Yes' : 'No'}
+                </div>
+              </div>
+            );
+          })()}
         </motion.div>
 
         {/* Review Submission Toggle */}
@@ -849,48 +861,6 @@ const FacultyProfile = () => {
 
         {/* Verification Modal */}
         <AnimatePresence>
-          {showVerificationPrompt && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm p-4"
-            >
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                className="bg-bg-secondary p-6 rounded-2xl shadow-lg max-w-md w-full mx-4 border border-bg-tertiary"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <FaShieldAlt className="text-accent text-2xl" />
-                  <h2 className="text-2xl font-semibold text-text-primary">
-                    Verification Required
-                  </h2>
-                </div>
-                <p className="text-text-secondary mb-6">
-                  To ensure authentic reviews, please verify your student profile before submitting.
-                </p>
-                <div className="flex flex-col sm:flex-row justify-end gap-3">
-                  <Button
-                    onClick={() => setShowVerificationPrompt(false)}
-                    variant="secondary"
-                    className="w-full sm:w-auto"
-                  >
-                    Cancel
-                  </Button>
-                  <Link to="/profile/verification" className="w-full sm:w-auto">
-                    <Button
-                      variant="primary"
-                      className="w-full shadow-md hover:shadow-accent-lg gap-2"
-                    >
-                      <FaUserCheck /> Verify Now
-                    </Button>
-                  </Link>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
         </AnimatePresence>
       </div>
     </motion.div>

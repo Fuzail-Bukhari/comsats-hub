@@ -243,7 +243,7 @@ const LandingPage = () => {
                     Start Free Trial
                     <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </span>
-                  <span className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 group-hover:from-cyan-600 group-hover:to-blue-600 transition-all"></span>
+                  <span className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:from-indigo-600 group-hover:to-purple-600 transition-all"></span>
                 </Button>
               ) : (
                 <Button

@@ -6,6 +6,7 @@ import ResetPassword from './pages/auth/ResetPassword';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminPapers from './pages/admin/Papers';
 import AdminUsers from './pages/admin/Users';
+import AdminFaculties from './pages/admin/Faculties';
 import UserDashboard from './pages/user/Dashboard';
 import UserSettings from './pages/user/Settings';
 import TeamManagementDisabled from './pages/user/TeamManagementDisabled';
@@ -51,6 +52,7 @@ function App() {
                 <Route path="feedback" element={<AdminFeedback />} />
                 <Route path="papers" element={<AdminPapers />} />
                 <Route path="users" element={<AdminUsers />} />
+                <Route path="faculties" element={<AdminFaculties />} />
                 <Route path="faculty-review" element={<FacultyReview />} />
                 <Route path="faculty/:id" element={<FacultyProfile />} />
                 <Route path="faculty-list" element={<FacultyList />} />
