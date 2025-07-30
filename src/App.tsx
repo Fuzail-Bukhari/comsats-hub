@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import ResetPassword from './pages/auth/ResetPassword';
+import AuthCallback from './pages/auth/AuthCallback';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminPapers from './pages/admin/Papers';
 import AdminUsers from './pages/admin/Users';
@@ -25,7 +26,9 @@ import UserProfile from './pages/user/Profile';
 import UserFeedback from './pages/user/Feedback';
 import AdminNotifications from './pages/admin/Notifications';
 import AdminFeedback from './pages/admin/Feedback';
+import AdminSettings from './pages/admin/Settings';
 import ErrorBoundary from './components/ErrorBoundary';
+import MaintenanceWrapper from './components/MaintenanceWrapper';
 import { AuthProvider } from './components/AuthContext';
 import { useEffect } from 'react';
 import { initializeTheme } from './utils/theme';
@@ -38,41 +41,45 @@ function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/" element={<LandingPage />} />
+        <MaintenanceWrapper>
+          <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/auth/callback" element={<AuthCallback />} />
+              <Route path="/" element={<LandingPage />} />
 
-            <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-              <Route path="/admin" element={<AdminRoute />}>
-                <Route path="dashboard" index element={<AdminDashboard />} />
-                <Route path="notifications" element={<AdminNotifications />} />
-                <Route path="feedback" element={<AdminFeedback />} />
-                <Route path="papers" element={<AdminPapers />} />
-                <Route path="users" element={<AdminUsers />} />
-                <Route path="faculties" element={<AdminFaculties />} />
-                <Route path="faculty-review" element={<FacultyReview />} />
-                <Route path="faculty/:id" element={<FacultyProfile />} />
-                <Route path="faculty-list" element={<FacultyList />} />
-                <Route path="gpa-calculator" element={<GpaCalculator />} />
+              <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+                <Route path="/admin" element={<AdminRoute />}>
+                  <Route path="dashboard" index element={<AdminDashboard />} />
+                  <Route path="settings" element={<AdminSettings />} />
+                  <Route path="notifications" element={<AdminNotifications />} />
+                  <Route path="feedback" element={<AdminFeedback />} />
+                  <Route path="papers" element={<AdminPapers />} />
+                  <Route path="users" element={<AdminUsers />} />
+                  <Route path="faculties" element={<AdminFaculties />} />
+                  <Route path="faculty-review" element={<FacultyReview />} />
+                  <Route path="faculty/:id" element={<FacultyProfile />} />
+                  <Route path="faculty-list" element={<FacultyList />} />
+                  <Route path="gpa-calculator" element={<GpaCalculator />} />
+                </Route>
+
+                <Route path="/dashboard" element={<UserDashboard />} />
+                <Route path="/profile" element={<UserProfile />} />
+                <Route path="/feedback" element={<UserFeedback />} />
+                <Route path="/settings" element={<UserSettings />} />
+                <Route path="/team-management" element={<VerifiedRoute><TeamManagementDisabled /></VerifiedRoute>} />
+                <Route path="/faculty-review" element={<FacultyReview />} />
+                <Route path="/faculty/:id" element={<FacultyProfile />} />
+                <Route path="/faculty-list" element={<FacultyList />} />
+                <Route path="/gpa-calculator" element={<GpaCalculator />} />
+                <Route path="/programming-notes" element={<ProgrammingNotes />} />
+                <Route path="/profile/verification/:id" element={<ProfileVerification />} />
               </Route>
-
-              <Route path="/dashboard" element={<UserDashboard />} />
-              <Route path="/profile" element={<UserProfile />} />
-              <Route path="/feedback" element={<UserFeedback />} />
-              <Route path="/settings" element={<UserSettings />} />
-              <Route path="/team-management" element={<VerifiedRoute><TeamManagementDisabled /></VerifiedRoute>} />
-              <Route path="/faculty-review" element={<FacultyReview />} />
-              <Route path="/faculty/:id" element={<FacultyProfile />} />
-              <Route path="/faculty-list" element={<FacultyList />} />
-              <Route path="/gpa-calculator" element={<GpaCalculator />} />
-              <Route path="/programming-notes" element={<ProgrammingNotes />} />
-              <Route path="/profile/verification/:id" element={<ProfileVerification />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
+            </Routes>
+          </BrowserRouter>
+        </MaintenanceWrapper>
       </AuthProvider>
       
       {/* Toast Notifications */}

@@ -1,18 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { ChevronDownIcon } from '@heroicons/react/20/solid';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../components/AuthContext';
-import { 
-  FaBell, 
-  FaUsers, 
-  FaPaperPlane, 
+import {
+  FaBell,
+  FaUsers,
+  FaPaperPlane,
   FaInfoCircle,
   FaShieldAlt,
   FaCog,
   FaGraduationCap,
-  FaSearch
+  FaSearch,
+  FaHeart,
+  FaUserPlus,
+  FaCheck
 } from 'react-icons/fa';
 import { logger } from '../../utils/logger';
+import { sendBulkWelcomeNotifications, hasWelcomeNotification } from '../../utils/welcomeNotifications';
 
 interface User {
   id: string;
@@ -27,6 +33,12 @@ const AdminNotifications: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [welcomeStats, setWelcomeStats] = useState({
+    total: 0,
+    withWelcome: 0,
+    withoutWelcome: 0
+  });
+  const [sendingWelcome, setSendingWelcome] = useState(false);
   const [formData, setFormData] = useState({
     recipients: 'all' as 'all' | 'specific',
     selectedUsers: [] as string[],
@@ -50,6 +62,11 @@ const AdminNotifications: React.FC = () => {
 
       if (error) throw error;
       setUsers(data || []);
+      
+      // Calculate welcome notification stats
+      if (data) {
+        await calculateWelcomeStats(data);
+      }
     } catch (err) {
       logger.error('Error fetching users:', err);
     } finally {
@@ -57,8 +74,58 @@ const AdminNotifications: React.FC = () => {
     }
   };
 
+  // Calculate welcome notification statistics
+  const calculateWelcomeStats = async (userList: User[]) => {
+    let withWelcome = 0;
+    
+    for (const user of userList) {
+      const hasWelcome = await hasWelcomeNotification(user.id);
+      if (hasWelcome) {
+        withWelcome++;
+      }
+    }
+    
+    setWelcomeStats({
+      total: userList.length,
+      withWelcome,
+      withoutWelcome: userList.length - withWelcome
+    });
+  };
+
+  // Send welcome notifications to users who don't have them
+  const sendMissingWelcomeNotifications = async () => {
+    setSendingWelcome(true);
+    try {
+      const usersWithoutWelcome = [];
+      
+      for (const user of users) {
+        const hasWelcome = await hasWelcomeNotification(user.id);
+        if (!hasWelcome) {
+          usersWithoutWelcome.push(user.id);
+        }
+      }
+      
+      if (usersWithoutWelcome.length === 0) {
+        alert('All users already have welcome notifications!');
+        return;
+      }
+      
+      const results = await sendBulkWelcomeNotifications(usersWithoutWelcome);
+      
+      alert(`Welcome notifications sent! ${results.successful} successful, ${results.failed} failed.`);
+      
+      // Refresh stats
+      await calculateWelcomeStats(users);
+    } catch (err) {
+      logger.error('Error sending welcome notifications:', err);
+      alert('Failed to send welcome notifications.');
+    } finally {
+      setSendingWelcome(false);
+    }
+  };
+
   // Filter users based on search term
-  const filteredUsers = users.filter(user => 
+  const filteredUsers = users.filter(user =>
     user.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
     (user.department && user.department.toLowerCase().includes(searchTerm.toLowerCase()))
@@ -89,7 +156,7 @@ const AdminNotifications: React.FC = () => {
           });
 
         if (error) throw error;
-        
+
         alert('Global notification sent successfully!');
       } else {
         // Create individual notifications for selected users
@@ -118,7 +185,7 @@ const AdminNotifications: React.FC = () => {
 
         alert(`Notification sent to ${formData.selectedUsers.length} users successfully!`);
       }
-      
+
       // Reset form
       setFormData({
         recipients: 'all',
@@ -147,7 +214,7 @@ const AdminNotifications: React.FC = () => {
       case 'security': return <FaShieldAlt className="text-red-500" />;
       case 'update': return <FaInfoCircle className="text-green-500" />;
       case 'achievement': return <FaGraduationCap className="text-purple-500" />;
-      default: return <FaBell className="text-gray-500" />;
+      default: return <FaBell className="text-text-secondary dark:text-text-secondary" />;
     }
   };
 
@@ -167,9 +234,81 @@ const AdminNotifications: React.FC = () => {
           <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
             Send Notifications
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-text-secondary dark:text-text-primary
+           mt-1">
             Send announcements and updates to students
           </p>
+        </motion.div>
+
+        {/* Welcome Notifications Management */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.05 }}
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-6 mb-6"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <FaHeart className="text-pink-500 text-xl" />
+            <h2 className="text-xl font-semibold text-text-primary dark:text-text-primary">
+              Welcome Notifications
+            </h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <FaUsers className="text-blue-500" />
+                <span className="text-sm font-medium text-blue-700 dark:text-blue-300">Total Users</span>
+              </div>
+              <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">{welcomeStats.total}</span>
+            </div>
+            
+            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <FaCheck className="text-green-500" />
+                <span className="text-sm font-medium text-green-700 dark:text-green-300">With Welcome</span>
+              </div>
+              <span className="text-2xl font-bold text-green-600 dark:text-green-400">{welcomeStats.withWelcome}</span>
+            </div>
+            
+            <div className="bg-orange-50 dark:bg-orange-900/20 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <FaUserPlus className="text-orange-500" />
+                <span className="text-sm font-medium text-orange-700 dark:text-orange-300">Missing Welcome</span>
+              </div>
+              <span className="text-2xl font-bold text-orange-600 dark:text-orange-400">{welcomeStats.withoutWelcome}</span>
+            </div>
+          </div>
+          
+          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+            <div>
+              <h3 className="font-medium text-text-primary dark:text-text-primary mb-1">
+                Automatic Welcome System
+              </h3>
+              <p className="text-sm text-text-secondary dark:text-text-secondary">
+                New users automatically receive a welcome notification upon registration. 
+                Use the button below to send welcome notifications to existing users who haven't received one.
+              </p>
+            </div>
+            
+            <button
+              onClick={sendMissingWelcomeNotifications}
+              disabled={sendingWelcome || welcomeStats.withoutWelcome === 0}
+              className="flex items-center gap-2 px-4 py-2 bg-pink-600 hover:bg-pink-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors whitespace-nowrap"
+            >
+              {sendingWelcome ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <FaHeart />
+                  Send Missing Welcome ({welcomeStats.withoutWelcome})
+                </>
+              )}
+            </button>
+          </div>
         </motion.div>
 
         {/* Notification Form */}
@@ -182,10 +321,10 @@ const AdminNotifications: React.FC = () => {
           <div className="space-y-6">
             {/* Recipients */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+              <label className="block text-sm font-medium text-text-primary dark:text-text-primary mb-3">
                 Recipients
               </label>
-              <div className="space-y-3">
+              <div className="space-y-3 text-text-primary dark:text-text-primary">
                 <label className="flex items-center">
                   <input
                     type="radio"
@@ -212,11 +351,12 @@ const AdminNotifications: React.FC = () => {
               </div>
 
               {formData.recipients === 'specific' && (
-                <div className="mt-4 space-y-3">
+                <div className="mt-4 space-y-3 text-text-primary dark:text-text-primary">
                   {/* Search Bar */}
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <FaSearch className="h-4 w-4 text-gray-400" />
+                      <FaSearch className="h-4 w-4 text-text-primary
+                      " />
                     </div>
                     <input
                       type="text"
@@ -232,7 +372,7 @@ const AdminNotifications: React.FC = () => {
                     {loading ? (
                       <div className="text-center py-4">Loading users...</div>
                     ) : filteredUsers.length === 0 ? (
-                      <div className="text-center py-4 text-gray-500">
+                      <div className="text-center py-4 text-text-secondary dark:text-text-secondary">
                         {searchTerm ? 'No users found matching your search.' : 'No users available.'}
                       </div>
                     ) : (
@@ -294,7 +434,7 @@ const AdminNotifications: React.FC = () => {
                             <span className="text-sm">
                               {user.full_name} ({user.email})
                               {user.department && (
-                                <span className="text-gray-500 ml-1">- {user.department}</span>
+                                <span className="text-text-secondary dark:text-text-secondary ml-1">- {user.department}</span>
                               )}
                             </span>
                           </label>
@@ -314,43 +454,139 @@ const AdminNotifications: React.FC = () => {
             </div>
 
             {/* Type and Priority */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-text-secondary dark:text-text-secondary">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-text-primary dark:text-text-primary mb-2">
                   Type
                 </label>
-                <select
-                  value={formData.type}
-                  onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  <option value="update">Update</option>
-                  <option value="system">System</option>
-                  <option value="security">Security</option>
-                  <option value="achievement">Achievement</option>
-                </select>
+                <Menu as="div" className="relative inline-block w-full">
+                  <MenuButton className="inline-flex w-full justify-between gap-x-1.5 rounded-lg bg-transparent px-4 py-2 text-sm font-medium text-text-primary dark:text-text-primary border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <span className="flex items-center gap-2">
+                      {getTypeIcon(formData.type)}
+                      {formData.type.charAt(0).toUpperCase() + formData.type.slice(1)}
+                    </span>
+                    <ChevronDownIcon aria-hidden="true" className="h-5 w-5 text-gray-400" />
+                  </MenuButton>
+
+                  <MenuItems
+                    transition
+                    className="absolute left-0 z-10 mt-2 w-full origin-top-left rounded-md bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 transition focus:outline-hidden data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+                  >
+                    <div className="py-1">
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, type: 'update' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <FaInfoCircle className="text-green-500" />
+                          Update
+                        </button>
+                      </MenuItem>
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, type: 'system' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <FaCog className="text-blue-500" />
+                          System
+                        </button>
+                      </MenuItem>
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, type: 'security' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <FaShieldAlt className="text-red-500" />
+                          Security
+                        </button>
+                      </MenuItem>
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, type: 'achievement' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <FaGraduationCap className="text-purple-500" />
+                          Achievement
+                        </button>
+                      </MenuItem>
+                    </div>
+                  </MenuItems>
+                </Menu>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-text-primary dark:text-text-primary mb-2">
                   Priority
                 </label>
-                <select
-                  value={formData.priority}
-                  onChange={(e) => setFormData({ ...formData, priority: e.target.value as any })}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  <option value="low">Low</option>
-                  <option value="normal">Normal</option>
-                  <option value="high">High</option>
-                  <option value="urgent">Urgent</option>
-                </select>
+                <Menu as="div" className="relative inline-block w-full">
+                  <MenuButton className="inline-flex w-full justify-between gap-x-1.5 rounded-lg bg-transparent px-4 py-2 text-sm font-medium text-text-primary dark:text-text-primary border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <span className={`flex items-center gap-2 ${
+                      formData.priority === 'urgent' ? 'text-red-600' :
+                      formData.priority === 'high' ? 'text-orange-600' :
+                      formData.priority === 'normal' ? 'text-blue-600' :
+                      'text-gray-600'
+                    }`}>
+                      <div className={`w-2 h-2 rounded-full ${
+                        formData.priority === 'urgent' ? 'bg-red-500' :
+                        formData.priority === 'high' ? 'bg-orange-500' :
+                        formData.priority === 'normal' ? 'bg-blue-500' :
+                        'bg-gray-500'
+                      }`} />
+                      {formData.priority.charAt(0).toUpperCase() + formData.priority.slice(1)}
+                    </span>
+                    <ChevronDownIcon aria-hidden="true" className="h-5 w-5 text-gray-400" />
+                  </MenuButton>
+
+                  <MenuItems
+                    transition
+                    className="absolute left-0 z-10 mt-2 w-full origin-top-left rounded-md bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 transition focus:outline-hidden data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+                  >
+                    <div className="py-1">
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, priority: 'low' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <div className="w-2 h-2 rounded-full bg-gray-500" />
+                          Low
+                        </button>
+                      </MenuItem>
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, priority: 'normal' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <div className="w-2 h-2 rounded-full bg-blue-500" />
+                          Normal
+                        </button>
+                      </MenuItem>
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, priority: 'high' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <div className="w-2 h-2 rounded-full bg-orange-500" />
+                          High
+                        </button>
+                      </MenuItem>
+                      <MenuItem>
+                        <button
+                          onClick={() => setFormData({ ...formData, priority: 'urgent' })}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-200 data-focus:bg-gray-100 dark:data-focus:bg-gray-700 data-focus:text-gray-900 dark:data-focus:text-white data-focus:outline-hidden"
+                        >
+                          <div className="w-2 h-2 rounded-full bg-red-500" />
+                          Urgent
+                        </button>
+                      </MenuItem>
+                    </div>
+                  </MenuItems>
+                </Menu>
               </div>
             </div>
 
             {/* Title */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-text-primary dark:text-text-primary mb-2">
                 Title *
               </label>
               <input
@@ -365,7 +601,7 @@ const AdminNotifications: React.FC = () => {
 
             {/* Content */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-text-primary dark:text-text-primary mb-2">
                 Content *
               </label>
               <textarea
@@ -376,14 +612,14 @@ const AdminNotifications: React.FC = () => {
                 placeholder="Enter notification content"
                 maxLength={500}
               />
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-text-secondary dark:text-text-secondary mt-1">
                 {formData.content.length}/500 characters
               </p>
             </div>
 
             {/* Action URL (optional) */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-text-primary dark:text-text-primary mb-2">
                 Action URL (optional)
               </label>
               <input
@@ -405,16 +641,16 @@ const AdminNotifications: React.FC = () => {
                     <h5 className="font-medium text-gray-900 dark:text-white">
                       {formData.title || 'Notification Title'}
                     </h5>
-                    <span className={`px-2 py-1 text-xs rounded-full ${
-                      formData.priority === 'urgent' ? 'bg-red-100 text-red-800' :
-                      formData.priority === 'high' ? 'bg-orange-100 text-orange-800' :
-                      formData.priority === 'normal' ? 'bg-blue-100 text-blue-800' :
-                      'bg-gray-100 text-gray-800'
-                    }`}>
+                    <span className={`px-2 py-1 text-xs rounded-full ${formData.priority === 'urgent' ? 'bg-red-100 text-red-800' :
+                        formData.priority === 'high' ? 'bg-orange-100 text-orange-800' :
+                          formData.priority === 'normal' ? 'bg-blue-100 text-blue-800' :
+                            'bg-gray-100 text-gray-800'
+                      }`}>
                       {formData.priority}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-text-secondary dark:text-text-primary
+                  ">
                     {formData.content || 'Notification content will appear here...'}
                   </p>
                 </div>

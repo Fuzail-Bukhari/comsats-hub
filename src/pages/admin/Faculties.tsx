@@ -101,7 +101,7 @@ const AdminFaculties = () => {
 
         try {
             setIsSubmitting(true);
-            const { data, error } = await supabase
+            const { error } = await supabase
                 .from('faculties')
                 .insert([formData])
                 .select()

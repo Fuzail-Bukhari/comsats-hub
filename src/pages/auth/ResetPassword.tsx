@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { Lock, ArrowLeft, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -14,7 +14,44 @@ const ResetPassword: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState<number>(0);
+  const [hasSession, setHasSession] = useState(false);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    checkAuthState();
+  }, []);
+
+  const checkAuthState = async () => {
+    try {
+      // Check if there's an error in the URL
+      const errorParam = searchParams.get('error');
+      const errorDescription = searchParams.get('error_description');
+      
+      if (errorParam) {
+        setError(decodeURIComponent(errorDescription || 'Authentication error occurred'));
+        return;
+      }
+
+      // Check for recovery session
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      
+      if (sessionError) {
+        console.error('Session error:', sessionError);
+        setError('Session error. Please request a new password reset link.');
+        return;
+      }
+
+      if (session) {
+        setHasSession(true);
+      } else {
+        setError('No valid session found. Please request a new password reset link.');
+      }
+    } catch (err: any) {
+      console.error('Auth state check error:', err);
+      setError('Failed to verify authentication state.');
+    }
+  };
 
   const updatePasswordStrength = (password: string) => {
     const strength = checkPasswordStrength(password);
@@ -105,17 +142,23 @@ const ResetPassword: React.FC = () => {
           transition={{ delay: 0.1 }}
           className="mt-8 bg-bg-secondary backdrop-blur-sm border border-bg-tertiary shadow-xl rounded-2xl p-6 sm:p-8"
         >
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-6 bg-status-error-bg text-status-error-text p-3 rounded-lg text-sm border border-status-error-hover"
-            >
-              {error}
-            </motion.div>
-          )}
-
-          {success ? (
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-6 bg-status-error-bg text-status-error-text p-3 rounded-lg text-sm border border-status-error-hover"
+              >
+                {error}
+                <div className="mt-2">
+                  <button
+                    onClick={() => navigate('/login')}
+                    className="text-sm underline hover:no-underline"
+                  >
+                    Request new password reset link
+                  </button>
+                </div>
+              </motion.div>
+            )}          {success ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}

@@ -301,6 +301,14 @@ const Layout: React.FC = () => {
                       onClick={closeSidebar}
                     />
                     <NavItem
+                      to="/admin/settings"
+                      icon={<Settings />}
+                      label="System Settings"
+                      isActive={activePath.startsWith('/admin/settings')}
+                      isCollapsed={isCollapsed && !isMobile}
+                      onClick={closeSidebar}
+                    />
+                    <NavItem
                       to="/admin/users"
                       icon={<Users />}
                       label="User Management"
