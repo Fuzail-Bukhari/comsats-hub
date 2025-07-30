@@ -27,7 +27,8 @@ const Register: React.FC = () => {
 
   useEffect(() => {
     if (!authLoading && session) {
-      navigate('/');
+      // Show success message and redirect to dashboard
+      navigate('/dashboard');
     }
   }, [session, navigate, authLoading]);
 
@@ -83,7 +84,7 @@ const Register: React.FC = () => {
           data: {
             full_name: sanitizedFullName,
           },
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
+          emailRedirectTo: `${window.location.origin}/`,
         },
       });
 
@@ -174,10 +175,10 @@ const Register: React.FC = () => {
                 <div className="mx-auto w-16 h-16 bg-status-success-bg rounded-full flex items-center justify-center border border-status-success-hover">
                   <Mail className="h-8 w-8 text-status-success-text" />
                 </div>
-                <h3 className="text-lg font-medium text-text-primary">Verification Email Sent</h3>
+                <h3 className="text-lg font-medium text-text-primary">Verification Email Sent!</h3>
                 <p className="text-text-secondary">
                   We've sent a verification link to <span className="font-medium">{email}</span>.
-                  Please check your inbox to complete registration.
+                  Please check your inbox and click the link to activate your account. Once verified, you'll be automatically signed in.
                 </p>
                 <button
                   onClick={() => {

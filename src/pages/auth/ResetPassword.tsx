@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { Lock, ArrowLeft, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -14,44 +14,32 @@ const ResetPassword: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState<number>(0);
-  const [hasSession, setHasSession] = useState(false);
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
 
   useEffect(() => {
-    checkAuthState();
-  }, []);
-
-  const checkAuthState = async () => {
-    try {
-      // Check if there's an error in the URL
-      const errorParam = searchParams.get('error');
-      const errorDescription = searchParams.get('error_description');
+    // Listen for auth state changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      console.log('Reset password auth event:', event, !!session);
       
-      if (errorParam) {
-        setError(decodeURIComponent(errorDescription || 'Authentication error occurred'));
-        return;
+      if (event === 'PASSWORD_RECOVERY') {
+        // User is in password recovery mode - good!
+        console.log('Password recovery mode detected');
+      } else if (event === 'SIGNED_IN' && session) {
+        // Password was successfully updated
+        console.log('Password reset successful, showing success message...');
+        setSuccess(true);
+        setLoading(false);
+        
+        // Sign out the user and redirect to login after showing success message
+        setTimeout(async () => {
+          await supabase.auth.signOut();
+          navigate('/login', { replace: true });
+        }, 3000);
       }
+    });
 
-      // Check for recovery session
-      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-      
-      if (sessionError) {
-        console.error('Session error:', sessionError);
-        setError('Session error. Please request a new password reset link.');
-        return;
-      }
-
-      if (session) {
-        setHasSession(true);
-      } else {
-        setError('No valid session found. Please request a new password reset link.');
-      }
-    } catch (err: any) {
-      console.error('Auth state check error:', err);
-      setError('Failed to verify authentication state.');
-    }
-  };
+    return () => subscription.unsubscribe();
+  }, [navigate]);
 
   const updatePasswordStrength = (password: string) => {
     const strength = checkPasswordStrength(password);
@@ -98,15 +86,16 @@ const ResetPassword: React.FC = () => {
         password: password,
       });
 
-      if (error) throw error;
-      setSuccess(true);
+      if (error) {
+        console.error('Password update error:', error);
+        throw error;
+      }
 
-      setTimeout(() => {
-        navigate('/login');
-      }, 3000);
+      console.log('Password updated successfully');
+      // The auth state change listener will handle the redirect
     } catch (err: any) {
       console.error('Password update error:', err);
-      setError(err.message);
+      setError(err.message || 'Failed to update password. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -158,7 +147,8 @@ const ResetPassword: React.FC = () => {
                   </button>
                 </div>
               </motion.div>
-            )}          {success ? (
+            )}          
+          {success ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -167,12 +157,12 @@ const ResetPassword: React.FC = () => {
               <div className="mx-auto w-16 h-16 bg-status-success-bg rounded-full flex items-center justify-center border border-status-success-hover">
                 <CheckCircle className="h-8 w-8 text-status-success-text" />
               </div>
-              <h3 className="text-lg font-medium text-text-primary">Password Updated</h3>
+              <h3 className="text-lg font-medium text-text-primary">Password Updated Successfully!</h3>
               <p className="text-text-secondary">
-                Your password has been successfully updated. Redirecting to login...
+                Your password has been successfully updated. You will be redirected to the login page in a few seconds to sign in with your new password.
               </p>
             </motion.div>
-          ) : (
+          ) : !error ? (
             <form onSubmit={handlePasswordReset} className="space-y-6">
               <div>
                 <label htmlFor="password" className="block text-sm font-medium text-text-secondary mb-2">
@@ -273,6 +263,18 @@ const ResetPassword: React.FC = () => {
                 )}
               </button>
             </form>
+          ) : (
+            <div className="text-center space-y-4">
+              <p className="text-text-secondary">
+                Please request a new password reset link to continue.
+              </p>
+              <button
+                onClick={() => navigate('/login')}
+                className="w-full py-3 px-4 rounded-lg font-medium bg-accent text-text-tertiary hover:bg-accent-hover focus:ring-2 focus:ring-offset-2 focus:ring-accent transition-colors"
+              >
+                Back to Login
+              </button>
+            </div>
           )}
         </motion.div>
       </div>

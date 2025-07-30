@@ -19,7 +19,7 @@ export const supabase = createClient(
                 removeItem: (key) => localStorage.removeItem(key)
             },
             flowType: 'pkce',
-            debug: false
+            debug: import.meta.env.DEV
         },
         realtime: {
             params: {
