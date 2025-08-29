@@ -3,6 +3,16 @@ import { createClient } from '@supabase/supabase-js';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+// Debug: Check if environment variables are loaded
+if (!supabaseUrl || !supabaseKey) {
+    console.error('Supabase environment variables missing:', {
+        url: !!supabaseUrl,
+        key: !!supabaseKey,
+        env: import.meta.env
+    });
+    throw new Error('Missing Supabase environment variables');
+}
+
 // Create a singleton instance of the Supabase client
 export const supabase = createClient(
     supabaseUrl,
