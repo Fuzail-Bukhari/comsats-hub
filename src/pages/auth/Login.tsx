@@ -22,6 +22,7 @@ const Login: React.FC = () => {
   const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [resetMode, setResetMode] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [success, setSuccess] = useState('');
   const [countdown, setCountdown] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
@@ -41,7 +42,11 @@ const Login: React.FC = () => {
 
   useEffect(() => {
     if (!authLoading && session) {
-      navigate('/');
+      // Show success message before redirecting
+      setSuccess('Welcome back! Redirecting to your dashboard...');
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 1500);
     }
   }, [session, navigate, authLoading]);
 
@@ -50,14 +55,24 @@ const Login: React.FC = () => {
     try {
       setLoading(true);
       setError('');
+      setSuccess('');
 
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
 
-      if (authError) throw authError;
-      if (!authData.user) throw new Error('No user returned');
+      if (authError) {
+        // Provide user-friendly error messages
+        if (authError.message.includes('Invalid login credentials')) {
+          throw new Error('Invalid email or password. Please check your credentials and try again.');
+        } else if (authError.message.includes('Email not confirmed')) {
+          throw new Error('Please verify your email address before signing in. Check your inbox for the verification link.');
+        } else {
+          throw authError;
+        }
+      }
+      if (!authData.user) throw new Error('Login failed. Please try again.');
 
       // Check if user is banned
       const { data: profile, error: profileError } = await supabase
@@ -89,7 +104,7 @@ const Login: React.FC = () => {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: window.location.origin,
+          redirectTo: `${window.location.origin}/auth/callback`,
         },
       });
 
@@ -105,11 +120,16 @@ const Login: React.FC = () => {
   const handlePasswordReset = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccess('');
     setLoading(true);
 
     try {
       if (countdown > 0) {
         throw new Error(`Please wait ${countdown} seconds before requesting another reset link.`);
+      }
+
+      if (!email || !email.includes('@')) {
+        throw new Error('Please enter a valid email address.');
       }
 
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -120,6 +140,8 @@ const Login: React.FC = () => {
         if (error.status === 429) {
           setCountdown(RATE_LIMIT.PASSWORD_RESET_COOLDOWN);
           throw new Error('Too many requests. Please wait before requesting another reset link.');
+        } else if (error.message.includes('User not found')) {
+          throw new Error('No account found with this email address. Please check your email or create a new account.');
         }
         throw error;
       }
@@ -176,6 +198,16 @@ const Login: React.FC = () => {
             </motion.div>
           )}
 
+          {success && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-6 bg-status-success-bg text-status-success-text p-3 rounded-lg text-sm border border-status-success-hover"
+            >
+              {success}
+            </motion.div>
+          )}
+
           <AnimatePresence mode="wait">
             {resetMode ? (
               <motion.div
@@ -190,10 +222,10 @@ const Login: React.FC = () => {
                     <div className="mx-auto w-16 h-16 bg-status-success-bg rounded-full flex items-center justify-center border border-status-success-hover">
                       <Mail className="h-8 w-8 text-status-success-text" />
                     </div>
-                    <h3 className="text-lg font-medium text-text-primary">Reset Email Sent</h3>
+                    <h3 className="text-lg font-medium text-text-primary">Password Reset Email Sent!</h3>
                     <p className="text-text-secondary">
                       We've sent a password reset link to <span className="font-medium">{email}</span>.
-                      Please check your inbox.
+                      Please check your inbox and click the link to reset your password. You'll be redirected to a secure page to set your new password.
                     </p>
                     <button
                       onClick={() => {

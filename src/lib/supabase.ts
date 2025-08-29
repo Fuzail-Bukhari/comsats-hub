@@ -8,10 +8,30 @@ if (!supabaseUrl || !supabaseKey) {
     console.error('Supabase environment variables missing:', {
         url: !!supabaseUrl,
         key: !!supabaseKey,
+        actualUrl: supabaseUrl,
         env: import.meta.env
     });
+    
+    // Show user-friendly error
+    const errorMessage = 'Application configuration error. Please contact support.';
+    
+    if (typeof window !== 'undefined') {
+        alert(errorMessage);
+    }
+    
     throw new Error('Missing Supabase environment variables');
 }
+
+// Debug function to check Supabase configuration
+export const debugSupabaseConfig = () => {
+    console.log('Supabase Configuration Debug:', {
+        url: supabaseUrl,
+        keyPresent: !!supabaseKey,
+        keyLength: supabaseKey?.length,
+        envMode: import.meta.env.MODE,
+        allEnvVars: import.meta.env
+    });
+};
 
 // Create a singleton instance of the Supabase client
 export const supabase = createClient(

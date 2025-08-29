@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { supabase } from '../lib/supabase';
-import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft } from 'lucide-react';
+import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap } from 'lucide-react';
 import { RiAdminLine } from "react-icons/ri";
 import Logo from './ui/Logo';
 import Button from './ui/button';
@@ -301,10 +301,26 @@ const Layout: React.FC = () => {
                       onClick={closeSidebar}
                     />
                     <NavItem
+                      to="/admin/settings"
+                      icon={<Settings />}
+                      label="System Settings"
+                      isActive={activePath.startsWith('/admin/settings')}
+                      isCollapsed={isCollapsed && !isMobile}
+                      onClick={closeSidebar}
+                    />
+                    <NavItem
                       to="/admin/users"
                       icon={<Users />}
                       label="User Management"
                       isActive={activePath.startsWith('/admin/users')}
+                      isCollapsed={isCollapsed && !isMobile}
+                      onClick={closeSidebar}
+                    />
+                    <NavItem
+                      to="/admin/faculties"
+                      icon={<GraduationCap />}
+                      label="Faculty Management"
+                      isActive={activePath.startsWith('/admin/faculties')}
                       isCollapsed={isCollapsed && !isMobile}
                       onClick={closeSidebar}
                     />
