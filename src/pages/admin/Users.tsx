@@ -36,11 +36,13 @@ const AdminUsers = () => {
   });
   const [showFilters, setShowFilters] = useState(false);
   
-  // View user modal state
   const [viewUserModal, setViewUserModal] = useState<{
     show: boolean;
     user: Profile | null;
   }>({ show: false, user: null });
+  
+  // Admin actions visibility state
+  const [showAdminActions, setShowAdminActions] = useState(false);
 
   useEffect(() => {
     fetchUsers();
@@ -328,50 +330,92 @@ const AdminUsers = () => {
             </p>
           </div>
 
-          {/* Admin Actions */}
+          {/* Toggle Admin Actions */}
           <div className="flex flex-col sm:flex-row gap-3">
             <button
-              onClick={createMissingProfiles}
-              disabled={loading}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+              onClick={() => setShowAdminActions(!showAdminActions)}
+              className={`px-4 py-2 rounded-lg transition-colors flex items-center gap-2 font-medium ${
+                showAdminActions 
+                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white' 
+                  : 'bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
+              }`}
             >
-              <CheckCircle className="h-5 w-5" />
-              {loading ? 'Processing...' : 'Create Missing Profiles'}
-            </button>
-            <button
-              onClick={previewUnverifiedProfiles}
-              disabled={loading}
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-orange-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
-            >
-              <Eye className="h-5 w-5" />
-              {loading ? 'Processing...' : 'Preview Unverified'}
-            </button>
-            <button
-              onClick={removeUnverifiedProfiles}
-              disabled={loading}
-              className="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:bg-red-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
-            >
-              <Trash className="h-5 w-5" />
-              {loading ? 'Processing...' : 'Remove Unverified'}
-            </button>
-            <button
-              onClick={diagnoseProfileIssues}
-              disabled={loading}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
-            >
-              <AlertTriangle className="h-5 w-5" />
-              {loading ? 'Processing...' : 'Diagnose Profile Issues'}
-            </button>
-            <button
-              onClick={checkTriggerStatus}
-              disabled={loading}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
-            >
-              <Eye className="h-5 w-5" />
-              {loading ? 'Processing...' : 'Check Trigger Status'}
+              <Shield className="h-5 w-5" />
+              {showAdminActions ? 'Hide Admin Tools' : 'Show Admin Tools'}
             </button>
           </div>
         </motion.div>
+
+        {/* Admin Actions - Conditionally Rendered */}
+        <AnimatePresence>
+          {showAdminActions && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden"
+            >
+              <motion.div
+                initial={{ y: -20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -20, opacity: 0 }}
+                className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700"
+              >
+                <div>
+                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    Administrative Tools
+                  </h2>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Use these tools to manage user profiles and diagnose system issues
+                  </p>
+                </div>
+                
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    onClick={createMissingProfiles}
+                    disabled={loading}
+                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+                  >
+                    <CheckCircle className="h-5 w-5" />
+                    {loading ? 'Processing...' : 'Create Missing Profiles'}
+                  </button>
+                  <button
+                    onClick={previewUnverifiedProfiles}
+                    disabled={loading}
+                    className="px-4 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-orange-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+                  >
+                    <Eye className="h-5 w-5" />
+                    {loading ? 'Processing...' : 'Preview Unverified'}
+                  </button>
+                  <button
+                    onClick={removeUnverifiedProfiles}
+                    disabled={loading}
+                    className="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:bg-red-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+                  >
+                    <Trash className="h-5 w-5" />
+                    {loading ? 'Processing...' : 'Remove Unverified'}
+                  </button>
+                  <button
+                    onClick={diagnoseProfileIssues}
+                    disabled={loading}
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+                  >
+                    <AlertTriangle className="h-5 w-5" />
+                    {loading ? 'Processing...' : 'Diagnose Profile Issues'}
+                  </button>
+                  <button
+                    onClick={checkTriggerStatus}
+                    disabled={loading}
+                    className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+                  >
+                    <Eye className="h-5 w-5" />
+                    {loading ? 'Processing...' : 'Check Trigger Status'}
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Search and Filter Section */}
         <motion.div

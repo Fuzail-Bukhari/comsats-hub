@@ -14,6 +14,7 @@ const FacultyList = () => {
         department: '',
         designation: '',
         hecapproved: false,
+        ratedOnly: false,
     });
     const navigate = useNavigate();
     const searchRef = useRef<HTMLInputElement>(null);
@@ -44,8 +45,9 @@ const FacultyList = () => {
         const matchesDepartment = !filters.department || faculty.department?.toLowerCase() === filters.department.toLowerCase();
         const matchesDesignation = !filters.designation || faculty.designation?.toLowerCase() === filters.designation.toLowerCase();
         const matchesHecApproved = !filters.hecapproved || faculty.hecapproved === filters.hecapproved;
+        const matchesRated = !filters.ratedOnly || (faculty.faculty_ratings?.review_count && faculty.faculty_ratings.review_count > 0);
 
-        return matchesSearch && matchesDepartment && matchesDesignation && matchesHecApproved;
+        return matchesSearch && matchesDepartment && matchesDesignation && matchesHecApproved && matchesRated;
     });
 
     // Calculate pagination
@@ -139,6 +141,18 @@ const FacultyList = () => {
                                     />
                                     <label className="w-fit flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
                                         HEC <span className="ml-1"><FaCheckCircle /></span>
+                                    </label>
+                                </div>
+
+                                <div className="relative flex items-center gap-2">
+                                    <input
+                                        type="checkbox"
+                                        checked={filters.ratedOnly}
+                                        onChange={(e) => handleFilterChange('ratedOnly', e.target.checked)}
+                                        className="w-5 h-5 text-accentColor bg-white border-gray-200 rounded-full focus:ring-accentColor focus:ring-2"
+                                    />
+                                    <label className="w-fit flex items-center justify-center bg-yellow-100 text-yellow-800 text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                        Rated <span className="ml-1"><FaStar /></span>
                                     </label>
                                 </div>
                             </div>
