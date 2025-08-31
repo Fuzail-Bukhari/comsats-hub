@@ -49,7 +49,7 @@ const MaintenanceWrapper: React.FC<MaintenanceWrapperProps> = ({ children }) => 
                 is_admin: false,
                 is_owner: false,
                 banned: false,
-                is_verified: !!user.email_confirmed_at,
+                is_verified: false, // This is for student verification, not email verification
                 created_at: new Date().toISOString(),
                 updated_at: new Date().toISOString()
               });

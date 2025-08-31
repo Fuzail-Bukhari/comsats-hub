@@ -125,7 +125,7 @@ const EmailVerification: React.FC = () => {
               full_name: user.user_metadata?.full_name || 
                         user.user_metadata?.name || 
                         user.email?.split('@')[0] || 'User',
-              is_verified: true,
+              is_verified: false, // This is for student verification, not email verification
               is_admin: false,
               is_owner: false,
               banned: false,

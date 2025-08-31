@@ -149,15 +149,15 @@ const Profile: React.FC = () => {
         setProfile(profileData);
       }
       
-      // Fetch enhanced profile data
+      // Fetch enhanced profile data - use maybeSingle() instead of single() to handle missing records gracefully
       const { data: enhancedData, error: enhancedError } = await supabase
         .from('enhanced_profiles')
         .select('*')
         .eq('user_id', user.id)
-        .single();
+        .maybeSingle();
 
       // Enhanced profile is optional, so we don't throw error if it doesn't exist
-      if (enhancedError && enhancedError.code !== 'PGRST116') {
+      if (enhancedError) {
         console.warn('Enhanced profile fetch warning:', enhancedError.message);
       }
 
@@ -231,9 +231,11 @@ const Profile: React.FC = () => {
         .from('enhanced_profiles')
         .select('*')
         .eq('user_id', profile.id)
-        .single();
+        .maybeSingle();
 
-      if (enhancedError && enhancedError.code !== 'PGRST116') throw enhancedError;
+      if (enhancedError) {
+        console.warn('Enhanced profile fetch warning:', enhancedError.message);
+      }
 
       const mergedProfile = mergeProfileData(profile, enhancedData);
       setEnhancedProfile(mergedProfile);
