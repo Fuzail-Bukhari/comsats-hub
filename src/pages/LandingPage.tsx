@@ -746,13 +746,7 @@ const LandingPage = () => {
             <h4 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Contact</h4>
             <ul className="space-y-3">
               <li className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                support@comsatshub.com
-              </li>
-              <li className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                COMSATS University Islamabad
-              </li>
-              <li className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                Park Rd, Islamabad
+                comsatshub@gmail.com
               </li>
             </ul>
           </div>
