@@ -54,10 +54,6 @@ const FacultyList = () => {
     const currentFaculties = filteredFaculties.slice(indexOfFirstFaculty, indexOfLastFaculty);
     const totalPages = Math.ceil(filteredFaculties.length / facultiesPerPage);
 
-    const handlePageChange = (page: number) => {
-        setCurrentPage(page);
-    };
-
     const handlePreviousPage = () => {
         setCurrentPage(prev => Math.max(prev - 1, 1));
     };
@@ -80,7 +76,7 @@ const FacultyList = () => {
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="min-h-screen bg-gradient-to-b from-bg-secondary to-accent-transparent p-8"
+            className="min-h-screen bg-gradient-to-b from-secondaryBg to-accentColor/5 p-8"
         >
             <div className="max-w-7xl mx-auto">
                 {/* Header Section */}
@@ -89,10 +85,10 @@ const FacultyList = () => {
                     animate={{ y: 0, opacity: 1 }}
                     className="mb-12 text-center"
                 >
-                    <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-accent to-text-primary bg-clip-text text-transparent mb-4">
+                    <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-accentColor to-textPrimary bg-clip-text text-transparent mb-4">
                         Faculty Directory
                     </h1>
-                    <p className="text-lg text-text-secondary">Discover and connect with academic professionals</p>
+                    <p className="text-lg text-textSecondary">Discover and connect with academic professionals</p>
                 </motion.div>
 
                 {/* Search and Filter Section */}
@@ -101,7 +97,7 @@ const FacultyList = () => {
                     animate={{ scale: 1, opacity: 1 }}
                     className="mb-12"
                 >
-                    <div className="flex justify-center items-center bg-bg-primary bg-opacity-30 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-bg-quaternary">
+                    <div className="flex justify-center items-center bg-primaryBg bg-opacity-30 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-quaternaryBg">
                         <div className="flex flex-col md:flex-row gap-4 items-center w-full">
                             {/* Search Bar */}
                             <div className="relative flex-1">
@@ -112,7 +108,7 @@ const FacultyList = () => {
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
                                         ref={searchRef}
-                                        className="w-full p-4 pl-12 text-lg rounded-xl text-text-primary border bg-bg-primary border-bg-quaternary focus:outline-none focus:ring-2 focus:ring-accent-active focus:border-transparent shadow-sm"
+                                        className="w-full p-4 pl-12 text-lg rounded-xl text-textPrimary border bg-primaryBg border-quaternaryBg focus:outline-none focus:ring-2 focus:ring-accentColor focus:border-transparent shadow-sm"
                                     />
                                     <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl" />
                                 </div>
@@ -124,14 +120,14 @@ const FacultyList = () => {
                                     <select
                                         value={filters.department}
                                         onChange={(e) => handleFilterChange('department', e.target.value)}
-                                        className="w-full md:w-fit p-4 text-lg rounded-xl border bg-bg-primary border-bg-quaternary text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-active focus:border-transparent shadow-sm"
+                                        className="w-full md:w-fit p-4 text-lg rounded-xl border bg-primaryBg border-quaternaryBg text-textPrimary focus:outline-none focus:ring-2 focus:ring-accentColor focus:border-transparent shadow-sm"
                                     >
                                         <option value="">All Departments</option>
                                         {uniqueDepartments.map(dept => (
                                             <option key={dept} value={dept}>{dept}</option>
                                         ))}
                                     </select>
-                                    <FaFilter className="absolute pointer-events-none right-6 top-1/2 transform -translate-y-1/2 text-text-secondary text-xl" />
+                                    <FaFilter className="absolute pointer-events-none right-6 top-1/2 transform -translate-y-1/2 text-textSecondary text-xl" />
                                 </div>
 
                                 <div className="relative flex items-center gap-2">
@@ -139,9 +135,9 @@ const FacultyList = () => {
                                         type="checkbox"
                                         checked={filters.hecapproved}
                                         onChange={(e) => handleFilterChange('hecapproved', e.target.checked)}
-                                        className="w-5 h-5 text-accent bg-white border-gray-200 rounded-full focus:ring-accent-active focus:ring-2"
+                                        className="w-5 h-5 text-accentColor bg-white border-gray-200 rounded-full focus:ring-accentColor focus:ring-2"
                                     />
-                                    <label className="w-fit flex items-center justify-center bg-status-success-bg text-status-success-text text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                    <label className="w-fit flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
                                         HEC <span className="ml-1"><FaCheckCircle /></span>
                                     </label>
                                 </div>
@@ -153,7 +149,7 @@ const FacultyList = () => {
                 {/* Faculty Grid */}
                 {loading ? (
                     <div className="flex justify-center items-center min-h-[50vh]">
-                        <div className="animate-pulse text-xl md:text-2xl text-accent">Loading faculties...</div>
+                        <div className="animate-pulse text-xl md:text-2xl text-accentColor">Loading faculties...</div>
                     </div>
                 ) : (
                     <>
@@ -166,7 +162,7 @@ const FacultyList = () => {
                                     exit={{ opacity: 0 }}
                                     transition={{ delay: index * 0.05 }}
                                     whileHover={{ scale: 1.02 }}
-                                    className="group min-w-fit bg-bg-tertiary rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                                    className="group min-w-fit bg-tertiaryBg rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
                                     onClick={() => navigate(`/faculty/${faculty.id}`)}
                                 >
                                     <div className="p-6">
@@ -175,20 +171,26 @@ const FacultyList = () => {
                                                 <img
                                                     src={faculty.image_url || '/default-avatar.png'}
                                                     alt={faculty.name}
-                                                    className="min-w-16 h-16 aspect-square rounded-xl object-cover border-2 border-bg-quaternary shadow-md"
+                                                    className="min-w-16 h-16 rounded-xl object-cover border-2 border-quaternaryBg shadow-md"
+                                                    onError={e => {
+                                                        const target = e.currentTarget;
+                                                        if (target.src !== '/default-avatar.png') {
+                                                            target.src = '/default-avatar.png';
+                                                        }
+                                                    }}
                                                 />
                                                 {faculty.hecapproved && (
-                                                    <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-status-success-bg text-status-success-text text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                    <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
                                                         HEC <span className="ml-1"><FaCheckCircle /></span>
                                                     </span>
                                                 )}
                                             </div>
                                             <div className="flex-1">
-                                                <h3 className="text-xl font-semibold text-text-primary group-hover:text-accent transition-colors">
+                                                <h3 className="text-xl font-semibold text-textPrimary group-hover:text-accentColor transition-colors">
                                                     {faculty.name}
                                                 </h3>
-                                                <p className="text-sm text-text-secondary">{faculty.department}</p>
-                                                <p className="text-sm text-text-secondary">{faculty.designation}</p>
+                                                <p className="text-sm text-textSecondary">{faculty.department}</p>
+                                                <p className="text-sm text-textSecondary">{faculty.designation}</p>
                                                 <div className="flex items-center gap-2 mt-2">
                                                     <div className="flex items-center gap-1">
                                                         {[...Array(5)].map((_, i) => (
@@ -201,11 +203,11 @@ const FacultyList = () => {
                                                             />
                                                         ))}
                                                     </div>
-                                                    <span className="text-sm text-text-secondary">
+                                                    <span className="text-sm text-textSecondary">
                                                         ({faculty.faculty_ratings?.review_count || 0})
                                                     </span>
                                                     {faculty.hecapproved && (
-                                                        <span className="w-fit hidden md:flex items-center justify-center bg-status-success-bg text-status-success-text text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
+                                                        <span className="w-fit hidden md:flex items-center justify-center bg-successBg text-successText text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
                                                             HEC <span className="ml-1"><FaCheckCircle /></span>
                                                         </span>
                                                     )}
@@ -233,7 +235,7 @@ const FacultyList = () => {
                                     Previous
                                 </button>
 
-                                <span className="text-sm text-text-primary">
+                                <span className="text-sm text-textPrimary">
                                     Page {currentPage} of {totalPages}
                                 </span>
 

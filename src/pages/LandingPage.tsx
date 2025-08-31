@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { To, useNavigate } from "react-router-dom";
+import { To, useNavigate, useSearchParams } from "react-router-dom";
 import Button from "../components/ui/button";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -13,11 +13,24 @@ import Logo from "../components/ui/Logo";
 
 const LandingPage = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const controls = useAnimation();
   const [_, inView] = useInView();
   const [loading, setLoading] = useState(false);
   const { user, signOut } = useAuth();
   const { currentUser } = getCurrentUser();
+
+  // Check for email verification parameters and redirect
+  useEffect(() => {
+    const errorParam = searchParams.get('error');
+    const token = searchParams.get('token');
+    const type = searchParams.get('type');
+    
+    if (errorParam || (token && type)) {
+      // Redirect to the proper email verification handler
+      navigate('/verify-email' + window.location.search + window.location.hash, { replace: true });
+    }
+  }, [searchParams, navigate]);
 
   useEffect(() => {
     if (inView) {

@@ -166,7 +166,7 @@ const FacultyReview = () => {
                     ))
                   ) : (
                     <div className="p-4 text-gray-600 dark:text-gray-400">No faculties found</div>
-                  )}
+                  )} 
                 </motion.div>
               )}
             </AnimatePresence>

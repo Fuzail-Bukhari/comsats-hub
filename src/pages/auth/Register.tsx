@@ -84,7 +84,7 @@ const Register: React.FC = () => {
           data: {
             full_name: sanitizedFullName,
           },
-          emailRedirectTo: `${window.location.origin}/`,
+          emailRedirectTo: `${window.location.origin}/verify-email`,
         },
       });
 

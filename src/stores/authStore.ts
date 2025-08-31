@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
+import { logger } from '../utils/logger';
 
 interface AuthState {
   session: Session | null;
@@ -27,7 +28,7 @@ async function fetchAndSetProfile(userId: string) {
       .single();
 
     if (profileError) {
-      console.error('Profile fetch error:', profileError);
+      logger.error('Profile fetch error', profileError);
       // Try to use cached profile
       const storedProfile = localStorage.getItem('profile');
       if (storedProfile) {
@@ -41,7 +42,7 @@ async function fetchAndSetProfile(userId: string) {
             return parsedProfile;
           }
         } catch (e) {
-          console.error('Error parsing stored profile:', e);
+          logger.error('Error parsing stored profile', e);
         }
       }
       useAuthStore.setState({ profile: null, isAdmin: false });
@@ -55,7 +56,7 @@ async function fetchAndSetProfile(userId: string) {
       return profile;
     }
   } catch (err) {
-    console.error('Error in fetchAndSetProfile:', err);
+    logger.error('Error in fetchAndSetProfile', err);
     return null;
   }
 }
@@ -107,7 +108,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         }
       }
       
-      console.log('Session refreshed successfully in auth store');
+      // console.log('Session refreshed successfully in auth store');
     } catch (error) {
       console.error('Error handling session refresh:', error);
     } finally {
@@ -140,7 +141,7 @@ export const useAuthStore = create<AuthState>((set) => ({
           }
         }
         
-        console.log('Session and profile refreshed successfully');
+        // console.log('Session and profile refreshed successfully');
         return;
       }
       
@@ -159,7 +160,7 @@ export const useAuthStore = create<AuthState>((set) => ({
               const parsedSession = JSON.parse(storedSession);
               const expiryTime = new Date(parsedSession.expires_at * 1000);
               if (expiryTime > new Date()) {
-                console.log('Using valid stored session as fallback');
+                // console.log('Using valid stored session as fallback');
                 set({ session: parsedSession, user: parsedSession.user });
                 return;
               } else {
@@ -216,7 +217,7 @@ export const useAuthStore = create<AuthState>((set) => ({
             try {
               const parsedProfile = JSON.parse(storedProfile);
               if (parsedProfile.id === currentSession.user.id) {
-                console.log('Using cached profile as fallback');
+                // console.log('Using cached profile as fallback');
                 set({ profile: parsedProfile, isAdmin: parsedProfile?.is_admin || false });
               }
             } catch (parseError) {
@@ -272,7 +273,7 @@ export const useAuthStore = create<AuthState>((set) => ({
             // Session is still valid, use it temporarily while we verify with server
             set({ session, user: session?.user || null });
           } else {
-            console.log('Stored session has expired, will fetch new one');
+            // console.log('Stored session has expired, will fetch new one');
             localStorage.removeItem('session');
             session = null;
           }

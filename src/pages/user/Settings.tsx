@@ -156,7 +156,62 @@ const Settings: React.FC = () => {
         .eq('id', user?.id)
         .single();
 
-      if (profileError) throw profileError;
+      if (profileError && profileError.code === 'PGRST116') {
+        // Profile doesn't exist, create it first
+        console.log('Profile not found during export, creating new profile for user:', user?.id);
+        
+        const { data: insertData, error: insertError } = await supabase
+          .from('profiles')
+          .insert([
+            {
+              id: user?.id,
+              email: user?.email,
+              full_name: user?.user_metadata?.full_name || user?.email?.split('@')[0] || '',
+              is_admin: false,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString()
+            }
+          ])
+          .select('*')
+          .single();
+
+        if (insertError) {
+          console.error('Error creating profile during export:', insertError);
+          throw insertError;
+        }
+
+        // Use the newly created profile data
+        if (insertData) {
+          console.log('Profile created successfully during export:', insertData);
+          
+          // Create export data with the new profile and empty arrays for notifications
+          const exportData = {
+            profile: insertData,
+            notifications: {
+              user_specific: [],
+              interaction_states: []
+            },
+            settings: settings,
+            exportDate: new Date().toISOString()
+          };
+
+          const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+            type: 'application/json'
+          });
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `comsatshub-data-${new Date().toISOString().split('T')[0]}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+        return;
+      } else if (profileError) {
+        throw profileError;
+      }
 
       // Get user-specific notifications
       const { data: userNotifications, error: userNotifError } = await supabase

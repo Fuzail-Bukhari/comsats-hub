@@ -29,7 +29,7 @@ const AdminUsers = () => {
   
   // Filter states
   const [filters, setFilters] = useState({
-    verified: 'all', // 'all', 'verified', 'unverified'
+    verified: 'all', // 'all', 'verified', 'unverified' - refers to STUDENT verification
     admin: 'all', // 'all', 'admin', 'user'
     banned: 'all', // 'all', 'banned', 'active'
     owner: 'all' // 'all', 'owner', 'regular'
@@ -153,6 +153,152 @@ const AdminUsers = () => {
     }
   };
 
+  // Function to find and create missing profiles for verified users
+  const createMissingProfiles = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      // Use the new database function to create missing profiles
+      const { data, error } = await supabase.rpc('create_missing_profiles_for_verified_users');
+      
+      if (error) {
+        throw new Error(`Failed to create missing profiles: ${error.message}`);
+      }
+
+      console.log('Profile creation result:', data);
+      setError(data.message || 'Profile creation completed');
+      await fetchUsers();
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Function to diagnose profile issues using database functions
+  const diagnoseProfileIssues = async () => {
+    try {
+      setLoading(true);
+      
+      // Get profile statistics
+      const { data: stats, error: statsError } = await supabase.rpc('get_profile_stats');
+      
+      if (statsError) {
+        throw new Error(`Failed to get profile stats: ${statsError.message}`);
+      }
+
+      // Check auth/profile consistency
+      const { data: consistency, error: consistencyError } = await supabase.rpc('check_auth_profile_consistency');
+      
+      if (consistencyError) {
+        throw new Error(`Failed to check consistency: ${consistencyError.message}`);
+      }
+
+      console.log('=== PROFILE DIAGNOSIS ===');
+      console.log('Profile Statistics:', stats);
+      console.log('Auth/Profile Consistency:', consistency);
+      
+      const message = `Diagnosis complete. Found ${consistency.missing_profiles_count} users missing profiles. ${consistency.recommendations}`;
+      setError(message);
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Function to check trigger status
+  const checkTriggerStatus = async () => {
+    try {
+      setLoading(true);
+      
+      const { data: status, error: statusError } = await supabase.rpc('check_profile_trigger_status');
+      
+      if (statusError) {
+        throw new Error(`Failed to check trigger status: ${statusError.message}`);
+      }
+
+      console.log('=== TRIGGER STATUS ===');
+      console.log('Trigger Status:', status);
+      
+      const message = `Trigger Status: ${status.status}. ${status.recommendation}`;
+      setError(message);
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Function to preview profiles for unverified emails
+  const previewUnverifiedProfiles = async () => {
+    try {
+      setLoading(true);
+      
+      const { data: preview, error: previewError } = await supabase.rpc('preview_profiles_for_unverified_emails');
+      
+      if (previewError) {
+        throw new Error(`Failed to preview unverified profiles: ${previewError.message}`);
+      }
+
+      console.log('=== UNVERIFIED PROFILES PREVIEW ===');
+      console.log('Preview Data:', preview);
+      
+      const message = `${preview.warning} Check console for details.`;
+      setError(message);
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Function to remove profiles for unverified emails
+  const removeUnverifiedProfiles = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      // First get preview to show user what will be removed
+      const { data: preview, error: previewError } = await supabase.rpc('preview_profiles_for_unverified_emails');
+      
+      if (previewError) {
+        throw new Error(`Failed to preview: ${previewError.message}`);
+      }
+
+      if (preview.profiles_to_remove_count === 0) {
+        setError('No profiles found for users with unverified emails.');
+        return;
+      }
+
+      // Confirm before deletion
+      const confirmed = window.confirm(
+        `WARNING: This will permanently delete ${preview.profiles_to_remove_count} profiles for users with unverified emails. This action cannot be undone. Are you sure?`
+      );
+
+      if (!confirmed) {
+        setError('Operation cancelled by user.');
+        return;
+      }
+
+      // Proceed with removal
+      const { data, error } = await supabase.rpc('remove_profiles_for_unverified_emails');
+      
+      if (error) {
+        throw new Error(`Failed to remove profiles: ${error.message}`);
+      }
+
+      console.log('Profile removal result:', data);
+      setError(data.message || 'Profile removal completed');
+      await fetchUsers();
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const totalPages = Math.ceil(totalUsers / ITEMS_PER_PAGE);
 
   const formatDate = (dateString: string) => {
@@ -181,6 +327,60 @@ const AdminUsers = () => {
               Manage all system users and permissions
             </p>
           </div>
+
+          {/* Admin Actions */}
+          <div className="flex flex-col sm:flex-row gap-3">
+            <button
+              onClick={createMissingProfiles}
+              disabled={loading}
+              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+            >
+              <CheckCircle className="h-5 w-5" />
+              {loading ? 'Processing...' : 'Create Missing Profiles'}
+            </button>
+            <button
+              onClick={previewUnverifiedProfiles}
+              disabled={loading}
+              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-orange-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+            >
+              <Eye className="h-5 w-5" />
+              {loading ? 'Processing...' : 'Preview Unverified'}
+            </button>
+            <button
+              onClick={removeUnverifiedProfiles}
+              disabled={loading}
+              className="px-4 py-2 bg-red-600 hover:bg-red-700 disabled:bg-red-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+            >
+              <Trash className="h-5 w-5" />
+              {loading ? 'Processing...' : 'Remove Unverified'}
+            </button>
+            <button
+              onClick={diagnoseProfileIssues}
+              disabled={loading}
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+            >
+              <AlertTriangle className="h-5 w-5" />
+              {loading ? 'Processing...' : 'Diagnose Profile Issues'}
+            </button>
+            <button
+              onClick={checkTriggerStatus}
+              disabled={loading}
+              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white rounded-lg transition-colors flex items-center gap-2 font-medium"
+            >
+              <Eye className="h-5 w-5" />
+              {loading ? 'Processing...' : 'Check Trigger Status'}
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Search and Filter Section */}
+        <motion.div
+          initial={{ y: -10, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.1 }}
+          className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+        >
+          <div></div>
           
           <div className="flex gap-3 max-w-md w-full">
             <div className="relative flex-1">
@@ -262,7 +462,7 @@ const AdminUsers = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Verification Status
+                      Student Verification Status
                     </label>
                     <select
                       value={filters.verified}
@@ -270,8 +470,8 @@ const AdminUsers = () => {
                       className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="all">All Users</option>
-                      <option value="verified">Verified Only</option>
-                      <option value="unverified">Unverified Only</option>
+                      <option value="verified">Student Verified Only</option>
+                      <option value="unverified">Student Pending Only</option>
                     </select>
                   </div>
                   
@@ -424,12 +624,12 @@ const AdminUsers = () => {
                             {user.is_verified ? (
                               <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">
                                 <CheckCircle className="mr-1 h-3 w-3" />
-                                Verified
+                                Student Verified
                               </span>
                             ) : (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-900/30 text-gray-800 dark:text-gray-200">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200">
                                 <XCircle className="mr-1 h-3 w-3" />
-                                Unverified
+                                Student Pending
                               </span>
                             )}
                           </div>
@@ -632,12 +832,12 @@ const AdminUsers = () => {
                       {viewUserModal.user.is_verified ? (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">
                           <CheckCircle className="mr-2 h-4 w-4" />
-                          Verified
+                          Student Verified
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-900/30 text-gray-800 dark:text-gray-200">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200">
                           <XCircle className="mr-2 h-4 w-4" />
-                          Unverified
+                          Student Pending
                         </span>
                       )}
                       

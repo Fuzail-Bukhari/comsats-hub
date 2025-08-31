@@ -8,7 +8,7 @@ export const setupSessionPersistence = () => {
   // Handle storage events (when storage is modified in another tab)
   const handleStorageChange = (e: StorageEvent) => {
     if (e.key === 'session') {
-      console.log('Session changed in another tab');
+      // console.log('Session changed in another tab');
       
       if (e.newValue) {
         try {
@@ -17,7 +17,7 @@ export const setupSessionPersistence = () => {
           
           // Only update if the session is different
           if (!currentSession || currentSession.access_token !== newSession.access_token) {
-            console.log('Updating session from another tab');
+            // console.log('Updating session from another tab');
             useAuthStore.getState().setSession(newSession);
           }
         } catch (error) {
@@ -25,7 +25,7 @@ export const setupSessionPersistence = () => {
         }
       } else {
         // Session was removed in another tab
-        console.log('Session removed in another tab');
+        // console.log('Session removed in another tab');
         useAuthStore.getState().setSession(null);
       }
     }
@@ -43,7 +43,7 @@ export const setupSessionPersistence = () => {
       
       lastSessionCheck = now;
       
-      console.log('Page became visible, checking session validity');
+      // console.log('Page became visible, checking session validity');
       
       try {
         const { data: { session }, error } = await supabase.auth.getSession();
@@ -62,14 +62,14 @@ export const setupSessionPersistence = () => {
           const timeUntilExpiry = expiryTime.getTime() - now.getTime();
           
           if (timeUntilExpiry < 10 * 60 * 1000) { // 10 minutes
-            console.log('Token expiring soon, refreshing...');
+            // console.log('Token expiring soon, refreshing...');
             await supabase.auth.refreshSession();
           }
         } else if (session && !currentSession) {
-          console.log('Found valid session, updating auth store');
+          // console.log('Found valid session, updating auth store');
           useAuthStore.getState().setSession(session);
         } else if (!session && currentSession) {
-          console.log('No valid session found, clearing auth store');
+          // console.log('No valid session found, clearing auth store');
           useAuthStore.getState().setSession(null);
         }
       } catch (error) {
@@ -80,7 +80,7 @@ export const setupSessionPersistence = () => {
 
   // Handle online/offline events
   const handleOnline = async () => {
-    console.log('Browser came online, checking session');
+    // console.log('Browser came online, checking session');
     
     try {
       const { data: { session }, error } = await supabase.auth.getSession();
@@ -91,10 +91,10 @@ export const setupSessionPersistence = () => {
       }
       
       if (session) {
-        console.log('Session is valid after coming online');
+        // console.log('Session is valid after coming online');
         useAuthStore.getState().setSession(session);
       } else {
-        console.log('No valid session after coming online');
+        // console.log('No valid session after coming online');
         useAuthStore.getState().setSession(null);
       }
     } catch (error) {
@@ -103,18 +103,18 @@ export const setupSessionPersistence = () => {
   };
 
   const handleOffline = () => {
-    console.log('Browser went offline');
+    // console.log('Browser went offline');
     // Don't clear session immediately when offline, just log it
   };
 
   // Handle window focus/blur
   const handleFocus = () => {
-    console.log('Window focused, triggering session check');
+    // console.log('Window focused, triggering session check');
     handleVisibilityChange();
   };
 
   const handleBlur = () => {
-    console.log('Window blurred');
+    // console.log('Window blurred');
     // Save current session state
     const currentSession = useAuthStore.getState().session;
     if (currentSession) {
@@ -156,7 +156,7 @@ export const validateStoredSession = async () => {
     
     // Check if token is expired
     if (expiryTime <= now) {
-      console.log('Stored session has expired');
+      // console.log('Stored session has expired');
       localStorage.removeItem('session');
       return null;
     }
@@ -165,13 +165,13 @@ export const validateStoredSession = async () => {
     const timeUntilExpiry = expiryTime.getTime() - now.getTime();
     
     if (timeUntilExpiry < 5 * 60 * 1000) {
-      console.log('Stored session is close to expiry, attempting refresh');
+      // console.log('Stored session is close to expiry, attempting refresh');
       
       try {
         const { data: refreshData, error } = await supabase.auth.refreshSession();
         
         if (refreshData?.session) {
-          console.log('Session refreshed successfully');
+          // console.log('Session refreshed successfully');
           localStorage.setItem('session', JSON.stringify(refreshData.session));
           return refreshData.session;
         } else {

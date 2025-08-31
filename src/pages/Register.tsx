@@ -6,6 +6,12 @@ import { Eye, EyeOff, UserPlus, Mail, User, ArrowLeft, Lock } from 'lucide-react
 import { FcGoogle } from 'react-icons/fc';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../components/ui/Logo';
+import { 
+  sanitizeInput, 
+  isValidEmail, 
+  PASSWORD_REQUIREMENTS, 
+  checkPasswordStrength 
+} from '../utils/validation';
 
 const Register: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -19,20 +25,9 @@ const Register: React.FC = () => {
   const navigate = useNavigate();
   const { session } = useAuthStore();
 
-  const checkPasswordStrength = (password: string) => {
-    let strength = 0;
-    
-    // Length check
-    if (password.length >= 8) strength += 1;
-    if (password.length >= 12) strength += 1;
-    
-    // Complexity checks
-    if (/[A-Z]/.test(password)) strength += 1;
-    if (/[a-z]/.test(password)) strength += 1;
-    if (/[0-9]/.test(password)) strength += 1;
-    if (/[^A-Za-z0-9]/.test(password)) strength += 1;
-    
-    setPasswordStrength(Math.min(strength, 5));
+  const updatePasswordStrength = (password: string) => {
+    const strength = checkPasswordStrength(password);
+    setPasswordStrength(strength);
   };
 
   const getPasswordStrengthColor = () => {
@@ -50,7 +45,7 @@ const Register: React.FC = () => {
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPassword(e.target.value);
-    checkPasswordStrength(e.target.value);
+    updatePasswordStrength(e.target.value);
   };
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -59,12 +54,28 @@ const Register: React.FC = () => {
     setLoading(true);
 
     try {
+      // Validate inputs
+      const sanitizedEmail = sanitizeInput(email);
+      const sanitizedFullName = sanitizeInput(fullName);
+      
+      if (!isValidEmail(sanitizedEmail)) {
+        throw new Error('Please enter a valid email address');
+      }
+      
+      if (sanitizedFullName.length < 2) {
+        throw new Error('Full name must be at least 2 characters long');
+      }
+      
+      if (passwordStrength < 3) {
+        throw new Error('Password is too weak. Please choose a stronger password.');
+      }
+
       const { data: authData, error: signUpError } = await supabase.auth.signUp({
-        email,
+        email: sanitizedEmail,
         password,
         options: {
           data: {
-            full_name: fullName,
+            full_name: sanitizedFullName,
           },
           emailRedirectTo: window.location.origin,
         },
@@ -75,8 +86,11 @@ const Register: React.FC = () => {
 
       setVerificationSent(true);
     } catch (err: any) {
-      console.error('Registration error:', err);
-      setError(err.message);
+      // Log error for debugging in development only
+      if (import.meta.env.DEV) {
+        console.error('Registration error:', err);
+      }
+      setError(err.message || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -96,8 +110,11 @@ const Register: React.FC = () => {
   
       if (error) throw error;
     } catch (err: any) {
-      console.error('Google signup error:', err);
-      setError(err.message || 'Failed to sign up with Google');
+      // Log error for debugging in development only
+      if (import.meta.env.DEV) {
+        console.error('Google signup error:', err);
+      }
+      setError(err.message || 'Failed to sign up with Google. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -265,7 +282,7 @@ const Register: React.FC = () => {
                         <div className="w-full bg-bg-tertiary rounded-full h-2">
                           <div
                             className={`h-2 rounded-full ${getPasswordStrengthColor()}`}
-                            style={{ width: `${(passwordStrength / 5) * 100}%` }}
+                            style={{ width: `${(passwordStrength / PASSWORD_REQUIREMENTS.MAX_STRENGTH) * 100}%` }}
                           ></div>
                         </div>
                       </div>
