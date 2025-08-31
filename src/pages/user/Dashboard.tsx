@@ -139,7 +139,39 @@ const UserDashboard = () => {
         .eq('id', authUser.id)
         .single();
 
-      if (profileError) throw profileError;
+      if (profileError && profileError.code === 'PGRST116') {
+        // Profile doesn't exist, create it
+        console.log('Profile not found, creating new profile for user:', authUser.id);
+        
+        const { data: insertData, error: insertError } = await supabase
+          .from('profiles')
+          .insert([
+            {
+              id: authUser.id,
+              email: authUser.email,
+              full_name: authUser.user_metadata?.full_name || authUser.email?.split('@')[0] || '',
+              is_admin: false,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString()
+            }
+          ])
+          .select('*')
+          .single();
+
+        if (insertError) {
+          console.error('Error creating profile:', insertError);
+          throw insertError;
+        }
+
+        if (insertData) {
+          console.log('Profile created successfully:', insertData);
+          setProfile(insertData);
+        }
+      } else if (profileError) {
+        throw profileError;
+      } else if (profileData) {
+        setProfile(profileData);
+      }
 
       // Fetch enhanced profile data
       const { data: enhancedData, error: enhancedError } = await supabase
@@ -153,9 +185,11 @@ const UserDashboard = () => {
         console.warn('Enhanced profile fetch warning:', enhancedError.message);
       }
 
-      setProfile(profileData);
+      // profile is already set above based on whether it was found or created
       setEnhancedProfile(enhancedData || null);
-      setFormData(profileData);
+      if (profile) {
+        setFormData(profile);
+      }
       setStatus('success');
     } catch (err: any) {
       setStatus('error');

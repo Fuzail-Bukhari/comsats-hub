@@ -46,17 +46,44 @@ const Layout: React.FC = () => {
           .eq('id', user.id)
           .single();
 
-        if (error) {
+        if (error && error.code === 'PGRST116') {
+          // Profile doesn't exist, create it
+          console.log('Profile not found, creating new profile for user:', user.id);
+          
+          const { data: insertData, error: insertError } = await supabase
+            .from('profiles')
+            .insert([
+              {
+                id: user.id,
+                email: user.email,
+                full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || '',
+                is_admin: false,
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString()
+              }
+            ])
+            .select('is_admin, full_name, avatar_url, email')
+            .single();
+
+          if (insertError) {
+            console.error('Error creating profile:', insertError);
+            return;
+          }
+
+          if (insertData) {
+            setIsAdmin(insertData.is_admin);
+            setProfile(insertData);
+            console.log('Profile created successfully:', insertData);
+          }
+        } else if (error) {
           console.error('Error fetching user profile:', error);
           return;
-        }
-
-        if (data) {
+        } else if (data) {
           setIsAdmin(data.is_admin);
           setProfile(data);
         }
       } catch (err) {
-        console.error('Error fetching user profile:', err);
+        console.error('Error in fetchUserProfile:', err);
       }
     };
 

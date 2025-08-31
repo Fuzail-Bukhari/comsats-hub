@@ -4,6 +4,7 @@ import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import ResetPassword from './pages/auth/ResetPassword';
 import OAuthCallback from './components/OAuthCallback';
+import EmailVerification from './components/EmailVerification';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminPapers from './pages/admin/Papers';
 import AdminUsers from './pages/admin/Users';
@@ -32,14 +33,10 @@ import MaintenanceWrapper from './components/MaintenanceWrapper';
 import { AuthProvider } from './components/AuthContext';
 import { useEffect } from 'react';
 import { initializeTheme } from './utils/theme';
-import { debugSupabaseConfig } from './lib/supabase';
-import './test-env'; // Import test
 
 function App() {
   useEffect(() => {
     initializeTheme();
-    // Debug Supabase configuration
-    debugSupabaseConfig();
   }, []);
 
   return (
@@ -52,6 +49,7 @@ function App() {
               <Route path="/register" element={<Register />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/auth/callback" element={<OAuthCallback />} />
+              <Route path="/verify-email" element={<EmailVerification />} />
               <Route path="/" element={<LandingPage />} />
 
               <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>

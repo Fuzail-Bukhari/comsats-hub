@@ -105,13 +105,16 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ className = '' 
 
         if (error) throw error;
       } else {
-        // Create new user notification state record
+        // Create new user notification state record or update existing one
         const { error } = await supabase
           .from('user_notifications')
-          .insert({
+          .upsert({
             user_id: user?.id,
             notification_id: notificationId,
-            is_read: true
+            is_read: true,
+            updated_at: new Date().toISOString()
+          }, {
+            onConflict: 'user_id,notification_id'
           });
 
         if (error) throw error;
@@ -136,7 +139,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ className = '' 
       if (unreadNotifications.length === 0) return;
 
       const updatePromises = [];
-      const insertData = [];
+      const upsertData = [];
 
       // Process each unread notification
       for (const notification of unreadNotifications) {
@@ -149,21 +152,24 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ className = '' 
               .eq('id', notification.user_notification_id)
           );
         } else {
-          // Insert new records
-          insertData.push({
+          // Upsert new records
+          upsertData.push({
             user_id: user?.id,
             notification_id: notification.id,
-            is_read: true
+            is_read: true,
+            updated_at: new Date().toISOString()
           });
         }
       }
 
-      // Insert in bulk if needed
-      if (insertData.length > 0) {
+      // Upsert in bulk if needed
+      if (upsertData.length > 0) {
         updatePromises.push(
           supabase
             .from('user_notifications')
-            .insert(insertData)
+            .upsert(upsertData, {
+              onConflict: 'user_id,notification_id'
+            })
         );
       }
 
@@ -191,13 +197,16 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ className = '' 
 
         if (error) throw error;
       } else {
-        // Create new user notification state record
+        // Create new user notification state record or update existing one
         const { error } = await supabase
           .from('user_notifications')
-          .insert({
+          .upsert({
             user_id: user?.id,
             notification_id: notificationId,
-            is_dismissed: true
+            is_dismissed: true,
+            updated_at: new Date().toISOString()
+          }, {
+            onConflict: 'user_id,notification_id'
           });
 
         if (error) throw error;
