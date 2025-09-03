@@ -10,7 +10,9 @@ import {
   sanitizeInput, 
   isValidEmail, 
   PASSWORD_REQUIREMENTS, 
-  checkPasswordStrength 
+  checkPasswordStrength,
+  isValidSupabasePassword,
+  getPasswordStrengthLevel
 } from '../../utils/validation';
 
 const Register: React.FC = () => {
@@ -32,22 +34,59 @@ const Register: React.FC = () => {
     }
   }, [session, navigate, authLoading]);
 
+    // Clean up noisy Supabase console logs
+    useEffect(() => {
+      // Suppress GoTrueClient debug logs in production
+      if (!import.meta.env.DEV) {
+        const originalConsoleLog = window.console.log;
+        window.console.log = function (...args) {
+          if (typeof args[0] === 'string' && args[0].includes('GoTrueClient')) return;
+          originalConsoleLog.apply(window.console, args);
+        };
+        return () => {
+          window.console.log = originalConsoleLog;
+        };
+      }
+    }, []);
+
   const updatePasswordStrength = (password: string) => {
     const strength = checkPasswordStrength(password);
     setPasswordStrength(strength);
   };
 
-  const getPasswordStrengthColor = () => {
-    if (passwordStrength >= 4) return 'bg-status-success-bg';
-    if (passwordStrength >= 3) return 'bg-status-warning-bg';
-    return 'bg-status-error-bg';
-  };
-
-  const getPasswordStrengthText = () => {
-    if (passwordStrength >= 4) return 'Strong';
-    if (passwordStrength >= 3) return 'Medium';
-    if (passwordStrength >= 1) return 'Weak';
-    return 'Very Weak';
+  const getPasswordStrengthInfo = () => {
+    const strengthInfo = getPasswordStrengthLevel(password);
+    let colorClass = '';
+    let textColorClass = '';
+    
+    switch (strengthInfo.level) {
+      case 'very-weak':
+        colorClass = 'bg-red-500';
+        textColorClass = 'text-red-500';
+        break;
+      case 'weak':
+        colorClass = 'bg-orange-500';
+        textColorClass = 'text-orange-500';
+        break;
+      case 'fair':
+        colorClass = 'bg-yellow-500';
+        textColorClass = 'text-yellow-500';
+        break;
+      case 'good':
+        colorClass = 'bg-blue-500';
+        textColorClass = 'text-blue-500';
+        break;
+      case 'strong':
+        colorClass = 'bg-green-500';
+        textColorClass = 'text-green-500';
+        break;
+    }
+    
+    return {
+      ...strengthInfo,
+      colorClass,
+      textColorClass
+    };
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -64,19 +103,20 @@ const Register: React.FC = () => {
       // Validate inputs
       const sanitizedEmail = sanitizeInput(email);
       const sanitizedFullName = sanitizeInput(fullName);
-      
       if (!isValidEmail(sanitizedEmail)) {
         throw new Error('Please enter a valid email address');
       }
-      
       if (sanitizedFullName.length < 2) {
         throw new Error('Full name must be at least 2 characters long');
       }
       
-      if (passwordStrength < 3) {
-        throw new Error('Password is too weak. Please choose a stronger password.');
+      // Validate password against Supabase requirements
+      const passwordValidation = isValidSupabasePassword(password);
+      if (!passwordValidation.isValid) {
+        throw new Error(passwordValidation.message);
       }
 
+      // Directly attempt signup - Supabase will handle duplicate detection
       const { data: authData, error: signUpError } = await supabase.auth.signUp({
         email: sanitizedEmail,
         password,
@@ -87,17 +127,35 @@ const Register: React.FC = () => {
           emailRedirectTo: `${window.location.origin}/verify-email`,
         },
       });
-
-      if (signUpError) throw signUpError;
-      if (!authData.user) throw new Error('Registration failed');
-
-      setVerificationSent(true);
-    } catch (err: any) {
-      // Log error for debugging in development only
-      if (import.meta.env.DEV) {
-        console.error('Registration error:', err);
+      if (signUpError) {
+        // Handle specific Supabase errors
+        if (signUpError.message.includes('User already registered')) {
+          throw new Error('An account with this email already exists. Please try signing in instead.');
+        } else if (signUpError.message.includes('Password should be at least')) {
+          throw new Error('Password must be at least 6 characters long.');
+        } else if (signUpError.message.includes('Signup is disabled')) {
+          throw new Error('Registration is currently disabled. Please try again later.');
+        } else {
+          throw signUpError;
+        }
       }
-      setError(err.message || 'Registration failed. Please try again.');
+      if (!authData.user) {
+        throw new Error('Registration failed. Please try again.');
+      }
+      // If user was created but not yet confirmed, show verification message
+      if (authData.user && !authData.session) {
+        setVerificationSent(true);
+      } else if (authData.session) {
+        // User was created and automatically signed in
+        navigate('/dashboard');
+      }
+    } catch (err: any) {
+      // Handle Supabase session recovery errors
+      if (err.message && err.message.includes('session is not valid')) {
+        setError('Session recovery failed. Please try signing in manually.');
+      } else {
+        setError(err.message || 'Registration failed. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -282,15 +340,40 @@ const Register: React.FC = () => {
                       <div className="mt-3">
                         <div className="flex justify-between text-xs text-text-secondary mb-1">
                           <span>Password Strength:</span>
-                          <span className={`font-medium ${getPasswordStrengthColor().replace('bg-', 'text-')}`}>
-                            {getPasswordStrengthText()}
+                          <span className={`font-medium ${getPasswordStrengthInfo().textColorClass}`}>
+                            {getPasswordStrengthInfo().text}
                           </span>
                         </div>
                         <div className="w-full bg-bg-tertiary rounded-full h-2">
                           <div
-                            className={`h-2 rounded-full ${getPasswordStrengthColor()}`}
-                            style={{ width: `${(passwordStrength / PASSWORD_REQUIREMENTS.MAX_STRENGTH) * 100}%` }}
+                            className={`h-2 rounded-full transition-all duration-300 ${getPasswordStrengthInfo().colorClass}`}
+                            style={{ width: `${(getPasswordStrengthInfo().score / PASSWORD_REQUIREMENTS.MAX_STRENGTH) * 100}%` }}
                           ></div>
+                        </div>
+                        
+                        {/* Password requirements checklist */}
+                        <div className="mt-2 text-xs space-y-1">
+                          <div className="text-text-secondary">Password must contain:</div>
+                          <div className={`flex items-center gap-1 ${PASSWORD_REQUIREMENTS.UPPERCASE_REGEX.test(password) ? 'text-green-500' : 'text-text-secondary'}`}>
+                            <span>{PASSWORD_REQUIREMENTS.UPPERCASE_REGEX.test(password) ? '✓' : '○'}</span>
+                            <span>At least one uppercase letter (A-Z)</span>
+                          </div>
+                          <div className={`flex items-center gap-1 ${PASSWORD_REQUIREMENTS.LOWERCASE_REGEX.test(password) ? 'text-green-500' : 'text-text-secondary'}`}>
+                            <span>{PASSWORD_REQUIREMENTS.LOWERCASE_REGEX.test(password) ? '✓' : '○'}</span>
+                            <span>At least one lowercase letter (a-z)</span>
+                          </div>
+                          <div className={`flex items-center gap-1 ${PASSWORD_REQUIREMENTS.NUMBER_REGEX.test(password) ? 'text-green-500' : 'text-text-secondary'}`}>
+                            <span>{PASSWORD_REQUIREMENTS.NUMBER_REGEX.test(password) ? '✓' : '○'}</span>
+                            <span>At least one number (0-9)</span>
+                          </div>
+                          <div className={`flex items-center gap-1 ${PASSWORD_REQUIREMENTS.SPECIAL_CHAR_REGEX.test(password) ? 'text-green-500' : 'text-text-secondary'}`}>
+                            <span>{PASSWORD_REQUIREMENTS.SPECIAL_CHAR_REGEX.test(password) ? '✓' : '○'}</span>
+                            <span>At least one special character (@#$%)</span>
+                          </div>
+                          <div className={`flex items-center gap-1 ${password.length >= 6 ? 'text-green-500' : 'text-text-secondary'}`}>
+                            <span>{password.length >= 6 ? '✓' : '○'}</span>
+                            <span>At least 6 characters long</span>
+                          </div>
                         </div>
                       </div>
                     )}
@@ -298,9 +381,9 @@ const Register: React.FC = () => {
 
                   <motion.button
                     type="submit"
-                    disabled={loading || passwordStrength < 3}
-                    whileHover={{ scale: passwordStrength >= 3 && !loading ? 1.02 : 1 }}
-                    whileTap={{ scale: passwordStrength >= 3 && !loading ? 0.98 : 1 }}
+                    disabled={loading || !isValidSupabasePassword(password).isValid}
+                    whileHover={{ scale: isValidSupabasePassword(password).isValid && !loading ? 1.02 : 1 }}
+                    whileTap={{ scale: isValidSupabasePassword(password).isValid && !loading ? 0.98 : 1 }}
                     className="w-full py-3 px-4 rounded-lg font-medium bg-accent text-text-tertiary hover:bg-accent-hover focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50 transition-all flex items-center justify-center gap-2"
                   >
                     {loading ? (

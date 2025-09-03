@@ -13,8 +13,8 @@ export const isValidEmail = (email: string): boolean => {
 
 // Password validation constants
 export const PASSWORD_REQUIREMENTS = {
-  MIN_LENGTH: 8,
-  RECOMMENDED_LENGTH: 12,
+  MIN_LENGTH: 6, // Supabase minimum
+  RECOMMENDED_LENGTH: 8, // Better security
   UPPERCASE_REGEX: /[A-Z]/,
   LOWERCASE_REGEX: /[a-z]/,
   NUMBER_REGEX: /[0-9]/,
@@ -22,21 +22,88 @@ export const PASSWORD_REQUIREMENTS = {
   MAX_STRENGTH: 5
 };
 
+// Check if password meets Supabase requirements
+export const isValidSupabasePassword = (password: string): { isValid: boolean; message: string } => {
+  if (password.length < PASSWORD_REQUIREMENTS.MIN_LENGTH) {
+    return { isValid: false, message: 'Password must be at least 6 characters long' };
+  }
+  
+  if (!PASSWORD_REQUIREMENTS.UPPERCASE_REGEX.test(password)) {
+    return { isValid: false, message: 'Password must contain at least one uppercase letter' };
+  }
+  
+  if (!PASSWORD_REQUIREMENTS.LOWERCASE_REGEX.test(password)) {
+    return { isValid: false, message: 'Password must contain at least one lowercase letter' };
+  }
+  
+  if (!PASSWORD_REQUIREMENTS.NUMBER_REGEX.test(password)) {
+    return { isValid: false, message: 'Password must contain at least one number' };
+  }
+  
+  if (!PASSWORD_REQUIREMENTS.SPECIAL_CHAR_REGEX.test(password)) {
+    return { isValid: false, message: 'Password must contain at least one special character' };
+  }
+  
+  return { isValid: true, message: 'Password meets all requirements' };
+};
+
 // Password strength checker
 export const checkPasswordStrength = (password: string): number => {
   let strength = 0;
   
-  // Length checks
-  if (password.length >= PASSWORD_REQUIREMENTS.MIN_LENGTH) strength += 1;
-  if (password.length >= PASSWORD_REQUIREMENTS.RECOMMENDED_LENGTH) strength += 1;
+  // Check all required criteria first
+  const hasMinLength = password.length >= PASSWORD_REQUIREMENTS.MIN_LENGTH;
+  const hasUppercase = PASSWORD_REQUIREMENTS.UPPERCASE_REGEX.test(password);
+  const hasLowercase = PASSWORD_REQUIREMENTS.LOWERCASE_REGEX.test(password);
+  const hasNumber = PASSWORD_REQUIREMENTS.NUMBER_REGEX.test(password);
+  const hasSpecialChar = PASSWORD_REQUIREMENTS.SPECIAL_CHAR_REGEX.test(password);
   
-  // Complexity checks
-  if (PASSWORD_REQUIREMENTS.UPPERCASE_REGEX.test(password)) strength += 1;
-  if (PASSWORD_REQUIREMENTS.LOWERCASE_REGEX.test(password)) strength += 1;
-  if (PASSWORD_REQUIREMENTS.NUMBER_REGEX.test(password)) strength += 1;
-  if (PASSWORD_REQUIREMENTS.SPECIAL_CHAR_REGEX.test(password)) strength += 1;
+  // Only award points if the requirement is met
+  if (hasMinLength) strength += 1;
+  if (hasUppercase) strength += 1;
+  if (hasLowercase) strength += 1;
+  if (hasNumber) strength += 1;
+  if (hasSpecialChar) strength += 1;
+  
+  // Bonus point for recommended length, but only if all basic requirements are met
+  if (password.length >= PASSWORD_REQUIREMENTS.RECOMMENDED_LENGTH && 
+      hasMinLength && hasUppercase && hasLowercase && hasNumber && hasSpecialChar) {
+    strength += 1;
+  }
+  
+  // If any of the core Supabase requirements are missing, cap the strength at 2 (weak)
+  if (!hasUppercase || !hasLowercase || !hasNumber || !hasSpecialChar || !hasMinLength) {
+    strength = Math.min(strength, 2);
+  }
   
   return Math.min(strength, PASSWORD_REQUIREMENTS.MAX_STRENGTH);
+};
+
+// Get password strength level for better UI feedback
+export const getPasswordStrengthLevel = (password: string): { 
+  level: 'very-weak' | 'weak' | 'fair' | 'good' | 'strong';
+  score: number;
+  color: string;
+  text: string;
+} => {
+  const score = checkPasswordStrength(password);
+  
+  // Check if password meets all Supabase requirements
+  const meetsAllRequirements = isValidSupabasePassword(password).isValid;
+  
+  if (score === 0 || password.length === 0) {
+    return { level: 'very-weak', score, color: 'bg-red-500', text: 'Very Weak' };
+  } else if (score === 1 || !meetsAllRequirements) {
+    return { level: 'weak', score, color: 'bg-red-500', text: 'Weak' };
+  } else if (score === 2 || !meetsAllRequirements) {
+    return { level: 'weak', score, color: 'bg-orange-500', text: 'Weak' };
+  } else if (score === 3) {
+    return { level: 'fair', score, color: 'bg-yellow-500', text: 'Fair' };
+  } else if (score === 4) {
+    return { level: 'good', score, color: 'bg-blue-500', text: 'Good' };
+  } else {
+    return { level: 'strong', score, color: 'bg-green-500', text: 'Strong' };
+  }
 };
 
 // Registration number validation (for student verification)
