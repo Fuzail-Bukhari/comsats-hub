@@ -205,29 +205,92 @@ const TimetableBuilder: React.FC = () => {
   };
 
   // Apply conflict resolutions and regenerate timetable
-  const applyConflictResolutions = () => {
-    // Filter selected courses based on conflict resolutions
-    const resolvedCourses = selectedCourses.filter(course => {
-      // Check if this course has any conflicts
-      const hasConflict = currentConflicts.some(conflict => 
-        course.selected_option.faculty === conflict.new.faculty &&
-        course.selected_option.day === conflict.new.day &&
-        course.selected_option.time === conflict.new.time &&
-        course.selected_option.class_identifier === conflict.new.class_identifier
-      );
+  const applyConflictResolutions = async () => {
+    let updatedCourses = [...selectedCourses];
+    
+    // Process each course that has conflicts
+    const conflictedCourses = getConflictedCourses();
+    
+    conflictedCourses.forEach(courseGroup => {
+      const resolution = conflictResolutions[courseGroup.courseName];
       
-      if (!hasConflict) return true; // No conflict, keep the course
-      
-      // If there's a conflict, check the resolution for this course
-      const resolution = conflictResolutions[course.course_name];
-      return resolution === 'new'; // Only keep if user chose 'new'
+      if (resolution === 'existing') {
+        // Remove the new conflicting course completely
+        updatedCourses = updatedCourses.filter(course => {
+          // Remove all instances of the new conflicting course
+          return !(course.course_name === courseGroup.courseName &&
+                  course.selected_option.faculty === courseGroup.newCourseInfo.faculty &&
+                  course.selected_option.class_identifier === courseGroup.newCourseInfo.class_identifier);
+        });
+      } else if (resolution === 'new') {
+        // Remove ALL time slots of ALL existing courses that conflict with the new course
+        // Since courses are grouped by course name + faculty, we need to remove entire groups
+        
+        // Get all existing course-faculty combinations that conflict with this new course
+        courseGroup.existingCourses.forEach(courseId => {
+          const [courseName, faculty] = courseId.split('|');
+          updatedCourses = updatedCourses.filter(course => {
+            // Remove ALL slots of this specific course-faculty combination
+            return !(course.course_name === courseName && 
+                    course.selected_option.faculty === faculty);
+          });
+        });
+        
+        // The new course is already in selectedCourses, so we keep it
+      }
     });
 
-    // Update selected courses and close dialog
-    setSelectedCourses(resolvedCourses);
+    // Update selected courses first
+    setSelectedCourses(updatedCourses);
     setShowConflictDialog(false);
     setCurrentConflicts([]);
     setConflictResolutions({});
+    
+    // Generate timetable with updated courses and check for new conflicts
+    try {
+      const response = await fetch('/api/timetable/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          courses: updatedCourses
+        })
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        setTimetable(result.timetable);
+        setConflicts(result.conflicts);
+        
+        // If there are still conflicts after resolution, show the dialog again
+        if (result.conflicts.length > 0) {
+          setCurrentConflicts(result.conflicts);
+          setShowConflictDialog(true);
+          // Group new conflicts by course and initialize resolutions
+          const courseConflicts = new Set<string>();
+          result.conflicts.forEach((conflict: Conflict) => {
+            const conflictingCourse = updatedCourses.find(course => 
+              course.selected_option.faculty === conflict.new.faculty &&
+              course.selected_option.day === conflict.new.day &&
+              course.selected_option.time === conflict.new.time &&
+              course.selected_option.class_identifier === conflict.new.class_identifier
+            );
+            if (conflictingCourse) {
+              courseConflicts.add(conflictingCourse.course_name);
+            }
+          });
+          
+          const initialResolutions: Record<string, 'existing' | 'new'> = {};
+          courseConflicts.forEach((courseName) => {
+            initialResolutions[courseName] = 'existing';
+          });
+          setConflictResolutions(initialResolutions);
+        }
+      }
+    } catch (error) {
+      console.error('Error generating timetable after conflict resolution:', error);
+    }
   };
 
   // Group conflicts by course for better UX
@@ -235,7 +298,7 @@ const TimetableBuilder: React.FC = () => {
     const courseGroups = new Map<string, {
       courseName: string;
       conflicts: Conflict[];
-      existingCourse: string;
+      existingCourses: Set<string>; // All existing courses that conflict with this new course
       newCourseInfo: any;
     }>();
 
@@ -254,11 +317,17 @@ const TimetableBuilder: React.FC = () => {
           courseGroups.set(courseName, {
             courseName,
             conflicts: [],
-            existingCourse: conflict.existing.course_name,
+            existingCourses: new Set<string>(),
             newCourseInfo: conflictingCourse.selected_option
           });
         }
-        courseGroups.get(courseName)!.conflicts.push(conflict);
+        
+        const group = courseGroups.get(courseName)!;
+        group.conflicts.push(conflict);
+        
+        // Track all existing courses that conflict with this new course
+        const existingCourseId = `${conflict.existing.course_name}|${conflict.existing.faculty}`;
+        group.existingCourses.add(existingCourseId);
       }
     });
 
@@ -267,8 +336,11 @@ const TimetableBuilder: React.FC = () => {
 
   // Auto-generate timetable when courses change
   useEffect(() => {
-    generateTimetable();
-  }, [selectedCourses]);
+    // Only auto-generate if we're not currently showing the conflict dialog
+    if (!showConflictDialog) {
+      generateTimetable();
+    }
+  }, [selectedCourses, showConflictDialog]);
 
   // Group selected courses by course name and section for display
   const groupedCourses = selectedCourses.reduce((acc, course) => {
@@ -593,7 +665,7 @@ const TimetableBuilder: React.FC = () => {
                       Course Conflict: {courseGroup.courseName}
                     </h4>
                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                      {courseGroup.conflicts.length} time slot(s) conflicting with {courseGroup.existingCourse}
+                      {courseGroup.conflicts.length} time slot(s) conflicting with {Array.from(courseGroup.existingCourses).map(id => id.split('|')[0]).join(', ')}
                     </p>
                     
                     {/* Show conflicting time slots */}
@@ -621,7 +693,7 @@ const TimetableBuilder: React.FC = () => {
                         />
                         <div className="flex-1">
                           <div className="font-medium text-green-700 dark:text-green-400">
-                            Keep Existing Course: {courseGroup.existingCourse}
+                            Keep Existing Courses: {Array.from(courseGroup.existingCourses).map(id => id.split('|')[0]).join(', ')}
                           </div>
                           <div className="text-sm text-gray-600 dark:text-gray-400">
                             Remove all {courseGroup.courseName} time slots
@@ -647,7 +719,7 @@ const TimetableBuilder: React.FC = () => {
                             Faculty: {courseGroup.newCourseInfo.faculty} | Section: {courseGroup.newCourseInfo.class_identifier}
                           </div>
                           <div className="text-xs text-gray-500 dark:text-gray-500 mt-1">
-                            This will replace conflicting existing courses in those time slots
+                            This will completely remove all existing conflicting courses: {Array.from(courseGroup.existingCourses).map(id => id.split('|')[0]).join(', ')}
                           </div>
                         </div>
                       </label>

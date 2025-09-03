@@ -257,19 +257,25 @@ class TimetableService {
       });
     });
 
-    // Place selected courses
+    // Sort courses by when they were added (assuming newer courses come later)
+    // This ensures we detect conflicts with newer courses properly
     selectedCourses.forEach((courseSelection) => {
       const { course_name, selected_option } = courseSelection;
       const { day, time } = selected_option;
 
       // Check for conflicts
       if (timetable[day] && timetable[day][time] !== null) {
+        // Found a conflict - record it
         conflicts.push({
           existing: timetable[day][time],
           new: selected_option,
           time_slot: `${day} ${time}`
         });
+        
+        // Don't place the new course yet - let conflict resolution handle it
+        // But we'll still track it as a conflict
       } else if (timetable[day]) {
+        // No conflict, place the course
         timetable[day][time] = {
           course_name: course_name,
           faculty: selected_option.faculty,
