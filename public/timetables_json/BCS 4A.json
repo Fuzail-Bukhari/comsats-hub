@@ -1,0 +1,391 @@
+{
+  "time_slots": [
+    "09:00 to 10:30",
+    "10:30 to 12:00",
+    "12:00 to 13:30",
+    "13:30 to 15:00",
+    "15:00 to 16:30",
+    "16:30 to 18:00",
+    "18:00 to 19:30",
+    "19:30 to 21:00"
+  ],
+  "schedule": {
+    "Monday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Dr. Imran Ali Khan"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Dr. Imran Ali Khan"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "C106",
+          "faculty": "Riasat Khan (VF)"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Riasat Khan (VF)"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Tuesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Web Technologies",
+          "room": "Computer LAB 06",
+          "faculty": "Bushra Mushtaq"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Web Technologies",
+          "room": "Computer LAB 06",
+          "faculty": "Bushra Mushtaq"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "C204",
+          "faculty": "Aatikah Rasool"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "C210",
+          "faculty": "Dr. Imran Ali Khan"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Wednesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Web Technologies",
+          "room": "C205",
+          "faculty": "Bushra Mushtaq"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "C211",
+          "faculty": "Riasat Khan (VF)"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "C204",
+          "faculty": "Aatikah Rasool"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "C205",
+          "faculty": "Areej Bashir"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Thursday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Web Technologies",
+          "room": "C108",
+          "faculty": "Bushra Mushtaq"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "C211",
+          "faculty": "Dr. Imran Ali Khan"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "C205",
+          "faculty": "Areej Bashir"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Friday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Aatikah Rasool"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Aatikah Rasool"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "Computer LAB 11",
+          "faculty": "Riasat Khan (VF)"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Saturday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ]
+  },
+  "section": "BCS 4A",
+  "section_value": "BCS 4A"
+}

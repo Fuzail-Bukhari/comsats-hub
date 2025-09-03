@@ -1,0 +1,392 @@
+{
+  "time_slots": [
+    "09:00 to 10:30",
+    "10:30 to 12:00",
+    "12:00 to 13:30",
+    "13:30 to 15:00",
+    "15:00 to 16:30",
+    "16:30 to 18:00",
+    "18:00 to 19:30",
+    "19:30 to 21:00"
+  ],
+  "schedule": {
+    "Monday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Mobile Application Development",
+          "room": "S202",
+          "faculty": "Muhammad Javed Raza"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "S103",
+          "faculty": "Aisha"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Game Development",
+          "room": "Computer LAB 11",
+          "faculty": "Mazhar Bukhari"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": {
+          "course_title": "Game Development",
+          "room": "Computer LAB 11",
+          "faculty": "Mazhar Bukhari"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Tuesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Mobile Application Development",
+          "room": "S313",
+          "faculty": "Muhammad Javed Raza"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Software Construction and Development",
+          "room": "S313",
+          "faculty": "Hifza Ali"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "Computer LAB 11",
+          "faculty": "Aisha"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "Computer LAB 11",
+          "faculty": "Aisha"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Wednesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "S311",
+          "faculty": "Aisha"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Software Construction and Development",
+          "room": "S206",
+          "faculty": "Hifza Ali"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Principles of Operating Systems",
+          "room": "Computer LAB 02",
+          "faculty": "Dr. Ghulam Mujtaba"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Principles of Operating Systems",
+          "room": "Computer LAB 02",
+          "faculty": "Dr. Ghulam Mujtaba"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Thursday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Mobile Application Development",
+          "room": "Computer LAB 11",
+          "faculty": "Muhammad Javed Raza"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Mobile Application Development",
+          "room": "Computer LAB 11",
+          "faculty": "Muhammad Javed Raza"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Game Development",
+          "room": "S211",
+          "faculty": "Mazhar Bukhari"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": {
+          "course_title": "Principles of Operating Systems",
+          "room": "S204",
+          "faculty": "Dr. Ghulam Mujtaba"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Friday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Principles of Operating Systems",
+          "room": "S104",
+          "faculty": "Dr. Ghulam Mujtaba"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Game Development",
+          "room": "S313",
+          "faculty": "Mazhar Bukhari"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Saturday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ]
+  },
+  "section": "BSE 6B",
+  "section_value": "BSE 6B"
+}

@@ -25,6 +25,7 @@ import ProfileVerification from './pages/ProfileVerification';
 import ProgrammingNotes from './pages/ProgrammingNotes';
 import UserProfile from './pages/user/Profile';
 import UserFeedback from './pages/user/Feedback';
+import TimetableBuilder from './pages/user/TimetableBuilder';
 import AdminNotifications from './pages/admin/Notifications';
 import AdminFeedback from './pages/admin/Feedback';
 import AdminSettings from './pages/admin/Settings';
@@ -76,6 +77,7 @@ function App() {
                 <Route path="/faculty/:id" element={<FacultyProfile />} />
                 <Route path="/faculty-list" element={<FacultyList />} />
                 <Route path="/gpa-calculator" element={<GpaCalculator />} />
+                <Route path="/timetable-builder" element={<TimetableBuilder />} />
                 <Route path="/programming-notes" element={<ProgrammingNotes />} />
                 <Route path="/profile/verification/:id" element={<ProfileVerification />} />
               </Route>

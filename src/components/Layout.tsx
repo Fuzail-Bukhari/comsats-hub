@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { supabase } from '../lib/supabase';
-import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap } from 'lucide-react';
+import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap, Calendar } from 'lucide-react';
 import { RiAdminLine } from "react-icons/ri";
 import Logo from './ui/Logo';
 import Button from './ui/button';
@@ -459,6 +459,14 @@ const Layout: React.FC = () => {
                       icon={<FaCalculator />}
                       label="GPA Calculator"
                       isActive={activePath.startsWith('/gpa-calculator')}
+                      isCollapsed={isCollapsed && !isMobile}
+                      onClick={closeSidebar}
+                    />
+                    <NavItem
+                      to="/timetable-builder"
+                      icon={<Calendar />}
+                      label="Timetable Builder"
+                      isActive={activePath.startsWith('/timetable-builder')}
                       isCollapsed={isCollapsed && !isMobile}
                       onClick={closeSidebar}
                     />

@@ -1,0 +1,373 @@
+{
+  "time_slots": [
+    "09:00 to 10:30",
+    "10:30 to 12:00",
+    "12:00 to 13:30",
+    "13:30 to 15:00",
+    "15:00 to 16:30",
+    "16:30 to 18:00",
+    "18:00 to 19:30",
+    "19:30 to 21:00"
+  ],
+  "schedule": {
+    "Monday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "S206",
+          "faculty": "Muhammad Aftab"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "Computer LAB 01",
+          "faculty": "Muhammad Aftab"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Functional English",
+          "room": "S104",
+          "faculty": "Faculty-24 HUM"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Tuesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Programming Fundamentals",
+          "room": "S204",
+          "faculty": "Fuzel Jamil"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Fundamentals of Psychology",
+          "room": "S104",
+          "faculty": "Faculty-13 HUM"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Wednesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Programming Fundamentals",
+          "room": "S206",
+          "faculty": "Fuzel Jamil"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "S105",
+          "faculty": "Muhammad Aftab"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Civics and Community Engagement",
+          "room": "S104",
+          "faculty": "Faculty-22 HUM"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Thursday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Fundamentals of Psychology",
+          "room": "S104",
+          "faculty": "Faculty-13 HUM"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Civics and Community Engagement",
+          "room": "S104",
+          "faculty": "Faculty-22 HUM"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Functional English",
+          "room": "S104",
+          "faculty": "Faculty-24 HUM"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Friday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "Computer LAB 03",
+          "faculty": "Muhammad Aftab"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Programming Fundamentals",
+          "room": "Computer LAB 04",
+          "faculty": "Fuzel Jamil"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Programming Fundamentals",
+          "room": "Computer LAB 04",
+          "faculty": "Fuzel Jamil"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Saturday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ]
+  },
+  "section": "BSE 1C",
+  "section_value": "BSE 1C"
+}

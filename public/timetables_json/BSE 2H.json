@@ -1,0 +1,316 @@
+{
+  "time_slots": [
+    "09:00 to 10:30",
+    "10:30 to 12:00",
+    "12:00 to 13:30",
+    "13:30 to 15:00",
+    "15:00 to 16:30",
+    "16:30 to 18:00",
+    "18:00 to 19:30",
+    "19:30 to 21:00"
+  ],
+  "schedule": {
+    "Monday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Tuesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Wednesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Thursday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Friday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Saturday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ]
+  },
+  "section": "BSE 2H",
+  "section_value": "BSE 2H"
+}

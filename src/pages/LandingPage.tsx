@@ -5,7 +5,7 @@ import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload, FiLogOut, FiChevronRight, FiZap } from "react-icons/fi";
 import { FaLinkedin, FaGithub, FaDiscord } from "react-icons/fa";
-import { LayoutDashboardIcon } from "lucide-react";
+import { LayoutDashboardIcon, Calendar } from "lucide-react";
 import Loader from "../components/ui/loader";
 import { useAuth } from '../components/AuthContext';
 import getCurrentUser from "../components/services/getCurrentUser";
@@ -59,6 +59,7 @@ const LandingPage = () => {
     { title: "Extensive Resource Library", desc: "Access notes, past papers, and assignments with ease.", icon: <FiBookOpen className="w-8 h-8" /> },
     { title: "Community Driven", desc: "Learn and share with fellow COMSATS students.", icon: <FiUsers className="w-8 h-8" /> },
     { title: "Faculty Reviews", desc: "Get real insights from student experiences.", icon: <FiStar className="w-8 h-8" /> },
+    { title: "Timetable Builder", desc: "Create custom timetables for irregular students.", icon: <Calendar className="w-8 h-8" /> },
     { title: "Past Papers Archive", desc: "Find previous exam papers to prepare smarter.", icon: <FiFileText className="w-8 h-8" /> },
     { title: "Easy Contribution", desc: "Upload and share resources with just a few clicks.", icon: <FiUpload className="w-8 h-8" /> },
   ];
