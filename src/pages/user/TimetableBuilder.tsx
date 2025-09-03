@@ -22,6 +22,11 @@ const TimetableBuilder: React.FC = () => {
   const [conflicts, setConflicts] = useState<Conflict[]>([]);
   const [loading, setLoading] = useState(false);
   
+  // Loading states for different operations
+  const [loadingCourses, setLoadingCourses] = useState(false);
+  const [loadingFaculties, setLoadingFaculties] = useState(false);
+  const [loadingSections, setLoadingSections] = useState(false);
+  
   // Conflict resolution state
   const [showConflictDialog, setShowConflictDialog] = useState(false);
   const [currentConflicts, setCurrentConflicts] = useState<Conflict[]>([]);
@@ -42,7 +47,7 @@ const TimetableBuilder: React.FC = () => {
 
   const loadCourses = async () => {
     try {
-      setLoading(true);
+      setLoadingCourses(true);
       const response = await fetch('/api/timetable/courses');
       if (response.ok) {
         const coursesData = await response.json();
@@ -51,7 +56,7 @@ const TimetableBuilder: React.FC = () => {
     } catch (error) {
       console.error('Error loading courses:', error);
     } finally {
-      setLoading(false);
+      setLoadingCourses(false);
     }
   };
 
@@ -72,9 +77,13 @@ const TimetableBuilder: React.FC = () => {
     setSectionOptions([]);
     setSelectedSectionIndex(-1);
     
-    if (!courseName) return;
+    if (!courseName) {
+      setFaculties([]);
+      return;
+    }
 
     try {
+      setLoadingFaculties(true);
       const response = await fetch(`/api/timetable/course-faculty/${encodeURIComponent(courseName)}`);
       if (response.ok) {
         const facultyData = await response.json();
@@ -82,6 +91,8 @@ const TimetableBuilder: React.FC = () => {
       }
     } catch (error) {
       console.error('Error loading faculties:', error);
+    } finally {
+      setLoadingFaculties(false);
     }
   };
 
@@ -93,6 +104,7 @@ const TimetableBuilder: React.FC = () => {
     if (!selectedCourse || !faculty) return;
 
     try {
+      setLoadingSections(true);
       const response = await fetch(`/api/timetable/course-sections/${encodeURIComponent(selectedCourse)}/${encodeURIComponent(faculty)}`);
       if (response.ok) {
         const sectionsData = await response.json();
@@ -100,6 +112,8 @@ const TimetableBuilder: React.FC = () => {
       }
     } catch (error) {
       console.error('Error loading sections:', error);
+    } finally {
+      setLoadingSections(false);
     }
   };
 
@@ -404,9 +418,11 @@ const TimetableBuilder: React.FC = () => {
                     value={selectedCourse}
                     onChange={(e) => handleCourseSelect(e.target.value)}
                     className="w-full px-3 py-2 bg-bg-primary border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-text-primary"
-                    disabled={loading}
+                    disabled={loadingCourses}
                   >
-                    <option value="">Choose a course...</option>
+                    <option value="">
+                      {loadingCourses ? "Loading courses..." : "Choose a course..."}
+                    </option>
                     {courses.map(course => (
                       <option key={course} value={course}>{course}</option>
                     ))}
@@ -422,8 +438,11 @@ const TimetableBuilder: React.FC = () => {
                       value={selectedFaculty}
                       onChange={(e) => handleFacultySelect(e.target.value)}
                       className="w-full px-3 py-2 bg-bg-primary border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-text-primary"
+                      disabled={loadingFaculties}
                     >
-                      <option value="">Choose a faculty...</option>
+                      <option value="">
+                        {loadingFaculties ? "Loading faculties..." : "Choose a faculty..."}
+                      </option>
                       {faculties.map(faculty => (
                         <option key={faculty} value={faculty}>{faculty}</option>
                       ))}
@@ -440,8 +459,11 @@ const TimetableBuilder: React.FC = () => {
                       value={selectedSectionIndex}
                       onChange={(e) => setSelectedSectionIndex(parseInt(e.target.value))}
                       className="w-full px-3 py-2 bg-bg-primary border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-text-primary"
+                      disabled={loadingSections}
                     >
-                      <option value={-1}>Choose a section...</option>
+                      <option value={-1}>
+                        {loadingSections ? "Loading sections..." : "Choose a section..."}
+                      </option>
                       {sectionOptions.map((option, index) => (
                         <option key={index} value={index}>
                           {option.section} ({option.time_slots.length} time slots)
