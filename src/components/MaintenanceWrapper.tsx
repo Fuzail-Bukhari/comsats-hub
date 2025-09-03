@@ -32,39 +32,28 @@ const MaintenanceWrapper: React.FC<MaintenanceWrapperProps> = ({ children }) => 
           .from('profiles')
           .select('is_admin, is_owner')
           .eq('id', user.id)
-          .single();
+          .maybeSingle();
 
         if (error) {
-          if (error.code === 'PGRST116') {
-            // Profile doesn't exist, create it
-            console.log('Profile not found, creating one...');
-            const { error: createError } = await supabase
-              .from('profiles')
-              .insert({
-                id: user.id,
-                email: user.email!,
-                full_name: user.user_metadata?.full_name || 
-                          user.user_metadata?.name || 
-                          user.email!.split('@')[0],
-                is_admin: false,
-                is_owner: false,
-                banned: false,
-                is_verified: false, // This is for student verification, not email verification
-                created_at: new Date().toISOString(),
-                updated_at: new Date().toISOString()
-              });
+          console.error('Error fetching user profile:', error);
+        }
 
-            if (!createError) {
-              // Profile created successfully, set default values
-              setUserProfile({ is_admin: false, is_owner: false });
-            } else {
-              console.error('Error creating profile:', createError);
-            }
+        if (!data) {
+          console.log('Profile not found, ensuring profile exists...');
+          const { error: ensureError } = await supabase.rpc('ensure_profile_exists', { user_id: user.id });
+          if (ensureError) {
+            console.error('Error ensuring profile exists:', ensureError);
           } else {
-            console.error('Error fetching user profile:', error);
+            // Refetch minimal fields
+            const { data: ensured } = await supabase
+              .from('profiles')
+              .select('is_admin, is_owner')
+              .eq('id', user.id)
+              .maybeSingle();
+            if (ensured) setUserProfile(ensured as any);
           }
         } else {
-          setUserProfile(data);
+          setUserProfile(data as any);
         }
       } catch (err) {
         console.error('Unexpected error fetching profile:', err);

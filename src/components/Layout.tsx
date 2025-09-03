@@ -44,41 +44,35 @@ const Layout: React.FC = () => {
           .from('profiles')
           .select('is_admin, full_name, avatar_url, email')
           .eq('id', user.id)
-          .single();
+          .maybeSingle();
 
-        if (error && error.code === 'PGRST116') {
-          // Profile doesn't exist, create it
-          console.log('Profile not found, creating new profile for user:', user.id);
-          
-          const { data: insertData, error: insertError } = await supabase
-            .from('profiles')
-            .insert([
-              {
-                id: user.id,
-                email: user.email,
-                full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || '',
-                is_admin: false,
-                created_at: new Date().toISOString(),
-                updated_at: new Date().toISOString()
-              }
-            ])
-            .select('is_admin, full_name, avatar_url, email')
-            .single();
+        if (error) {
+          console.error('Error fetching user profile:', error);
+          return;
+        }
 
-          if (insertError) {
-            console.error('Error creating profile:', insertError);
+        if (!data) {
+          // Ensure profile exists using RPC (server-side) to avoid duplicate inserts
+          console.log('Profile not found, ensuring profile exists for user:', user.id);
+          const { error: ensureError } = await supabase.rpc('ensure_profile_exists', { user_id: user.id });
+          if (ensureError) {
+            console.error('Error ensuring profile exists:', ensureError);
+            // Even if RPC fails, avoid client-side insert to prevent 409
             return;
           }
 
-          if (insertData) {
-            setIsAdmin(insertData.is_admin);
-            setProfile(insertData);
-            console.log('Profile created successfully:', insertData);
+          // Refetch after ensuring
+          const { data: ensured } = await supabase
+            .from('profiles')
+            .select('is_admin, full_name, avatar_url, email')
+            .eq('id', user.id)
+            .maybeSingle();
+
+          if (ensured) {
+            setIsAdmin(ensured.is_admin);
+            setProfile(ensured);
           }
-        } else if (error) {
-          console.error('Error fetching user profile:', error);
-          return;
-        } else if (data) {
+        } else {
           setIsAdmin(data.is_admin);
           setProfile(data);
         }
