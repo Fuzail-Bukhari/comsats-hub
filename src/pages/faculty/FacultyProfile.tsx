@@ -471,12 +471,6 @@ const FacultyProfile = () => {
             ) : (
               <div className="space-y-3">
                 <p className="text-text-secondary italic">No research interests specified</p>
-                <div className="text-xs text-text-secondary bg-bg-primary p-3 rounded-lg border border-bg-tertiary">
-                  <strong>Debug Info:</strong><br />
-                  Raw data: {JSON.stringify(faculty.research_interests)}<br />
-                  Type: {typeof faculty.research_interests}<br />
-                  Is Array: {Array.isArray(faculty.research_interests) ? 'Yes' : 'No'}
-                </div>
               </div>
             );
           })()}

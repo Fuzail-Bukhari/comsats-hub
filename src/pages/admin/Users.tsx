@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  User, Mail, Shield, Lock, Trash, 
-  ChevronLeft, ChevronRight, Search, 
+import {
+  User, Mail, Shield, Lock, Trash,
+  ChevronLeft, ChevronRight, Search,
   Check, X, AlertTriangle, Eye, Filter,
   CheckCircle, XCircle
 } from 'lucide-react';
@@ -19,6 +19,7 @@ const AdminUsers = () => {
   const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
+  const [activeSearchTerm, setActiveSearchTerm] = useState('');
   const [totalUsers, setTotalUsers] = useState(0);
   const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
   const [actionDialog, setActionDialog] = useState<{
@@ -26,7 +27,7 @@ const AdminUsers = () => {
     action: string;
     label: string;
   } | null>(null);
-  
+
   // Filter states
   const [filters, setFilters] = useState({
     verified: 'all', // 'all', 'verified', 'unverified' - refers to STUDENT verification
@@ -35,18 +36,23 @@ const AdminUsers = () => {
     owner: 'all' // 'all', 'owner', 'regular'
   });
   const [showFilters, setShowFilters] = useState(false);
-  
+
   const [viewUserModal, setViewUserModal] = useState<{
     show: boolean;
     user: Profile | null;
   }>({ show: false, user: null });
-  
+
   // Admin actions visibility state
   const [showAdminActions, setShowAdminActions] = useState(false);
 
+  const handleSearch = () => {
+    setActiveSearchTerm(searchTerm);
+    setCurrentPage(1);
+  };
+
   useEffect(() => {
     fetchUsers();
-  }, [currentPage, searchTerm, filters]);
+  }, [currentPage, activeSearchTerm, filters]);
 
   const fetchUsers = async () => {
     try {
@@ -163,7 +169,7 @@ const AdminUsers = () => {
 
       // Use the new database function to create missing profiles
       const { data, error } = await supabase.rpc('create_missing_profiles_for_verified_users');
-      
+
       if (error) {
         throw new Error(`Failed to create missing profiles: ${error.message}`);
       }
@@ -182,17 +188,17 @@ const AdminUsers = () => {
   const diagnoseProfileIssues = async () => {
     try {
       setLoading(true);
-      
+
       // Get profile statistics
       const { data: stats, error: statsError } = await supabase.rpc('get_profile_stats');
-      
+
       if (statsError) {
         throw new Error(`Failed to get profile stats: ${statsError.message}`);
       }
 
       // Check auth/profile consistency
       const { data: consistency, error: consistencyError } = await supabase.rpc('check_auth_profile_consistency');
-      
+
       if (consistencyError) {
         throw new Error(`Failed to check consistency: ${consistencyError.message}`);
       }
@@ -200,7 +206,7 @@ const AdminUsers = () => {
       console.log('=== PROFILE DIAGNOSIS ===');
       console.log('Profile Statistics:', stats);
       console.log('Auth/Profile Consistency:', consistency);
-      
+
       const message = `Diagnosis complete. Found ${consistency.missing_profiles_count} users missing profiles. ${consistency.recommendations}`;
       setError(message);
     } catch (err: any) {
@@ -214,16 +220,16 @@ const AdminUsers = () => {
   const checkTriggerStatus = async () => {
     try {
       setLoading(true);
-      
+
       const { data: status, error: statusError } = await supabase.rpc('check_profile_trigger_status');
-      
+
       if (statusError) {
         throw new Error(`Failed to check trigger status: ${statusError.message}`);
       }
 
       console.log('=== TRIGGER STATUS ===');
       console.log('Trigger Status:', status);
-      
+
       const message = `Trigger Status: ${status.status}. ${status.recommendation}`;
       setError(message);
     } catch (err: any) {
@@ -237,16 +243,16 @@ const AdminUsers = () => {
   const previewUnverifiedProfiles = async () => {
     try {
       setLoading(true);
-      
+
       const { data: preview, error: previewError } = await supabase.rpc('preview_profiles_for_unverified_emails');
-      
+
       if (previewError) {
         throw new Error(`Failed to preview unverified profiles: ${previewError.message}`);
       }
 
       console.log('=== UNVERIFIED PROFILES PREVIEW ===');
       console.log('Preview Data:', preview);
-      
+
       const message = `${preview.warning} Check console for details.`;
       setError(message);
     } catch (err: any) {
@@ -264,7 +270,7 @@ const AdminUsers = () => {
 
       // First get preview to show user what will be removed
       const { data: preview, error: previewError } = await supabase.rpc('preview_profiles_for_unverified_emails');
-      
+
       if (previewError) {
         throw new Error(`Failed to preview: ${previewError.message}`);
       }
@@ -286,7 +292,7 @@ const AdminUsers = () => {
 
       // Proceed with removal
       const { data, error } = await supabase.rpc('remove_profiles_for_unverified_emails');
-      
+
       if (error) {
         throw new Error(`Failed to remove profiles: ${error.message}`);
       }
@@ -334,11 +340,10 @@ const AdminUsers = () => {
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={() => setShowAdminActions(!showAdminActions)}
-              className={`px-4 py-2 rounded-lg transition-colors flex items-center gap-2 font-medium ${
-                showAdminActions 
-                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white' 
-                  : 'bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
-              }`}
+              className={`px-4 py-2 rounded-lg transition-colors flex items-center gap-2 font-medium ${showAdminActions
+                ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                : 'bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300'
+                }`}
             >
               <Shield className="h-5 w-5" />
               {showAdminActions ? 'Hide Admin Tools' : 'Show Admin Tools'}
@@ -369,7 +374,7 @@ const AdminUsers = () => {
                     Use these tools to manage user profiles and diagnose system issues
                   </p>
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row gap-3">
                   <button
                     onClick={createMissingProfiles}
@@ -425,7 +430,7 @@ const AdminUsers = () => {
           className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         >
           <div></div>
-          
+
           <div className="flex gap-3 max-w-md w-full">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
@@ -434,19 +439,16 @@ const AdminUsers = () => {
                 placeholder="Search users..."
                 className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setCurrentPage(1);
-                }}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
               />
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-2 ${
-                hasActiveFilters() 
-                  ? 'border-indigo-300 dark:border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300' 
-                  : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
-              }`}
+              className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-2 ${hasActiveFilters()
+                ? 'border-indigo-300 dark:border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
+                : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
+                }`}
             >
               <Filter className="h-5 w-5" />
               Filters
@@ -502,7 +504,7 @@ const AdminUsers = () => {
                     Reset All
                   </button>
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -510,7 +512,7 @@ const AdminUsers = () => {
                     </label>
                     <select
                       value={filters.verified}
-                      onChange={(e) => setFilters({...filters, verified: e.target.value})}
+                      onChange={(e) => setFilters({ ...filters, verified: e.target.value })}
                       className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="all">All Users</option>
@@ -518,14 +520,14 @@ const AdminUsers = () => {
                       <option value="unverified">Student Pending Only</option>
                     </select>
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Admin Status
                     </label>
                     <select
                       value={filters.admin}
-                      onChange={(e) => setFilters({...filters, admin: e.target.value})}
+                      onChange={(e) => setFilters({ ...filters, admin: e.target.value })}
                       className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="all">All Users</option>
@@ -533,14 +535,14 @@ const AdminUsers = () => {
                       <option value="user">Regular Users</option>
                     </select>
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Ban Status
                     </label>
                     <select
                       value={filters.banned}
-                      onChange={(e) => setFilters({...filters, banned: e.target.value})}
+                      onChange={(e) => setFilters({ ...filters, banned: e.target.value })}
                       className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="all">All Users</option>
@@ -548,14 +550,14 @@ const AdminUsers = () => {
                       <option value="banned">Banned Users</option>
                     </select>
                   </div>
-                  
+
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Owner Status
                     </label>
                     <select
                       value={filters.owner}
-                      onChange={(e) => setFilters({...filters, owner: e.target.value})}
+                      onChange={(e) => setFilters({ ...filters, owner: e.target.value })}
                       className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="all">All Users</option>
@@ -860,7 +862,7 @@ const AdminUsers = () => {
                         {viewUserModal.user.id}
                       </p>
                     </div>
-                    
+
                     <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
                       <h5 className="font-medium text-gray-900 dark:text-white mb-2">Account Created</h5>
                       <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -884,28 +886,28 @@ const AdminUsers = () => {
                           Student Pending
                         </span>
                       )}
-                      
+
                       {viewUserModal.user.is_owner && (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
                           <Shield className="mr-2 h-4 w-4" />
                           Owner
                         </span>
                       )}
-                      
+
                       {viewUserModal.user.is_admin && (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-200">
                           <Shield className="mr-2 h-4 w-4" />
                           Admin
                         </span>
                       )}
-                      
+
                       {viewUserModal.user.banned && (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200">
                           <Lock className="mr-2 h-4 w-4" />
                           Banned
                         </span>
                       )}
-                      
+
                       {!viewUserModal.user.is_admin && !viewUserModal.user.is_owner && !viewUserModal.user.banned && (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200">
                           <User className="mr-2 h-4 w-4" />

@@ -25,6 +25,9 @@ const OAuthCallback: React.FC = () => {
           return;
         }
 
+        // Check the auth callback type from URL parameters
+        const type = urlParams.get('type') || hashParams.get('type');
+        
         // Get the current session
         const { data: { session }, error: sessionError } = await supabase.auth.getSession();
         
@@ -37,6 +40,26 @@ const OAuthCallback: React.FC = () => {
           return;
         }
 
+        // Handle different auth callback types
+        if (type === 'recovery') {
+          // Password reset - redirect to password reset page
+          console.log('Password reset callback, redirecting to reset password page...');
+          navigate('/reset-password', { replace: true });
+          return;
+        }
+
+        if (type === 'signup') {
+          // Email verification - redirect to email verification success or dashboard
+          console.log('Email verification callback...');
+          if (session?.user) {
+            navigate('/dashboard', { replace: true });
+          } else {
+            navigate('/verify-email', { replace: true });
+          }
+          return;
+        }
+
+        // Default OAuth sign-in handling
         if (session?.user) {
           console.log('OAuth sign-in successful, redirecting to dashboard...');
           // Small delay to ensure auth context updates

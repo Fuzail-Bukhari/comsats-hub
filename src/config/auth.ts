@@ -4,7 +4,7 @@ export const AUTH_CONFIG = {
   PRODUCTION_URL: 'https://comsatshub.vercel.app',
   
   // Development URL
-  DEVELOPMENT_URL: 'http://localhost:5174',
+  DEVELOPMENT_URL: 'http://localhost:5173',
   
   // Get the correct base URL based on environment
   getBaseURL: () => {
@@ -18,8 +18,8 @@ export const AUTH_CONFIG = {
   getRedirectURLs: () => {
     const baseURL = AUTH_CONFIG.getBaseURL();
     return {
-      emailVerification: `${baseURL}/auth/callback`,
-      passwordReset: `${baseURL}/auth/callback`,
+      emailVerification: `${baseURL}/auth/callback?type=signup`,
+      passwordReset: `${baseURL}/auth/callback?type=recovery`,
       signIn: `${baseURL}/auth/callback`,
     };
   },

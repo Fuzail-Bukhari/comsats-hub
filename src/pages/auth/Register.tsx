@@ -6,10 +6,11 @@ import { Eye, EyeOff, UserPlus, Mail, User, ArrowLeft, Lock } from 'lucide-react
 import { FcGoogle } from 'react-icons/fc';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../../components/ui/Logo';
-import { 
-  sanitizeInput, 
-  isValidEmail, 
-  PASSWORD_REQUIREMENTS, 
+import AUTH_CONFIG from '../../config/auth';
+import {
+  sanitizeInput,
+  isValidEmail,
+  PASSWORD_REQUIREMENTS,
   checkPasswordStrength,
   isValidSupabasePassword,
   getPasswordStrengthLevel
@@ -34,20 +35,20 @@ const Register: React.FC = () => {
     }
   }, [session, navigate, authLoading]);
 
-    // Clean up noisy Supabase console logs
-    useEffect(() => {
-      // Suppress GoTrueClient debug logs in production
-      if (!import.meta.env.DEV) {
-        const originalConsoleLog = window.console.log;
-        window.console.log = function (...args) {
-          if (typeof args[0] === 'string' && args[0].includes('GoTrueClient')) return;
-          originalConsoleLog.apply(window.console, args);
-        };
-        return () => {
-          window.console.log = originalConsoleLog;
-        };
-      }
-    }, []);
+  // Clean up noisy Supabase console logs
+  useEffect(() => {
+    // Suppress GoTrueClient debug logs in production
+    if (!import.meta.env.DEV) {
+      const originalConsoleLog = window.console.log;
+      window.console.log = function (...args) {
+        if (typeof args[0] === 'string' && args[0].includes('GoTrueClient')) return;
+        originalConsoleLog.apply(window.console, args);
+      };
+      return () => {
+        window.console.log = originalConsoleLog;
+      };
+    }
+  }, []);
 
   const updatePasswordStrength = (password: string) => {
     const strength = checkPasswordStrength(password);
@@ -58,7 +59,7 @@ const Register: React.FC = () => {
     const strengthInfo = getPasswordStrengthLevel(password);
     let colorClass = '';
     let textColorClass = '';
-    
+
     switch (strengthInfo.level) {
       case 'very-weak':
         colorClass = 'bg-red-500';
@@ -81,7 +82,7 @@ const Register: React.FC = () => {
         textColorClass = 'text-green-500';
         break;
     }
-    
+
     return {
       ...strengthInfo,
       colorClass,
@@ -109,7 +110,7 @@ const Register: React.FC = () => {
       if (sanitizedFullName.length < 2) {
         throw new Error('Full name must be at least 2 characters long');
       }
-      
+
       // Validate password against Supabase requirements
       const passwordValidation = isValidSupabasePassword(password);
       if (!passwordValidation.isValid) {
@@ -121,10 +122,7 @@ const Register: React.FC = () => {
         email: sanitizedEmail,
         password,
         options: {
-          data: {
-            full_name: sanitizedFullName,
-          },
-          emailRedirectTo: `${window.location.origin}/verify-email`,
+          emailRedirectTo: AUTH_CONFIG.getRedirectURLs().emailVerification,
         },
       });
       if (signUpError) {
@@ -164,15 +162,15 @@ const Register: React.FC = () => {
   const handleGoogleSignup = async () => {
     setError('');
     setLoading(true);
-  
+
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: AUTH_CONFIG.getRedirectURLs().signIn,
         },
       });
-  
+
       if (error) throw error;
     } catch (err: any) {
       // Log error for debugging in development only
@@ -200,7 +198,7 @@ const Register: React.FC = () => {
 
       <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
         {/* Logo and Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col items-center"
@@ -214,7 +212,7 @@ const Register: React.FC = () => {
           </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1 }}
@@ -350,7 +348,7 @@ const Register: React.FC = () => {
                             style={{ width: `${(getPasswordStrengthInfo().score / PASSWORD_REQUIREMENTS.MAX_STRENGTH) * 100}%` }}
                           ></div>
                         </div>
-                        
+
                         {/* Password requirements checklist */}
                         <div className="mt-2 text-xs space-y-1">
                           <div className="text-text-secondary">Password must contain:</div>

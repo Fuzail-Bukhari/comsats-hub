@@ -60,6 +60,8 @@ const AdminFaculties = () => {
     const fetchFaculties = async () => {
         try {
             setLoading(true);
+            setError(null);
+            
             let query = supabase
                 .from('faculties')
                 .select(`
@@ -81,7 +83,9 @@ const AdminFaculties = () => {
 
             const { data, error, count } = await query;
 
-            if (error) throw error;
+            if (error) {
+                throw error;
+            }
 
             setFaculties(data || []);
             setTotalFaculties(count || 0);
@@ -128,18 +132,47 @@ const AdminFaculties = () => {
 
         try {
             setIsSubmitting(true);
-            const { error } = await supabase
+            
+            // First, verify the faculty exists
+            const { data: existingFaculty, error: checkError } = await supabase
                 .from('faculties')
-                .update(formData)
+                .select('id, name')
+                .eq('id', editingFaculty.id)
+                .single();
+
+            if (checkError || !existingFaculty) {
+                throw new Error('Faculty not found in database');
+            }
+            
+            // Prepare the update data with proper data types and explicit handling
+            const updateData = {
+                name: formData.name.trim(),
+                designation: formData.designation.trim(),
+                department: formData.department.trim(),
+                image_url: formData.image_url.trim() || null,
+                profilelink: formData.profilelink.trim() || null,
+                hecapproved: formData.hecapproved,
+                research_interests: formData.research_interests
+            };
+
+            // Update the faculty
+            const { error: updateError } = await supabase
+                .from('faculties')
+                .update(updateData)
                 .eq('id', editingFaculty.id);
 
-            if (error) throw error;
+            if (updateError) {
+                throw new Error(`Database error: ${updateError.message}`);
+            }
 
             toast.success('Faculty updated successfully');
             setEditingFaculty(null);
             resetForm();
-            fetchFaculties();
+            
+            // Refresh the list to show changes
+            await fetchFaculties();
         } catch (err: any) {
+            console.error('Error updating faculty:', err);
             toast.error(`Failed to update faculty: ${err.message}`);
         } finally {
             setIsSubmitting(false);
@@ -211,15 +244,17 @@ const AdminFaculties = () => {
     };
 
     const openEditModal = (faculty: Faculty) => {
-        setFormData({
-            name: faculty.name,
-            designation: faculty.designation,
-            department: faculty.department,
+        const editFormData = {
+            name: faculty.name || '',
+            designation: faculty.designation || '',
+            department: faculty.department || '',
             image_url: faculty.image_url || '',
-            research_interests: faculty.research_interests || [],
-            hecapproved: faculty.hecapproved,
+            research_interests: Array.isArray(faculty.research_interests) ? faculty.research_interests : [],
+            hecapproved: Boolean(faculty.hecapproved),
             profilelink: faculty.profilelink || ''
-        });
+        };
+        
+        setFormData(editFormData);
         setEditingFaculty(faculty);
     };
 

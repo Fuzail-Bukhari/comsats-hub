@@ -57,3 +57,15 @@ export interface TimetableData {
   timetable: Record<string, Record<string, TimetableCell | null>>;
   conflicts: Conflict[];
 }
+
+export interface SavedTimetable {
+  id: string;
+  user_id: string;
+  name: string;
+  description?: string;
+  selected_courses: CourseSelection[];
+  timetable_data: Record<string, Record<string, TimetableCell | null>>;
+  is_default: boolean;
+  created_at: string;
+  updated_at: string;
+}

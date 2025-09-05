@@ -6,6 +6,7 @@ import { Eye, EyeOff, LogIn, Mail, Lock, ArrowLeft } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../../components/ui/Logo';
+import AUTH_CONFIG from '../../config/auth';
 
 // Rate limiting constants
 const RATE_LIMIT = {
@@ -101,14 +102,12 @@ const Login: React.FC = () => {
     setLoadingGoogle(true);
 
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-
-      if (error) throw error;
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo: AUTH_CONFIG.getRedirectURLs().signIn,
+          },
+        });      if (error) throw error;
     } catch (err: any) {
       console.error('Google sign-in error:', err);
       setError(err.message || 'Failed to sign in with Google');
@@ -133,7 +132,7 @@ const Login: React.FC = () => {
       }
 
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: AUTH_CONFIG.getRedirectURLs().passwordReset,
       });
 
       if (error) {

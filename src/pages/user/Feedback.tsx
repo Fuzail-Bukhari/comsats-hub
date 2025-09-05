@@ -10,6 +10,7 @@ import {
   FiZap
 } from 'react-icons/fi';
 import { FaBug, FaLightbulb } from 'react-icons/fa';
+import { toast } from 'react-hot-toast';
 import Button from '../../components/ui/button';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../components/AuthContext';
@@ -90,6 +91,7 @@ const Feedback: React.FC = () => {
     if (!formData.subject.trim() || !formData.message.trim()) {
       setSubmitStatus('error');
       setErrorMessage('Please fill in all required fields');
+      toast.error('Please fill in all required fields');
       return;
     }
 
@@ -124,6 +126,8 @@ const Feedback: React.FC = () => {
         email: ''
       });
       
+      toast.success('Feedback submitted successfully! Thank you for helping us improve.');
+      
       // Auto-hide success message after 5 seconds
       setTimeout(() => {
         setSubmitStatus('idle');
@@ -133,6 +137,7 @@ const Feedback: React.FC = () => {
       console.error('Error submitting feedback:', error);
       setSubmitStatus('error');
       setErrorMessage(error.message || 'Failed to submit feedback. Please try again.');
+      toast.error(error.message || 'Failed to submit feedback. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
