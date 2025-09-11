@@ -92,7 +92,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "S105",
+          "room": "S202",
           "faculty": "Nighat Usman"
         },
         "colspan": 1
@@ -103,7 +103,7 @@
         "course_info": {
           "course_title": "Expository Writing",
           "room": "S206",
-          "faculty": "Faculty-29 HUM"
+          "faculty": "Zainab Gul (VF)"
         },
         "colspan": 1
       },
@@ -146,14 +146,23 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Networks",
+          "room": "Computer LAB 03",
+          "faculty": "Ayesha Irshad"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Networks",
+          "room": "Computer LAB 03",
+          "faculty": "Ayesha Irshad"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -161,7 +170,7 @@
         "course_info": {
           "course_title": "Expository Writing",
           "room": "S204",
-          "faculty": "Faculty-29 HUM"
+          "faculty": "Zainab Gul (VF)"
         },
         "colspan": 1
       },

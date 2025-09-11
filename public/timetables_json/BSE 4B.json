@@ -109,11 +109,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S203",
-          "faculty": "Dr. Ahmad Saeed"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -139,11 +135,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S104",
-          "faculty": "Dr. Ahmad Saeed"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -166,9 +158,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Multivariable Calculus",
-          "room": "S311",
-          "faculty": "Dr. Abdul Sami Awan"
+          "course_title": "Artificial Intelligence",
+          "room": "S205",
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1
       },
@@ -277,23 +269,14 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 03",
-          "faculty": "Dr. Ahmad Saeed"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 03",
-          "faculty": "Dr. Ahmad Saeed"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",

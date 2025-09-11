@@ -32,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "C205",
+          "room": "C108",
           "faculty": "Dr. Mohsin Fayyaz"
         },
         "colspan": 1
@@ -42,7 +42,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Information Security",
-          "room": "C203",
+          "room": "C202",
           "faculty": "Muhammad Ahmed Mustafa"
         },
         "colspan": 1
@@ -78,7 +78,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "C204",
+          "room": "C202",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1

@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Introduction to Entrepreneurship",
-          "room": "S103",
+          "room": "S311",
           "faculty": "Syed Fida Hussain Shah"
         },
         "colspan": 1
@@ -89,7 +89,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "S107",
+          "room": "S203",
           "faculty": "Sonia Ghazal (VF)"
         },
         "colspan": 1
@@ -109,7 +109,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "S202",
+          "room": "S207",
           "faculty": "Fizza Semab Nazli"
         },
         "colspan": 1

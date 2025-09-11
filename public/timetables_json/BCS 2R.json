@@ -108,7 +108,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "C203",
+          "room": "C104",
           "faculty": "Dr. Noman Ullah"
         },
         "colspan": 1
@@ -156,20 +156,21 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "S105",
+          "room": "C208",
           "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "C210",
+          "room": "C208",
           "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "18:00 to 19:30",

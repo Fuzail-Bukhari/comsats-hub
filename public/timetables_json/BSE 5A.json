@@ -83,7 +83,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 11",
           "faculty": "Muhammad Ali Khan"
         },
         "colspan": 2
@@ -93,7 +93,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 11",
           "faculty": "Muhammad Ali Khan"
         },
         "colspan": 1,
@@ -110,7 +110,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 05",
           "faculty": "Jawad Khan"
         },
         "colspan": 2
@@ -120,7 +120,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 05",
           "faculty": "Jawad Khan"
         },
         "colspan": 1,
@@ -283,7 +283,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "S105",
+          "room": "S204",
           "faculty": "Muhammad Ali Khan"
         },
         "colspan": 1

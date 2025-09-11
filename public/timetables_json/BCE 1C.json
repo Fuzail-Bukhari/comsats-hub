@@ -14,11 +14,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Functional English",
-          "room": "Z218",
-          "faculty": "Syed Mashood Murtaza"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -26,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "Z204",
+          "room": "Z218",
           "faculty": "Sahibzada Aasim"
         },
         "colspan": 1
@@ -36,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "Z205",
+          "room": "Z204",
           "faculty": "Dr. Muhammad Shoaib Khaliq"
         },
         "colspan": 1
@@ -44,7 +40,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Functional English",
+          "room": "Z218",
+          "faculty": "Umair Ashiq"
+        },
         "colspan": 1
       },
       {
@@ -78,7 +78,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "Computer LAB 2)",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Muhammad Shoaib Khaliq"
         },
         "colspan": 2
@@ -88,7 +88,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "Computer LAB 2)",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Muhammad Shoaib Khaliq"
         },
         "colspan": 1,
@@ -155,8 +155,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Functional English",
-          "room": "Z204",
-          "faculty": "Syed Mashood Murtaza"
+          "room": "Z218",
+          "faculty": "Umair Ashiq"
         },
         "colspan": 1
       },

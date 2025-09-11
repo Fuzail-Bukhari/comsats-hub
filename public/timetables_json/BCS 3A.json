@@ -108,7 +108,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Ehzaz Mustafa"
+        },
         "colspan": 1
       },
       {
@@ -261,7 +265,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "C205",
+          "room": "C202",
           "faculty": "Dr. Muhammad Ayub"
         },
         "colspan": 1

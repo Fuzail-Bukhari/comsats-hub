@@ -40,11 +40,7 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "S206",
-          "faculty": "Ahsan Riaz"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -108,7 +104,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Human Computer Interaction",
-          "room": "S207",
+          "room": "S202",
           "faculty": "Ahsan Riaz"
         },
         "colspan": 1
@@ -146,7 +142,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Human Computer Interaction",
+          "room": "S211",
+          "faculty": "Ahsan Riaz"
+        },
         "colspan": 1
       },
       {

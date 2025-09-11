@@ -104,7 +104,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 02",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 2
@@ -114,7 +114,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 02",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 1,
@@ -161,7 +161,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "S202",
+          "room": "S107",
           "faculty": "Qurat Ul Ain"
         },
         "colspan": 1
@@ -232,7 +232,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 11",
+          "room": "Computer LAB 02",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 2
@@ -242,7 +242,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 11",
+          "room": "Computer LAB 02",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 1,

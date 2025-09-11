@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Microprocessor Systems and Interfacing",
-          "room": "Z205",
+          "room": "Z204",
           "faculty": "Asadullah Khan"
         },
         "colspan": 1
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Digital Signal Processing",
-          "room": "Z205",
+          "room": "Z104",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Z103",
+          "room": "Z219",
           "faculty": "Dr. Aamir Shahzad"
         },
         "colspan": 1
@@ -46,7 +46,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Organization and Architecture",
-          "room": "Z218",
+          "room": "Z114",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1
@@ -150,7 +150,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Computer Organization and Architecture",
-          "room": "Z203",
+          "room": "Z205",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1
@@ -160,7 +160,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Digital Signal Processing",
-          "room": "Z104",
+          "room": "A227",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1
@@ -170,7 +170,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Z203",
+          "room": "Z207",
           "faculty": "Dr. Faisal Mehmood"
         },
         "colspan": 1
@@ -289,17 +289,18 @@
           "room": "Computer LAB 4",
           "faculty": "Dr. Aamir Shahzad"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 3",
+          "room": "Computer LAB 4",
           "faculty": "Dr. Aamir Shahzad"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "13:30 to 15:00",
@@ -312,7 +313,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Microprocessor Systems and Interfacing",
-          "room": "Z204",
+          "room": "Z218",
           "faculty": "Asadullah Khan"
         },
         "colspan": 1

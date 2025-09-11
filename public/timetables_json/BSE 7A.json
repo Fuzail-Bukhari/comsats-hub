@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Formal Methods",
-          "room": "S311",
+          "room": "S103",
           "faculty": "Malik Ehtisham (VF)"
         },
         "colspan": 1
@@ -92,7 +92,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operations Research",
-          "room": "S202",
+          "room": "S105",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1
@@ -102,7 +102,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Formal Methods",
-          "room": "S101",
+          "room": "S207",
           "faculty": "Malik Ehtisham (VF)"
         },
         "colspan": 1
@@ -150,7 +150,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Software Re-Engineering",
-          "room": "S107",
+          "room": "S207",
           "faculty": "Faiza Hameed"
         },
         "colspan": 1

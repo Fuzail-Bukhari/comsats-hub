@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 10",
+          "room": "Computer LAB 02",
           "faculty": "Farman Ullah"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 10",
+          "room": "Computer LAB 02",
           "faculty": "Farman Ullah"
         },
         "colspan": 1,
@@ -99,7 +99,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "C210",
+          "room": "C204",
           "faculty": "Dr. Usman Ashraf"
         },
         "colspan": 1
@@ -212,7 +212,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Information Security",
-          "room": "C208",
+          "room": "C104",
           "faculty": "Ahsan Khan Jadoon(VF)"
         },
         "colspan": 1
@@ -232,7 +232,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "C211",
+          "room": "C203",
           "faculty": "Dr. Usman Ashraf"
         },
         "colspan": 1
@@ -242,7 +242,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "C211",
+          "room": "C108",
           "faculty": "Dr. Mohsin Fayyaz"
         },
         "colspan": 1
@@ -298,7 +298,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Information Security",
-          "room": "Computer LAB 10",
+          "room": "Computer LAB 01",
           "faculty": "Ahsan Khan Jadoon(VF)"
         },
         "colspan": 1

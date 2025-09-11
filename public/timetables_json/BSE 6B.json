@@ -282,17 +282,17 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "S104",
-          "faculty": "Dr. Ghulam Mujtaba"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Principles of Operating Systems",
+          "room": "C203",
+          "faculty": "Dr. Ghulam Mujtaba"
+        },
         "colspan": 1
       },
       {

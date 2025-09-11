@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "C108",
+          "room": "C204",
           "faculty": "Ayesha Bibi (VF)"
         },
         "colspan": 1
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Compiler Construction",
-          "room": "Computer LAB 10",
+          "room": "Computer LAB 05",
           "faculty": "Faryal Jahangir"
         },
         "colspan": 1
@@ -46,7 +46,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Principles of Operating Systems",
-          "room": "C202",
+          "room": "C203",
           "faculty": "Muhammad Yasir"
         },
         "colspan": 1
@@ -82,7 +82,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Information Security",
-          "room": "C202",
+          "room": "C204",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1

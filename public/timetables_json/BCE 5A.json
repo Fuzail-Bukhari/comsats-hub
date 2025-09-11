@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Computer Organization and Architecture",
-          "room": "Z204",
+          "room": "Z218",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Microprocessor Systems and Interfacing",
-          "room": "Z103",
+          "room": "Z203",
           "faculty": "Asadullah Khan"
         },
         "colspan": 1
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Z203",
+          "room": "Z220",
           "faculty": "Dr. Faisal Mehmood"
         },
         "colspan": 1
@@ -46,7 +46,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Digital Signal Processing",
-          "room": "Z204",
+          "room": "Z205",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1
@@ -80,17 +80,17 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Microprocessor Systems and Interfacing",
+          "room": "A228",
+          "faculty": "Asadullah Khan"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Microprocessor Systems and Interfacing",
-          "room": "Z203",
-          "faculty": "Asadullah Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -175,7 +175,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Z205",
+          "room": "Z208",
           "faculty": "Dr. Aamir Shahzad"
         },
         "colspan": 1
@@ -185,7 +185,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Organization and Architecture",
-          "room": "Z204",
+          "room": "Z203",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1
@@ -280,28 +280,27 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Computer LAB 5",
+          "room": "Computer LAB 4",
           "faculty": "Dr. Faisal Mehmood"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Computer LAB 5",
+          "room": "Computer LAB 1",
           "faculty": "Dr. Faisal Mehmood"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Digital Signal Processing",
-          "room": "Z218",
+          "room": "Z205",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1

@@ -89,7 +89,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 07",
-          "faculty": "Dr. Ahmad Saeed"
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 2
       },
@@ -99,7 +99,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 07",
-          "faculty": "Dr. Ahmad Saeed"
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1,
         "is_continuation": true
@@ -171,8 +171,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "S103",
-          "faculty": "Dr. Ahmad Saeed"
+          "room": "S205",
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1
       },
@@ -208,7 +208,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "S311",
-          "faculty": "Dr. Ahmad Saeed"
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1
       },

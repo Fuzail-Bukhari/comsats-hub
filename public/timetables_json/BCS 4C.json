@@ -52,7 +52,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 08",
           "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1
@@ -182,7 +182,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "C211",
+          "room": "S203",
           "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1
@@ -212,7 +212,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "C104",
+          "room": "C208",
           "faculty": "Muhammad Tariq"
         },
         "colspan": 1

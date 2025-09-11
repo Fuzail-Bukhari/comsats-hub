@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "Computer LAB 09   CISCO",
+          "room": "Computer LAB 05",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "Computer LAB 09   CISCO",
+          "room": "Computer LAB 05",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 1,
@@ -104,7 +104,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "C204",
+          "room": "C210",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1
@@ -170,7 +170,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "C204",
+          "room": "C211",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1
@@ -242,7 +242,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "C205",
+          "room": "C203",
           "faculty": "Areej Bashir"
         },
         "colspan": 1

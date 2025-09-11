@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Pre-Calculus II",
-          "room": "C105",
+          "room": "C205",
           "faculty": "Dr. Syed Zulfiqar Ali Zaidi"
         },
         "colspan": 1
@@ -43,7 +43,7 @@
         "course_info": {
           "course_title": "Technical and Business Writing",
           "room": "C105",
-          "faculty": "Faculty-26 HUM"
+          "faculty": "Muneeba Sehr (VF)"
         },
         "colspan": 1
       },
@@ -151,7 +151,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "C205",
+          "room": "C203",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 1
@@ -162,7 +162,7 @@
         "course_info": {
           "course_title": "Technical and Business Writing",
           "room": "C105",
-          "faculty": "Faculty-26 HUM"
+          "faculty": "Muneeba Sehr (VF)"
         },
         "colspan": 1
       },

@@ -22,8 +22,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Introduction to Psychology",
-          "room": "C205",
-          "faculty": "Faculty-14 HUM"
+          "room": "C105",
+          "faculty": "Asma Batool (VF)"
         },
         "colspan": 1
       },
@@ -139,7 +139,7 @@
         "course_info": {
           "course_title": "Introduction to Psychology",
           "room": "C105",
-          "faculty": "Faculty-14 HUM"
+          "faculty": "Asma Batool (VF)"
         },
         "colspan": 1
       },

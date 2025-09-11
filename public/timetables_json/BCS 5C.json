@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 10",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 2
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 10",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 1,
@@ -240,7 +240,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "C205",
+          "room": "C202",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 1

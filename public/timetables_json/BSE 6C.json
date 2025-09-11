@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Dr. Rab Nawaz"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Dr. Rab Nawaz"
         },
         "colspan": 1,
@@ -184,7 +184,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "S101",
+          "room": "S103",
           "faculty": "Muhammad Javed Raza"
         },
         "colspan": 1

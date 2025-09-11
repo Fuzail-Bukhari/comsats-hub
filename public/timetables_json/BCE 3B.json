@@ -102,7 +102,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Differential Equations",
-          "room": "Z204",
+          "room": "Z103",
           "faculty": "Dr. Saeed Ullah Jan"
         },
         "colspan": 1
@@ -138,7 +138,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "Z205",
+          "room": "Z203",
           "faculty": "Bicktash Ali Jehangir"
         },
         "colspan": 1
@@ -148,7 +148,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Digital Logic Design",
-          "room": "Z203",
+          "room": "Z104",
           "faculty": "Dr. Shahid Nawaz Khan"
         },
         "colspan": 1
@@ -164,7 +164,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Differential Equations",
-          "room": "Z218",
+          "room": "Z103",
           "faculty": "Dr. Saeed Ullah Jan"
         },
         "colspan": 1
@@ -200,7 +200,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Engineering Professionalism",
-          "room": "Z203",
+          "room": "Z209",
           "faculty": "Dr. Muhammad Shoaib Khaliq"
         },
         "colspan": 1
@@ -210,7 +210,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Software Engineering Concepts",
-          "room": "Z103",
+          "room": "Z205",
           "faculty": "Bicktash Ali Jehangir"
         },
         "colspan": 1
@@ -220,7 +220,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Digital Logic Design",
-          "room": "Z203",
+          "room": "Z103",
           "faculty": "Dr. Shahid Nawaz Khan"
         },
         "colspan": 1
@@ -262,7 +262,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Engineering Concepts",
-          "room": "Z203",
+          "room": "Z210",
           "faculty": "Bicktash Ali Jehangir"
         },
         "colspan": 1
@@ -282,7 +282,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Engineering Professionalism",
-          "room": "Z203",
+          "room": "Z109",
           "faculty": "Dr. Muhammad Shoaib Khaliq"
         },
         "colspan": 1

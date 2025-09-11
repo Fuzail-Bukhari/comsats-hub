@@ -58,7 +58,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "P4",
+          "room": "Z218",
           "faculty": "Dr. Ali Zahir"
         },
         "colspan": 1
@@ -88,7 +88,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "Z205",
+          "room": "Z204",
           "faculty": "Dr. Ali Zahir"
         },
         "colspan": 1
@@ -104,7 +104,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "A114",
+          "room": "Z218",
           "faculty": "Muhammad Naveed Shaikh"
         },
         "colspan": 1
@@ -114,7 +114,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Principles of Communication Systems",
-          "room": "Z103",
+          "room": "A118",
           "faculty": "Atiq ul Anam"
         },
         "colspan": 1
@@ -122,11 +122,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "VLSI Design",
-          "room": "Z203",
-          "faculty": "Dr. Malik Sumair Asghar"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -175,7 +171,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Project Planning and Management",
-          "room": "Z103",
+          "room": "Z204",
           "faculty": "Dr. Sardar Muhammad Gulfam"
         },
         "colspan": 1
@@ -185,7 +181,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Principles of Communication Systems",
-          "room": "Z103",
+          "room": "Z218",
           "faculty": "Atiq ul Anam"
         },
         "colspan": 1
@@ -193,11 +189,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "VLSI Design",
-          "room": "Z206",
-          "faculty": "Dr. Malik Sumair Asghar"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -225,7 +217,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Digital Image Processing",
-          "room": "A203",
+          "room": "Z203",
           "faculty": "Dr. Shoaib Azmat"
         },
         "colspan": 1
@@ -241,7 +233,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Project Planning and Management",
-          "room": "Z103",
+          "room": "Z203",
           "faculty": "Dr. Sardar Muhammad Gulfam"
         },
         "colspan": 1
@@ -261,20 +253,21 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 3",
+          "room": "Computer LAB 4",
           "faculty": "Muhammad Naveed Shaikh"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 5",
+          "room": "Computer LAB 4",
           "faculty": "Muhammad Naveed Shaikh"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "18:00 to 19:30",
@@ -326,23 +319,14 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "VLSI Design",
-          "room": "VLSI Lab",
-          "faculty": "Dr. Malik Sumair Asghar"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "VLSI Design",
-          "room": "VLSI Lab",
-          "faculty": "Dr. Malik Sumair Asghar"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "18:00 to 19:30",

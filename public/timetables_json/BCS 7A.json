@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 10",
           "faculty": "Shamsul Haq"
         },
         "colspan": 1
@@ -162,7 +162,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "S211",
+          "room": "S206",
           "faculty": "Dr. Waqas Jadoon"
         },
         "colspan": 1
@@ -178,7 +178,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 08",
           "faculty": "Shamsul Haq"
         },
         "colspan": 1
@@ -224,7 +224,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Introduction to Management",
-          "room": "C202",
+          "room": "C205",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1

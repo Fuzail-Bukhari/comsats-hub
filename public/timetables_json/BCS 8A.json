@@ -14,7 +14,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Numerical Computations",
+          "room": "Computer LAB 10",
+          "faculty": "Shamsul Haq"
+        },
         "colspan": 1
       },
       {
@@ -22,8 +26,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Introduction to Psychology",
-          "room": "C205",
-          "faculty": "Faculty-14 HUM"
+          "room": "C105",
+          "faculty": "Asma Batool (VF)"
         },
         "colspan": 1
       },
@@ -32,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "C108",
+          "room": "C205",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1
@@ -80,14 +84,23 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Numerical Computations",
+          "room": "C104",
+          "faculty": "Shamsul Haq"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Numerical Computations",
+          "room": "C104",
+          "faculty": "Shamsul Haq"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -139,7 +152,7 @@
         "course_info": {
           "course_title": "Introduction to Psychology",
           "room": "C105",
-          "faculty": "Faculty-14 HUM"
+          "faculty": "Asma Batool (VF)"
         },
         "colspan": 1
       },
@@ -148,7 +161,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "C211",
+          "room": "C204",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1

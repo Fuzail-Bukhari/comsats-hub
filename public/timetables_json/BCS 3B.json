@@ -102,7 +102,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Ehzaz Mustafa"
+        },
         "colspan": 1
       },
       {
