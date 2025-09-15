@@ -1,19 +1,116 @@
-// Service Worker for background session management
-const CACHE_NAME = 'project-x-v1';
+// Service Worker for background session management and resource caching
+const CACHE_NAME = 'project-x-cache-v1';
+const STATIC_CACHE_NAME = 'project-x-static-v1';
+const DYNAMIC_CACHE_NAME = 'project-x-dynamic-v1';
 const SESSION_REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
+
+// Resources to cache on install
+const STATIC_ASSETS = [
+  '/',
+  '/index.html',
+  '/assets/index.css',
+  '/assets/index.js',
+  '/favicon.ico',
+  '/manifest.json',
+  // Add other critical static assets here
+];
+
+// Resources to cache on runtime
+const RUNTIME_CACHE_PATTERNS = [
+  /\.(?:js|css|woff2|png|jpg|jpeg|svg|webp)$/,
+  /^\/api\/courses\/index\.json$/
+];
 
 let refreshTimer = null;
 
-// Handle installation
+// Handle installation - cache static assets
 self.addEventListener('install', (event) => {
-  // console.log('Service Worker installed');
+  console.log('Service Worker installing.');
+  event.waitUntil(
+    caches.open(STATIC_CACHE_NAME).then(cache => {
+      console.log('Caching static assets');
+      return cache.addAll(STATIC_ASSETS);
+    })
+  );
   self.skipWaiting();
 });
 
-// Handle activation
+// Handle activation - clean up old caches
 self.addEventListener('activate', (event) => {
-  // console.log('Service Worker activated');
-  event.waitUntil(self.clients.claim());
+  console.log('Service Worker activated.');
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.filter(cacheName => {
+          return cacheName.startsWith('project-x-') && 
+                 cacheName !== STATIC_CACHE_NAME && 
+                 cacheName !== DYNAMIC_CACHE_NAME;
+        }).map(cacheName => {
+          console.log('Deleting outdated cache:', cacheName);
+          return caches.delete(cacheName);
+        })
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
+// Handle fetch requests - implement cache-first strategy
+self.addEventListener('fetch', (event) => {
+  // Skip cross-origin requests
+  if (!event.request.url.startsWith(self.location.origin)) {
+    return;
+  }
+  
+  // Skip API requests that shouldn't be cached
+  if (event.request.url.includes('/api/') && !event.request.url.includes('/api/static/')) {
+    return;
+  }
+
+  // For HTML navigation requests, use network-first strategy
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          // Cache a copy of the response
+          const responseClone = response.clone();
+          caches.open(DYNAMIC_CACHE_NAME).then(cache => {
+            cache.put(event.request, responseClone);
+          });
+          return response;
+        })
+        .catch(() => {
+          // If network fails, try to serve from cache
+          return caches.match(event.request);
+        })
+    );
+    return;
+  }
+
+  // For other requests, use cache-first strategy
+  event.respondWith(
+    caches.match(event.request).then(cachedResponse => {
+      if (cachedResponse) {
+        // Return cached response immediately
+        return cachedResponse;
+      }
+
+      // If not in cache, fetch from network
+      return fetch(event.request).then(response => {
+        // Don't cache non-successful responses
+        if (!response || response.status !== 200 || response.type !== 'basic') {
+          return response;
+        }
+
+        // Cache a copy of the response
+        const responseToCache = response.clone();
+        caches.open(DYNAMIC_CACHE_NAME).then(cache => {
+          cache.put(event.request, responseToCache);
+        });
+
+        return response;
+      });
+    })
+  );
 });
 
 // Handle messages from the main thread
@@ -22,8 +119,23 @@ self.addEventListener('message', (event) => {
     startSessionMonitoring();
   } else if (event.data.type === 'STOP_SESSION_MONITORING') {
     stopSessionMonitoring();
+  } else if (event.data.type === 'CLEAR_DYNAMIC_CACHE') {
+    clearDynamicCache();
   }
 });
+
+// Clear dynamic cache
+async function clearDynamicCache() {
+  try {
+    const cache = await caches.open(DYNAMIC_CACHE_NAME);
+    await cache.keys().then(requests => {
+      return Promise.all(requests.map(request => cache.delete(request)));
+    });
+    console.log('Dynamic cache cleared');
+  } catch (error) {
+    console.error('Error clearing dynamic cache:', error);
+  }
+}
 
 // Start session monitoring
 function startSessionMonitoring() {
