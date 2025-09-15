@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Profile } from '../../interface/profile';
 import { useNavigate, useOutletContext } from 'react-router-dom';
@@ -90,6 +90,62 @@ const validateFormData = (data: Partial<Profile>): FormErrors => {
   return errors;
 };
 
+// Form field component with validation - moved outside main component to prevent re-creation
+const FormField = React.memo(({
+  label,
+  name,
+  type = 'text',
+  value,
+  error,
+  placeholder,
+  as = 'input',
+  rows,
+  onChange
+}: {
+  label: string;
+  name: keyof Profile;
+  type?: string;
+  value: string | number | undefined;
+  error?: string;
+  placeholder?: string;
+  as?: 'input' | 'textarea';
+  rows?: number;
+  onChange: (name: keyof Profile, value: string | number) => void;
+}) => {
+  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const newValue = type === 'number' ? parseInt(e.target.value) || 0 : e.target.value;
+    onChange(name, newValue);
+  }, [name, type, onChange]);
+
+  const Component = as;
+  return (
+    <div>
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+        {label}
+      </label>
+      <Component
+        type={as === 'input' ? type : undefined}
+        name={name}
+        value={value || ''}
+        onChange={handleChange}
+        placeholder={placeholder}
+        rows={rows}
+        className={`w-full px-4 py-2 rounded-lg border ${error
+            ? 'border-red-500 dark:border-red-400 focus:ring-red-500'
+            : 'border-gray-300 dark:border-gray-600 focus:ring-indigo-500'
+          } bg-transparent focus:ring-2 focus:border-transparent transition-colors`}
+        aria-invalid={error ? 'true' : 'false'}
+        aria-describedby={error ? `${name}-error` : undefined}
+      />
+      {error && (
+        <p id={`${name}-error`} className="mt-1 text-sm text-red-600 dark:text-red-400" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+});
+
 const UserDashboard = () => {
   const { handleError } = useOutletContext<{ handleError: (error: any) => Promise<void> }>();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
@@ -112,15 +168,53 @@ const UserDashboard = () => {
 
   // Handle form input changes with validation
   const handleInputChange = useCallback((field: keyof Profile, value: string | number) => {
-    const sanitizedValue = typeof value === 'string' ? sanitizeInput(value) : value;
+    let sanitizedValue = value;
+    
+    if (typeof value === 'string') {
+      // For certain fields, we want to preserve spaces and only remove dangerous characters
+      if (field === 'full_name' || field === 'bio' || field === 'department') {
+        // Remove only dangerous HTML characters but preserve spaces
+        sanitizedValue = value.replace(/[<>]/g, '');
+      } else {
+        // For URLs and other fields, use full sanitization
+        sanitizedValue = sanitizeInput(value);
+      }
+    }
     
     setFormData(prev => ({ ...prev, [field]: sanitizedValue }));
     
     // Clear specific field error when user starts typing
-    if (formErrors[field as keyof FormErrors]) {
-      setFormErrors(prev => ({ ...prev, [field]: undefined }));
+    setFormErrors(prev => {
+      if (prev[field as keyof FormErrors]) {
+        const newErrors = { ...prev };
+        delete newErrors[field as keyof FormErrors];
+        return newErrors;
+      }
+      return prev;
+    });
+  }, []);  // Handle date input changes
+  const handleDateChange = useCallback((field: 'starting_year' | 'ending_year', value: string) => {
+    const dateValue = value ? new Date(value + '-01').toISOString().split('T')[0] : undefined;
+    setFormData(prev => ({ ...prev, [field]: dateValue }));
+  }, []);
+
+  // Handle entering edit mode
+  const handleEditClick = useCallback(() => {
+    if (profile) {
+      setFormData(profile); // Ensure form data is current
+      setFormErrors({}); // Clear any previous errors
     }
-  }, [formErrors]);
+    setIsEditing(true);
+  }, [profile]);
+
+  // Handle canceling edit mode
+  const handleCancelEdit = useCallback(() => {
+    if (profile) {
+      setFormData(profile); // Reset form data to original values
+      setFormErrors({}); // Clear any errors
+    }
+    setIsEditing(false);
+  }, [profile]);
 
   const fetchProfile = async () => {
     try {
@@ -142,7 +236,7 @@ const UserDashboard = () => {
       if (profileError && profileError.code === 'PGRST116') {
         // Profile doesn't exist, create it
         console.log('Profile not found, creating new profile for user:', authUser.id);
-        
+
         const { data: insertData, error: insertError } = await supabase
           .from('profiles')
           .insert([
@@ -185,11 +279,8 @@ const UserDashboard = () => {
         console.warn('Enhanced profile fetch warning:', enhancedError.message);
       }
 
-      // profile is already set above based on whether it was found or created
+      // Set enhanced profile
       setEnhancedProfile(enhancedData || null);
-      if (profile) {
-        setFormData(profile);
-      }
       setStatus('success');
     } catch (err: any) {
       setStatus('error');
@@ -199,6 +290,13 @@ const UserDashboard = () => {
   };
 
   useEffect(() => { fetchProfile(); }, []);
+
+  // Update formData when profile changes
+  useEffect(() => {
+    if (profile) {
+      setFormData(profile);
+    }
+  }, [profile]);
 
   const handleSave = async () => {
     try {
@@ -214,13 +312,13 @@ const UserDashboard = () => {
       setIsSaving(true);
       setError('');
 
-      // Sanitize all string inputs before saving
+      // Sanitize all string inputs before saving - preserve internal spaces for text fields
       const sanitizedData = {
         ...formData,
-        full_name: formData.full_name ? sanitizeInput(formData.full_name) : undefined,
+        full_name: formData.full_name ? formData.full_name.replace(/[<>]/g, '').trim() : undefined,
         email: formData.email ? sanitizeInput(formData.email.toLowerCase()) : undefined,
-        department: formData.department ? sanitizeInput(formData.department) : undefined,
-        bio: formData.bio ? sanitizeInput(formData.bio) : undefined,
+        department: formData.department ? formData.department.replace(/[<>]/g, '').trim() : undefined,
+        bio: formData.bio ? formData.bio.replace(/[<>]/g, '').trim() : undefined,
         avatar_url: formData.avatar_url ? formData.avatar_url.trim() : undefined,
       };
 
@@ -236,9 +334,9 @@ const UserDashboard = () => {
       setProfile(data);
       setIsEditing(false);
       setFormErrors({});
-      
+
       // Success feedback could be added here
-      
+
     } catch (err: any) {
       logger.error('Profile update failed', err);
       setError(err.message || 'Update failed. Please try again.');
@@ -258,57 +356,7 @@ const UserDashboard = () => {
     }
   };
 
-  // Form field component with validation
-  const FormField = ({ 
-    label, 
-    name, 
-    type = 'text', 
-    value, 
-    error, 
-    placeholder,
-    as = 'input',
-    rows 
-  }: {
-    label: string;
-    name: keyof Profile;
-    type?: string;
-    value: string | number | undefined;
-    error?: string;
-    placeholder?: string;
-    as?: 'input' | 'textarea';
-    rows?: number;
-  }) => {
-    const Component = as;
-    return (
-      <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-          {label}
-        </label>
-        <Component
-          type={as === 'input' ? type : undefined}
-          name={name}
-          value={value || ''}
-          onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => 
-            handleInputChange(name, type === 'number' ? parseInt(e.target.value) || 0 : e.target.value)
-          }
-          placeholder={placeholder}
-          rows={rows}
-          className={`w-full px-4 py-2 rounded-lg border ${
-            error 
-              ? 'border-red-500 dark:border-red-400 focus:ring-red-500' 
-              : 'border-gray-300 dark:border-gray-600 focus:ring-indigo-500'
-          } bg-transparent focus:ring-2 focus:border-transparent transition-colors`}
-          aria-invalid={error ? 'true' : 'false'}
-          aria-describedby={error ? `${name}-error` : undefined}
-        />
-        {error && (
-          <p id={`${name}-error`} className="mt-1 text-sm text-red-600 dark:text-red-400" role="alert">
-            {error}
-          </p>
-        )}
-      </div>
-    );
-  };
+
 
   const ConnectionStatus = () => (
     <span className={`px-3 py-1 rounded-full text-xs font-medium ${status === 'success' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200' :
@@ -358,7 +406,7 @@ const UserDashboard = () => {
 
         {/* Profile Completion */}
         {profile && (
-          <ProfileCompletion 
+          <ProfileCompletion
             profile={mergeProfileData(profile, enhancedProfile)}
           />
         )}
@@ -392,30 +440,26 @@ const UserDashboard = () => {
             whileTap={{ scale: profile?.is_verified ? 0.98 : 1 }}
             onClick={handleTeamManagementClick}
             disabled={!profile?.is_verified}
-            className={`bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 transition-all duration-200 text-left relative ${
-              profile?.is_verified 
-                ? 'hover:border-emerald-300 dark:hover:border-emerald-600 cursor-pointer' 
+            className={`bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 transition-all duration-200 text-left relative ${profile?.is_verified
+                ? 'hover:border-emerald-300 dark:hover:border-emerald-600 cursor-pointer'
                 : 'opacity-60 cursor-not-allowed'
-            }`}
+              }`}
           >
             <div className="flex items-center space-x-3">
-              <div className={`p-3 rounded-lg ${
-                profile?.is_verified 
-                  ? 'bg-emerald-100 dark:bg-emerald-900/30' 
+              <div className={`p-3 rounded-lg ${profile?.is_verified
+                  ? 'bg-emerald-100 dark:bg-emerald-900/30'
                   : 'bg-gray-100 dark:bg-gray-700'
-              }`}>
-                <Users className={`h-6 w-6 ${
-                  profile?.is_verified 
-                    ? 'text-emerald-600 dark:text-emerald-400' 
+                }`}>
+                <Users className={`h-6 w-6 ${profile?.is_verified
+                    ? 'text-emerald-600 dark:text-emerald-400'
                     : 'text-gray-400'
-                }`} />
+                  }`} />
               </div>
               <div>
-                <h3 className={`font-semibold ${
-                  profile?.is_verified 
-                    ? 'text-gray-900 dark:text-white' 
+                <h3 className={`font-semibold ${profile?.is_verified
+                    ? 'text-gray-900 dark:text-white'
                     : 'text-gray-500 dark:text-gray-400'
-                }`}>
+                  }`}>
                   Team Up
                   {!profile?.is_verified && <span className="text-xs ml-2 text-gray-400">(Verification Required)</span>}
                 </h3>
@@ -467,7 +511,7 @@ const UserDashboard = () => {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                onClick={() => navigate('/profile/verification')}
+                onClick={() => navigate(`/profile/verification/${profile.id}`)}
                 className="bg-status-warning-bg text-status-warning-text p-4 rounded-xl underline leading-4 cursor-pointer"
               >
                 Please verify your profile to access all features.
@@ -495,7 +539,7 @@ const UserDashboard = () => {
                 {!isEditing ? (
                   <div className='flex items-center justify-end gap-2'>
                     <button
-                      onClick={() => setIsEditing(true)}
+                      onClick={handleEditClick}
                       className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-all"
                     >
                       <FiEdit /> Edit
@@ -504,7 +548,7 @@ const UserDashboard = () => {
                 ) : (
                   <div className="flex gap-2">
                     <button
-                      onClick={() => setIsEditing(false)}
+                      onClick={handleCancelEdit}
                       className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-lg transition-all"
                     >
                       <FiX /> Cancel
@@ -535,24 +579,14 @@ const UserDashboard = () => {
                           <FaUserCircle className="text-indigo-500 dark:text-indigo-400 text-5xl" />
                         </div>
                       )}
-                      <input
-                        type="text"
+                      <FormField
+                        label="Avatar URL"
                         name="avatar_url"
-                        value={formData.avatar_url || ''}
-                        onChange={(e) => handleInputChange('avatar_url', e.target.value)}
+                        value={formData.avatar_url}
+                        error={formErrors.avatar_url}
                         placeholder="https://example.com/avatar.jpg"
-                        className={`w-full px-4 py-2 rounded-lg border ${
-                          formErrors.avatar_url 
-                            ? 'border-red-500 dark:border-red-400' 
-                            : 'border-gray-300 dark:border-gray-600'
-                        } bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent`}
-                        aria-invalid={formErrors.avatar_url ? 'true' : 'false'}
+                        onChange={handleInputChange}
                       />
-                      {formErrors.avatar_url && (
-                        <p className="mt-1 text-sm text-red-600 dark:text-red-400" role="alert">
-                          {formErrors.avatar_url}
-                        </p>
-                      )}
                     </div>
 
                     <div className="space-y-4">
@@ -562,6 +596,7 @@ const UserDashboard = () => {
                         value={formData.full_name}
                         error={formErrors.full_name}
                         placeholder="Enter your full name"
+                        onChange={handleInputChange}
                       />
 
                       <FormField
@@ -571,6 +606,7 @@ const UserDashboard = () => {
                         value={formData.email}
                         error={formErrors.email}
                         placeholder="your@email.com"
+                        onChange={handleInputChange}
                       />
                     </div>
                   </div>
@@ -583,6 +619,7 @@ const UserDashboard = () => {
                         value={formData.department}
                         error={formErrors.department}
                         placeholder="e.g., Computer Science"
+                        onChange={handleInputChange}
                       />
                       <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Current Semester</label>
@@ -599,7 +636,7 @@ const UserDashboard = () => {
                           type="month"
                           name="starting_year"
                           value={formData.starting_year ? new Date(formData.starting_year).toISOString().slice(0, 7) : ''}
-                          onChange={(e) => setFormData({ ...formData, starting_year: e.target.value ? new Date(e.target.value + '-01').toISOString().split('T')[0] : undefined })}
+                          onChange={(e) => handleDateChange('starting_year', e.target.value)}
                           className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                       </div>
@@ -609,7 +646,7 @@ const UserDashboard = () => {
                           type="month"
                           name="ending_year"
                           value={formData.ending_year ? new Date(formData.ending_year).toISOString().slice(0, 7) : ''}
-                          onChange={(e) => setFormData({ ...formData, ending_year: e.target.value ? new Date(e.target.value + '-01').toISOString().split('T')[0] : undefined })}
+                          onChange={(e) => handleDateChange('ending_year', e.target.value)}
                           className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         />
                       </div>
@@ -623,6 +660,7 @@ const UserDashboard = () => {
                       placeholder="Tell us about yourself... (max 500 characters)"
                       as="textarea"
                       rows={3}
+                      onChange={handleInputChange}
                     />
                   </div>
                 </div>

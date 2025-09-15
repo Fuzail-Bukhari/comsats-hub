@@ -85,7 +85,7 @@ function App() {
           </BrowserRouter>
         </MaintenanceWrapper>
       </AuthProvider>
-      
+
       {/* Toast Notifications */}
       <Toaster
         position="top-right"

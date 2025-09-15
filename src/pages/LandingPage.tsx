@@ -3,9 +3,9 @@ import { To, useNavigate, useSearchParams } from "react-router-dom";
 import Button from "../components/ui/button";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload, FiLogOut, FiChevronRight, FiZap } from "react-icons/fi";
+import { FiBookOpen, FiStar, FiUsers, FiFileText, FiUpload, FiLogOut, FiChevronRight, FiZap, FiCalendar, FiBook } from "react-icons/fi";
 import { FaLinkedin, FaGithub, FaDiscord } from "react-icons/fa";
-import { LayoutDashboardIcon, Calendar } from "lucide-react";
+import { LayoutDashboardIcon } from "lucide-react";
 import Loader from "../components/ui/loader";
 import { useAuth } from '../components/AuthContext';
 import getCurrentUser from "../components/services/getCurrentUser";
@@ -25,7 +25,7 @@ const LandingPage = () => {
     const errorParam = searchParams.get('error');
     const token = searchParams.get('token');
     const type = searchParams.get('type');
-    
+
     if (errorParam || (token && type)) {
       // Redirect to the proper email verification handler
       navigate('/verify-email' + window.location.search + window.location.hash, { replace: true });
@@ -56,13 +56,61 @@ const LandingPage = () => {
   };
 
   const features = [
-    { title: "Extensive Resource Library", desc: "Access notes, past papers, and assignments with ease.", icon: <FiBookOpen className="w-8 h-8" /> },
-    { title: "Community Driven", desc: "Learn and share with fellow COMSATS students.", icon: <FiUsers className="w-8 h-8" /> },
-    { title: "Faculty Reviews", desc: "Get real insights from student experiences.", icon: <FiStar className="w-8 h-8" /> },
-    { title: "Timetable Builder", desc: "Create custom timetables for irregular students.", icon: <Calendar className="w-8 h-8" /> },
-    { title: "Past Papers Archive", desc: "Find previous exam papers to prepare smarter.", icon: <FiFileText className="w-8 h-8" /> },
-    { title: "Easy Contribution", desc: "Upload and share resources with just a few clicks.", icon: <FiUpload className="w-8 h-8" /> },
+    {
+      id: "resources",
+      title: "Extensive Resource Library",
+      description: "Access notes, past papers, and assignments with ease.",
+      Icon: FiBook,
+    },
+    {
+      id: "community",
+      title: "Community Driven",
+      description: "Learn and share with fellow COMSATS students.",
+      Icon: FiUsers,
+    },
+    {
+      id: "reviews",
+      title: "Faculty Reviews",
+      description: "Get real insights from student experiences.",
+      Icon: FiStar,
+    },
+    {
+      id: "timetable",
+      title: "Timetable Builder",
+      description: "Create custom timetables for irregular students.",
+      Icon: FiCalendar,
+    },
+    {
+      id: "pastpapers",
+      title: "Past Papers Archive",
+      description: "Find previous exam papers to prepare smarter.",
+      Icon: FiFileText,
+    },
+    {
+      id: "upload",
+      title: "Easy Contribution",
+      description: "Upload and share resources with just a few clicks.",
+      Icon: FiUpload,
+    },
   ];
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.15, delayChildren: 0.2 },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 25, scale: 0.95 },
+    show: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
 
   const stats = [
     { number: "1K+", label: "Active Learners" },
@@ -482,43 +530,91 @@ const LandingPage = () => {
       </section>
 
       {/* Responsive Features Section */}
-      <section id="features" className="py-16 md:py-24 relative z-10 bg-gradient-to-b from-white to-indigo-50/50 dark:from-gray-900 dark:to-gray-950/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="inline-block px-4 py-1 mb-4 text-sm font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-100 dark:bg-indigo-900/30 rounded-full">
+      <section
+        aria-labelledby="features-heading"
+        className="relative overflow-hidden py-20"
+      >
+        <div className="relative mx-auto max-w-7xl px-6">
+          {/* Header */}
+          <header className="text-center max-w-2xl mx-auto">
+            <span
+              className="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium
+                  bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400
+                  border border-indigo-200/40 dark:border-indigo-800/40
+                  shadow-sm"
+            >
               Why Choose Us
-            </div>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-              Everything You Need for Academic Success
+            </span>
+
+            <h2
+              id="features-heading"
+              className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight
+                  text-gray-900 dark:text-white leading-tight"
+            >
+              Everything You Need for <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Academic Success</span>
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
               Comprehensive tools and resources designed specifically for COMSATS students
             </p>
-          </motion.div>
+          </header>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-            {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-800 group"
+          {/* Features Grid */}
+          <motion.div
+            className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            {features.map((f) => (
+              <motion.article
+                key={f.id}
+                variants={cardVariants}
+                whileHover={{
+                  scale: 1.04,
+                  transition: { type: "spring", stiffness: 300, damping: 20 },
+                }}
+                className="group relative rounded-2xl border border-gray-100 dark:border-gray-800
+                    bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm
+                    p-6 shadow-md hover:shadow-xl
+                    transition-colors duration-300"
               >
-                <div className="w-12 h-12 flex items-center justify-center rounded-xl text-white mb-4 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:from-indigo-600 group-hover:to-purple-600 transition-all">
-                  {feature.icon}
+                <div className="flex flex-col items-center text-center">
+                  <div
+                    className="flex h-14 w-14 items-center justify-center rounded-xl
+                        bg-gradient-to-br from-indigo-500 to-purple-500
+                        group-hover:from-indigo-600 group-hover:to-purple-600
+                        text-white shadow-lg transition-all duration-300"
+                  >
+                    <f.Icon size={24} aria-hidden />
+                  </div>
+
+                  <h3
+                    className="mt-5 text-lg font-semibold text-gray-900 dark:text-white"
+                    id={`${f.id}-title`}
+                  >
+                    {f.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                    {f.description}
+                  </p>
+
+                  {/* Subtle CTA */}
+                  <a
+                    href="#"
+                    className="mt-4 inline-flex items-center text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+                  >
+                    Learn more →
+                  </a>
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{feature.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">{feature.desc}</p>
-              </motion.div>
+
+                {/* Hover glow border effect */}
+                <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-indigo-500/50 transition-all duration-300 pointer-events-none" />
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -594,55 +690,98 @@ const LandingPage = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 md:py-24 relative z-10 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-block px-4 py-1 mb-4 text-sm font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-100 dark:bg-indigo-900/30 rounded-full">
+      <section
+        aria-labelledby="reviews-heading"
+        className="relative z-10 py-20 overflow-hidden bg-white dark:bg-gray-900"
+      >
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <header className="text-center mb-16 max-w-2xl mx-auto">
+            <span
+              className="inline-block px-4 py-1 mb-4 text-sm font-medium
+              bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400
+              border border-indigo-200/40 dark:border-indigo-800/40 rounded-full shadow-sm"
+            >
               Student Stories
-            </div>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            </span>
+
+            <h2
+              id="reviews-heading"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4"
+            >
               What Our Students Say
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-400">
               Hear from COMSATS students who have transformed their academic journey
             </p>
-          </div>
+          </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Reviews Grid */}
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+          >
             {reviews.map((review, index) => (
               <motion.div
                 key={review.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-gray-700"
+                variants={cardVariants}
+                whileHover={{
+                  scale: 1.03,
+                  transition: { type: "spring", stiffness: 300, damping: 20 },
+                }}
+                className="group relative rounded-2xl border border-gray-100 dark:border-gray-800
+              bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm
+              p-6 shadow-md hover:shadow-xl transition-all duration-300"
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
-                    <img src={review.avatar} alt={review.initials} />
+                {/* Reviewer Info */}
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold shadow-lg">
+                    {review.avatar ? (
+                      <img
+                        src={review.avatar}
+                        alt={review.initials}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      review.initials
+                    )}
                   </div>
                   <div>
-                    <div className="font-medium text-gray-900 dark:text-white">{review.name}</div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">{review.semester}</div>
+                    <div className="font-medium text-gray-900 dark:text-white">
+                      {review.name}
+                    </div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">
+                      {review.semester}
+                    </div>
                   </div>
                 </div>
 
+                {/* Rating */}
                 <div className="flex mb-3">
                   {[...Array(5)].map((_, i) => (
                     <FiStar
                       key={i}
-                      className={`${i < review.rating ? 'text-yellow-400 fill-current' : 'text-gray-300 dark:text-gray-600'}`}
+                      className={`h-5 w-5 ${i < review.rating
+                          ? "text-yellow-400 fill-current"
+                          : "text-gray-300 dark:text-gray-600"
+                        }`}
                     />
                   ))}
                 </div>
 
-                <p className="text-gray-700 dark:text-gray-300 italic">
+                {/* Comment */}
+                <p className="text-gray-700 dark:text-gray-300 italic leading-relaxed">
                   "{review.comment}"
                 </p>
+
+                {/* Hover glow border */}
+                <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-indigo-500/40 transition-all duration-300 pointer-events-none" />
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
