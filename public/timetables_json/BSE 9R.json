@@ -46,8 +46,8 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Software Design and Architecture",
-          "room": "C105",
-          "faculty": "Faculty-05 CS"
+          "room": "C204",
+          "faculty": "Qasim Hayat (VF)"
         },
         "colspan": 1
       },
@@ -130,11 +130,7 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Topics in Software Engineering II",
-          "room": "C202",
-          "faculty": "Faculty-06 CS"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -152,11 +148,7 @@
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Software Design and Architecture",
-          "room": "S205",
-          "faculty": "Faculty-05 CS"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -234,8 +226,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Topics in Software Engineering II",
-          "room": "S105",
-          "faculty": "Faculty-06 CS"
+          "room": "C104",
+          "faculty": "Riasat Khan (VF)"
         },
         "colspan": 1
       },
@@ -248,7 +240,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Design and Architecture",
+          "room": "C204",
+          "faculty": "Qasim Hayat (VF)"
+        },
         "colspan": 1
       },
       {
@@ -266,7 +262,11 @@
       {
         "time_slot": "18:00 to 19:30",
         "slot_position": 7,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Topics in Software Engineering II",
+          "room": "S104",
+          "faculty": "Riasat Khan (VF)"
+        },
         "colspan": 1
       },
       {

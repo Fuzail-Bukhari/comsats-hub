@@ -14,7 +14,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "C106",
+          "faculty": "Rabia Sajjad"
+        },
         "colspan": 1
       },
       {
@@ -26,7 +30,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "S207",
+          "faculty": "Humaira Jabeen"
+        },
         "colspan": 1
       },
       {
@@ -78,18 +86,23 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "Computer LAB 02",
+          "faculty": "Muhammad Tariq"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "S311",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "course_title": "Data Structures",
+          "room": "Computer LAB 02",
+          "faculty": "Muhammad Tariq"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "13:30 to 15:00",
@@ -104,7 +117,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "Physics Lab Dhamtor",
+          "faculty": "Rabia Sajjad"
+        },
         "colspan": 1
       },
       {
@@ -130,19 +147,31 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "C208",
+          "faculty": "Muhammad Tariq"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "C203",
+          "faculty": "Dr. Shahid Khan"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "S104",
+          "faculty": "Rabia Sajjad"
+        },
         "colspan": 1
       },
       {
@@ -180,7 +209,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "C208",
+          "faculty": "Muhammad Tariq"
+        },
         "colspan": 1
       },
       {
@@ -193,21 +226,22 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Introduction to Psychology",
-          "room": "S104",
-          "faculty": "Jawahir Tabassum (VF)"
+          "course_title": "Data Structures",
+          "room": "Computer LAB 05",
+          "faculty": "Humaira Jabeen"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "S107",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "course_title": "Data Structures",
+          "room": "Computer LAB 05",
+          "faculty": "Humaira Jabeen"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -244,14 +278,23 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "Physics Lab Dhamtor",
+          "faculty": "Dr. Shahid Khan"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "Physics Lab Dhamtor",
+          "faculty": "Dr. Shahid Khan"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "13:30 to 15:00",

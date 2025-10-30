@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 10",
           "faculty": "Farman Ullah"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 10",
           "faculty": "Farman Ullah"
         },
         "colspan": 1,
@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "C210",
+          "room": "C203",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1
@@ -48,7 +48,7 @@
         "course_info": {
           "course_title": "Information Security",
           "room": "Computer LAB 05",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "faculty": "Fatima Hameed(VF)"
         },
         "colspan": 1
       },
@@ -115,7 +115,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "C106",
+          "room": "C203",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1
@@ -145,8 +145,8 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Information Security",
-          "room": "C202",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "room": "S202",
+          "faculty": "Fatima Hameed(VF)"
         },
         "colspan": 1
       },
@@ -213,7 +213,7 @@
         "course_info": {
           "course_title": "Information Security",
           "room": "C104",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "faculty": "Fatima Hameed(VF)"
         },
         "colspan": 1
       },
@@ -299,7 +299,7 @@
         "course_info": {
           "course_title": "Information Security",
           "room": "Computer LAB 01",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "faculty": "Fatima Hameed(VF)"
         },
         "colspan": 1
       },

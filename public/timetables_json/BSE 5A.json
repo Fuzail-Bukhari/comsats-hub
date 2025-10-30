@@ -151,7 +151,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "S101",
+          "room": "S104",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1
@@ -227,7 +227,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "S313",
+          "room": "S203",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1
@@ -253,7 +253,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "S313",
+          "room": "C204",
           "faculty": "Omer Iqbal (VF)"
         },
         "colspan": 1
@@ -283,7 +283,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "S204",
+          "room": "C205",
           "faculty": "Muhammad Ali Khan"
         },
         "colspan": 1

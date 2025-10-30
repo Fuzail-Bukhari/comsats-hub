@@ -22,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operations Research",
-          "room": "S202",
+          "room": "C202",
           "faculty": "Muhammad Asif Rafique"
         },
         "colspan": 1
@@ -115,7 +115,7 @@
         "course_info": {
           "course_title": "Formal Methods",
           "room": "S103",
-          "faculty": "Malik Ehtisham (VF)"
+          "faculty": "Malik Ihtasham Asif (VF)"
         },
         "colspan": 1
       },
@@ -171,7 +171,7 @@
         "course_info": {
           "course_title": "Formal Methods",
           "room": "S105",
-          "faculty": "Malik Ehtisham (VF)"
+          "faculty": "Malik Ihtasham Asif (VF)"
         },
         "colspan": 1
       },
@@ -206,7 +206,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Re-Engineering",
-          "room": "S211",
+          "room": "S203",
           "faculty": "Faiza Hameed"
         },
         "colspan": 1
@@ -216,7 +216,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operations Research",
-          "room": "S202",
+          "room": "C205",
           "faculty": "Muhammad Asif Rafique"
         },
         "colspan": 1

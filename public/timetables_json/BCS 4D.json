@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "C203",
+          "room": "C210",
           "faculty": "Muhammad Tariq"
         },
         "colspan": 1
@@ -84,7 +84,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 05",
-          "faculty": "Maleeha Khalid Khan"
+          "faculty": "Rabbia Qazi (VF)"
         },
         "colspan": 2
       },
@@ -94,7 +94,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 05",
-          "faculty": "Maleeha Khalid Khan"
+          "faculty": "Rabbia Qazi (VF)"
         },
         "colspan": 1,
         "is_continuation": true
@@ -102,7 +102,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Web Technologies",
+          "room": "S104",
+          "faculty": "Qasim Hayat (VF)"
+        },
         "colspan": 1
       },
       {
@@ -187,7 +191,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "C106",
-          "faculty": "Maleeha Khalid Khan"
+          "faculty": "Rabbia Qazi (VF)"
         },
         "colspan": 1
       },
@@ -214,11 +218,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Web Technologies",
-          "room": "S202",
-          "faculty": "Qasim Hayat (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -280,7 +280,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "C208",
-          "faculty": "Maleeha Khalid Khan"
+          "faculty": "Rabbia Qazi (VF)"
         },
         "colspan": 1
       },

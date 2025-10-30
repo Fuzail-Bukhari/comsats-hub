@@ -15,9 +15,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "Computer LAB 10",
-          "faculty": "Shamsul Haq"
+          "course_title": "Operating Systems",
+          "room": "Computer LAB 02",
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },
@@ -35,18 +35,17 @@
           "room": "Computer LAB 09   CISCO",
           "faculty": "Ahsan Khan"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Game Development",
-          "room": "Computer LAB 09   CISCO",
-          "faculty": "Ahsan Khan"
+          "course_title": "Operating Systems",
+          "room": "Computer LAB 02",
+          "faculty": "Sonia Ghazal (VF)"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -146,7 +145,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "S202",
+          "room": "C202",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1
@@ -161,9 +160,9 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Machine Learning",
-          "room": "S206",
-          "faculty": "Dr. Waqas Jadoon"
+          "course_title": "Operating Systems",
+          "room": "S105",
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },
@@ -178,7 +177,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Computer LAB 08",
+          "room": "Computer LAB 05",
           "faculty": "Shamsul Haq"
         },
         "colspan": 1
@@ -232,13 +231,21 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "S311",
+          "faculty": "Sonia Ghazal (VF)"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "Computer LAB 11",
+          "faculty": "Sonia Ghazal (VF)"
+        },
         "colspan": 1
       },
       {
@@ -270,13 +277,21 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "S206",
+          "faculty": "Sonia Ghazal (VF)"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "S105",
+          "faculty": "Atiqa Malik (VF)"
+        },
         "colspan": 1
       },
       {

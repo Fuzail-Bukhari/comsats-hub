@@ -22,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Functional English",
-          "room": "S104",
+          "room": "S205",
           "faculty": "Sehrish Bibi (VF)"
         },
         "colspan": 1
@@ -88,8 +88,12 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "C203",
+          "faculty": "Aisha Bibi"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
@@ -99,7 +103,8 @@
           "room": "C203",
           "faculty": "Aisha Bibi"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -208,11 +213,7 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Applications of Information and Communication Technologies",
-          "room": "C106",
-          "faculty": "Aisha Bibi"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

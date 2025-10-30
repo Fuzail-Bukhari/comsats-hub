@@ -109,7 +109,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "C106",
+          "room": "C108",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1
@@ -175,7 +175,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 06",
+          "room": "Computer LAB 11",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 2
@@ -185,7 +185,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 06",
+          "room": "Computer LAB 11",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1,

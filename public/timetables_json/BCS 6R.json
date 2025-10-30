@@ -38,11 +38,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Compiler Construction",
-          "room": "C106",
-          "faculty": "Kainat Khalid (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -104,7 +100,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Compiler Construction",
-          "room": "Computer LAB 01",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
@@ -152,7 +148,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Compiler Construction",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
@@ -268,7 +264,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Compiler Construction",
-          "room": "C105",
+          "room": "C104",
           "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
@@ -282,7 +278,11 @@
       {
         "time_slot": "18:00 to 19:30",
         "slot_position": 7,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Compiler Construction",
+          "room": "C104",
+          "faculty": "Kainat Khalid (VF)"
+        },
         "colspan": 1
       },
       {

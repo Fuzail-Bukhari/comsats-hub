@@ -57,9 +57,9 @@
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Digital System Design",
-          "room": "Z218",
-          "faculty": "Dr. Ali Zahir"
+          "course_title": "Control Systems",
+          "room": "Z204",
+          "faculty": "Dr. Syed Wajahat Ali"
         },
         "colspan": 1
       },
@@ -96,7 +96,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Probability Methods in Engineering",
+          "room": "Z218",
+          "faculty": "Dr. Ch. Arshad Mehmood"
+        },
         "colspan": 1
       },
       {
@@ -113,9 +117,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Principles of Communication Systems",
-          "room": "A118",
-          "faculty": "Atiq ul Anam"
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "Z220",
+          "faculty": "Sameera Bano"
         },
         "colspan": 1
       },
@@ -216,37 +220,42 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Digital Image Processing",
-          "room": "Z203",
-          "faculty": "Dr. Shoaib Azmat"
+          "course_title": "Control Systems",
+          "room": "Z215",
+          "faculty": "Dr. Syed Wajahat Ali"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Advisory Session",
+          "room": "Z-311",
+          "faculty": "Dr. Aamir Shahzad"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Project Planning and Management",
-          "room": "Z203",
-          "faculty": "Dr. Sardar Muhammad Gulfam"
+          "course_title": "Control Systems",
+          "room": "EM&I/Control Lab",
+          "faculty": "Dr. Syed Wajahat Ali"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Digital Image Processing",
-          "room": "Z204",
-          "faculty": "Dr. Shoaib Azmat"
+          "course_title": "Control Systems",
+          "room": "EM&I/Control Lab",
+          "faculty": "Dr. Syed Wajahat Ali"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -286,7 +295,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Probability Methods in Engineering",
+          "room": "Z218",
+          "faculty": "Dr. Ch. Arshad Mehmood"
+        },
         "colspan": 1
       },
       {

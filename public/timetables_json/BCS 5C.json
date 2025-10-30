@@ -17,7 +17,7 @@
         "course_info": {
           "course_title": "Advanced Programming",
           "room": "S107",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "faculty": "Ihsan Ullah Khan (VF)"
         },
         "colspan": 1
       },
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 10",
+          "room": "Computer LAB 11",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 2
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 10",
+          "room": "Computer LAB 11",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 1,
@@ -48,7 +48,7 @@
         "course_info": {
           "course_title": "Theory of Automata",
           "room": "S204",
-          "faculty": "Ehzaz Mustafa"
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1
       },
@@ -58,7 +58,7 @@
         "course_info": {
           "course_title": "Information Security",
           "room": "S101",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "faculty": "Ahsan Khan Jadoon (VF)"
         },
         "colspan": 1
       },
@@ -107,24 +107,29 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "C108",
+          "room": "S101",
           "faculty": "Muhammad Ali Kazmi"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "S101",
+          "faculty": "Muhammad Ali Kazmi"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
           "course_title": "Information Security",
-          "room": "Computer LAB 10",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "room": "Computer LAB 01",
+          "faculty": "Ahsan Khan Jadoon (VF)"
         },
         "colspan": 1
       },
@@ -154,7 +159,7 @@
         "course_info": {
           "course_title": "Theory of Automata",
           "room": "C105",
-          "faculty": "Ehzaz Mustafa"
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1
       },
@@ -164,7 +169,7 @@
         "course_info": {
           "course_title": "Information Security",
           "room": "Computer LAB 05",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "faculty": "Ahsan Khan Jadoon (VF)"
         },
         "colspan": 1
       },
@@ -173,8 +178,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 05",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "room": "Computer LAB 02",
+          "faculty": "Ihsan Ullah Khan (VF)"
         },
         "colspan": 2
       },
@@ -183,8 +188,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 05",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "room": "Computer LAB 02",
+          "faculty": "Ihsan Ullah Khan (VF)"
         },
         "colspan": 1,
         "is_continuation": true
@@ -231,18 +236,14 @@
         "course_info": {
           "course_title": "Advanced Programming",
           "room": "C106",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "faculty": "Ihsan Ullah Khan (VF)"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "C202",
-          "faculty": "Muhammad Ali Kazmi"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -288,8 +289,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Information Security",
-          "room": "C104",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "room": "S105",
+          "faculty": "Ahsan Khan Jadoon (VF)"
         },
         "colspan": 1
       },

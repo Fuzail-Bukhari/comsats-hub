@@ -20,7 +20,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Advisory Session",
+          "room": "A213",
+          "faculty": "Bicktash Ali Jehangir"
+        },
         "colspan": 1
       },
       {
@@ -28,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 3",
+          "room": "Computer LAB 2)",
           "faculty": "Bicktash Ali Jehangir"
         },
         "colspan": 2
@@ -38,7 +42,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 3",
+          "room": "Computer LAB 2)",
           "faculty": "Bicktash Ali Jehangir"
         },
         "colspan": 1,

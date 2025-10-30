@@ -96,8 +96,8 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "S204",
-          "faculty": "Faculty-03 CS"
+          "room": "C202",
+          "faculty": "Sonia Bashir (VF)"
         },
         "colspan": 1
       },
@@ -200,8 +200,8 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "S205",
-          "faculty": "Faculty-03 CS"
+          "room": "C105",
+          "faculty": "Sonia Bashir (VF)"
         },
         "colspan": 1
       },
@@ -248,8 +248,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "Computer LAB 01",
-          "faculty": "Faculty-03 CS"
+          "room": "Computer LAB 07",
+          "faculty": "Sonia Bashir (VF)"
         },
         "colspan": 2
       },
@@ -258,8 +258,8 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "Computer LAB 01",
-          "faculty": "Faculty-03 CS"
+          "room": "Computer LAB 07",
+          "faculty": "Sonia Bashir (VF)"
         },
         "colspan": 1,
         "is_continuation": true

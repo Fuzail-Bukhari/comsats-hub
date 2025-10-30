@@ -14,35 +14,53 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Networks",
+          "room": "Computer LAB 01",
+          "faculty": "Ayesha Irshad"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S103",
-          "faculty": "Aisha"
+          "course_title": "Computer Networks",
+          "room": "Computer LAB 01",
+          "faculty": "Ayesha Irshad"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "E-Commerce",
+          "room": "Computer LAB 4",
+          "faculty": "Aisha Ismail"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "E-Commerce",
+          "room": "Computer LAB 4",
+          "faculty": "Aisha Ismail"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Machine Learning",
+          "room": "C211",
+          "faculty": "Rabbia Qazi (VF)"
+        },
         "colspan": 1
       },
       {
@@ -68,13 +86,21 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "E-Commerce",
+          "room": "A223",
+          "faculty": "Aisha Ismail"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Computer Networks",
+          "room": "S101",
+          "faculty": "Ayesha Irshad"
+        },
         "colspan": 1
       },
       {
@@ -82,21 +108,20 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 11",
+          "room": "Computer LAB 01",
           "faculty": "Aisha"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 11",
-          "faculty": "Aisha"
+          "course_title": "Machine Learning",
+          "room": "C104",
+          "faculty": "Rabbia Qazi (VF)"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -149,13 +174,21 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Computer Networks",
+          "room": "S204",
+          "faculty": "Ayesha Irshad"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "C205",
+          "faculty": "Areej Bashir"
+        },
         "colspan": 1
       },
       {
@@ -199,7 +232,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "C203",
+          "faculty": "Areej Bashir"
+        },
         "colspan": 1
       },
       {
@@ -231,13 +268,21 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "E-Commerce",
+          "room": "A218",
+          "faculty": "Aisha Ismail"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Topics in Software Engineering II",
+          "room": "C104",
+          "faculty": "Riasat Khan (VF)"
+        },
         "colspan": 1
       },
       {
@@ -267,7 +312,11 @@
       {
         "time_slot": "18:00 to 19:30",
         "slot_position": 7,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Topics in Software Engineering II",
+          "room": "S104",
+          "faculty": "Riasat Khan (VF)"
+        },
         "colspan": 1
       },
       {

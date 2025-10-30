@@ -146,7 +146,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "S104",
+          "room": "C203",
           "faculty": "Omer Iqbal (VF)"
         },
         "colspan": 1
@@ -244,7 +244,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "C205",
+          "room": "C203",
           "faculty": "Omer Iqbal (VF)"
         },
         "colspan": 1

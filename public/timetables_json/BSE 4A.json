@@ -16,8 +16,8 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "Computer LAB 11",
-          "faculty": "Rabbia Qazi(vf)"
+          "room": "Computer LAB 02",
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },
@@ -40,7 +40,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Game Development",
+          "room": "Computer LAB 11",
+          "faculty": "Mazhar Bukhari"
+        },
         "colspan": 1
       },
       {
@@ -79,7 +83,7 @@
         "course_info": {
           "course_title": "Operating Systems",
           "room": "Computer LAB 07",
-          "faculty": "Rabbia Qazi(vf)"
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },
@@ -162,7 +166,7 @@
         "course_info": {
           "course_title": "Operating Systems",
           "room": "S105",
-          "faculty": "Rabbia Qazi(vf)"
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },
@@ -207,7 +211,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "S311",
+          "room": "S207",
           "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1
@@ -223,7 +227,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 05",
           "faculty": "Humaira Jabeen"
         },
         "colspan": 2
@@ -233,7 +237,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 05",
           "faculty": "Humaira Jabeen"
         },
         "colspan": 1,
@@ -291,7 +295,7 @@
         "course_info": {
           "course_title": "Operating Systems",
           "room": "S105",
-          "faculty": "Rabbia Qazi(vf)"
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },

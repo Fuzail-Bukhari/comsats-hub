@@ -86,7 +86,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Advisory Session",
+          "room": "Z215",
+          "faculty": "Dr. Muhammad Shoaib Khaliq"
+        },
         "colspan": 1
       },
       {
@@ -160,7 +164,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Digital Signal Processing",
-          "room": "A227",
+          "room": "Z103",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1
@@ -286,7 +290,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 4",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Aamir Shahzad"
         },
         "colspan": 2
@@ -296,7 +300,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 4",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Aamir Shahzad"
         },
         "colspan": 1,

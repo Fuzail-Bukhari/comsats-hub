@@ -208,17 +208,17 @@
       {
         "time_slot": "18:00 to 19:30",
         "slot_position": 7,
-        "course_info": {
-          "course_title": "Professional Practices",
-          "room": "C105",
-          "faculty": "Dr. Noman Ullah"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "19:30 to 21:00",
         "slot_position": 8,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Professional Practices",
+          "room": "C105",
+          "faculty": "Dr. Noman Ullah"
+        },
         "colspan": 1
       }
     ],

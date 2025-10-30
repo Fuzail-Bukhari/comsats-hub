@@ -37,7 +37,7 @@
         "course_info": {
           "course_title": "Formal Methods",
           "room": "S103",
-          "faculty": "Malik Ehtisham (VF)"
+          "faculty": "Malik Ihtasham Asif (VF)"
         },
         "colspan": 1
       },
@@ -92,7 +92,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operations Research",
-          "room": "S105",
+          "room": "C208",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1
@@ -103,7 +103,7 @@
         "course_info": {
           "course_title": "Formal Methods",
           "room": "S207",
-          "faculty": "Malik Ehtisham (VF)"
+          "faculty": "Malik Ihtasham Asif (VF)"
         },
         "colspan": 1
       },
@@ -166,7 +166,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Human Computer Interaction",
-          "room": "S211",
+          "room": "C208",
           "faculty": "Syed Shahab Zarin"
         },
         "colspan": 1
@@ -176,7 +176,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Human Computer Interaction",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 02",
           "faculty": "Syed Shahab Zarin"
         },
         "colspan": 1
