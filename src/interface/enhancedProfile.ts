@@ -200,7 +200,8 @@ export const calculateProfileCompletion = (profile: Partial<EnhancedProfile>): n
   const totalFields = fields.length + 4; // 4 additional sections
   const completedFields = fields.filter(field => {
     const value = profile[field as keyof EnhancedProfile];
-    return value !== null && value !== undefined && value !== '';
+    return value !== null && value !== undefined && value !== '' && 
+           (typeof value !== 'string' || value.trim() !== '');
   }).length + additionalFields.length;
   
   return Math.round((completedFields / totalFields) * 100);

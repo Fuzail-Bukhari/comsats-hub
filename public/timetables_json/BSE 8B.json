@@ -14,23 +14,14 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Applied Physics",
-          "room": "Physics Lab Dhamtor",
-          "faculty": "Sifat Shah Fani"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Applied Physics",
-          "room": "Physics Lab Dhamtor",
-          "faculty": "Sifat Shah Fani"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -87,23 +78,14 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 04",
-          "faculty": "Humaira Jabeen"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 04",
-          "faculty": "Humaira Jabeen"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
@@ -152,11 +134,7 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "S313",
-          "faculty": "Humaira Jabeen"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -202,11 +180,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "S101",
-          "faculty": "Humaira Jabeen"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -264,11 +238,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Applied Physics",
-          "room": "S105",
-          "faculty": "Sifat Shah Fani"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

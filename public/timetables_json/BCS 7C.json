@@ -49,7 +49,7 @@
         "course_info": {
           "course_title": "Machine Learning",
           "room": "C211",
-          "faculty": "Rabbia Qazi (VF)"
+          "faculty": "Maleeha Khalid Khan"
         },
         "colspan": 1
       },
@@ -84,21 +84,20 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "S202",
+          "room": "C208",
           "faculty": "Dr. Zakir Hussain"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "S202",
+          "room": "C211",
           "faculty": "Dr. Zakir Hussain"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
@@ -106,7 +105,7 @@
         "course_info": {
           "course_title": "Machine Learning",
           "room": "C104",
-          "faculty": "Rabbia Qazi (VF)"
+          "faculty": "Maleeha Khalid Khan"
         },
         "colspan": 1
       },
@@ -169,7 +168,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Game Development",
-          "room": "S205",
+          "room": "C210",
           "faculty": "Ghanwa Batool"
         },
         "colspan": 1
@@ -205,7 +204,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 07",
+          "room": "Computer LAB 05",
           "faculty": "Ghanwa Batool"
         },
         "colspan": 2
@@ -215,7 +214,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 07",
+          "room": "Computer LAB 05",
           "faculty": "Ghanwa Batool"
         },
         "colspan": 1,

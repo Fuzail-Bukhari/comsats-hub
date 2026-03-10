@@ -44,11 +44,7 @@
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 08",
-          "faculty": "Muhammad Ali Faisal"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -101,7 +97,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 04",
-          "faculty": "Ahmed Ali (VF)"
+          "faculty": "Ahmed Ali(VF)"
         },
         "colspan": 1
       },
@@ -146,14 +142,23 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Networks",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Muhammad Ali Faisal"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Networks",
+          "room": "Computer LAB 09   CISCO",
+          "faculty": "Muhammad Ali Faisal"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "18:00 to 19:30",
@@ -192,7 +197,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Networks",
-          "room": "S202",
+          "room": "S311",
           "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 1
@@ -203,18 +208,14 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "C205",
-          "faculty": "Ahmed Ali (VF)"
+          "faculty": "Ahmed Ali(VF)"
         },
         "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 08",
-          "faculty": "Muhammad Ali Faisal"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -254,7 +255,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Networks",
-          "room": "S202",
+          "room": "C105",
           "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 1
@@ -265,7 +266,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 10",
-          "faculty": "Ahmed Ali (VF)"
+          "faculty": "Ahmed Ali(VF)"
         },
         "colspan": 1
       },
@@ -275,7 +276,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "C210",
-          "faculty": "Ahmed Ali (VF)"
+          "faculty": "Ahmed Ali(VF)"
         },
         "colspan": 1
       },

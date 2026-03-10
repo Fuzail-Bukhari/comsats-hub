@@ -8,11 +8,9 @@ const SESSION_REFRESH_INTERVAL = 5 * 60 * 1000; // 5 minutes
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/assets/index.css',
-  '/assets/index.js',
-  '/favicon.ico',
   '/manifest.json',
-  // Add other critical static assets here
+  '/images/favicon.jpg',
+  // Add other critical static assets that exist
 ];
 
 // Resources to cache on runtime
@@ -29,7 +27,17 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE_NAME).then(cache => {
       console.log('Caching static assets');
-      return cache.addAll(STATIC_ASSETS);
+      // Cache assets individually to avoid failing the entire cache operation
+      return Promise.allSettled(
+        STATIC_ASSETS.map(asset => 
+          cache.add(asset).catch(error => {
+            console.warn(`Failed to cache ${asset}:`, error);
+            return null;
+          })
+        )
+      );
+    }).catch(error => {
+      console.error('Cache installation failed:', error);
     })
   );
   self.skipWaiting();
@@ -71,16 +79,24 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          // Cache a copy of the response
-          const responseClone = response.clone();
-          caches.open(DYNAMIC_CACHE_NAME).then(cache => {
-            cache.put(event.request, responseClone);
-          });
+          // Cache a copy of the response if it's successful
+          if (response && response.status === 200) {
+            const responseClone = response.clone();
+            caches.open(DYNAMIC_CACHE_NAME).then(cache => {
+              cache.put(event.request, responseClone).catch(error => {
+                console.warn('Failed to cache navigation response:', error);
+              });
+            }).catch(error => {
+              console.warn('Failed to open dynamic cache:', error);
+            });
+          }
           return response;
         })
         .catch(() => {
           // If network fails, try to serve from cache
-          return caches.match(event.request);
+          return caches.match(event.request).then(cachedResponse => {
+            return cachedResponse || new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
+          });
         })
     );
     return;
@@ -104,11 +120,26 @@ self.addEventListener('fetch', (event) => {
         // Cache a copy of the response
         const responseToCache = response.clone();
         caches.open(DYNAMIC_CACHE_NAME).then(cache => {
-          cache.put(event.request, responseToCache);
+          cache.put(event.request, responseToCache).catch(error => {
+            console.warn('Failed to cache response:', error);
+          });
+        }).catch(error => {
+          console.warn('Failed to open dynamic cache:', error);
         });
 
         return response;
+      }).catch(error => {
+        console.warn('Fetch failed:', error);
+        // Return a generic offline response
+        return new Response('Resource unavailable offline', { 
+          status: 503, 
+          statusText: 'Service Unavailable' 
+        });
       });
+    }).catch(error => {
+      console.warn('Cache match failed:', error);
+      // Fallback to network
+      return fetch(event.request);
     })
   );
 });
@@ -236,9 +267,4 @@ async function getStoredSession() {
   });
 }
 
-// Handle fetch events (for caching if needed)
-self.addEventListener('fetch', (event) => {
-  // For now, just pass through all requests
-  // Could add caching logic here if needed
-  event.respondWith(fetch(event.request));
-});
+

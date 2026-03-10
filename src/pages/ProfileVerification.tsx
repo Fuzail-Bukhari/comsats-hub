@@ -7,13 +7,13 @@ import Button from '../components/ui/button';
 import { 
   isValidRegistrationNumber, 
   isValidPhoneNumber, 
-  isValidImageFile, 
-  isValidFileSize 
+  isValidImageFile
 } from '../utils/validation';
+import { resizeImage, isProcessableImage, getFileSizeKB } from '../utils/imageResizer';
 
 // File upload constants
-const MAX_FILE_SIZE_MB = 2; // 2MB limit
-const ACCEPTED_FILE_TYPES = ['image/jpeg', 'image/jpg', 'image/png'];
+const MAX_FILE_SIZE_KB = 250; // 250KB limit after compression
+const ACCEPTED_FILE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 interface VerificationRequest {
   student_card_path: string; // Changed from student_card_url to student_card_path
@@ -107,19 +107,50 @@ const ProfileVerification: React.FC = () => {
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
+      
+      // Check if it's an image file
       if (!file.type.startsWith('image/')) {
-        setError('Please upload an image file (e.g., PNG, JPEG).');
+        setError('Please upload an image file (e.g., PNG, JPEG, WebP).');
         return;
       }
-      if (file.size > 5 * 1024 * 1024) {
-        setError('File size exceeds 250KB. Please upload a smaller image.');
+
+      // Check if it's a processable image type
+      if (!isProcessableImage(file)) {
+        setError(`Invalid file type. Please upload: ${ACCEPTED_FILE_TYPES.join(', ')}`);
         return;
       }
-      setStudentCard(file);
+
       setError('');
+      setUploading(true);
+
+      try {
+        let processedFile = file;
+        const originalSizeKB = getFileSizeKB(file);
+
+        // Auto-resize if the file exceeds 250KB
+        if (originalSizeKB > MAX_FILE_SIZE_KB) {
+          processedFile = await resizeImage(file, {
+            maxSizeKB: MAX_FILE_SIZE_KB,
+            maxWidth: 1200,
+            maxHeight: 1200,
+            quality: 0.8,
+            outputFormat: 'jpeg'
+          });
+
+          const newSizeKB = getFileSizeKB(processedFile);
+          setSuccess(`Image automatically resized from ${Math.round(originalSizeKB)}KB to ${Math.round(newSizeKB)}KB`);
+        }
+
+        setStudentCard(processedFile);
+      } catch (error) {
+        console.error('Error processing image:', error);
+        setError('Failed to process image. Please try a different image or contact support.');
+      } finally {
+        setUploading(false);
+      }
     }
   };
 
@@ -148,8 +179,11 @@ const ProfileVerification: React.FC = () => {
       return;
     }
     
-    if (!isValidFileSize(studentCard, MAX_FILE_SIZE_MB)) {
-      setError(`File size exceeds ${MAX_FILE_SIZE_MB}MB. Please upload a smaller image.`);
+    // Since we auto-resize images in handleFileChange, this should not trigger
+    // but keeping as a safety check
+    const fileSizeKB = getFileSizeKB(studentCard);
+    if (fileSizeKB > MAX_FILE_SIZE_KB) {
+      setError(`File size exceeds ${MAX_FILE_SIZE_KB}KB. Please try uploading again.`);
       return;
     }
 
@@ -171,7 +205,7 @@ const ProfileVerification: React.FC = () => {
         if (uploadError.message.includes('Bucket not found')) {
           setError('Storage bucket not found. Please contact support at salmanahmadyt@gmail.com.');
         } else if (uploadError.message.includes("The object exceeded the maximum allowed size")) {
-          setError(`File size exceeds ${MAX_FILE_SIZE_MB}MB. Please upload a smaller image.`);
+          setError(`File size exceeds ${MAX_FILE_SIZE_KB}KB. Please try uploading the image again.`);
           return;
         } else {
           setError('Failed to upload student card: ' + uploadError.message);
@@ -366,6 +400,11 @@ const ProfileVerification: React.FC = () => {
                     <p className="text-sm text-text-secondary">
                       {studentCard ? studentCard.name : 'Upload your student card'}
                     </p>
+                    {/* {!studentCard && (
+                      <p className="text-xs text-text-secondary mt-1">
+                        Images will be automatically resized to 250KB or less
+                      </p>
+                    )} */}
                   </div>
                   <input
                     id="student-card"

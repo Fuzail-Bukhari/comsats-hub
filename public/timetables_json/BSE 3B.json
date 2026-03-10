@@ -99,8 +99,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 11",
-          "faculty": "Ubaid ur Rahman (VF)"
+          "room": "Computer LAB 01",
+          "faculty": "Sara Shafique"
         },
         "colspan": 2
       },
@@ -109,8 +109,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 11",
-          "faculty": "Ubaid ur Rahman (VF)"
+          "room": "Computer LAB 01",
+          "faculty": "Sara Shafique"
         },
         "colspan": 1,
         "is_continuation": true
@@ -118,7 +118,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Expository Writing",
+          "room": "S104",
+          "faculty": "Aama Tu Rehman (VF)"
+        },
         "colspan": 1
       },
       {
@@ -154,7 +158,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Expository Writing",
+          "room": "S104",
+          "faculty": "Aama Tu Rehman (VF)"
+        },
         "colspan": 1
       },
       {
@@ -163,7 +171,7 @@
         "course_info": {
           "course_title": "Object Oriented Programming",
           "room": "S202",
-          "faculty": "Ubaid ur Rahman (VF)"
+          "faculty": "Sara Shafique"
         },
         "colspan": 1
       },
@@ -268,7 +276,7 @@
         "course_info": {
           "course_title": "Object Oriented Programming",
           "room": "S202",
-          "faculty": "Ubaid ur Rahman (VF)"
+          "faculty": "Sara Shafique"
         },
         "colspan": 1
       },

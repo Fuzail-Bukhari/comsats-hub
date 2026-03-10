@@ -79,7 +79,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 04",
           "faculty": "Muniba Firdous"
         },
         "colspan": 1
@@ -87,11 +87,7 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "C210",
-          "faculty": "Muniba Firdous"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -164,7 +160,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "C106",
+          "faculty": "Muniba Firdous"
+        },
         "colspan": 1
       },
       {

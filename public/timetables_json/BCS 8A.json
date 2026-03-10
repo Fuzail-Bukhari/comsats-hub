@@ -15,9 +15,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 01",
-          "faculty": "Ayesha Irshad"
+          "course_title": "Numerical Computations",
+          "room": "Computer LAB 10",
+          "faculty": "Shamsul Haq"
         },
         "colspan": 1
       },
@@ -45,9 +45,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "C204",
-          "faculty": "Fatima Nisar (VF)"
+          "course_title": "Parallel and Distributed Computing",
+          "room": "C104",
+          "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1
       },
@@ -84,47 +84,40 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Numerical Computations",
+          "room": "C104",
+          "faculty": "Shamsul Haq"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "C203",
-          "faculty": "Dr. Mohsin Fayyaz"
+          "course_title": "Numerical Computations",
+          "room": "C104",
+          "faculty": "Shamsul Haq"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "C106",
-          "faculty": "Dr. Ahmad Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "C105",
-          "faculty": "Fatima Nisar (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 06",
-          "faculty": "Fatima Nisar (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -157,9 +150,9 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 06",
-          "faculty": "Dr. Mohsin Fayyaz"
+          "course_title": "Introduction to Psychology",
+          "room": "C105",
+          "faculty": "Asma Batool (VF)"
         },
         "colspan": 1
       },
@@ -177,9 +170,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 09   CISCO",
-          "faculty": "Fatima Nisar (VF)"
+          "course_title": "Parallel and Distributed Computing",
+          "room": "Computer LAB 08",
+          "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1
       },
@@ -187,22 +180,17 @@
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 10",
-          "faculty": "Ubaid ur Rahman (VF)"
+          "course_title": "Parallel and Distributed Computing",
+          "room": "C104",
+          "faculty": "Ehtisham Ul Haque"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 10",
-          "faculty": "Ubaid ur Rahman (VF)"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "18:00 to 19:30",
@@ -221,23 +209,14 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 02",
-          "faculty": "Dr. Mohsin Fayyaz"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 02",
-          "faculty": "Dr. Mohsin Fayyaz"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -248,21 +227,13 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "C104",
-          "faculty": "Ubaid ur Rahman (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 03",
-          "faculty": "Dr. Ahmad Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -294,11 +265,7 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "C202",
-          "faculty": "Dr. Mohsin Fayyaz"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -316,11 +283,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "S207",
-          "faculty": "Ubaid ur Rahman (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

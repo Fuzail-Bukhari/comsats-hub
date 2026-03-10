@@ -46,7 +46,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Digital Signal Processing",
-          "room": "Z103",
+          "room": "Z205",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1
@@ -90,11 +90,7 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Advisory Session",
-          "room": "Z-311",
-          "faculty": "Dr. Ali Zahir"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -287,25 +283,24 @@
           "room": "Computer LAB 4",
           "faculty": "Dr. Faisal Mehmood"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "Computer LAB 4",
+          "room": "Computer LAB 1",
           "faculty": "Dr. Faisal Mehmood"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Digital Signal Processing",
-          "room": "Z103",
+          "room": "Z205",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1

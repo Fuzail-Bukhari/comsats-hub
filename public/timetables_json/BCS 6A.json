@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Compiler Construction",
-          "room": "Computer LAB 10",
+          "room": "Computer LAB 05",
           "faculty": "Faryal Jahangir"
         },
         "colspan": 1
@@ -126,11 +126,7 @@
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 04",
-          "faculty": "Ahmed Ali (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -174,7 +170,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 01",
           "faculty": "Ayesha Bibi (VF)"
         },
         "colspan": 2
@@ -184,7 +180,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 01",
           "faculty": "Ayesha Bibi (VF)"
         },
         "colspan": 1,
@@ -241,7 +237,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 08",
           "faculty": "Dr. Ahmad Khan"
         },
         "colspan": 2
@@ -251,7 +247,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 03",
+          "room": "Computer LAB 08",
           "faculty": "Dr. Ahmad Khan"
         },
         "colspan": 1,
@@ -316,21 +312,13 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 10",
-          "faculty": "Ahmed Ali (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "C210",
-          "faculty": "Ahmed Ali (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

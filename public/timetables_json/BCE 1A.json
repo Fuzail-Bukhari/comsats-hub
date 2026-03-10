@@ -36,39 +36,35 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Advisory Session",
-          "room": "Z213",
-          "faculty": "Syed Mashood Murtaza"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Applications of Information and Communication Technologies",
-          "room": "Computer LAB 5",
-          "faculty": "Dr. Aftab Ahmad Khan"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
         "course_info": {
-          "course_title": "Applications of Information and Communication Technologies",
-          "room": "Computer LAB 5",
-          "faculty": "Dr. Aftab Ahmad Khan"
+          "course_title": "Introduction to Chemistry",
+          "room": "Z114",
+          "faculty": "Syed Mashood Murtaza"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 2
       },
       {
         "time_slot": "18:00 to 19:30",
         "slot_position": 7,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Introduction to Chemistry",
+          "room": "Z114",
+          "faculty": "Syed Mashood Murtaza"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "19:30 to 21:00",
@@ -82,24 +78,29 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Introduction to Chemistry",
-          "room": "Z215",
-          "faculty": "Syed Mashood Murtaza"
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "Computer LAB 4",
+          "faculty": "Dr. Aftab Ahmad Khan"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "Computer LAB 4",
+          "faculty": "Dr. Aftab Ahmad Khan"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "A203",
+          "room": "Z205",
           "faculty": "Dr. Ahmad Fayyaz"
         },
         "colspan": 1
@@ -109,7 +110,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Discrete Mathematics",
-          "room": "Z215",
+          "room": "Z204",
           "faculty": "Dr. Sajid Aqeel"
         },
         "colspan": 1
@@ -206,7 +207,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "Z204",
+          "faculty": "Sahibzada Aasim"
+        },
         "colspan": 1
       },
       {
@@ -224,7 +229,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "Z208",
+          "room": "Z205",
           "faculty": "Dr. Aftab Ahmad Khan"
         },
         "colspan": 1
@@ -232,11 +237,7 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "Z220",
-          "faculty": "Sahibzada Aasim"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -254,23 +255,14 @@
       {
         "time_slot": "18:00 to 19:30",
         "slot_position": 7,
-        "course_info": {
-          "course_title": "Introduction to Chemistry",
-          "room": "Applied&Analytical Chem Lab",
-          "faculty": "Syed Mashood Murtaza"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "19:30 to 21:00",
         "slot_position": 8,
-        "course_info": {
-          "course_title": "Introduction to Chemistry",
-          "room": "Applied&Analytical Chem Lab",
-          "faculty": "Syed Mashood Murtaza"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       }
     ],
     "Friday": [
@@ -303,14 +295,23 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Introduction to Chemistry",
+          "room": "Applied&Analytical Chem Lab",
+          "faculty": "Syed Mashood Murtaza"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Introduction to Chemistry",
+          "room": "Applied&Analytical Chem Lab",
+          "faculty": "Syed Mashood Murtaza"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "16:30 to 18:00",

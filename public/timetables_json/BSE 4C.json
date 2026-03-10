@@ -79,7 +79,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "Computer LAB 04",
+          "room": "Computer LAB 02",
           "faculty": "Sonia Ghazal (VF)"
         },
         "colspan": 1
@@ -163,7 +163,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 04",
+          "room": "Computer LAB 10",
           "faculty": "Fizza Semab Nazli"
         },
         "colspan": 2
@@ -173,7 +173,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 04",
+          "room": "Computer LAB 10",
           "faculty": "Fizza Semab Nazli"
         },
         "colspan": 1,
@@ -204,7 +204,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "S311",
+          "room": "S207",
           "faculty": "Waqar Khursheed"
         },
         "colspan": 1
@@ -274,7 +274,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "Computer LAB 04",
+          "room": "Computer LAB 07",
           "faculty": "Sonia Ghazal (VF)"
         },
         "colspan": 1

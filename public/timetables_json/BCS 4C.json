@@ -17,7 +17,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "C202",
-          "faculty": "Rabbia Qazi (VF)"
+          "faculty": "Maleeha Khalid Khan"
         },
         "colspan": 1
       },
@@ -33,7 +33,7 @@
         "course_info": {
           "course_title": "Web Technologies",
           "room": "C211",
-          "faculty": "Ihsan Ullah Khan (VF)"
+          "faculty": "Ihsan Ullah Khan(VF)"
         },
         "colspan": 1
       },
@@ -83,7 +83,7 @@
         "course_info": {
           "course_title": "Web Technologies",
           "room": "S107",
-          "faculty": "Ihsan Ullah Khan (VF)"
+          "faculty": "Ihsan Ullah Khan(VF)"
         },
         "colspan": 1
       },
@@ -156,7 +156,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 08",
-          "faculty": "Rabbia Qazi (VF)"
+          "faculty": "Maleeha Khalid Khan"
         },
         "colspan": 2
       },
@@ -166,7 +166,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "Computer LAB 08",
-          "faculty": "Rabbia Qazi (VF)"
+          "faculty": "Maleeha Khalid Khan"
         },
         "colspan": 1,
         "is_continuation": true
@@ -182,7 +182,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "C202",
+          "room": "S203",
           "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1
@@ -279,7 +279,7 @@
         "course_info": {
           "course_title": "Web Technologies",
           "room": "Computer LAB 11",
-          "faculty": "Ihsan Ullah Khan (VF)"
+          "faculty": "Ihsan Ullah Khan(VF)"
         },
         "colspan": 2
       },
@@ -289,7 +289,7 @@
         "course_info": {
           "course_title": "Web Technologies",
           "room": "Computer LAB 11",
-          "faculty": "Ihsan Ullah Khan (VF)"
+          "faculty": "Ihsan Ullah Khan(VF)"
         },
         "colspan": 1,
         "is_continuation": true
@@ -300,7 +300,7 @@
         "course_info": {
           "course_title": "Artificial Intelligence",
           "room": "S202",
-          "faculty": "Rabbia Qazi (VF)"
+          "faculty": "Maleeha Khalid Khan"
         },
         "colspan": 1
       },

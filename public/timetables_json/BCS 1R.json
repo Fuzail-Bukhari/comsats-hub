@@ -98,7 +98,11 @@
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "Computer LAB 07",
+          "faculty": "Muhammad Ali Kazmi"
+        },
         "colspan": 1
       },
       {
@@ -142,7 +146,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "S205",
+          "faculty": "Muhammad Ali Kazmi"
+        },
         "colspan": 1
       },
       {
@@ -150,7 +158,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "C205",
+          "room": "C104",
           "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
@@ -196,7 +204,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "S101",
+          "faculty": "Muhammad Ali Kazmi"
+        },
         "colspan": 1
       },
       {
@@ -250,7 +262,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "Computer LAB 04",
+          "faculty": "Muhammad Ali Kazmi"
+        },
         "colspan": 1
       },
       {

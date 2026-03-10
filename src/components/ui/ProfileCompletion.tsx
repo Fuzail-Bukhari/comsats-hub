@@ -12,85 +12,91 @@ interface ProfileCompletionProps {
 const ProfileCompletion: React.FC<ProfileCompletionProps> = ({ profile, onSectionClick, className }) => {
   const completionPercentage = calculateProfileCompletion(profile);
   
-  // Don't show the completion widget if profile is 100% complete
+  // Hide the completion widget completely if profile is 100% complete
   if (completionPercentage === 100) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className={`bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl p-6 border border-green-200 dark:border-green-800 ${className || ''}`}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex-shrink-0">
-              <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
-                <FaCheckCircle className="text-green-600 dark:text-green-400 text-2xl" />
-              </div>
-            </div>
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold text-green-800 dark:text-green-200 mb-1">
-                🎉 Profile Complete!
-              </h3>
-              <p className="text-green-700 dark:text-green-300 text-sm">
-                Your profile is fully optimized and ready to showcase your skills and achievements.
-              </p>
-            </div>
-          </div>
-          
-          {/* Profile Stats */}
-          <div className="hidden md:flex items-center gap-6 text-sm">
-            <div className="text-center">
-              <div className="font-semibold text-green-800 dark:text-green-200">
-                {profile?.skills?.length || 0}
-              </div>
-              <div className="text-green-600 dark:text-green-400">Skills</div>
-            </div>
-            <div className="text-center">
-              <div className="font-semibold text-green-800 dark:text-green-200">
-                {profile?.achievements?.length || 0}
-              </div>
-              <div className="text-green-600 dark:text-green-400">Achievements</div>
-            </div>
-            <div className="text-center">
-              <div className="font-semibold text-green-800 dark:text-green-200">
-                {profile?.social_links?.length || 0}
-              </div>
-              <div className="text-green-600 dark:text-green-400">Links</div>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    );
+    return null;
   }
   
+  // Helper function to get missing items for each section
+  const getMissingItems = (sectionId: string) => {
+    switch (sectionId) {
+      case 'basic':
+        const basicMissing = [];
+        if (!profile.full_name || profile.full_name.trim() === '') basicMissing.push('Name');
+        if (!profile.email || profile.email.trim() === '') basicMissing.push('Email');
+        if (!profile.bio || profile.bio.trim() === '') basicMissing.push('Bio');
+        if (!profile.department || profile.department.trim() === '') basicMissing.push('Department');
+        return basicMissing;
+      
+      case 'academic':
+        const academicMissing = [];
+        if (!profile.starting_year) academicMissing.push('Start Year');
+        if (!profile.ending_year) academicMissing.push('End Year');
+        if (!profile.avatar_url || typeof profile.avatar_url !== 'string' || profile.avatar_url.trim() === '') {
+          academicMissing.push('Profile Picture');
+        }
+        return academicMissing;
+      
+      case 'skills':
+        const skillsMissing = [];
+        if (!profile.skills || profile.skills.length === 0) skillsMissing.push('Skills');
+        if (!profile.interests || profile.interests.length === 0) skillsMissing.push('Interests');
+        return skillsMissing;
+      
+      case 'social':
+        const socialMissing = [];
+        if (!profile.social_links || profile.social_links.length === 0) socialMissing.push('Social Links');
+        if (!profile.achievements || profile.achievements.length === 0) socialMissing.push('Achievements');
+        return socialMissing;
+      
+      default:
+        return [];
+    }
+  };
+
   const sections = [
     {
       id: 'basic',
       title: 'Basic Information',
       icon: <FaUser className="text-indigo-500" />,
-      completed: !!(profile.full_name && profile.email && profile.bio && profile.department),
-      items: ['Name', 'Email', 'Bio', 'Department']
+      completed: !!(
+        profile.full_name && profile.full_name.trim() !== '' &&
+        profile.email && profile.email.trim() !== '' &&
+        profile.bio && profile.bio.trim() !== '' &&
+        profile.department && profile.department.trim() !== ''
+      ),
+      items: ['Name', 'Email', 'Bio', 'Department'],
+      missingItems: getMissingItems('basic')
     },
     {
       id: 'academic',
       title: 'Academic Details',
       icon: <FaGraduationCap className="text-green-500" />,
-      completed: !!(profile.starting_year && profile.ending_year && profile.avatar_url),
-      items: ['Start Year', 'End Year', 'Profile Picture']
+      completed: !!(
+        profile.starting_year && 
+        profile.ending_year && 
+        profile.avatar_url && 
+        typeof profile.avatar_url === 'string' &&
+        profile.avatar_url.trim() !== ''
+      ),
+      items: ['Start Year', 'End Year', 'Profile Picture'],
+      missingItems: getMissingItems('academic')
     },
     {
       id: 'skills',
       title: 'Skills & Expertise',
       icon: <FaStar className="text-yellow-500" />,
       completed: !!(profile.skills && profile.skills.length > 0) && !!(profile.interests && profile.interests.length > 0),
-      items: ['Programming Skills', 'Technical Skills', 'Interests']
+      items: ['Programming Skills', 'Technical Skills', 'Interests'],
+      missingItems: getMissingItems('skills')
     },
     {
       id: 'social',
       title: 'Social & Portfolio',
       icon: <FaGlobe className="text-purple-500" />,
       completed: !!(profile.social_links && profile.social_links.length > 0) && !!(profile.achievements && profile.achievements.length > 0),
-      items: ['Social Links', 'Portfolio', 'Achievements']
+      items: ['Social Links', 'Portfolio', 'Achievements'],
+      missingItems: getMissingItems('social')
     }
   ];
 
@@ -157,10 +163,21 @@ const ProfileCompletion: React.FC<ProfileCompletionProps> = ({ profile, onSectio
                   : 'text-gray-700 dark:text-gray-300'
               }`}>
                 {section.title}
+                {section.completed && (
+                  <span className="ml-2 text-xs font-normal text-green-600 dark:text-green-400">
+                    ✓ Complete
+                  </span>
+                )}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                {section.items.join(' • ')}
-              </p>
+              {section.completed ? (
+                <p className="text-xs text-green-600 dark:text-green-400">
+                  All information provided
+                </p>
+              ) : (
+                <p className="text-xs text-amber-600 dark:text-amber-400">
+                  Missing: {section.missingItems.join(', ')}
+                </p>
+              )}
             </div>
           </motion.div>
         ))}

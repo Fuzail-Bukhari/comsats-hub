@@ -169,11 +169,7 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Advisory Session",
-          "room": "A121",
-          "faculty": "Muhammad Naveed Shaikh"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -221,7 +217,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Digital Image Processing",
-          "room": "Z109",
+          "room": "Z203",
           "faculty": "Dr. Shoaib Azmat"
         },
         "colspan": 1

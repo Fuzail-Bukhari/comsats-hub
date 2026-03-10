@@ -26,29 +26,28 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Arabic",
+          "room": "S104",
+          "faculty": "Waqar Ilyas (VF)"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 03",
-          "faculty": "Dr. Javid Ali"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 03",
-          "faculty": "Dr. Javid Ali"
+          "course_title": "Information Security",
+          "room": "S202",
+          "faculty": "Nighat Usman"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -95,11 +94,7 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Computer Networks",
-          "room": "S205",
-          "faculty": "Dr. Javid Ali"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -147,11 +142,7 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Computer Networks",
-          "room": "S207",
-          "faculty": "Dr. Javid Ali"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -207,7 +198,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Arabic",
+          "room": "S205",
+          "faculty": "Waqar Ilyas (VF)"
+        },
         "colspan": 1
       },
       {

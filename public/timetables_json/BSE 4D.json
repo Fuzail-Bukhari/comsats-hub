@@ -234,7 +234,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "S311",
+          "room": "S101",
           "faculty": "Sonia Ghazal (VF)"
         },
         "colspan": 1
@@ -244,7 +244,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "Computer LAB 11",
+          "room": "Computer LAB 03",
           "faculty": "Sonia Ghazal (VF)"
         },
         "colspan": 1

@@ -13,6 +13,61 @@ import { Profile } from '../../interface/profile'
 
 const ITEMS_PER_PAGE = 10;
 
+// Helper function to determine verification status and display
+const getVerificationStatusDisplay = (user: Profile) => {
+  // If user is verified (approved verification), show verified
+  if (user.is_verified) {
+    return {
+      status: 'verified',
+      label: 'Student Verified',
+      bgColor: 'bg-green-100 dark:bg-green-900/30',
+      textColor: 'text-green-800 dark:text-green-200',
+      icon: CheckCircle
+    };
+  }
+  
+  // Check verification table status
+  if (user.verification_status) {
+    switch (user.verification_status) {
+      case 'pending':
+        return {
+          status: 'pending',
+          label: 'Student Pending',
+          bgColor: 'bg-amber-100 dark:bg-amber-900/30',
+          textColor: 'text-amber-800 dark:text-amber-200',
+          icon: XCircle
+        };
+      case 'rejected':
+        return {
+          status: 'rejected',
+          label: 'Student Rejected',
+          bgColor: 'bg-red-100 dark:bg-red-900/30',
+          textColor: 'text-red-800 dark:text-red-200',
+          icon: XCircle
+        };
+      case 'approved':
+        return {
+          status: 'verified',
+          label: 'Student Verified',
+          bgColor: 'bg-green-100 dark:bg-green-900/30',
+          textColor: 'text-green-800 dark:text-green-200',
+          icon: CheckCircle
+        };
+      default:
+        break;
+    }
+  }
+  
+  // No verification request submitted
+  return {
+    status: 'unverified',
+    label: 'Student Unverified',
+    bgColor: 'bg-gray-100 dark:bg-gray-900/30',
+    textColor: 'text-gray-800 dark:text-gray-200',
+    icon: XCircle
+  };
+};
+
 const AdminUsers = () => {
   const [users, setUsers] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -57,6 +112,8 @@ const AdminUsers = () => {
   const fetchUsers = async () => {
     try {
       setLoading(true);
+      
+      // First, get users with basic info
       let query = supabase
         .from('profiles')
         .select('*', { count: 'exact' })
@@ -68,7 +125,12 @@ const AdminUsers = () => {
 
       // Apply filters
       if (filters.verified !== 'all') {
-        query = query.eq('is_verified', filters.verified === 'verified');
+        if (filters.verified === 'verified') {
+          query = query.eq('is_verified', true);
+        } else {
+          // For 'unverified', we want users who are either not verified OR have pending/rejected verification
+          query = query.eq('is_verified', false);
+        }
       }
       if (filters.admin !== 'all') {
         query = query.eq('is_admin', filters.admin === 'admin');
@@ -80,11 +142,37 @@ const AdminUsers = () => {
         query = query.eq('is_owner', filters.owner === 'owner');
       }
 
-      const { data, error, count } = await query
+      const { data: users, error: usersError, count } = await query
         .range((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE - 1);
 
-      if (error) throw error;
-      setUsers(data || []);
+      if (usersError) throw usersError;
+
+      // Separately fetch verification data for these users
+      let transformedUsers = users || [];
+      if (users && users.length > 0) {
+        const userIds = users.map(user => user.id);
+        const { data: verifications, error: verificationsError } = await supabase
+          .from('verifications')
+          .select('user_id, status, rejection_reason')
+          .in('user_id', userIds);
+
+        if (verificationsError) {
+          console.error('Error fetching verifications:', verificationsError);
+          // Continue without verification data rather than failing completely
+        }
+
+        // Map verification data to users
+        transformedUsers = users.map(user => {
+          const verification = verifications?.find(v => v.user_id === user.id);
+          return {
+            ...user,
+            verification_status: verification?.status || null,
+            verification_rejection_reason: verification?.rejection_reason || null
+          };
+        });
+      }
+      
+      setUsers(transformedUsers);
       setTotalUsers(count || 0);
     } catch (err: any) {
       setError(err.message);
@@ -517,7 +605,7 @@ const AdminUsers = () => {
                     >
                       <option value="all">All Users</option>
                       <option value="verified">Student Verified Only</option>
-                      <option value="unverified">Student Pending Only</option>
+                      <option value="unverified">Student Unverified/Pending/Rejected</option>
                     </select>
                   </div>
 
@@ -667,17 +755,16 @@ const AdminUsers = () => {
                                 Owner
                               </span>
                             )}
-                            {user.is_verified ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">
-                                <CheckCircle className="mr-1 h-3 w-3" />
-                                Student Verified
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200">
-                                <XCircle className="mr-1 h-3 w-3" />
-                                Student Pending
-                              </span>
-                            )}
+{(() => {
+                              const verificationDisplay = getVerificationStatusDisplay(user);
+                              const IconComponent = verificationDisplay.icon;
+                              return (
+                                <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${verificationDisplay.bgColor} ${verificationDisplay.textColor}`}>
+                                  <IconComponent className="mr-1 h-3 w-3" />
+                                  {verificationDisplay.label}
+                                </span>
+                              );
+                            })()}
                           </div>
                         </div>
                       </div>
@@ -875,17 +962,16 @@ const AdminUsers = () => {
                   <div>
                     <h5 className="font-medium text-gray-900 dark:text-white mb-3">Account Status</h5>
                     <div className="flex flex-wrap gap-2">
-                      {viewUserModal.user.is_verified ? (
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">
-                          <CheckCircle className="mr-2 h-4 w-4" />
-                          Student Verified
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200">
-                          <XCircle className="mr-2 h-4 w-4" />
-                          Student Pending
-                        </span>
-                      )}
+{(() => {
+                        const verificationDisplay = getVerificationStatusDisplay(viewUserModal.user);
+                        const IconComponent = verificationDisplay.icon;
+                        return (
+                          <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${verificationDisplay.bgColor} ${verificationDisplay.textColor}`}>
+                            <IconComponent className="mr-2 h-4 w-4" />
+                            {verificationDisplay.label}
+                          </span>
+                        );
+                      })()}
 
                       {viewUserModal.user.is_owner && (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200">
@@ -916,6 +1002,16 @@ const AdminUsers = () => {
                       )}
                     </div>
                   </div>
+
+                  {/* Verification Details */}
+                  {viewUserModal.user.verification_status === 'rejected' && viewUserModal.user.verification_rejection_reason && (
+                    <div className="bg-red-50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200 dark:border-red-800">
+                      <h5 className="font-medium text-red-900 dark:text-red-200 mb-2">Verification Rejection Reason</h5>
+                      <p className="text-sm text-red-700 dark:text-red-300">
+                        {viewUserModal.user.verification_rejection_reason}
+                      </p>
+                    </div>
+                  )}
 
                   {/* Contact Information */}
                   <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">

@@ -90,7 +90,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "S204",
+          "room": "S104",
           "faculty": "Malik Adnan Jaleel"
         },
         "colspan": 1
@@ -136,7 +136,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "Computer LAB 01",
+          "room": "Computer LAB 04",
           "faculty": "Malik Adnan Jaleel"
         },
         "colspan": 2
@@ -146,7 +146,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "Computer LAB 01",
+          "room": "Computer LAB 04",
           "faculty": "Malik Adnan Jaleel"
         },
         "colspan": 1,

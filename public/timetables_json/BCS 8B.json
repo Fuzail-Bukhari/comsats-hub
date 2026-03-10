@@ -14,23 +14,18 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 04",
-          "faculty": "Waqar Khursheed"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 04",
-          "faculty": "Waqar Khursheed"
+          "course_title": "Introduction to Psychology",
+          "room": "C105",
+          "faculty": "Asma Batool (VF)"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -77,21 +72,13 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 04",
-          "faculty": "Sonia Ghazal (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "S203",
-          "faculty": "Sonia Ghazal (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -105,7 +92,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "S105",
+          "room": "S101",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1
@@ -165,11 +152,7 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "S203",
-          "faculty": "Zubaida Haroon"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -177,7 +160,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "C204",
+          "room": "C202",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1
@@ -205,31 +188,19 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "S311",
-          "faculty": "Waqar Khursheed"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "S206",
-          "faculty": "Sonia Ghazal (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "S211",
-          "faculty": "Zubaida Haroon"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -275,33 +246,20 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 04",
-          "faculty": "Sonia Ghazal (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 02",
-          "faculty": "Zubaida Haroon"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 02",
-          "faculty": "Zubaida Haroon"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",

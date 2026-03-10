@@ -1,62 +1,22 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../../components/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { Profile as ProfileType } from '../../interface/profile';
 import { EnhancedProfile, mergeProfileData, splitProfileData } from '../../interface/enhancedProfile';
 import AdvancedProfile from '../../components/AdvancedProfile';
 import ProfileCompletion from '../../components/ui/ProfileCompletion';
-import { validateInput, sanitizeInput, isValidEmail } from '../../utils/validation';
+import { validateInput } from '../../utils/validation';
 import { logger } from '../../utils/logger';
 import { motion, AnimatePresence } from 'framer-motion';
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
 import { AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
-import { FiEdit, FiSave, FiX } from 'react-icons/fi';
+
 import { FaUserCircle } from 'react-icons/fa';
 import { IoMdSchool } from 'react-icons/io';
 import { MdEmail, MdPerson, MdCalendarToday } from 'react-icons/md';
 import { calculateSemester } from '../../components/services/calculateSemester';
 import { useNavigate } from 'react-router-dom';
-
-// Form validation interface
-interface FormErrors {
-  full_name?: string;
-  email?: string;
-  avatar_url?: string;
-  department?: string;
-  bio?: string;
-}
-
-// Validate URL format
-const isValidURL = (url: string): boolean => {
-  try {
-    new URL(url);
-    return url.startsWith('http://') || url.startsWith('https://');
-  } catch {
-    return false;
-  }
-};
-
-// Validate form data
-const validateFormData = (data: Partial<ProfileType>): FormErrors => {
-  const errors: FormErrors = {};
-
-  if (data.full_name && data.full_name.trim().length < 2) {
-    errors.full_name = 'Full name must be at least 2 characters';
-  }
-
-  if (data.email && !isValidEmail(data.email)) {
-    errors.email = 'Please enter a valid email address';
-  }
-
-  if (data.avatar_url && data.avatar_url.trim() && !isValidURL(data.avatar_url)) {
-    errors.avatar_url = 'Please enter a valid URL';
-  }
-
-  if (data.bio && data.bio.length > 500) {
-    errors.bio = 'Bio must be less than 500 characters';
-  }
-
-  return errors;
-};
 
 const Profile: React.FC = () => {
   const { user } = useAuth();
@@ -67,9 +27,7 @@ const Profile: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState<Partial<ProfileType>>({});
-  const [formErrors, setFormErrors] = useState<FormErrors>({});
+
 
   // Memoized semester calculation
   const currentSemester = useMemo(() => {
@@ -77,29 +35,13 @@ const Profile: React.FC = () => {
     return calculateSemester(profile.starting_year, profile.ending_year);
   }, [profile?.starting_year, profile?.ending_year]);
 
-  // Handle form input changes with validation
-  const handleInputChange = useCallback((field: keyof ProfileType, value: string | number) => {
-    const sanitizedValue = typeof value === 'string' ? sanitizeInput(value) : value;
-    
-    setFormData(prev => ({ ...prev, [field]: sanitizedValue }));
-    
-    // Clear specific field error when user starts typing
-    if (formErrors[field as keyof FormErrors]) {
-      setFormErrors(prev => ({ ...prev, [field]: undefined }));
-    }
-  }, [formErrors]);
+
 
   useEffect(() => {
     if (user?.id) {
       fetchProfile();
     }
   }, [user?.id]);
-
-  useEffect(() => {
-    if (profile) {
-      fetchEnhancedProfile();
-    }
-  }, [profile]);
 
   const fetchProfile = async () => {
     if (!user?.id) return;
@@ -108,6 +50,8 @@ const Profile: React.FC = () => {
       setLoading(true);
       setError(null);
       setSuccess(null);
+
+      let currentProfileData = null;
 
       const { data: profileData, error: profileError } = await supabase
         .from('profiles')
@@ -141,11 +85,13 @@ const Profile: React.FC = () => {
 
         if (insertData) {
           console.log('Profile created successfully:', insertData);
+          currentProfileData = insertData;
           setProfile(insertData);
         }
       } else if (profileError) {
         throw profileError;
       } else if (profileData) {
+        currentProfileData = profileData;
         setProfile(profileData);
       }
       
@@ -161,11 +107,10 @@ const Profile: React.FC = () => {
         console.warn('Enhanced profile fetch warning:', enhancedError.message);
       }
 
-      // setProfile is already handled above based on whether profile was found or created
-      setEnhancedProfile(enhancedData || null);
-      if (profile) {
-        setFormData(profile);
-      }
+      // Merge basic and enhanced profile data
+      const mergedProfile = mergeProfileData(currentProfileData, enhancedData);
+      setEnhancedProfile(mergedProfile);
+      
       setLoading(false);
     } catch (err) {
       logger.error('Failed to fetch profile:', err);
@@ -174,78 +119,7 @@ const Profile: React.FC = () => {
     }
   };
 
-  const handleSave = async () => {
-    try {
-      if (!user?.id) throw new Error('User not authenticated');
 
-      // Validate form data
-      const errors = validateFormData(formData);
-      if (Object.keys(errors).length > 0) {
-        setFormErrors(errors);
-        return;
-      }
-
-      setSaving(true);
-      setError(null);
-
-      // Sanitize all string inputs before saving
-      const sanitizedData = {
-        ...formData,
-        full_name: formData.full_name ? sanitizeInput(formData.full_name) : undefined,
-        email: formData.email ? sanitizeInput(formData.email.toLowerCase()) : undefined,
-        department: formData.department ? sanitizeInput(formData.department) : undefined,
-        bio: formData.bio ? sanitizeInput(formData.bio) : undefined,
-        avatar_url: formData.avatar_url ? formData.avatar_url.trim() : undefined,
-      };
-
-      const { data, error } = await supabase
-        .from('profiles')
-        .update(sanitizedData)
-        .eq('id', user.id)
-        .select()
-        .single();
-
-      if (error) throw error;
-
-      setProfile(data);
-      setIsEditing(false);
-      setFormErrors({});
-      setSuccess('Profile updated successfully!');
-      setTimeout(() => setSuccess(null), 3000);
-      
-    } catch (err: any) {
-      logger.error('Profile update failed', err);
-      setError(err.message || 'Update failed. Please try again.');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const fetchEnhancedProfile = async () => {
-    if (!profile || !user?.id) return;
-
-    try {
-      setError(null);
-
-      const { data: enhancedData, error: enhancedError } = await supabase
-        .from('enhanced_profiles')
-        .select('*')
-        .eq('user_id', profile.id)
-        .maybeSingle();
-
-      if (enhancedError) {
-        console.warn('Enhanced profile fetch warning:', enhancedError.message);
-      }
-
-      const mergedProfile = mergeProfileData(profile, enhancedData);
-      setEnhancedProfile(mergedProfile);
-    } catch (err) {
-      logger.error('Failed to fetch enhanced profile:', err);
-      setError('Failed to load profile data');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleProfileUpdate = async (updatedProfile: Partial<EnhancedProfile>) => {
     if (!user?.id || !profile || !enhancedProfile) return;
@@ -297,24 +171,24 @@ const Profile: React.FC = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="flex items-center justify-center min-h-[50vh]"
-      >
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-          className="flex flex-col items-center gap-4"
-        >
-          <Loader2 className="h-12 w-12 text-accent" />
-          <p className="text-text-secondary">Loading your profile...</p>
-        </motion.div>
-      </motion.div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <motion.div 
+  //       initial={{ opacity: 0 }}
+  //       animate={{ opacity: 1 }}
+  //       className="flex items-center justify-center min-h-[50vh]"
+  //     >
+  //       <motion.div
+  //         animate={{ rotate: 360 }}
+  //         transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+  //         className="flex flex-col items-center gap-4"
+  //       >
+  //         <Loader2 className="h-12 w-12 text-accent" />
+  //         <p className="text-text-secondary">Loading your profile...</p>
+  //       </motion.div>
+  //     </motion.div>
+  //   );
+  // }
 
   if (!user) {
     return (
@@ -377,114 +251,334 @@ const Profile: React.FC = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
-      {/* Header Section */}
-      <motion.div
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="bg-gradient-to-r from-accent/5 to-accent/10 rounded-2xl p-6 border border-bg-tertiary shadow-sm"
-      >
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-gray-900 dark:to-gray-950 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto space-y-6">
+        {/* Header */}
+        <motion.div
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"
+        >
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-text-primary mb-1">
+            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
               Profile Settings
             </h1>
-            <p className="text-text-secondary">
-              Manage your personal information and account preferences
+            <p className="text-gray-600 dark:text-gray-400 mt-1">
+              Manage your personal information and preferences
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <div className={`h-3 w-3 rounded-full ${
-              saving ? 'bg-amber-500' : 'bg-emerald-500'
-            }`}></div>
-            <span className="text-sm text-text-secondary">
-              {saving ? 'Saving changes...' : 'All changes saved'}
-            </span>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
+              <div className={`h-2.5 w-2.5 rounded-full ${saving ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`}></div>
+              <span className="text-xs font-medium text-gray-600 dark:text-gray-400">
+                {saving ? 'Saving...' : 'Saved'}
+              </span>
+            </div>
+            <button
+              onClick={() => navigate('/dashboard')}
+              className="px-4 py-2 text-sm bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg transition-colors shadow-sm"
+            >
+              Back to Dashboard
+            </button>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
 
-      {/* Status Messages */}
-      <AnimatePresence>
-        {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="bg-status-error-bg border-l-4 border-status-error-text rounded-lg p-4 flex items-start gap-3 shadow-md"
-          >
-            <AlertCircle className="h-5 w-5 text-status-error-text flex-shrink-0 mt-0.5" />
-            <div>
-              <h3 className="font-medium text-status-error-text">Error</h3>
-              <p className="text-status-error-text/90">{error}</p>
-            </div>
+        {/* Status Messages */}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded-xl p-4 flex items-start gap-3"
+            >
+              <AlertCircle className="h-5 w-5 text-rose-600 dark:text-rose-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-rose-800 dark:text-rose-200">Error</p>
+                <p className="text-sm text-rose-700 dark:text-rose-300">{error}</p>
+              </div>
+            </motion.div>
+          )}
+          {success && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 flex items-start gap-3"
+            >
+              <CheckCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-emerald-800 dark:text-emerald-200">Success</p>
+                <p className="text-sm text-emerald-700 dark:text-emerald-300">{success}</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Profile Completion - only show when enhancedProfile is fully loaded */}
+        {enhancedProfile && !loading && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
+            <ProfileCompletion profile={enhancedProfile} />
           </motion.div>
         )}
 
-        {success && (
+        {/* Two-Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left Sidebar - Profile Card */}
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="bg-status-success-bg border-l-4 border-status-success-text rounded-lg p-4 flex items-start gap-3 shadow-md"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.15 }}
+            className="lg:col-span-1 space-y-6"
           >
-            <CheckCircle className="h-5 w-5 text-status-success-text flex-shrink-0 mt-0.5" />
-            <div>
-              <h3 className="font-medium text-status-success-text">Success</h3>
-              <p className="text-status-success-text/90">{success}</p>
+            {loading || !profile ? (
+              /* Profile Sidebar Skeleton */
+              <>
+                {/* Profile Info Card Skeleton */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+                  {/* Cover gradient */}
+                  <div className="h-24 bg-gradient-to-r from-indigo-500 to-purple-600 relative">
+                    <div className="absolute -bottom-12 left-1/2 -translate-x-1/2">
+                      <Skeleton circle height={96} width={96} className="border-4 border-white dark:border-gray-800" />
+                    </div>
+                  </div>
+                  
+                  <div className="pt-14 pb-6 px-6 text-center">
+                    <Skeleton height={28} width="60%" className="mb-1 mx-auto" />
+                    <Skeleton height={16} width="50%" className="mb-3 mx-auto" />
+                    <Skeleton count={2} height={14} className="mb-1" />
+                  </div>
+                  
+                  <div className="border-t border-gray-100 dark:border-gray-700 px-6 py-4 space-y-3">
+                    {[...Array(4)].map((_, i) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <Skeleton circle height={16} width={16} />
+                        <Skeleton height={16} width="70%" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Quick Stats Card Skeleton */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
+                  <Skeleton height={16} width={120} className="mb-4" />
+                  <div className="grid grid-cols-2 gap-3">
+                    {[...Array(4)].map((_, i) => (
+                      <div key={i} className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-3 text-center">
+                        <Skeleton height={32} width={40} className="mb-1 mx-auto" />
+                        <Skeleton height={12} width="60%" className="mx-auto" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Account Info Skeleton */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
+                  <Skeleton height={16} width={80} className="mb-3" />
+                  <div className="space-y-2.5">
+                    {[...Array(3)].map((_, i) => (
+                      <div key={i} className="flex justify-between">
+                        <Skeleton height={14} width="40%" />
+                        <Skeleton height={14} width="30%" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              /* Actual Profile Content */
+              <>
+            {/* Profile Info Card */}
+            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+              {/* Cover gradient */}
+              <div className="h-24 bg-gradient-to-r from-indigo-500 to-purple-600 relative">
+                <div className="absolute -bottom-12 left-1/2 -translate-x-1/2">
+                  {profile?.avatar_url ? (
+                    <img
+                      src={profile.avatar_url}
+                      alt={profile.full_name}
+                      className="w-24 h-24 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-lg"
+                    />
+                  ) : (
+                    <div className="w-24 h-24 rounded-full bg-white dark:bg-gray-700 border-4 border-white dark:border-gray-800 shadow-lg flex items-center justify-center">
+                      <FaUserCircle className="text-indigo-400 dark:text-indigo-300 text-5xl" />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="pt-14 pb-6 px-6 text-center">
+                <div className="flex items-center justify-center gap-2 mb-1">
+                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                    {profile?.full_name || 'Student'}
+                  </h2>
+                  {profile?.is_verified && (
+                    <CheckCircle className="h-5 w-5 text-indigo-500 fill-indigo-100" />
+                  )}
+                </div>
+                <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
+                  {profile?.department || 'Department not set'}
+                </p>
+                {profile?.bio && (
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-3 whitespace-pre-line leading-relaxed">
+                    {profile.bio}
+                  </p>
+                )}
+              </div>
+
+              {/* Info rows */}
+              <div className="border-t border-gray-100 dark:border-gray-700 px-6 py-4 space-y-3">
+                <div className="flex items-center gap-3 text-sm">
+                  <MdEmail className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                  <span className="text-gray-700 dark:text-gray-300 truncate">{profile?.email}</span>
+                </div>
+                <div className="flex items-center gap-3 text-sm">
+                  <IoMdSchool className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                  <span className="text-gray-700 dark:text-gray-300">Semester {currentSemester}</span>
+                </div>
+                <div className="flex items-center gap-3 text-sm">
+                  <MdCalendarToday className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                  <span className="text-gray-700 dark:text-gray-300">
+                    {profile?.starting_year
+                      ? `${new Date(profile.starting_year).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} — ${profile.ending_year ? new Date(profile.ending_year).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Present'}`
+                      : 'Timeline not set'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 text-sm">
+                  <MdPerson className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                    profile?.is_verified
+                      ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+                      : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300'
+                  }`}>
+                    {profile?.is_verified ? 'Verified' : 'Unverified'}
+                  </span>
+                </div>
+              </div>
             </div>
+
+            {/* Quick Stats Card */}
+            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
+              <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">
+                Profile Summary
+              </h3>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-3 text-center">
+                  <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+                    {enhancedProfile?.skills?.length || 0}
+                  </p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Skills</p>
+                </div>
+                <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 text-center">
+                  <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">
+                    {enhancedProfile?.achievements?.length || 0}
+                  </p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Achievements</p>
+                </div>
+                <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3 text-center">
+                  <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+                    {enhancedProfile?.social_links?.length || 0}
+                  </p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Links</p>
+                </div>
+                <div className="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-3 text-center">
+                  <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                    {enhancedProfile?.interests?.length || 0}
+                  </p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Interests</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Account Info */}
+            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
+              <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                Account
+              </h3>
+              <div className="space-y-2.5 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-500 dark:text-gray-400">Member since</span>
+                  <span className="text-gray-900 dark:text-white font-medium">
+                    {profile?.created_at ? new Date(profile.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'N/A'}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-500 dark:text-gray-400">Last updated</span>
+                  <span className="text-gray-900 dark:text-white font-medium">
+                    {profile?.updated_at ? new Date(profile.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'N/A'}
+                  </span>
+                </div>
+              </div>
+              <button
+                onClick={() => fetchProfile()}
+                className="w-full mt-4 px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg transition-colors"
+              >
+                Refresh Data
+              </button>
+            </div>
+              </>
+            )}
           </motion.div>
-        )}
-      </AnimatePresence>
 
-      {/* Profile Completion */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.1 }}
-      >
-        <ProfileCompletion profile={enhancedProfile!} />
-      </motion.div>
-
-      {/* Advanced Profile Component */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="bg-bg-primary rounded-2xl border border-bg-tertiary shadow-sm overflow-hidden"
-      >
-        <AdvancedProfile 
-          profile={enhancedProfile!} 
-          onUpdate={handleProfileUpdate}
-          saving={saving}
-        />
-      </motion.div>
-
-      {/* Footer Actions */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className="flex flex-col sm:flex-row justify-between gap-4 pt-4 border-t border-bg-tertiary"
-      >
-        <div className="text-sm text-text-secondary">
-          Last updated: {new Date(profile?.updated_at || profile?.created_at || '').toLocaleString()}
-        </div>
-        <div className="flex gap-3">
-          <button
-            onClick={() => fetchProfile()}
-            className="px-4 py-2 text-sm bg-bg-tertiary hover:bg-bg-quaternary text-text-primary rounded-lg transition-all"
+          {/* Right Column - Advanced Profile - only render when enhancedProfile is available */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+            className="lg:col-span-2"
           >
-            Refresh Data
-          </button>
-          <button
-            onClick={() => window.location.href = '/dashboard'}
-            className="px-4 py-2 text-sm bg-accent/10 hover:bg-accent/20 text-accent rounded-lg transition-all"
-          >
-            Back to Dashboard
-          </button>
+            {!loading && enhancedProfile ? (
+              <AdvancedProfile
+                profile={enhancedProfile}
+                onUpdate={handleProfileUpdate}
+                saving={saving}
+              />
+            ) : (
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                {/* Advanced Profile Skeleton */}
+                <div className="p-6">
+                  {/* Tabs Skeleton */}
+                  <div className="border-b border-gray-200 dark:border-gray-700 mb-6">
+                    <div className="flex space-x-8">
+                      {[...Array(4)].map((_, i) => (
+                        <div key={i} className="flex items-center gap-2 pb-3">
+                          <Skeleton height={20} width={80} />
+                          <Skeleton circle height={20} width={20} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Content Skeleton */}
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <Skeleton height={28} width={200} />
+                      <Skeleton height={36} width={120} />
+                    </div>
+                    
+                    {/* Cards Grid Skeleton */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[...Array(6)].map((_, i) => (
+                        <div key={i} className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 border border-gray-200 dark:border-gray-600">
+                          <div className="flex items-center justify-between mb-2">
+                            <Skeleton height={18} width="70%" />
+                            <Skeleton height={16} width={40} />
+                          </div>
+                          <Skeleton height={14} width="90%" className="mb-2" />
+                          <div className="flex justify-between items-center">
+                            <Skeleton height={8} width="60%" />
+                            <Skeleton height={24} width={60} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </motion.div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

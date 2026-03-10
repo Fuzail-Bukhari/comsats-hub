@@ -79,8 +79,8 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "S105",
-          "faculty": "Ahmed Ali (VF)"
+          "room": "S103",
+          "faculty": "Sara Shafique"
         },
         "colspan": 1
       },
@@ -224,7 +224,7 @@
         "course_info": {
           "course_title": "Object Oriented Programming",
           "room": "Computer LAB 01",
-          "faculty": "Ahmed Ali (VF)"
+          "faculty": "Sara Shafique"
         },
         "colspan": 2
       },
@@ -234,7 +234,7 @@
         "course_info": {
           "course_title": "Object Oriented Programming",
           "room": "Computer LAB 01",
-          "faculty": "Ahmed Ali (VF)"
+          "faculty": "Sara Shafique"
         },
         "colspan": 1,
         "is_continuation": true
@@ -292,7 +292,7 @@
         "course_info": {
           "course_title": "Object Oriented Programming",
           "room": "S104",
-          "faculty": "Ahmed Ali (VF)"
+          "faculty": "Sara Shafique"
         },
         "colspan": 1
       },

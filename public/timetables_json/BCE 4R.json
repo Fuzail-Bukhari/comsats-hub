@@ -156,7 +156,7 @@
         "slot_position": 7,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "A214",
+          "room": "Z218",
           "faculty": "Syed Mashood Murtaza"
         },
         "colspan": 1
@@ -198,21 +198,16 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "Computer LAB 3",
+          "room": "Z214",
           "faculty": "Syed Mashood Murtaza"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Programming Fundamentals",
-          "room": "Computer LAB 3",
-          "faculty": "Syed Mashood Murtaza"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "18:00 to 19:30",
@@ -251,16 +246,21 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "Z219",
+          "room": "Computer LAB 1",
           "faculty": "Syed Mashood Murtaza"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Programming Fundamentals",
+          "room": "Computer LAB 1",
+          "faculty": "Syed Mashood Murtaza"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "16:30 to 18:00",

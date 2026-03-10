@@ -14,4 +14,7 @@ export interface Profile {
   updated_at: string;
   department: string;
   bio: string;
+  // Extended verification information
+  verification_status?: 'pending' | 'approved' | 'rejected' | null;
+  verification_rejection_reason?: string | null;
 }

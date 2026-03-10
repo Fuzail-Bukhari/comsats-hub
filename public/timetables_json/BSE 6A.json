@@ -81,17 +81,18 @@
           "room": "Computer LAB 08",
           "faculty": "Dr. Ghulam Mujtaba"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "C204",
-          "faculty": "Dr. Imran Ali Khan"
+          "course_title": "Principles of Operating Systems",
+          "room": "Computer LAB 08",
+          "faculty": "Dr. Ghulam Mujtaba"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -170,7 +171,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 01",
+          "room": "Computer LAB 11",
           "faculty": "Aisha"
         },
         "colspan": 2
@@ -180,7 +181,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 01",
+          "room": "Computer LAB 11",
           "faculty": "Aisha"
         },
         "colspan": 1,
@@ -237,9 +238,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "C106",
-          "faculty": "Dr. Imran Ali Khan"
+          "course_title": "Principles of Operating Systems",
+          "room": "S204",
+          "faculty": "Dr. Ghulam Mujtaba"
         },
         "colspan": 1
       },
@@ -277,9 +278,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 06",
-          "faculty": "Dr. Imran Ali Khan"
+          "course_title": "Mobile Application Development",
+          "room": "Computer LAB 10",
+          "faculty": "Muhammad Rafay Hannan"
         },
         "colspan": 2
       },
@@ -287,9 +288,9 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 06",
-          "faculty": "Dr. Imran Ali Khan"
+          "course_title": "Mobile Application Development",
+          "room": "Computer LAB 10",
+          "faculty": "Muhammad Rafay Hannan"
         },
         "colspan": 1,
         "is_continuation": true

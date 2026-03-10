@@ -32,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "C104",
+          "room": "S101",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1
@@ -105,7 +105,7 @@
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
           "room": "Computer LAB 02",
-          "faculty": "Muhammad Ali Faisal"
+          "faculty": "Zubaida Haroon"
         },
         "colspan": 2
       },
@@ -115,7 +115,7 @@
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
           "room": "Computer LAB 02",
-          "faculty": "Muhammad Ali Faisal"
+          "faculty": "Zubaida Haroon"
         },
         "colspan": 1,
         "is_continuation": true
@@ -146,7 +146,7 @@
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
           "room": "S205",
-          "faculty": "Muhammad Ali Faisal"
+          "faculty": "Zubaida Haroon"
         },
         "colspan": 1
       },
@@ -171,7 +171,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 06",
+          "room": "Computer LAB 04",
           "faculty": "Jawad Khan"
         },
         "colspan": 2
@@ -181,7 +181,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 06",
+          "room": "Computer LAB 04",
           "faculty": "Jawad Khan"
         },
         "colspan": 1,
@@ -222,8 +222,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "S204",
-          "faculty": "Muhammad Ali Faisal"
+          "room": "S103",
+          "faculty": "Zubaida Haroon"
         },
         "colspan": 1
       },

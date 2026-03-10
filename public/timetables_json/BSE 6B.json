@@ -103,7 +103,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 01",
+          "room": "Computer LAB 11",
           "faculty": "Aisha"
         },
         "colspan": 2
@@ -113,7 +113,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 01",
+          "room": "Computer LAB 11",
           "faculty": "Aisha"
         },
         "colspan": 1,
@@ -170,7 +170,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 02",
           "faculty": "Dr. Ghulam Mujtaba"
         },
         "colspan": 2
@@ -180,7 +180,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 02",
           "faculty": "Dr. Ghulam Mujtaba"
         },
         "colspan": 1,

@@ -17,7 +17,7 @@
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
           "room": "S205",
-          "faculty": "Dr. Osman Khalid"
+          "faculty": "Muhammad Rafay Hannan"
         },
         "colspan": 1
       },
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 11",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 2
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "Computer LAB 02",
+          "room": "Computer LAB 11",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 1,
@@ -95,7 +95,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "C208",
+          "room": "S203",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1
@@ -211,7 +211,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 02",
           "faculty": "Muhammad Rafay Hannan"
         },
         "colspan": 2
@@ -221,7 +221,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 05",
+          "room": "Computer LAB 02",
           "faculty": "Muhammad Rafay Hannan"
         },
         "colspan": 1,
@@ -248,8 +248,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "S313",
-          "faculty": "Dr. Osman Khalid"
+          "room": "S311",
+          "faculty": "Muhammad Rafay Hannan"
         },
         "colspan": 1
       },
