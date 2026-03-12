@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { supabase } from '../lib/supabase';
-import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap, Calendar, Bell } from 'lucide-react';
+import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap, Calendar, Bell, ChevronDown } from 'lucide-react';
 import { RiAdminLine } from "react-icons/ri";
 import Logo from './ui/Logo';
 import Button from './ui/button';
@@ -20,6 +20,13 @@ const Layout: React.FC = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [activePath, setActivePath] = useState(location.pathname);
+  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
+    main: true,
+    academic: false,
+    resources: false,
+    settings: false,
+    administration: true,
+  });
 
   // Check if mobile and handle window resize
   useEffect(() => {
@@ -136,6 +143,13 @@ const Layout: React.FC = () => {
       setIsCollapsed(!isCollapsed);
     }
   }, [isCollapsed, isMobile]);
+
+  const toggleSection = useCallback((sectionName: string) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [sectionName]: !prev[sectionName]
+    }));
+  }, []);
 
   // Close sidebar when clicking outside on mobile
   useEffect(() => {
@@ -307,216 +321,234 @@ const Layout: React.FC = () => {
               {isAdmin ? (
                 <>
                   {/* Admin Section */}
-                  <div className="mb-4">
-                    {!isCollapsed && !isMobile && (
-                      <div className="px-3 mb-2">
-                        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Administration</h3>
-                      </div>
-                    )}
-                    <NavItem
-                      to="/admin/dashboard"
-                      icon={<RiAdminLine />}
-                      label="Admin Dashboard"
-                      isActive={activePath.startsWith('/admin/dashboard')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/admin/settings"
-                      icon={<Settings />}
-                      label="System Settings"
-                      isActive={activePath.startsWith('/admin/settings')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/admin/users"
-                      icon={<Users />}
-                      label="User Management"
-                      isActive={activePath.startsWith('/admin/users')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/admin/faculties"
-                      icon={<GraduationCap />}
-                      label="Faculty Management"
-                      isActive={activePath.startsWith('/admin/faculties')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/admin/papers"
-                      icon={<BookOpen />}
-                      label="Past Papers"
-                      isActive={activePath.startsWith('/admin/papers')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                  </div>
+                  <SectionGroup
+                    title="Administration"
+                    isExpanded={expandedSections.administration}
+                    onToggle={() => toggleSection('administration')}
+                    isCollapsed={isCollapsed}
+                    isMobile={isMobile}
+                  >
+                    <ul className="space-y-1">
+                      <NavItem
+                        to="/admin/dashboard"
+                        icon={<RiAdminLine />}
+                        label="Admin Dashboard"
+                        isActive={activePath.startsWith('/admin/dashboard')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/admin/settings"
+                        icon={<Settings />}
+                        label="System Settings"
+                        isActive={activePath.startsWith('/admin/settings')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/admin/users"
+                        icon={<Users />}
+                        label="User Management"
+                        isActive={activePath.startsWith('/admin/users')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/admin/faculties"
+                        icon={<GraduationCap />}
+                        label="Faculty Management"
+                        isActive={activePath.startsWith('/admin/faculties')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/admin/papers"
+                        icon={<BookOpen />}
+                        label="Past Papers"
+                        isActive={activePath.startsWith('/admin/papers')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                    </ul>
+                  </SectionGroup>
 
                   {/* General Section for Admin */}
-                  <div>
-                    {!isCollapsed && !isMobile && (
-                      <div className="px-3 mb-2">
-                        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider">General</h3>
-                      </div>
-                    )}
-                    <NavItem
-                      to="/dashboard"
-                      icon={<LayoutDashboard />}
-                      label="Dashboard"
-                      isActive={activePath.startsWith('/dashboard')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/faculty-review"
-                      icon={<Users />}
-                      label="Faculty Reviews"
-                      isActive={activePath.startsWith('/faculty-review')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/gpa-calculator"
-                      icon={<FaCalculator />}
-                      label="GPA Calculator"
-                      isActive={activePath.startsWith('/gpa-calculator')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/programming-notes"
-                      icon={<FaLaptopCode />}
-                      label="Programming Notes"
-                      isActive={activePath.startsWith('/programming-notes')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    {/* Team Management - Coming Soon */}
-                    <NavItem
-                      to="/team-management"
-                      icon={<Users />}
-                      label="Team Management"
-                      isActive={activePath.startsWith('/team-management')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                      isComingSoon={true}
-                    />
-                  </div>
+                  <SectionGroup
+                    title="General"
+                    isExpanded={expandedSections.main}
+                    onToggle={() => toggleSection('main')}
+                    isCollapsed={isCollapsed}
+                    isMobile={isMobile}
+                  >
+                    <ul className="space-y-1">
+                      <NavItem
+                        to="/dashboard"
+                        icon={<LayoutDashboard />}
+                        label="Dashboard"
+                        isActive={activePath.startsWith('/dashboard')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/faculty-review"
+                        icon={<Users />}
+                        label="Faculty Reviews"
+                        isActive={activePath.startsWith('/faculty-review')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/gpa-calculator"
+                        icon={<FaCalculator />}
+                        label="GPA Calculator"
+                        isActive={activePath.startsWith('/gpa-calculator')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/programming-notes"
+                        icon={<FaLaptopCode />}
+                        label="Programming Notes"
+                        isActive={activePath.startsWith('/programming-notes')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      {/* Team Management - Coming Soon */}
+                      <NavItem
+                        to="/team-management"
+                        icon={<Users />}
+                        label="Team Management"
+                        isActive={activePath.startsWith('/team-management')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                        isComingSoon={true}
+                      />
+                    </ul>
+                  </SectionGroup>
                 </>
               ) : (
                 <>
                   {/* Main Section for Users */}
-                  <div className="mb-4">
-                    {!isCollapsed && !isMobile && (
-                      <div className="px-3 mb-2">
-                        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Main</h3>
-                      </div>
-                    )}
-                    <NavItem
-                      to="/dashboard"
-                      icon={<LayoutDashboard />}
-                      label="Dashboard"
-                      isActive={activePath === '/dashboard'}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/profile"
-                      icon={<User />}
-                      label="Profile"
-                      isActive={activePath.startsWith('/profile')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/notifications"
-                      icon={<Bell />}
-                      label="Notifications"
-                      isActive={activePath.startsWith('/notifications')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                  </div>
+                  <SectionGroup
+                    title="Main"
+                    isExpanded={expandedSections.main}
+                    onToggle={() => toggleSection('main')}
+                    isCollapsed={isCollapsed}
+                    isMobile={isMobile}
+                  >
+                    <ul className="space-y-1">
+                      <NavItem
+                        to="/dashboard"
+                        icon={<LayoutDashboard />}
+                        label="Dashboard"
+                        isActive={activePath === '/dashboard'}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/profile"
+                        icon={<User />}
+                        label="Profile"
+                        isActive={activePath.startsWith('/profile')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/notifications"
+                        icon={<Bell />}
+                        label="Notifications"
+                        isActive={activePath.startsWith('/notifications')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                    </ul>
+                  </SectionGroup>
 
                   {/* Academic Section for Users */}
-                  <div className="mb-4">
-                    {!isCollapsed && !isMobile && (
-                      <div className="px-3 mb-2">
-                        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Academic</h3>
-                      </div>
-                    )}
-                    <NavItem
-                      to="/faculty-review"
-                      icon={<Users />}
-                      label="Faculty Reviews"
-                      isActive={activePath.startsWith('/faculty-review')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/gpa-calculator"
-                      icon={<FaCalculator />}
-                      label="GPA Calculator"
-                      isActive={activePath.startsWith('/gpa-calculator')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    <NavItem
-                      to="/timetable-builder"
-                      icon={<Calendar />}
-                      label="Timetable Builder"
-                      isActive={activePath.startsWith('/timetable-builder')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                    {/* Team Management - Coming Soon */}
-                    <NavItem
-                      to="/team-management"
-                      icon={<Users />}
-                      label="Team Management"
-                      isActive={activePath.startsWith('/team-management')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                      isComingSoon={true}
-                    />
-                  </div>
+                  <SectionGroup
+                    title="Academic"
+                    isExpanded={expandedSections.academic}
+                    onToggle={() => toggleSection('academic')}
+                    isCollapsed={isCollapsed}
+                    isMobile={isMobile}
+                  >
+                    <ul className="space-y-1">
+                      <NavItem
+                        to="/faculty-review"
+                        icon={<Users />}
+                        label="Faculty Reviews"
+                        isActive={activePath.startsWith('/faculty-review')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/gpa-calculator"
+                        icon={<FaCalculator />}
+                        label="GPA Calculator"
+                        isActive={activePath.startsWith('/gpa-calculator')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      <NavItem
+                        to="/timetable-builder"
+                        icon={<Calendar />}
+                        label="Timetable Builder"
+                        isActive={activePath.startsWith('/timetable-builder')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                      {/* Team Management - Coming Soon */}
+                      <NavItem
+                        to="/team-management"
+                        icon={<Users />}
+                        label="Team Management"
+                        isActive={activePath.startsWith('/team-management')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                        isComingSoon={true}
+                      />
+                    </ul>
+                  </SectionGroup>
 
                   {/* Resources Section for Users */}
-                  <div className="mb-4">
-                    {!isCollapsed && !isMobile && (
-                      <div className="px-3 mb-2">
-                        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Resources</h3>
-                      </div>
-                    )}
-                    <NavItem
-                      to="/programming-notes"
-                      icon={<FaLaptopCode />}
-                      label="Programming Notes"
-                      isActive={activePath.startsWith('/programming-notes')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                  </div>
+                  <SectionGroup
+                    title="Resources"
+                    isExpanded={expandedSections.resources}
+                    onToggle={() => toggleSection('resources')}
+                    isCollapsed={isCollapsed}
+                    isMobile={isMobile}
+                  >
+                    <ul className="space-y-1">
+                      <NavItem
+                        to="/programming-notes"
+                        icon={<FaLaptopCode />}
+                        label="Programming Notes"
+                        isActive={activePath.startsWith('/programming-notes')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                    </ul>
+                  </SectionGroup>
 
                   {/* Settings Section for Users */}
-                  <div>
-                    {!isCollapsed && !isMobile && (
-                      <div className="px-3 mb-2">
-                        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Settings</h3>
-                      </div>
-                    )}
-                    <NavItem
-                      to="/settings"
-                      icon={<Settings />}
-                      label="Settings"
-                      isActive={activePath.startsWith('/settings')}
-                      isCollapsed={isCollapsed && !isMobile}
-                      onClick={closeSidebar}
-                    />
-                  </div>
+                  <SectionGroup
+                    title="Settings"
+                    isExpanded={expandedSections.settings}
+                    onToggle={() => toggleSection('settings')}
+                    isCollapsed={isCollapsed}
+                    isMobile={isMobile}
+                  >
+                    <ul className="space-y-1">
+                      <NavItem
+                        to="/settings"
+                        icon={<Settings />}
+                        label="Settings"
+                        isActive={activePath.startsWith('/settings')}
+                        isCollapsed={isCollapsed && !isMobile}
+                        onClick={closeSidebar}
+                      />
+                    </ul>
+                  </SectionGroup>
                 </>
               )}
             </ul>
@@ -566,6 +598,54 @@ const Layout: React.FC = () => {
           <Outlet context={{ handleError }} />
         </main>
       </motion.div>
+    </div>
+  );
+};
+
+const SectionGroup: React.FC<{
+  title: string;
+  isExpanded: boolean;
+  onToggle: () => void;
+  isCollapsed: boolean;
+  isMobile: boolean;
+  children: React.ReactNode;
+}> = ({ title, isExpanded, onToggle, isCollapsed, isMobile, children }) => {
+  if (isCollapsed && !isMobile) {
+    return null; // Don't show sections when sidebar is collapsed
+  }
+
+  return (
+    <div className="mb-4">
+      <motion.button
+        onClick={onToggle}
+        className="w-full px-3 mb-2 flex items-center justify-between py-1.5 group"
+        whileHover={{ x: 2 }}
+        whileTap={{ x: 0 }}
+      >
+        <h3 className="text-xs font-semibold text-text-secondary uppercase tracking-wider group-hover:text-text-primary transition-colors">
+          {title}
+        </h3>
+        <motion.div
+          animate={{ rotate: isExpanded ? 180 : 0 }}
+          transition={{ duration: 0.2 }}
+          className="flex items-center justify-center"
+        >
+          <ChevronDown className="h-4 w-4 text-text-secondary group-hover:text-text-primary transition-colors" />
+        </motion.div>
+      </motion.button>
+
+      <AnimatePresence>
+        {isExpanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {children}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
