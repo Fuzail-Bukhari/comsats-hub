@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaChevronLeft, FaChevronRight, FaStar, FaCheckCircle, FaFilter } from 'react-icons/fa';
+import { FaSearch, FaChevronLeft, FaChevronRight, FaStar, FaCheckCircle } from 'react-icons/fa';
 import { fetchFaculties } from '../../components/services/faculty';
 import { Faculty } from '../../interface/types';
 
@@ -18,7 +18,7 @@ const FacultyList = () => {
     });
     const navigate = useNavigate();
     const searchRef = useRef<HTMLInputElement>(null);
-    const facultiesPerPage = 20; // Number of faculties per page
+    const facultiesPerPage = 20;
 
     useEffect(() => {
         loadFaculties();
@@ -35,9 +35,8 @@ const FacultyList = () => {
         }
     };
 
-    // Reset currentPage to 1 when searchTerm or filters change
     useEffect(() => {
-        setCurrentPage(1); // Reset to first page when search term or filters change
+        setCurrentPage(1);
     }, [searchTerm, filters]);
 
     const filteredFaculties = faculties.filter(faculty => {
@@ -50,223 +49,258 @@ const FacultyList = () => {
         return matchesSearch && matchesDepartment && matchesDesignation && matchesHecApproved && matchesRated;
     });
 
-    // Calculate pagination
     const indexOfLastFaculty = currentPage * facultiesPerPage;
     const indexOfFirstFaculty = indexOfLastFaculty - facultiesPerPage;
     const currentFaculties = filteredFaculties.slice(indexOfFirstFaculty, indexOfLastFaculty);
     const totalPages = Math.ceil(filteredFaculties.length / facultiesPerPage);
 
-    const handlePreviousPage = () => {
-        setCurrentPage(prev => Math.max(prev - 1, 1));
-    };
-
-    const handleNextPage = () => {
-        setCurrentPage(prev => Math.min(prev + 1, totalPages));
-    };
+    const handlePreviousPage = () => setCurrentPage(prev => Math.max(prev - 1, 1));
+    const handleNextPage = () => setCurrentPage(prev => Math.min(prev + 1, totalPages));
 
     const handleFilterChange = (field: keyof typeof filters, value: string | boolean) => {
-        setFilters(prev => ({
-            ...prev,
-            [field]: value,
-        }));
+        setFilters(prev => ({ ...prev, [field]: value }));
     };
 
-    // Get unique departments and designations for filter options, handling null/undefined
     const uniqueDepartments = [...new Set(faculties.map(faculty => faculty.department).filter(Boolean) as string[])];
 
+    const activeFilterCount = [filters.department, filters.hecapproved, filters.ratedOnly].filter(Boolean).length;
+
     return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="min-h-screen bg-gradient-to-b from-bg-secondary to-bg-primary p-8"
-        >
-            <div className="max-w-7xl mx-auto">
-                {/* Header Section */}
+        <div className="min-h-screen bg-bg-primary">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+
+                {/* Header */}
                 <motion.div
-                    initial={{ y: -20, opacity: 0 }}
+                    initial={{ y: -8, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    className="mb-12 text-center"
+                    className="mb-8"
                 >
-                    <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-accent to-text-primary bg-clip-text text-transparent mb-4">
-                        Faculty Directory
-                    </h1>
-                    <p className="text-lg text-text-secondary">Discover and connect with academic professionals</p>
+                    <h1 className="text-2xl font-bold text-text-primary">Faculty Directory</h1>
+                    <p className="text-sm text-text-secondary mt-1">
+                        {!loading && (
+                            <>
+                                {filteredFaculties.length} {filteredFaculties.length === 1 ? 'member' : 'members'}
+                                {(searchTerm || activeFilterCount > 0) && ' found'}
+                            </>
+                        )}
+                    </p>
                 </motion.div>
 
-                {/* Search and Filter Section */}
+                {/* Search & Filters */}
                 <motion.div
-                    initial={{ scale: 0.95, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    className="mb-12"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05 }}
+                    className="mb-6 space-y-3"
                 >
-                    <div className="flex justify-center items-center bg-bg-primary bg-opacity-30 backdrop-blur-sm rounded-2xl shadow-lg p-6 border border-bg-quaternary">
-                        <div className="flex flex-col md:flex-row gap-4 items-center w-full">
-                            {/* Search Bar */}
-                            <div className="relative flex-1">
-                                <div className="relative">
-                                    <input
-                                        type="text"
-                                        placeholder="Search for a faculty member..."
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
-                                        ref={searchRef}
-                                        className="w-full p-4 pl-12 text-lg rounded-xl text-text-primary border bg-bg-primary border-bg-quaternary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent shadow-sm"
-                                    />
-                                    <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl" />
-                                </div>
-                            </div>
+                    {/* Search */}
+                    <div className="relative">
+                        <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary text-sm" />
+                        <input
+                            type="text"
+                            placeholder="Search by name…"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            ref={searchRef}
+                            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg bg-bg-secondary border border-bg-tertiary text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-active focus:border-accent transition-colors"
+                        />
+                    </div>
 
-                            {/* Filters */}
-                            <div className="flex flex-col md:flex-row justify-end gap-4 flex-1">
-                                <div className="relative">
-                                    <select
-                                        value={filters.department}
-                                        onChange={(e) => handleFilterChange('department', e.target.value)}
-                                        className="w-full md:w-fit p-4 text-lg rounded-xl border bg-bg-primary border-bg-quaternary text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent shadow-sm"
-                                    >
-                                        <option value="">All Departments</option>
-                                        {uniqueDepartments.map(dept => (
-                                            <option key={dept} value={dept}>{dept}</option>
-                                        ))}
-                                    </select>
-                                    <FaFilter className="absolute pointer-events-none right-6 top-1/2 transform -translate-y-1/2 text-text-secondary text-xl" />
-                                </div>
+                    {/* Filter row */}
+                    <div className="flex flex-wrap items-center gap-2">
+                        <select
+                            value={filters.department}
+                            onChange={(e) => handleFilterChange('department', e.target.value)}
+                            className="px-3 py-2 text-sm rounded-lg bg-bg-secondary border border-bg-tertiary text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-active focus:border-accent transition-colors appearance-none cursor-pointer pr-8"
+                        >
+                            <option value="">All Departments</option>
+                            {uniqueDepartments.map(dept => (
+                                <option key={dept} value={dept}>{dept}</option>
+                            ))}
+                        </select>
 
-                                <div className="relative flex items-center gap-2">
-                                    <input
-                                        type="checkbox"
-                                        checked={filters.hecapproved}
-                                        onChange={(e) => handleFilterChange('hecapproved', e.target.checked)}
-                                        className="w-5 h-5 text-accent bg-white border-gray-200 rounded-full focus:ring-accent focus:ring-2"
-                                    />
-                                    <label className="w-fit flex items-center justify-center bg-status-success-bg text-status-success-text text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
-                                        HEC <span className="ml-1"><FaCheckCircle /></span>
-                                    </label>
-                                </div>
+                        <button
+                            onClick={() => handleFilterChange('hecapproved', !filters.hecapproved)}
+                            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-all ${
+                                filters.hecapproved
+                                    ? 'bg-status-success-bg border-status-success-text text-status-success-text'
+                                    : 'bg-bg-secondary border-bg-tertiary text-text-secondary hover:text-text-primary hover:border-bg-tertiary'
+                            }`}
+                        >
+                            <FaCheckCircle className="text-[10px]" />
+                            HEC Approved
+                        </button>
 
-                                <div className="relative flex items-center gap-2">
-                                    <input
-                                        type="checkbox"
-                                        checked={filters.ratedOnly}
-                                        onChange={(e) => handleFilterChange('ratedOnly', e.target.checked)}
-                                        className="w-5 h-5 text-accent bg-white border-gray-200 rounded-full focus:ring-accent focus:ring-2"
-                                    />
-                                    <label className="w-fit flex items-center justify-center bg-yellow-100 text-yellow-800 text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
-                                        Rated <span className="ml-1"><FaStar /></span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+                        <button
+                            onClick={() => handleFilterChange('ratedOnly', !filters.ratedOnly)}
+                            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-all ${
+                                filters.ratedOnly
+                                    ? 'bg-accent-transparent border-accent-active text-accent'
+                                    : 'bg-bg-secondary border-bg-tertiary text-text-secondary hover:text-text-primary hover:border-bg-tertiary'
+                            }`}
+                        >
+                            <FaStar className="text-[10px]" />
+                            Rated
+                        </button>
+
+                        {activeFilterCount > 0 && (
+                            <button
+                                onClick={() => setFilters({ department: '', designation: '', hecapproved: false, ratedOnly: false })}
+                                className="px-3 py-2 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors"
+                            >
+                                Clear filters
+                            </button>
+                        )}
                     </div>
                 </motion.div>
 
-                {/* Faculty Grid */}
+                {/* Content */}
                 {loading ? (
-                    <div className="flex justify-center items-center min-h-[50vh]">
-                        <div className="animate-pulse text-xl md:text-2xl text-accent">Loading faculties...</div>
+                    <div className="flex items-center justify-center min-h-[40vh]">
+                        <div className="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin" />
+                    </div>
+                ) : currentFaculties.length === 0 ? (
+                    <div className="text-center py-20">
+                        <p className="text-text-secondary text-sm">No faculty members found</p>
+                        {(searchTerm || activeFilterCount > 0) && (
+                            <button
+                                onClick={() => { setSearchTerm(''); setFilters({ department: '', designation: '', hecapproved: false, ratedOnly: false }); }}
+                                className="mt-2 text-sm text-accent hover:text-accent-hover transition-colors"
+                            >
+                                Clear all filters
+                            </button>
+                        )}
                     </div>
                 ) : (
                     <>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {/* Faculty Grid */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.1 }}
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+                        >
                             {currentFaculties.map((faculty, index) => (
                                 <motion.div
                                     key={faculty.id}
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={{ opacity: 0, y: 8 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ delay: index * 0.05 }}
-                                    whileHover={{ scale: 1.02 }}
-                                    className="group min-w-fit bg-bg-primary bg-opacity-75 rounded-2xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                                    transition={{ delay: Math.min(index * 0.03, 0.3) }}
                                     onClick={() => navigate(`/faculty/${faculty.id}`)}
+                                    className="group flex items-center gap-3.5 p-4 bg-bg-secondary rounded-xl border border-bg-tertiary hover:border-accent-active hover:bg-bg-secondary/80 cursor-pointer transition-all"
                                 >
-                                    <div className="p-6">
-                                        <div className="flex items-start gap-4">
-                                            <div className="relative">
-                                                <img
-                                                    src={faculty.image_url || '/default-avatar.png'}
-                                                    alt={faculty.name}
-                                                    className="min-w-16 h-16 rounded-xl object-cover border-2 border-bg-quaternary shadow-md"
-                                                    onError={e => {
-                                                        const target = e.currentTarget;
-                                                        if (target.src !== '/default-avatar.png') {
-                                                            target.src = '/default-avatar.png';
-                                                        }
-                                                    }}
-                                                />
-                                                {faculty.hecapproved && (
-                                                    <span className="w-fit mt-2 flex md:hidden items-center justify-center bg-status-success-bg text-status-success-text text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
-                                                        HEC <span className="ml-1"><FaCheckCircle /></span>
-                                                    </span>
-                                                )}
+                                    {/* Avatar */}
+                                    <div className="relative flex-shrink-0">
+                                        <img
+                                            src={faculty.image_url || '/default-avatar.png'}
+                                            alt={faculty.name}
+                                            className="w-12 h-12 rounded-full object-cover border-2 border-bg-tertiary group-hover:border-accent-active transition-colors"
+                                            onError={e => {
+                                                const target = e.currentTarget;
+                                                if (target.src !== '/default-avatar.png') {
+                                                    target.src = '/default-avatar.png';
+                                                }
+                                            }}
+                                        />
+                                        {faculty.hecapproved && (
+                                            <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-bg-secondary rounded-full flex items-center justify-center">
+                                                <FaCheckCircle className="text-status-success-text text-[10px]" />
                                             </div>
-                                            <div className="flex-1">
-                                                <h3 className="text-xl font-semibold text-text-primary group-hover:text-accent transition-colors">
-                                                    {faculty.name}
-                                                </h3>
-                                                <p className="text-sm text-text-secondary">{faculty.department}</p>
-                                                <p className="text-sm text-text-secondary">{faculty.designation}</p>
-                                                <div className="flex items-center gap-2 mt-2">
-                                                    <div className="flex items-center gap-1">
-                                                        {[...Array(5)].map((_, i) => (
-                                                            <FaStar
-                                                                key={i}
-                                                                className={`text-sm ${i < (faculty.faculty_ratings?.avg_rating || 0)
-                                                                    ? 'text-yellow-400'
-                                                                    : 'text-gray-300'
-                                                                    }`}
-                                                            />
-                                                        ))}
-                                                    </div>
-                                                    <span className="text-sm text-text-secondary">
-                                                        ({faculty.faculty_ratings?.review_count || 0})
-                                                    </span>
-                                                    {faculty.hecapproved && (
-                                                        <span className="w-fit hidden md:flex items-center justify-center bg-status-success-bg text-status-success-text text-xs font-semibold px-2 py-1 rounded-full shadow-sm overflow-auto">
-                                                            HEC <span className="ml-1"><FaCheckCircle /></span>
-                                                        </span>
-                                                    )}
-                                                </div>
+                                        )}
+                                    </div>
+
+                                    {/* Info */}
+                                    <div className="flex-1 min-w-0">
+                                        <h3 className="text-sm font-semibold text-text-primary truncate group-hover:text-accent transition-colors">
+                                            {faculty.name}
+                                        </h3>
+                                        <p className="text-xs text-text-secondary truncate mt-0.5">
+                                            {faculty.designation}
+                                            {faculty.department && <> · {faculty.department}</>}
+                                        </p>
+
+                                        {/* Rating */}
+                                        <div className="flex items-center gap-1.5 mt-1.5">
+                                            <div className="flex items-center gap-0.5">
+                                                {[...Array(5)].map((_, i) => (
+                                                    <FaStar
+                                                        key={i}
+                                                        className={`text-[9px] ${
+                                                            i < Math.round(faculty.faculty_ratings?.avg_rating || 0)
+                                                                ? 'text-amber-400'
+                                                                : 'text-bg-tertiary'
+                                                        }`}
+                                                    />
+                                                ))}
                                             </div>
+                                            <span className="text-[11px] text-text-secondary">
+                                                {faculty.faculty_ratings?.avg_rating?.toFixed(1) || '0.0'}
+                                            </span>
+                                            <span className="text-[11px] text-text-secondary">
+                                                ({faculty.faculty_ratings?.review_count || 0})
+                                            </span>
                                         </div>
                                     </div>
                                 </motion.div>
                             ))}
-                        </div>
+                        </motion.div>
 
-                        {/* Pagination Controls */}
-                        {filteredFaculties.length > facultiesPerPage && (
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                className="mt-12 flex justify-center items-center gap-4"
-                            >
+                        {/* Pagination */}
+                        {totalPages > 1 && (
+                            <div className="mt-8 flex items-center justify-center gap-1">
                                 <button
                                     onClick={handlePreviousPage}
                                     disabled={currentPage === 1}
-                                    className="px-4 py-2 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 disabled:opacity-50 transition-all shadow-sm flex items-center gap-2"
+                                    className="p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                    aria-label="Previous page"
                                 >
-                                    <FaChevronLeft className="text-gray-500" />
-                                    Previous
+                                    <FaChevronLeft className="text-xs" />
                                 </button>
 
-                                <span className="text-sm text-text-primary">
-                                    Page {currentPage} of {totalPages}
-                                </span>
+                                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                                    .filter(page => {
+                                        if (totalPages <= 7) return true;
+                                        if (page === 1 || page === totalPages) return true;
+                                        if (Math.abs(page - currentPage) <= 1) return true;
+                                        return false;
+                                    })
+                                    .reduce<(number | 'ellipsis')[]>((acc, page, i, arr) => {
+                                        if (i > 0 && page - (arr[i - 1]) > 1) acc.push('ellipsis');
+                                        acc.push(page);
+                                        return acc;
+                                    }, [])
+                                    .map((item, i) =>
+                                        item === 'ellipsis' ? (
+                                            <span key={`e-${i}`} className="px-1 text-xs text-text-secondary">…</span>
+                                        ) : (
+                                            <button
+                                                key={item}
+                                                onClick={() => setCurrentPage(item)}
+                                                className={`min-w-[32px] h-8 rounded-lg text-xs font-medium transition-colors ${
+                                                    currentPage === item
+                                                        ? 'bg-accent text-white'
+                                                        : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
+                                                }`}
+                                            >
+                                                {item}
+                                            </button>
+                                        )
+                                    )}
 
                                 <button
                                     onClick={handleNextPage}
                                     disabled={currentPage === totalPages}
-                                    className="px-4 py-2 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 disabled:opacity-50 transition-all shadow-sm flex items-center gap-2"
+                                    className="p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-secondary disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                    aria-label="Next page"
                                 >
-                                    Next
-                                    <FaChevronRight className="text-gray-500" />
+                                    <FaChevronRight className="text-xs" />
                                 </button>
-                            </motion.div>
+                            </div>
                         )}
                     </>
                 )}
             </div>
-        </motion.div>
+        </div>
     );
 };
 

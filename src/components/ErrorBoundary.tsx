@@ -52,7 +52,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
               </div>
               <p className="mt-4 text-sm text-gray-500">
                 If the problem persists, please{' '}
-                <a href="mailto:support@example.com" className="text-indigo-600 hover:text-indigo-500">
+                <a href="mailto:comsatshub@gmail.com" className="text-indigo-600 hover:text-indigo-500">
                   contact support
                 </a>.
               </p>

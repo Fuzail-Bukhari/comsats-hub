@@ -10,11 +10,11 @@ import { logger } from '../../utils/logger';
 import { motion, AnimatePresence } from 'framer-motion';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
-import { AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
+import { AlertCircle, CheckCircle } from 'lucide-react';
 
-import { FaUserCircle } from 'react-icons/fa';
 import { IoMdSchool } from 'react-icons/io';
 import { MdEmail, MdPerson, MdCalendarToday } from 'react-icons/md';
+import AvatarUpload, { uploadAvatarFile } from '../../components/ui/AvatarUpload';
 import { calculateSemester } from '../../components/services/calculateSemester';
 import { useNavigate } from 'react-router-dom';
 
@@ -27,6 +27,7 @@ const Profile: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
 
 
   // Memoized semester calculation
@@ -62,7 +63,7 @@ const Profile: React.FC = () => {
       if (profileError && profileError.code === 'PGRST116') {
         // Profile doesn't exist, create it
         console.log('Profile not found, creating new profile for user:', user.id);
-        
+
         const { data: insertData, error: insertError } = await supabase
           .from('profiles')
           .insert([
@@ -94,7 +95,7 @@ const Profile: React.FC = () => {
         currentProfileData = profileData;
         setProfile(profileData);
       }
-      
+
       // Fetch enhanced profile data - use maybeSingle() instead of single() to handle missing records gracefully
       const { data: enhancedData, error: enhancedError } = await supabase
         .from('enhanced_profiles')
@@ -110,7 +111,7 @@ const Profile: React.FC = () => {
       // Merge basic and enhanced profile data
       const mergedProfile = mergeProfileData(currentProfileData, enhancedData);
       setEnhancedProfile(mergedProfile);
-      
+
       setLoading(false);
     } catch (err) {
       logger.error('Failed to fetch profile:', err);
@@ -129,9 +130,17 @@ const Profile: React.FC = () => {
       setError(null);
       setSuccess(null);
 
+      // Upload pending avatar if user selected one
+      let avatarUrl: string | undefined;
+      if (pendingAvatarFile) {
+        avatarUrl = await uploadAvatarFile(user.id, pendingAvatarFile, profile?.avatar_url);
+        setPendingAvatarFile(null);
+      }
+
       const mergedProfile: EnhancedProfile = {
         ...enhancedProfile,
         ...updatedProfile,
+        ...(avatarUrl && { avatar_url: avatarUrl }),
         id: enhancedProfile.id,
       };
 
@@ -160,7 +169,7 @@ const Profile: React.FC = () => {
 
       setEnhancedProfile(mergedProfile);
       setSuccess('Profile updated successfully!');
-      
+
       setTimeout(() => setSuccess(null), 3000);
       logger.info('Profile updated successfully');
     } catch (err) {
@@ -339,47 +348,47 @@ const Profile: React.FC = () => {
                   {/* Cover gradient */}
                   <div className="h-24 bg-gradient-to-r from-indigo-500 to-purple-600 relative">
                     <div className="absolute -bottom-12 left-1/2 -translate-x-1/2">
-                      <Skeleton circle height={96} width={96} className="border-4 border-white dark:border-gray-800" />
+                      <Skeleton circle height={96} width={96} className="bg-gray-300 border-4 border-white dark:border-gray-800" />
                     </div>
                   </div>
-                  
+
                   <div className="pt-14 pb-6 px-6 text-center">
-                    <Skeleton height={28} width="60%" className="mb-1 mx-auto" />
-                    <Skeleton height={16} width="50%" className="mb-3 mx-auto" />
-                    <Skeleton count={2} height={14} className="mb-1" />
+                    <Skeleton height={28} width="60%" className="mb-1 mx-auto bg-gray-300" />
+                    <Skeleton height={16} width="50%" className="mb-3 mx-auto bg-gray-300" />
+                    <Skeleton count={2} height={14} className="mb-1 bg-gray-300" />
                   </div>
-                  
+
                   <div className="border-t border-gray-100 dark:border-gray-700 px-6 py-4 space-y-3">
                     {[...Array(4)].map((_, i) => (
                       <div key={i} className="flex items-center gap-3">
-                        <Skeleton circle height={16} width={16} />
-                        <Skeleton height={16} width="70%" />
+                        <Skeleton circle height={16} width={16} className='bg-gray-300'/>
+                        <Skeleton height={16} width="70%" className='bg-gray-300' />
                       </div>
                     ))}
                   </div>
                 </div>
-                
+
                 {/* Quick Stats Card Skeleton */}
                 <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
-                  <Skeleton height={16} width={120} className="mb-4" />
+                  <Skeleton height={16} width={120} className="mb-4 bg-gray-300" />
                   <div className="grid grid-cols-2 gap-3">
                     {[...Array(4)].map((_, i) => (
                       <div key={i} className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-3 text-center">
-                        <Skeleton height={32} width={40} className="mb-1 mx-auto" />
-                        <Skeleton height={12} width="60%" className="mx-auto" />
+                        <Skeleton height={32} width={40} className="mb-1 mx-auto bg-gray-300" />
+                        <Skeleton height={12} width="60%" className="mx-auto bg-gray-300" />
                       </div>
                     ))}
                   </div>
                 </div>
-                
+
                 {/* Account Info Skeleton */}
                 <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
                   <Skeleton height={16} width={80} className="mb-3" />
                   <div className="space-y-2.5">
                     {[...Array(3)].map((_, i) => (
                       <div key={i} className="flex justify-between">
-                        <Skeleton height={14} width="40%" />
-                        <Skeleton height={14} width="30%" />
+                        <Skeleton height={14} width="40%" className='bg-gray-300'/>
+                        <Skeleton height={14} width="30%" className='bg-gray-300' />
                       </div>
                     ))}
                   </div>
@@ -388,134 +397,128 @@ const Profile: React.FC = () => {
             ) : (
               /* Actual Profile Content */
               <>
-            {/* Profile Info Card */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
-              {/* Cover gradient */}
-              <div className="h-24 bg-gradient-to-r from-indigo-500 to-purple-600 relative">
-                <div className="absolute -bottom-12 left-1/2 -translate-x-1/2">
-                  {profile?.avatar_url ? (
-                    <img
-                      src={profile.avatar_url}
-                      alt={profile.full_name}
-                      className="w-24 h-24 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-lg"
-                    />
-                  ) : (
-                    <div className="w-24 h-24 rounded-full bg-white dark:bg-gray-700 border-4 border-white dark:border-gray-800 shadow-lg flex items-center justify-center">
-                      <FaUserCircle className="text-indigo-400 dark:text-indigo-300 text-5xl" />
+                {/* Profile Info Card */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+                  {/* Cover gradient */}
+                  <div className="h-24 bg-gradient-to-r from-indigo-500 to-purple-600 relative">
+                    <div className="absolute -bottom-12 left-1/2 -translate-x-1/2">
+                      <AvatarUpload
+                        currentUrl={profile?.avatar_url}
+                        name={profile?.full_name}
+                        size="md"
+                        onSelect={(file) => setPendingAvatarFile(file)}
+                      />
                     </div>
-                  )}
-                </div>
-              </div>
+                  </div>
 
-              <div className="pt-14 pb-6 px-6 text-center">
-                <div className="flex items-center justify-center gap-2 mb-1">
-                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-                    {profile?.full_name || 'Student'}
-                  </h2>
-                  {profile?.is_verified && (
-                    <CheckCircle className="h-5 w-5 text-indigo-500 fill-indigo-100" />
-                  )}
-                </div>
-                <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
-                  {profile?.department || 'Department not set'}
-                </p>
-                {profile?.bio && (
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-3 whitespace-pre-line leading-relaxed">
-                    {profile.bio}
-                  </p>
-                )}
-              </div>
+                  <div className="pt-14 pb-6 px-6 text-center">
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                        {profile?.full_name || 'Student'}
+                      </h2>
+                      {profile?.is_verified && (
+                        <CheckCircle className="h-5 w-5 text-indigo-500 fill-indigo-100" />
+                      )}
+                    </div>
+                    <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
+                      {profile?.department || 'Department not set'}
+                    </p>
+                    {profile?.bio && (
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mt-3 whitespace-pre-line leading-relaxed">
+                        {profile.bio}
+                      </p>
+                    )}
+                  </div>
 
-              {/* Info rows */}
-              <div className="border-t border-gray-100 dark:border-gray-700 px-6 py-4 space-y-3">
-                <div className="flex items-center gap-3 text-sm">
-                  <MdEmail className="text-gray-400 w-4 h-4 flex-shrink-0" />
-                  <span className="text-gray-700 dark:text-gray-300 truncate">{profile?.email}</span>
+                  {/* Info rows */}
+                  <div className="border-t border-gray-100 dark:border-gray-700 px-6 py-4 space-y-3">
+                    <div className="flex items-center gap-3 text-sm">
+                      <MdEmail className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                      <span className="text-gray-700 dark:text-gray-300 truncate">{profile?.email}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
+                      <IoMdSchool className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                      <span className="text-gray-700 dark:text-gray-300">Semester {currentSemester}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
+                      <MdCalendarToday className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                      <span className="text-gray-700 dark:text-gray-300">
+                        {profile?.starting_year
+                          ? `${new Date(profile.starting_year).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} — ${profile.ending_year ? new Date(profile.ending_year).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Present'}`
+                          : 'Timeline not set'}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm">
+                      <MdPerson className="text-gray-400 w-4 h-4 flex-shrink-0" />
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${profile?.is_verified
+                          ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+                          : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300'
+                        }`}>
+                        {profile?.is_verified ? 'Verified' : 'Unverified'}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <IoMdSchool className="text-gray-400 w-4 h-4 flex-shrink-0" />
-                  <span className="text-gray-700 dark:text-gray-300">Semester {currentSemester}</span>
-                </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <MdCalendarToday className="text-gray-400 w-4 h-4 flex-shrink-0" />
-                  <span className="text-gray-700 dark:text-gray-300">
-                    {profile?.starting_year
-                      ? `${new Date(profile.starting_year).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} — ${profile.ending_year ? new Date(profile.ending_year).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Present'}`
-                      : 'Timeline not set'}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <MdPerson className="text-gray-400 w-4 h-4 flex-shrink-0" />
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                    profile?.is_verified
-                      ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
-                      : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300'
-                  }`}>
-                    {profile?.is_verified ? 'Verified' : 'Unverified'}
-                  </span>
-                </div>
-              </div>
-            </div>
 
-            {/* Quick Stats Card */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
-              <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">
-                Profile Summary
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-3 text-center">
-                  <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
-                    {enhancedProfile?.skills?.length || 0}
-                  </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Skills</p>
+                {/* Quick Stats Card */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
+                  <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">
+                    Profile Summary
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-3 text-center">
+                      <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+                        {enhancedProfile?.skills?.length || 0}
+                      </p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Skills</p>
+                    </div>
+                    <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 text-center">
+                      <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">
+                        {enhancedProfile?.achievements?.length || 0}
+                      </p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Achievements</p>
+                    </div>
+                    <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3 text-center">
+                      <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+                        {enhancedProfile?.social_links?.length || 0}
+                      </p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Links</p>
+                    </div>
+                    <div className="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-3 text-center">
+                      <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                        {enhancedProfile?.interests?.length || 0}
+                      </p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Interests</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 text-center">
-                  <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">
-                    {enhancedProfile?.achievements?.length || 0}
-                  </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Achievements</p>
-                </div>
-                <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-3 text-center">
-                  <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
-                    {enhancedProfile?.social_links?.length || 0}
-                  </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Links</p>
-                </div>
-                <div className="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-3 text-center">
-                  <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                    {enhancedProfile?.interests?.length || 0}
-                  </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Interests</p>
-                </div>
-              </div>
-            </div>
 
-            {/* Account Info */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
-              <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
-                Account
-              </h3>
-              <div className="space-y-2.5 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-500 dark:text-gray-400">Member since</span>
-                  <span className="text-gray-900 dark:text-white font-medium">
-                    {profile?.created_at ? new Date(profile.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'N/A'}
-                  </span>
+                {/* Account Info */}
+                <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
+                  <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                    Account
+                  </h3>
+                  <div className="space-y-2.5 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-500 dark:text-gray-400">Member since</span>
+                      <span className="text-gray-900 dark:text-white font-medium">
+                        {profile?.created_at ? new Date(profile.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'N/A'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-500 dark:text-gray-400">Last updated</span>
+                      <span className="text-gray-900 dark:text-white font-medium">
+                        {profile?.updated_at ? new Date(profile.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'N/A'}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => fetchProfile()}
+                    className="w-full mt-4 px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg transition-colors"
+                  >
+                    Refresh Data
+                  </button>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500 dark:text-gray-400">Last updated</span>
-                  <span className="text-gray-900 dark:text-white font-medium">
-                    {profile?.updated_at ? new Date(profile.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'N/A'}
-                  </span>
-                </div>
-              </div>
-              <button
-                onClick={() => fetchProfile()}
-                className="w-full mt-4 px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg transition-colors"
-              >
-                Refresh Data
-              </button>
-            </div>
               </>
             )}
           </motion.div>
@@ -527,55 +530,57 @@ const Profile: React.FC = () => {
             transition={{ delay: 0.2 }}
             className="lg:col-span-2"
           >
-            {!loading && enhancedProfile ? (
-              <AdvancedProfile
-                profile={enhancedProfile}
-                onUpdate={handleProfileUpdate}
-                saving={saving}
-              />
-            ) : (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
-                {/* Advanced Profile Skeleton */}
-                <div className="p-6">
-                  {/* Tabs Skeleton */}
-                  <div className="border-b border-gray-200 dark:border-gray-700 mb-6">
-                    <div className="flex space-x-8">
-                      {[...Array(4)].map((_, i) => (
-                        <div key={i} className="flex items-center gap-2 pb-3">
-                          <Skeleton height={20} width={80} />
-                          <Skeleton circle height={20} width={20} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  {/* Content Skeleton */}
-                  <div className="space-y-6">
-                    <div className="flex items-center justify-between">
-                      <Skeleton height={28} width={200} />
-                      <Skeleton height={36} width={120} />
-                    </div>
-                    
-                    {/* Cards Grid Skeleton */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {[...Array(6)].map((_, i) => (
-                        <div key={i} className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 border border-gray-200 dark:border-gray-600">
-                          <div className="flex items-center justify-between mb-2">
-                            <Skeleton height={18} width="70%" />
-                            <Skeleton height={16} width={40} />
+            {!loading && enhancedProfile ?
+              (
+                <AdvancedProfile
+                  profile={enhancedProfile}
+                  onUpdate={handleProfileUpdate}
+                  saving={saving}
+                />
+              ) : 
+              (
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                  {/* Advanced Profile Skeleton */}
+                  <div className="p-6">
+                    {/* Tabs Skeleton */}
+                    <div className="border-b border-gray-200 dark:border-gray-700 mb-6">
+                      <div className="flex space-x-8">
+                        {[...Array(4)].map((_, i) => (
+                          <div key={i} className="flex items-center gap-2 pb-3">
+                            <Skeleton height={20} width={80} className='bg-gray-300'/>
+                            <Skeleton circle height={20} width={20} className='bg-gray-300'/>
                           </div>
-                          <Skeleton height={14} width="90%" className="mb-2" />
-                          <div className="flex justify-between items-center">
-                            <Skeleton height={8} width="60%" />
-                            <Skeleton height={24} width={60} />
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Content Skeleton */}
+                    <div className="space-y-6">
+                      <div className="flex items-center justify-between">
+                        <Skeleton height={28} width={200} className='bg-gray-300'/>
+                        <Skeleton height={36} width={120} className='bg-gray-300'/>
+                      </div>
+
+                      {/* Cards Grid Skeleton */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {[...Array(6)].map((_, i) => (
+                          <div key={i} className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 border border-gray-200 dark:border-gray-600">
+                            <div className="flex items-center justify-between mb-2">
+                              <Skeleton height={18} width="70%" className='bg-gray-300'/>
+                              <Skeleton height={16} width={40} className='bg-gray-300'/>
+                            </div>
+                            <Skeleton height={14} width="90%" className="mb-2" />
+                            <div className="flex justify-between items-center">
+                              <Skeleton height={8} width="60%" className='bg-gray-300'/>
+                              <Skeleton height={24} width={60} className='bg-gray-300'/>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
           </motion.div>
         </div>
       </div>

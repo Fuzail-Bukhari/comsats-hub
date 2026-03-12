@@ -1,19 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../components/AuthContext';
 import {
-  FaCog,
-  FaUser,
   FaLock,
   FaBell,
   FaEye,
   FaDownload,
   FaTrash,
-  FaSave,
   FaCheck,
   FaShieldAlt,
-  FaExclamationTriangle
+  FaExclamationTriangle,
+  FaMoon,
+  FaSun,
+  FaDesktop,
+  FaDatabase
 } from 'react-icons/fa';
 import { logger } from '../../utils/logger';
 import { applyTheme, getInitialTheme } from '../../utils/theme';
@@ -82,11 +83,16 @@ const Settings: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [savedSettings, setSavedSettings] = useState<UserSettings | null>(null);
   const [activeTab, setActiveTab] = useState('privacy');
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState('');
 
-  // Fetch user settings
+  const hasChanges = useMemo(() => {
+    if (!savedSettings) return false;
+    return JSON.stringify(settings) !== JSON.stringify(savedSettings);
+  }, [settings, savedSettings]);
+
   const fetchSettings = async () => {
     try {
       const { data, error } = await supabase
@@ -96,32 +102,28 @@ const Settings: React.FC = () => {
         .single();
 
       if (error) {
-        if (error.code === 'PGRST116') {
-          // No settings found - this is normal for new users
-          // Will use default settings
-        } else {
-          // Some other error
+        if (error.code !== 'PGRST116') {
           logger.error('Settings fetch error:', error);
-          throw error;
         }
       } else if (data) {
-        // Successfully got settings from database
-        setSettings({
+        const loaded: UserSettings = {
           privacy_settings: data.privacy_settings || settings.privacy_settings,
           notification_settings: data.notification_settings || settings.notification_settings,
           security_settings: data.security_settings || settings.security_settings,
           preference_settings: data.preference_settings || settings.preference_settings
-        });
+        };
+        setSettings(loaded);
+        setSavedSettings(loaded); // baseline after load
+      } else {
+        setSavedSettings(settings); // baseline if no row exists yet
       }
     } catch (err) {
       logger.error('Error fetching settings:', err);
-      // Just use default settings - the component will still work
     } finally {
       setLoading(false);
     }
   };
 
-  // Save settings
   const saveSettings = async () => {
     setSaving(true);
     try {
@@ -131,14 +133,13 @@ const Settings: React.FC = () => {
           user_id: user?.id,
           ...settings,
           updated_at: new Date().toISOString()
-        }, {
-          onConflict: 'user_id'
-        });
+        }, { onConflict: 'user_id' });
 
       if (error) throw error;
 
+      setSavedSettings(settings); // baseline after successful save
       setSaved(true);
-      setTimeout(() => setSaved(false), 3000);
+      setTimeout(() => setSaved(false), 2500);
     } catch (err) {
       logger.error('Error saving settings:', err);
       alert('Failed to save settings. Please try again.');
@@ -147,7 +148,6 @@ const Settings: React.FC = () => {
     }
   };
 
-  // Export user data
   const exportUserData = async () => {
     try {
       const { data: profileData, error: profileError } = await supabase
@@ -157,119 +157,72 @@ const Settings: React.FC = () => {
         .single();
 
       if (profileError && profileError.code === 'PGRST116') {
-        // Profile doesn't exist, create it first
-        console.log('Profile not found during export, creating new profile for user:', user?.id);
-        
         const { data: insertData, error: insertError } = await supabase
           .from('profiles')
-          .insert([
-            {
-              id: user?.id,
-              email: user?.email,
-              full_name: user?.user_metadata?.full_name || user?.email?.split('@')[0] || '',
-              is_admin: false,
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString()
-            }
-          ])
+          .insert([{
+            id: user?.id,
+            email: user?.email,
+            full_name: user?.user_metadata?.full_name || user?.email?.split('@')[0] || '',
+            is_admin: false,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }])
           .select('*')
           .single();
 
-        if (insertError) {
-          console.error('Error creating profile during export:', insertError);
-          throw insertError;
-        }
-
-        // Use the newly created profile data
+        if (insertError) throw insertError;
         if (insertData) {
-          console.log('Profile created successfully during export:', insertData);
-          
-          // Create export data with the new profile and empty arrays for notifications
-          const exportData = {
+          downloadJSON({
             profile: insertData,
-            notifications: {
-              user_specific: [],
-              interaction_states: []
-            },
-            settings: settings,
+            notifications: { user_specific: [], interaction_states: [] },
+            settings,
             exportDate: new Date().toISOString()
-          };
-
-          const blob = new Blob([JSON.stringify(exportData, null, 2)], {
-            type: 'application/json'
           });
-
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `comsatshub-data-${new Date().toISOString().split('T')[0]}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
         }
         return;
       } else if (profileError) {
         throw profileError;
       }
 
-      // Get user-specific notifications
       const { data: userNotifications, error: userNotifError } = await supabase
-        .from('notifications')
-        .select('*')
-        .eq('user_id', user?.id);
-
+        .from('notifications').select('*').eq('user_id', user?.id);
       if (userNotifError) throw userNotifError;
 
-      // Get user notification states
       const { data: userNotificationStates, error: statesError } = await supabase
-        .from('user_notifications')
-        .select('*, notifications(*)')
-        .eq('user_id', user?.id);
-
+        .from('user_notifications').select('*, notifications(*)').eq('user_id', user?.id);
       if (statesError) throw statesError;
 
-      const exportData = {
+      downloadJSON({
         profile: profileData,
         notifications: {
           user_specific: userNotifications || [],
           interaction_states: userNotificationStates || []
         },
-        settings: settings,
+        settings,
         exportDate: new Date().toISOString()
-      };
-
-      const blob = new Blob([JSON.stringify(exportData, null, 2)], {
-        type: 'application/json'
       });
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `comsatshub-data-${new Date().toISOString().split('T')[0]}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
     } catch (err) {
       logger.error('Error exporting data:', err);
     }
   };
 
-  // Delete user account
+  const downloadJSON = (data: unknown) => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `comsatshub-data-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const deleteAccount = async () => {
-    if (deleteConfirmation !== 'DELETE') {
-      return;
-    }
-
+    if (deleteConfirmation !== 'DELETE') return;
     try {
-      const { error } = await supabase.rpc('delete_user_account', {
-        user_id: user?.id
-      });
-
+      const { error } = await supabase.rpc('delete_user_account', { user_id: user?.id });
       if (error) throw error;
-
-      // Sign out and redirect
       await supabase.auth.signOut();
       window.location.href = '/';
     } catch (err) {
@@ -277,54 +230,36 @@ const Settings: React.FC = () => {
     }
   };
 
-  // Update setting
-  const updateSetting = (category: keyof UserSettings, key: string, value: any) => {
+  const updateSetting = (category: keyof UserSettings, key: string, value: boolean | string | number) => {
     setSettings(prev => ({
       ...prev,
-      [category]: {
-        ...prev[category],
-        [key]: value
-      }
+      [category]: { ...prev[category], [key]: value }
     }));
-
-    // Apply theme changes immediately
     if (category === 'preference_settings' && key === 'theme') {
-      applyTheme(value);
+      applyTheme(value as 'light' | 'dark' | 'system');
     }
   };
 
   useEffect(() => {
-    if (user?.id) {
-      fetchSettings();
-    } else {
-      setLoading(false);
-    }
+    if (user?.id) fetchSettings();
+    else setLoading(false);
   }, [user?.id]);
 
   useEffect(() => {
-    const initialTheme = getInitialTheme();
-    applyTheme(initialTheme);
+    applyTheme(getInitialTheme());
   }, []);
 
-  const ToggleSwitch = ({
-    checked,
-    onChange,
-    label,
-    description,
-    id
-  }: {
-    checked: boolean;
-    onChange: (checked: boolean) => void;
-    label: string;
-    description: string;
-    id: string;
+  // ── Sub-components ──────────────────────────────────────────
+
+  const Toggle = ({ checked, onChange, label, description, id }: {
+    checked: boolean; onChange: (v: boolean) => void; label: string; description: string; id: string;
   }) => (
-    <div className="flex items-center justify-between py-3">
-      <div className="flex-1">
-        <label htmlFor={id} className="font-medium text-text-primary cursor-pointer">
+    <label htmlFor={id} className="flex items-center justify-between py-3.5 cursor-pointer group">
+      <div className="pr-6">
+        <span className="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
           {label}
-        </label>
-        <p className="text-sm text-text-secondary mt-1">{description}</p>
+        </span>
+        <p className="text-xs text-text-secondary mt-0.5 leading-relaxed">{description}</p>
       </div>
       <button
         type="button"
@@ -332,430 +267,399 @@ const Settings: React.FC = () => {
         aria-checked={checked}
         id={id}
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 ${checked ? 'bg-accent' : 'bg-bg-tertiary'
-          }`}
+        className={`relative inline-flex h-[22px] w-[42px] flex-shrink-0 rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary ${
+          checked ? 'bg-accent' : 'bg-bg-tertiary'
+        }`}
       >
-        <span
-          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${checked ? 'translate-x-6' : 'translate-x-1'
-            }`}
-        />
+        <span className={`pointer-events-none inline-block h-[18px] w-[18px] transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+          checked ? 'translate-x-[22px]' : 'translate-x-[2px]'
+        } mt-[2px]`} />
       </button>
-    </div>
+    </label>
   );
 
-  const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
-    <div className="mb-6">
-      <h3 className="text-xl font-semibold text-text-primary">{title}</h3>
-      {subtitle && <p className="text-sm text-text-secondary mt-1">{subtitle}</p>}
-    </div>
-  );
-
-  const SelectInput = ({
-    id,
-    label,
-    description,
-    value,
-    onChange,
-    options,
-  }: {
-    id: string;
-    label: string;
-    description: string;
-    value: string;
-    onChange: (value: string) => void;
+  const Select = ({ id, label, value, onChange, options }: {
+    id: string; label: string; value: string; onChange: (v: string) => void;
     options: { value: string; label: string }[];
   }) => (
-    <div className="mb-4">
-      <label htmlFor={id} className="block text-sm font-medium text-text-primary mb-1">
-        {label}
-      </label>
-      <p className="text-sm text-text-secondary mb-2">{description}</p>
+    <div className="py-3.5">
+      <label htmlFor={id} className="block text-sm font-medium text-text-primary mb-1.5">{label}</label>
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-accent focus:border-transparent"
+        className="w-full sm:w-64 px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent text-text-primary transition-colors appearance-none cursor-pointer"
       >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>{o.label}</option>
         ))}
       </select>
     </div>
   );
 
+  const Card = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
+    <div className={`bg-bg-primary/60 rounded-xl border border-bg-tertiary/60 p-5 ${className}`}>
+      {children}
+    </div>
+  );
+
+  // ── Tabs config ─────────────────────────────────────────────
+
+  const tabs = [
+    { id: 'privacy', label: 'Privacy', icon: <FaEye /> },
+    { id: 'notifications', label: 'Notifications', icon: <FaBell /> },
+    { id: 'security', label: 'Security', icon: <FaShieldAlt /> },
+    { id: 'preferences', label: 'Preferences', icon: <FaDesktop /> },
+    { id: 'data', label: 'Data', icon: <FaDatabase /> }
+  ];
+
+  const themeIcons: Record<string, React.ReactNode> = {
+    light: <FaSun className="text-amber-400" />,
+    dark: <FaMoon className="text-indigo-400" />,
+    system: <FaDesktop className="text-text-secondary" />
+  };
+
+  // ── Loading state ───────────────────────────────────────────
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
-  const tabs = [
-    { id: 'privacy', label: 'Privacy', icon: <FaEye className="text-base" /> },
-    { id: 'notifications', label: 'Notifications', icon: <FaBell className="text-base" /> },
-    { id: 'security', label: 'Security', icon: <FaShieldAlt className="text-base" /> },
-    { id: 'preferences', label: 'Preferences', icon: <FaCog className="text-base" /> },
-    { id: 'data', label: 'Data & Account', icon: <FaUser className="text-base" /> }
-  ];
+  // ── Render ──────────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen bg-bg-primary py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+    <div className="min-h-screen bg-bg-primary">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+
         {/* Header */}
         <motion.div
-          initial={{ y: -20, opacity: 0 }}
+          initial={{ y: -8, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8"
+          className="flex items-center justify-between mb-8"
         >
           <div>
-            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent to-accent-hover">
-              Account Settings
-            </h1>
-            <p className="text-text-secondary mt-1">
-              Manage your preferences and privacy settings
-            </p>
+            <h1 className="text-2xl font-bold text-text-primary">Settings</h1>
+            <p className="text-sm text-text-secondary mt-1">Manage your account and preferences</p>
           </div>
-          <div className="flex items-center gap-3 w-full sm:w-auto">
-            {saved && (
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className="flex items-center gap-2 text-status-success-text bg-status-success-bg px-3 py-1.5 rounded-lg"
-              >
-                <FaCheck className="text-sm" />
-                <span className="text-sm">Changes saved</span>
-              </motion.div>
-            )}
-            <button
-              onClick={saveSettings}
-              disabled={saving}
-              className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover disabled:opacity-50 disabled:cursor-not-allowed text-text-tertiary rounded-lg transition-all shadow-sm hover:shadow-accent"
-            >
-              {saving ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  <span>Saving...</span>
-                </>
-              ) : (
-                <>
-                  <FaSave /> <span>Save Settings</span>
-                </>
+
+          <div className="flex items-center gap-3">
+            <AnimatePresence>
+              {saved && (
+                <motion.span
+                  initial={{ opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 8 }}
+                  className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-status-success-text"
+                >
+                  <FaCheck className="text-[10px]" /> Saved
+                </motion.span>
               )}
-            </button>
+            </AnimatePresence>
+            {hasChanges && (
+              <button
+                onClick={saveSettings}
+                disabled={saving}
+                className="px-4 py-2 text-sm font-medium bg-accent hover:bg-accent-hover disabled:opacity-50 text-white rounded-lg transition-colors"
+              >
+                {saving ? 'Saving…' : 'Save changes'}
+              </button>
+            )}
           </div>
         </motion.div>
 
-        {/* Main Content */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.1 }}
-          className="bg-bg-secondary rounded-xl shadow-sm border border-bg-tertiary overflow-hidden"
-        >
-          <div className="flex flex-col md:flex-row">
-            {/* Sidebar */}
-            <div className="w-full md:w-56 bg-bg-tertiary p-4 md:p-6 border-b md:border-b-0 md:border-r border-bg-tertiary">
-              <nav className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:gap-1 md:overflow-visible">
-                {tabs.map(tab => (
+        {/* Layout */}
+        <div className="flex flex-col sm:flex-row gap-6">
+
+          {/* Sidebar nav */}
+          <nav className="sm:w-44 flex-shrink-0">
+            <div className="flex sm:flex-col gap-1 overflow-x-auto pb-2 sm:pb-0 sm:sticky sm:top-8">
+              {tabs.map(tab => {
+                const isActive = activeTab === tab.id;
+                return (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all whitespace-nowrap ${activeTab === tab.id
-                      ? 'bg-accent text-text-tertiary shadow-sm'
-                      : 'text-text-secondary hover:bg-bg-quaternary'
-                      }`}
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
+                      isActive
+                        ? 'bg-accent/10 text-accent'
+                        : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
+                    }`}
                   >
-                    {tab.icon}
+                    <span className={`text-xs ${isActive ? 'text-accent' : 'text-text-secondary'}`}>{tab.icon}</span>
                     {tab.label}
                   </button>
-                ))}
-              </nav>
+                );
+              })}
             </div>
+          </nav>
 
-            {/* Content */}
-            <div className="flex-1 p-6">
-              {/* Privacy Tab */}
-              {activeTab === 'privacy' && (
-                <div className="space-y-6">
-                  <SectionHeader
-                    title="Privacy Settings"
-                    subtitle="Control what information is visible on your profile"
-                  />
-
-                  <div className="space-y-4">
-                    <ToggleSwitch
-                      id="show-email"
-                      checked={settings.privacy_settings.show_email}
-                      onChange={(val) => updateSetting('privacy_settings', 'show_email', val)}
-                      label="Show Email Address"
-                      description="Allow others to see your email address"
-                    />
-
-                    <ToggleSwitch
-                      id="show-phone"
-                      checked={settings.privacy_settings.show_phone}
-                      onChange={(val) => updateSetting('privacy_settings', 'show_phone', val)}
-                      label="Show Phone Number"
-                      description="Allow others to see your phone number"
-                    />
-
-                    <ToggleSwitch
-                      id="show-social-links"
-                      checked={settings.privacy_settings.show_social_links}
-                      onChange={(val) => updateSetting('privacy_settings', 'show_social_links', val)}
-                      label="Show Social Links"
-                      description="Display your social media links on your profile"
-                    />
-
-                    <SelectInput
-                      id="profile-visibility"
-                      label="Profile Visibility"
-                      description="Control who can see your profile"
+          {/* Content */}
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="flex-1 min-w-0"
+          >
+            {/* ── Privacy ────────────────────────── */}
+            {activeTab === 'privacy' && (
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-lg font-semibold text-text-primary">Privacy</h2>
+                  <p className="text-sm text-text-secondary mt-0.5">Control your profile visibility</p>
+                </div>
+                <Card className='border-gray-600'>
+                  <div className="divide-y divide-bg-tertiary">
+                    <Toggle id="show-email" checked={settings.privacy_settings.show_email}
+                      onChange={(v) => updateSetting('privacy_settings', 'show_email', v)}
+                      label="Email address" description="Allow others to see your email" />
+                    <Toggle id="show-phone" checked={settings.privacy_settings.show_phone}
+                      onChange={(v) => updateSetting('privacy_settings', 'show_phone', v)}
+                      label="Phone number" description="Allow others to see your phone number" />
+                    <Toggle id="show-social" checked={settings.privacy_settings.show_social_links}
+                      onChange={(v) => updateSetting('privacy_settings', 'show_social_links', v)}
+                      label="Social links" description="Show your social media on your profile" />
+                    <Select id="profile-visibility"
+                      label="Profile visibility"
                       value={settings.privacy_settings.profile_visibility}
-                      onChange={(val) => updateSetting('privacy_settings', 'profile_visibility', val)}
+                      onChange={(v) => updateSetting('privacy_settings', 'profile_visibility', v)}
                       options={[
-                        { value: 'public', label: 'Public - Anyone can see' },
-                        { value: 'private', label: 'Private - Only you can see' }
+                        { value: 'public', label: 'Public — visible to everyone' },
+                        { value: 'private', label: 'Private — only you' }
                       ]}
                     />
                   </div>
+                </Card>
+              </div>
+            )}
+
+            {/* ── Notifications ──────────────────── */}
+            {activeTab === 'notifications' && (
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-lg font-semibold text-text-primary">Notifications</h2>
+                  <p className="text-sm text-text-secondary mt-0.5">Choose how you receive updates</p>
                 </div>
-              )}
-
-              {/* Notifications Tab */}
-              {activeTab === 'notifications' && (
-                <div className="space-y-6">
-                  <SectionHeader
-                    title="Notification Preferences"
-                    subtitle="Choose how you want to receive notifications"
-                  />
-
-                  <div className="space-y-4">
-                    <ToggleSwitch
-                      id="email-notifications"
-                      checked={settings.notification_settings.email_notifications}
-                      onChange={(val) => updateSetting('notification_settings', 'email_notifications', val)}
-                      label="Email Notifications"
-                      description="Receive important updates via email"
-                    />
-
-                    <ToggleSwitch
-                      id="push-notifications"
-                      checked={settings.notification_settings.push_notifications}
-                      onChange={(val) => updateSetting('notification_settings', 'push_notifications', val)}
-                      label="Push Notifications"
-                      description="Get real-time updates in your browser"
-                    />
-
-                    <ToggleSwitch
-                      id="marketing-emails"
-                      checked={settings.notification_settings.marketing_emails}
-                      onChange={(val) => updateSetting('notification_settings', 'marketing_emails', val)}
-                      label="Marketing Emails"
-                      description="Receive promotional offers and updates"
-                    />
-
-                    <ToggleSwitch
-                      id="security-alerts"
-                      checked={settings.notification_settings.security_alerts}
-                      onChange={(val) => updateSetting('notification_settings', 'security_alerts', val)}
-                      label="Security Alerts"
-                      description="Get notified about important security events"
-                    />
+                <Card className='border-gray-600'>
+                  <div className="divide-y divide-bg-tertiary">
+                    <Toggle id="email-notif" checked={settings.notification_settings.email_notifications}
+                      onChange={(v) => updateSetting('notification_settings', 'email_notifications', v)}
+                      label="Email notifications" description="Receive updates via email" />
+                    <Toggle id="push-notif" checked={settings.notification_settings.push_notifications}
+                      onChange={(v) => updateSetting('notification_settings', 'push_notifications', v)}
+                      label="Push notifications" description="Get real-time browser notifications" />
+                    <Toggle id="marketing" checked={settings.notification_settings.marketing_emails}
+                      onChange={(v) => updateSetting('notification_settings', 'marketing_emails', v)}
+                      label="Marketing emails" description="Promotional offers and updates" />
+                    <Toggle id="security-alerts" checked={settings.notification_settings.security_alerts}
+                      onChange={(v) => updateSetting('notification_settings', 'security_alerts', v)}
+                      label="Security alerts" description="Important security-related notifications" />
                   </div>
+                </Card>
+              </div>
+            )}
+
+            {/* ── Security ───────────────────────── */}
+            {activeTab === 'security' && (
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-lg font-semibold text-text-primary">Security</h2>
+                  <p className="text-sm text-text-secondary mt-0.5">Protect your account</p>
                 </div>
-              )}
-
-              {/* Security Tab */}
-              {activeTab === 'security' && (
-                <div className="space-y-6">
-                  <SectionHeader
-                    title="Security Settings"
-                    subtitle="Manage your account security preferences"
-                  />
-
-                  <div className="space-y-4">
-                    <ToggleSwitch
-                      id="two-factor"
-                      checked={settings.security_settings.two_factor_enabled}
-                      onChange={(val) => updateSetting('security_settings', 'two_factor_enabled', val)}
-                      label="Two-Factor Authentication"
-                      description="Add an extra layer of security to your account"
-                    />
-
-                    <ToggleSwitch
-                      id="login-alerts"
-                      checked={settings.security_settings.login_alerts}
-                      onChange={(val) => updateSetting('security_settings', 'login_alerts', val)}
-                      label="Login Alerts"
-                      description="Get notified when someone logs into your account"
-                    />
-
-                    <div className="pt-4 border-t border-bg-tertiary">
-                      <h4 className="font-medium text-text-primary mb-3">Change Password</h4>
-                      <button
-                        onClick={() => window.location.href = '/reset-password'}
-                        className="flex items-center gap-2 px-4 py-2 bg-bg-tertiary hover:bg-bg-quaternary text-text-primary rounded-lg transition-colors"
-                      >
-                        <FaLock /> Change Password
-                      </button>
+                <Card className='border-gray-600'>
+                  <div className="divide-y divide-bg-tertiary">
+                    <Toggle id="two-factor" checked={settings.security_settings.two_factor_enabled}
+                      onChange={(v) => updateSetting('security_settings', 'two_factor_enabled', v)}
+                      label="Two-factor authentication" description="Extra layer of security on login" />
+                    <Toggle id="login-alerts" checked={settings.security_settings.login_alerts}
+                      onChange={(v) => updateSetting('security_settings', 'login_alerts', v)}
+                      label="Login alerts" description="Get notified of new sign-ins" />
+                  </div>
+                </Card>
+                <Card className='border-gray-600'>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-text-primary">Password</p>
+                      <p className="text-xs text-text-secondary mt-0.5">Update your account password</p>
                     </div>
+                    <button
+                      onClick={() => window.location.href = '/reset-password'}
+                      className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent/10 rounded-lg transition-colors"
+                    >
+                      <FaLock className="text-xs" /> Change
+                    </button>
                   </div>
+                </Card>
+              </div>
+            )}
+
+            {/* ── Preferences ────────────────────── */}
+            {activeTab === 'preferences' && (
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-lg font-semibold text-text-primary">Preferences</h2>
+                  <p className="text-sm text-text-secondary mt-0.5">Customize your experience</p>
                 </div>
-              )}
 
-              {/* Preferences Tab */}
-              {activeTab === 'preferences' && (
-                <div className="space-y-6">
-                  <SectionHeader
-                    title="Preferences"
-                    subtitle="Customize your experience"
-                  />
+                {/* Theme picker */}
+                <Card className='border-gray-600'>
+                  <p className="text-sm font-medium text-text-primary mb-3">Appearance</p>
+                  <div className="flex gap-2">
+                    {(['light', 'dark', 'system'] as const).map((t) => (
+                      <button
+                        key={t}
+                        onClick={() => updateSetting('preference_settings', 'theme', t)}
+                        className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border transition-all ${
+                          settings.preference_settings.theme === t
+                            ? 'border-accent bg-accent/10 text-accent'
+                            : 'border-bg-tertiary/60 text-text-secondary hover:border-bg-tertiary hover:text-text-primary'
+                        }`}
+                      >
+                        {themeIcons[t]}
+                        <span className="capitalize">{t}</span>
+                      </button>
+                    ))}
+                  </div>
+                </Card>
 
-                  <div className="space-y-4">
-                    <SelectInput
-                      id="theme-preference"
-                      label="Theme"
-                      description="Choose your preferred color scheme"
-                      value={settings.preference_settings.theme}
-                      onChange={(val) => updateSetting('preference_settings', 'theme', val)}
-                      options={[
-                        { value: 'light', label: 'Light' },
-                        { value: 'dark', label: 'Dark' },
-                        { value: 'system', label: 'System Default' }
-                      ]}
-                    />
-
-                    <SelectInput
-                      id="language-preference"
-                      label="Language"
-                      description="Select your preferred language"
+                <Card className='border-gray-600'>
+                  <div className="divide-y divide-bg-tertiary">
+                    <Select id="language" label="Language"
                       value={settings.preference_settings.language}
-                      onChange={(val) => updateSetting('preference_settings', 'language', val)}
+                      onChange={(v) => updateSetting('preference_settings', 'language', v)}
                       options={[
                         { value: 'en', label: 'English' },
-                        { value: 'ur', label: 'Urdu' }
+                        { value: 'ur', label: 'اردو (Urdu)' }
                       ]}
                     />
-
-                    <SelectInput
-                      id="timezone-preference"
-                      label="Timezone"
-                      description="Set your local timezone"
+                    <Select id="timezone" label="Timezone"
                       value={settings.preference_settings.timezone}
-                      onChange={(val) => updateSetting('preference_settings', 'timezone', val)}
+                      onChange={(v) => updateSetting('preference_settings', 'timezone', v)}
                       options={[
                         { value: 'UTC', label: 'UTC' },
-                        { value: 'Asia/Karachi', label: 'Asia/Karachi (PKT)' },
-                        { value: 'America/New_York', label: 'America/New York (EST)' },
-                        { value: 'Europe/London', label: 'Europe/London (GMT)' }
+                        { value: 'Asia/Karachi', label: 'Pakistan (PKT)' },
+                        { value: 'America/New_York', label: 'New York (EST)' },
+                        { value: 'Europe/London', label: 'London (GMT)' }
                       ]}
                     />
                   </div>
+                </Card>
+              </div>
+            )}
+
+            {/* ── Data ───────────────────────────── */}
+            {activeTab === 'data' && (
+              <div className="space-y-5">
+                <div>
+                  <h2 className="text-lg font-semibold text-text-primary">Data & Account</h2>
+                  <p className="text-sm text-text-secondary mt-0.5">Export or delete your data</p>
                 </div>
-              )}
 
-              {/* Data & Account Tab */}
-              {activeTab === 'data' && (
-                <div className="space-y-6">
-                  <SectionHeader
-                    title="Account Management"
-                    subtitle="Manage your data and account settings"
-                  />
-
-                  <div className="space-y-6">
-                    <div className="p-4 bg-bg-primary rounded-lg border border-bg-tertiary">
-                      <h4 className="font-medium text-text-primary mb-2">Export Data</h4>
-                      <p className="text-sm text-text-secondary mb-4">
-                        Download all your data in JSON format
-                      </p>
-                      <button
-                        onClick={exportUserData}
-                        className="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-text-tertiary rounded-lg transition-colors"
-                      >
-                        <FaDownload /> Export My Data
-                      </button>
+                <Card className='border-gray-600'>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-text-primary">Export data</p>
+                      <p className="text-xs text-text-secondary mt-0.5">Download all your data as JSON</p>
                     </div>
+                    <button
+                      onClick={exportUserData}
+                      className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent/10 rounded-lg transition-colors"
+                    >
+                      <FaDownload className="text-xs" /> Export
+                    </button>
+                  </div>
+                </Card>
 
-                    <div className="p-4 bg-status-error-bg rounded-lg border border-status-error-hover">
-                      <div className="flex items-center gap-2 text-status-error-text mb-2">
-                        <FaExclamationTriangle />
-                        <h4 className="font-medium">Danger Zone</h4>
-                      </div>
-                      <p className="text-sm text-text-secondary mb-4">
-                        This action cannot be undone. All your data will be permanently deleted.
+                <div className="rounded-xl border border-status-error-bg p-5">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-full bg-status-error-bg flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <FaExclamationTriangle className="text-status-error-text text-xs" />
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-text-primary">Delete account</p>
+                      <p className="text-xs text-text-secondary mt-0.5 mb-3">
+                        Permanently remove your account and all associated data. This cannot be undone.
                       </p>
                       <button
                         onClick={() => setShowDeleteDialog(true)}
-                        className="flex items-center gap-2 px-4 py-2 bg-status-error-text hover:bg-red-700 text-white rounded-lg transition-colors"
+                        className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-status-error-text hover:bg-status-error-bg rounded-lg transition-colors"
                       >
-                        <FaTrash /> Delete Account
+                        <FaTrash className="text-xs" /> Delete account
                       </button>
                     </div>
                   </div>
                 </div>
-              )}
-            </div>
-          </div>
-        </motion.div>
+              </div>
+            )}
+          </motion.div>
+        </div>
+      </div>
 
-        {/* Delete Account Dialog */}
+      {/* Delete confirmation dialog */}
+      <AnimatePresence>
         {showDeleteDialog && (
-          <div className="fixed inset-0 bg-gray-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+            onClick={() => { setShowDeleteDialog(false); setDeleteConfirmation(''); }}
+          >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-bg-secondary rounded-xl shadow-lg max-w-md w-full p-6 border border-status-error-hover"
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-bg-secondary rounded-xl shadow-xl max-w-sm w-full p-6"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <FaExclamationTriangle className="text-status-error-text text-xl" />
-                <h3 className="text-lg font-bold text-text-primary">
-                  Delete Account
-                </h3>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-9 h-9 rounded-full bg-status-error-bg flex items-center justify-center">
+                  <FaExclamationTriangle className="text-status-error-text text-sm" />
+                </div>
+                <h3 className="text-base font-semibold text-text-primary">Delete account</h3>
               </div>
 
-              <p className="text-text-secondary mb-4">
-                This action cannot be undone. All your data, messages, and settings will be permanently deleted.
+              <p className="text-sm text-text-secondary mb-4 leading-relaxed">
+                All your data, messages, and settings will be permanently deleted. This action cannot be undone.
               </p>
 
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-text-primary mb-2">
-                  Type "DELETE" to confirm
+              <div className="mb-5">
+                <label className="block text-xs font-medium text-text-secondary mb-1.5">
+                  Type <span className="font-mono text-text-primary">DELETE</span> to confirm
                 </label>
                 <input
                   type="text"
                   value={deleteConfirmation}
                   onChange={(e) => setDeleteConfirmation(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-bg-tertiary bg-bg-primary text-text-primary focus:ring-2 focus:ring-status-error-text focus:border-transparent"
+                  className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-2 focus:ring-status-error-text focus:border-status-error-text text-text-primary"
                   placeholder="DELETE"
+                  autoFocus
                 />
               </div>
 
-              <div className="flex justify-end gap-3">
+              <div className="flex justify-end gap-2">
                 <button
-                  onClick={() => {
-                    setShowDeleteDialog(false);
-                    setDeleteConfirmation('');
-                  }}
-                  className="px-4 py-2 bg-bg-tertiary hover:bg-bg-quaternary text-text-primary rounded-lg transition-colors"
+                  onClick={() => { setShowDeleteDialog(false); setDeleteConfirmation(''); }}
+                  className="px-4 py-2 text-sm font-medium text-text-primary hover:bg-bg-tertiary rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={deleteAccount}
                   disabled={deleteConfirmation !== 'DELETE'}
-                  className="px-4 py-2 bg-status-error-text hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-medium bg-status-error-text hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
                 >
-                  Delete Account
+                  Delete account
                 </button>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
     </div>
   );
 };

@@ -25,6 +25,7 @@ import ProfileVerification from './pages/ProfileVerification';
 import ProgrammingNotes from './pages/ProgrammingNotes';
 import UserProfile from './pages/user/Profile';
 import UserFeedback from './pages/user/Feedback';
+import UserNotifications from './pages/user/Notifications';
 import TimetableBuilder from './pages/user/TimetableBuilder';
 import AdminNotifications from './pages/admin/Notifications';
 import AdminFeedback from './pages/admin/Feedback';
@@ -71,6 +72,7 @@ function App() {
                 <Route path="/dashboard" element={<UserDashboard />} />
                 <Route path="/profile" element={<UserProfile />} />
                 <Route path="/feedback" element={<UserFeedback />} />
+                <Route path="/notifications" element={<UserNotifications />} />
                 <Route path="/settings" element={<UserSettings />} />
                 <Route path="/team-management" element={<VerifiedRoute><TeamManagementDisabled /></VerifiedRoute>} />
                 <Route path="/faculty-review" element={<FacultyReview />} />

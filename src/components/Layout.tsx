@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { supabase } from '../lib/supabase';
-import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap, Calendar } from 'lucide-react';
+import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap, Calendar, Bell } from 'lucide-react';
 import { RiAdminLine } from "react-icons/ri";
 import Logo from './ui/Logo';
 import Button from './ui/button';
@@ -431,6 +431,14 @@ const Layout: React.FC = () => {
                       isCollapsed={isCollapsed && !isMobile}
                       onClick={closeSidebar}
                     />
+                    <NavItem
+                      to="/notifications"
+                      icon={<Bell />}
+                      label="Notifications"
+                      isActive={activePath.startsWith('/notifications')}
+                      isCollapsed={isCollapsed && !isMobile}
+                      onClick={closeSidebar}
+                    />
                   </div>
 
                   {/* Academic Section for Users */}
@@ -554,7 +562,7 @@ const Layout: React.FC = () => {
         className="flex-1 flex flex-col"
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
       >
-        <main className="py-6 px-4 sm:px-6 lg:px-8 flex-grow overflow-y-auto">
+        <main className="py-6 px-4 sm:px-6 lg:px-8 h-screen flex-grow overflow-y-auto">
           <Outlet context={{ handleError }} />
         </main>
       </motion.div>

@@ -9,14 +9,14 @@ import { FiEdit, FiSave, FiX, FiExternalLink } from 'react-icons/fi';
 import { FaRobot, FaCode, FaBook, FaGraduationCap, FaUserCircle } from 'react-icons/fa';
 import { IoMdSchool } from 'react-icons/io';
 import { MdEmail, MdPerson, MdCalendarToday } from 'react-icons/md';
-import { User, Users, Loader2 } from 'lucide-react';
+import { User, Users } from 'lucide-react';
 import { sanitizeInput, isValidEmail } from '../../utils/validation';
 import { logger } from '../../utils/logger';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import ProfileCompletion from '../../components/ui/ProfileCompletion';
 import { mergeProfileData, EnhancedProfileTableData } from '../../interface/enhancedProfile';
-import NotificationsPanel from '../../components/NotificationsPanel';
+import AvatarUpload, { uploadAvatarFile } from '../../components/ui/AvatarUpload';
 import TeamDashboard from '../../components/TeamDashboard';
 import VerificationBanner from '../../components/ui/VerificationBanner';
 
@@ -55,20 +55,9 @@ const AI_TOOLS = [
 interface FormErrors {
   full_name?: string;
   email?: string;
-  avatar_url?: string;
   department?: string;
   bio?: string;
 }
-
-// Validate URL format
-const isValidURL = (url: string): boolean => {
-  try {
-    new URL(url);
-    return url.startsWith('http://') || url.startsWith('https://');
-  } catch {
-    return false;
-  }
-};
 
 // Validate form data
 const validateFormData = (data: Partial<Profile>): FormErrors => {
@@ -80,10 +69,6 @@ const validateFormData = (data: Partial<Profile>): FormErrors => {
 
   if (data.email && !isValidEmail(data.email)) {
     errors.email = 'Please enter a valid email address';
-  }
-
-  if (data.avatar_url && data.avatar_url.trim() && !isValidURL(data.avatar_url)) {
-    errors.avatar_url = 'Please enter a valid URL';
   }
 
   if (data.bio && data.bio.length > 500) {
@@ -159,6 +144,7 @@ const UserDashboard = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [formData, setFormData] = useState<Partial<Profile>>({});
   const [formErrors, setFormErrors] = useState<FormErrors>({});
+  const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
   const [showVerificationMessage, setShowVerificationMessage] = useState(false);
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -323,6 +309,13 @@ const UserDashboard = () => {
       setIsSaving(true);
       setError('');
 
+      // Upload pending avatar if user selected one
+      let newAvatarUrl: string | undefined;
+      if (pendingAvatarFile) {
+        newAvatarUrl = await uploadAvatarFile(user.id, pendingAvatarFile, profile?.avatar_url);
+        setPendingAvatarFile(null);
+      }
+
       // Sanitize all string inputs before saving - preserve internal spaces for text fields
       const sanitizedData = {
         ...formData,
@@ -330,7 +323,7 @@ const UserDashboard = () => {
         email: formData.email ? sanitizeInput(formData.email.toLowerCase()) : undefined,
         department: formData.department ? formData.department.replace(/[<>]/g, '').trim() : undefined,
         bio: formData.bio ? formData.bio.replace(/[<>]/g, '').trim() : undefined,
-        avatar_url: formData.avatar_url ? formData.avatar_url.trim() : undefined,
+        ...(newAvatarUrl && { avatar_url: newAvatarUrl }),
       };
 
       const { data, error } = await supabase
@@ -387,7 +380,6 @@ const UserDashboard = () => {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <NotificationsPanel />
             <ConnectionStatus />
           </div>
         </motion.div>
@@ -508,27 +500,14 @@ const UserDashboard = () => {
                   className="overflow-hidden border-t border-gray-200 dark:border-gray-700"
                 >
                   <div className="p-6 md:p-8 bg-gray-50 dark:bg-gray-800/50">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-text-secondary">
                       <div className="space-y-6">
                         <div className="flex flex-col items-center">
-                          {profile?.avatar_url ? (
-                            <img
-                              src={profile?.avatar_url || "/default-avatar.png"}
-                              alt={profile.full_name}
-                              className="w-24 h-24 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-lg mb-4"
-                            />
-                          ) : (
-                            <div className="w-24 h-24 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center mb-4">
-                              <FaUserCircle className="text-indigo-500 dark:text-indigo-400 text-4xl" />
-                            </div>
-                          )}
-                          <FormField
-                            label="Avatar URL"
-                            name="avatar_url"
-                            value={formData.avatar_url}
-                            error={formErrors.avatar_url}
-                            placeholder="https://example.com/avatar.jpg"
-                            onChange={handleInputChange}
+                          <AvatarUpload
+                            currentUrl={profile?.avatar_url}
+                            name={profile?.full_name}
+                            size="md"
+                            onSelect={(file) => setPendingAvatarFile(file)}
                           />
                         </div>
                         <div className="space-y-4">

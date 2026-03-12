@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Search, Save, FolderOpen } from 'lucide-react';
+import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Search, Save, FolderOpen, ChevronDown } from 'lucide-react';
 import Button from '../../components/ui/button';
 import { useAuth } from '../../components/AuthContext';
 import { supabase } from '../../lib/supabase';
@@ -11,7 +11,7 @@ import {
   Conflict,
   SavedTimetable
 } from '../../interface/timetable.types';
-import '../../api/timetableAPI'; // Initialize the API mock
+import '../../api/timetableAPI';
 
 const TimetableBuilder: React.FC = () => {
   const [courses, setCourses] = useState<string[]>([]);
@@ -25,23 +25,18 @@ const TimetableBuilder: React.FC = () => {
   const [conflicts, setConflicts] = useState<Conflict[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // Loading states for different operations
   const [loadingCourses, setLoadingCourses] = useState(false);
   const [loadingFaculties, setLoadingFaculties] = useState(false);
   const [loadingSections, setLoadingSections] = useState(false);
 
-  // UI states
   const [activeTab, setActiveTab] = useState<'builder' | 'timetable'>('builder');
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredCourses, setFilteredCourses] = useState<string[]>([]);
-  const [courseInput, setCourseInput] = useState('');
 
-  // Conflict resolution state
   const [showConflictDialog, setShowConflictDialog] = useState(false);
   const [currentConflicts, setCurrentConflicts] = useState<Conflict[]>([]);
   const [conflictResolutions, setConflictResolutions] = useState<Record<string, 'existing' | 'new'>>({});
 
-  // Save timetable state
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [showLoadDialog, setShowLoadDialog] = useState(false);
   const [savedTimetables, setSavedTimetables] = useState<SavedTimetable[]>([]);
@@ -58,13 +53,11 @@ const TimetableBuilder: React.FC = () => {
 
   const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-  // Load courses on component mount
   useEffect(() => {
     loadCourses();
     initializeTimetable();
   }, []);
 
-  // Filter courses based on search term
   useEffect(() => {
     if (searchTerm) {
       setFilteredCourses(
@@ -106,7 +99,6 @@ const TimetableBuilder: React.FC = () => {
 
   const handleCourseSelect = async (courseName: string) => {
     setSelectedCourse(courseName);
-    setCourseInput(courseName);
     setSelectedFaculty('');
     setSectionOptions([]);
     setSelectedSectionIndex(-1);
@@ -156,7 +148,6 @@ const TimetableBuilder: React.FC = () => {
 
     const selectedSection = sectionOptions[selectedSectionIndex];
 
-    // Add all time slots for this section
     selectedSection.time_slots.forEach(timeSlot => {
       const courseData: CourseSelection = {
         course_name: selectedCourse,
@@ -174,13 +165,11 @@ const TimetableBuilder: React.FC = () => {
       setSelectedCourses(prev => [...prev, courseData]);
     });
 
-    // Reset form
     setSelectedCourse('');
     setSelectedFaculty('');
     setSectionOptions([]);
     setSelectedSectionIndex(-1);
     setSearchTerm('');
-    setCourseInput('');
   };
 
   const removeCourseGroup = (courseName: string, section: string) => {
@@ -201,12 +190,8 @@ const TimetableBuilder: React.FC = () => {
     try {
       const response = await fetch('/api/timetable/generate', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          courses: selectedCourses
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courses: selectedCourses })
       });
 
       if (response.ok) {
@@ -214,14 +199,12 @@ const TimetableBuilder: React.FC = () => {
         setTimetable(result.timetable);
         setConflicts(result.conflicts);
 
-        // Show conflict dialog if there are conflicts
         if (result.conflicts.length > 0) {
           setCurrentConflicts(result.conflicts);
           setShowConflictDialog(true);
-          // Group conflicts by course and initialize resolutions
+
           const courseConflicts = new Set<string>();
           result.conflicts.forEach((conflict: Conflict) => {
-            // Find the course name for the new conflicting course
             const conflictingCourse = selectedCourses.find(course =>
               course.selected_option.faculty === conflict.new.faculty &&
               course.selected_option.day === conflict.new.day &&
@@ -233,7 +216,6 @@ const TimetableBuilder: React.FC = () => {
             }
           });
 
-          // Initialize conflict resolutions with 'existing' as default (per course)
           const initialResolutions: Record<string, 'existing' | 'new'> = {};
           courseConflicts.forEach((courseName) => {
             initialResolutions[courseName] = 'existing';
@@ -246,7 +228,6 @@ const TimetableBuilder: React.FC = () => {
     }
   };
 
-  // Handle conflict resolution (now per course, not per time slot)
   const handleConflictResolution = (courseName: string, choice: 'existing' | 'new') => {
     setConflictResolutions(prev => ({
       ...prev,
@@ -254,58 +235,40 @@ const TimetableBuilder: React.FC = () => {
     }));
   };
 
-  // Apply conflict resolutions and regenerate timetable
   const applyConflictResolutions = async () => {
     let updatedCourses = [...selectedCourses];
-
-    // Process each course that has conflicts
     const conflictedCourses = getConflictedCourses();
 
     conflictedCourses.forEach(courseGroup => {
       const resolution = conflictResolutions[courseGroup.courseName];
 
       if (resolution === 'existing') {
-        // Remove the new conflicting course completely
         updatedCourses = updatedCourses.filter(course => {
-          // Remove all instances of the new conflicting course
           return !(course.course_name === courseGroup.courseName &&
             course.selected_option.faculty === courseGroup.newCourseInfo.faculty &&
             course.selected_option.class_identifier === courseGroup.newCourseInfo.class_identifier);
         });
       } else if (resolution === 'new') {
-        // Remove ALL time slots of ALL existing courses that conflict with the new course
-        // Since courses are grouped by course name + faculty, we need to remove entire groups
-
-        // Get all existing course-faculty combinations that conflict with this new course
         courseGroup.existingCourses.forEach(courseId => {
           const [courseName, faculty] = courseId.split('|');
           updatedCourses = updatedCourses.filter(course => {
-            // Remove ALL slots of this specific course-faculty combination
             return !(course.course_name === courseName &&
               course.selected_option.faculty === faculty);
           });
         });
-
-        // The new course is already in selectedCourses, so we keep it
       }
     });
 
-    // Update selected courses first
     setSelectedCourses(updatedCourses);
     setShowConflictDialog(false);
     setCurrentConflicts([]);
     setConflictResolutions({});
 
-    // Generate timetable with updated courses and check for new conflicts
     try {
       const response = await fetch('/api/timetable/generate', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          courses: updatedCourses
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courses: updatedCourses })
       });
 
       if (response.ok) {
@@ -313,11 +276,10 @@ const TimetableBuilder: React.FC = () => {
         setTimetable(result.timetable);
         setConflicts(result.conflicts);
 
-        // If there are still conflicts after resolution, show the dialog again
         if (result.conflicts.length > 0) {
           setCurrentConflicts(result.conflicts);
           setShowConflictDialog(true);
-          // Group new conflicts by course and initialize resolutions
+
           const courseConflicts = new Set<string>();
           result.conflicts.forEach((conflict: Conflict) => {
             const conflictingCourse = updatedCourses.find(course =>
@@ -343,17 +305,15 @@ const TimetableBuilder: React.FC = () => {
     }
   };
 
-  // Group conflicts by course for better UX
   const getConflictedCourses = () => {
     const courseGroups = new Map<string, {
       courseName: string;
       conflicts: Conflict[];
-      existingCourses: Set<string>; // All existing courses that conflict with this new course
+      existingCourses: Set<string>;
       newCourseInfo: any;
     }>();
 
     currentConflicts.forEach(conflict => {
-      // Find the course name for the new conflicting course
       const conflictingCourse = selectedCourses.find(course =>
         course.selected_option.faculty === conflict.new.faculty &&
         course.selected_option.day === conflict.new.day &&
@@ -375,7 +335,6 @@ const TimetableBuilder: React.FC = () => {
         const group = courseGroups.get(courseName)!;
         group.conflicts.push(conflict);
 
-        // Track all existing courses that conflict with this new course
         const existingCourseId = `${conflict.existing.course_name}|${conflict.existing.faculty}`;
         group.existingCourses.add(existingCourseId);
       }
@@ -384,15 +343,12 @@ const TimetableBuilder: React.FC = () => {
     return Array.from(courseGroups.values());
   };
 
-  // Auto-generate timetable when courses change
   useEffect(() => {
-    // Only auto-generate if we're not currently showing the conflict dialog
     if (!showConflictDialog) {
       generateTimetable();
     }
   }, [selectedCourses, showConflictDialog]);
 
-  // Group selected courses by course name and section for display
   const groupedCourses = selectedCourses.reduce((acc, course) => {
     const key = `${course.course_name}-${course.selected_option.class_identifier}`;
     if (!acc[key]) {
@@ -411,7 +367,6 @@ const TimetableBuilder: React.FC = () => {
     return acc;
   }, {} as Record<string, any>);
 
-  // Helper to compare timetable cells
   const isSameCell = (a: TimetableCell | null, b: TimetableCell | null) => {
     if (!a || !b) return false;
     return (
@@ -422,14 +377,12 @@ const TimetableBuilder: React.FC = () => {
     );
   };
 
-  // Render a row for a specific day with merged consecutive identical cells across time slots
   const renderDayRow = (day: string) => {
     const tds: React.ReactNode[] = [];
     let i = 0;
     while (i < timeSlots.length) {
       const ts = timeSlots[i];
       const cell = timetable[day]?.[ts] ?? null;
-      // Count how many consecutive slots share identical non-null data
       let span = 1;
       if (cell) {
         let j = i + 1;
@@ -443,16 +396,15 @@ const TimetableBuilder: React.FC = () => {
         <td
           key={`${day}-${ts}`}
           colSpan={span}
-          className={`p-2 text-center border-b border-r border-bg-tertiary min-h-[80px] transition-colors duration-300 ${
-            cell ? 'bg-blue-50 dark:bg-blue-950 dark:bg-opacity-50 border-l-4 border-l-accent' : ''
-          }`}
+          className={`p-2 text-center border border-bg-tertiary ${cell ? 'bg-blue-50 dark:bg-blue-950 dark:bg-opacity-50' : ''
+            }`}
         >
           {cell && (
-            <div className="text-xs p-2">
+            <div className="text-xs">
               <div className="font-medium text-accent">{cell.course_name}</div>
-              <div className="text-text-primary mt-1">{cell.faculty}</div>
-              <div className="text-text-primary">{cell.room}</div>
-              <div className="text-xs text-text-secondary">{cell.section}</div>
+              <div className="text-text-secondary mt-0.5">{cell.faculty}</div>
+              <div className="text-text-secondary">{cell.room}</div>
+              <div className="text-text-tertiary text-[10px] mt-0.5">{cell.section}</div>
             </div>
           )}
         </td>
@@ -463,7 +415,6 @@ const TimetableBuilder: React.FC = () => {
     return tds;
   };
 
-  // Load saved timetables from database
   const loadSavedTimetables = async () => {
     if (!user) return;
 
@@ -484,7 +435,6 @@ const TimetableBuilder: React.FC = () => {
     }
   };
 
-  // Save current timetable to database
   const saveTimetable = async () => {
     if (!user || !timetableName.trim()) return;
 
@@ -503,12 +453,9 @@ const TimetableBuilder: React.FC = () => {
 
       if (error) throw error;
 
-      // Reset form and close dialog
       setTimetableName('');
       setTimetableDescription('');
       setShowSaveDialog(false);
-
-      // Reload saved timetables
       loadSavedTimetables();
     } catch (error) {
       console.error('Error saving timetable:', error);
@@ -518,20 +465,18 @@ const TimetableBuilder: React.FC = () => {
     }
   };
 
-  // Load a saved timetable
   const loadTimetable = async (savedTimetable: SavedTimetable) => {
     try {
       setSelectedCourses(savedTimetable.selected_courses);
       setTimetable(savedTimetable.timetable_data);
       setShowLoadDialog(false);
-      setConflicts([]); // Clear conflicts since this is a saved working timetable
+      setConflicts([]);
     } catch (error) {
       console.error('Error loading timetable:', error);
       alert('Failed to load timetable. Please try again.');
     }
   };
 
-  // Delete a saved timetable
   const deleteSavedTimetable = async (id: string) => {
     if (!confirm('Are you sure you want to delete this timetable?')) return;
 
@@ -542,8 +487,6 @@ const TimetableBuilder: React.FC = () => {
         .eq('id', id);
 
       if (error) throw error;
-
-      // Reload saved timetables
       loadSavedTimetables();
     } catch (error) {
       console.error('Error deleting timetable:', error);
@@ -551,7 +494,6 @@ const TimetableBuilder: React.FC = () => {
     }
   };
 
-  // Load saved timetables when user is available
   useEffect(() => {
     if (user) {
       loadSavedTimetables();
@@ -559,74 +501,123 @@ const TimetableBuilder: React.FC = () => {
   }, [user]);
 
   return (
-    <div className="min-h-screen bg-bg-primary py-8 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+    <div className="min-h-screen bg-bg-primary py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-center"
+          className="mb-8"
         >
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Calendar className="h-8 w-8 text-accent" />
-            <h1 className="text-3xl sm:text-4xl font-bold text-text-primary">
-              Timetable Builder
-            </h1>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-accent/10 rounded-lg">
+                <Calendar className="h-6 w-6 text-accent" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-semibold text-text-primary">
+                  Timetable Builder
+                </h1>
+                <p className="text-sm text-text-secondary">
+                  Create your personalized schedule
+                </p>
+              </div>
+            </div>
+
+            {user && (
+              <div className="flex gap-2">
+                {selectedCourses.length > 0 && (
+                  <Button
+                    onClick={() => setShowSaveDialog(true)}
+                    variant="outline"
+                    size="sm"
+                    className="border-accent/20 hover:bg-accent/5"
+                  >
+                    <Save className="h-4 w-4 mr-2" />
+                    Save
+                  </Button>)}
+                <Button
+                  onClick={() => {
+                    setShowLoadDialog(true);
+                    loadSavedTimetables();
+                  }}
+                  variant="outline"
+                  size="sm"
+                  className="border-accent/20 hover:bg-accent/5"
+                >
+                  <FolderOpen className="h-4 w-4 mr-2" />
+                  Load
+                </Button>
+              </div>
+            )}
           </div>
-          <p className="text-text-secondary max-w-2xl mx-auto">
-            Create your personalized timetable by selecting courses, faculty, and sections for irregular students
-          </p>
         </motion.div>
 
-        {/* Tab Navigation */}
-        <div className="flex border-b border-bg-quaternary mb-8">
+        {/* Tabs */}
+        <div className="flex gap-1 mb-6 border-b border-bg-tertiary">
           <button
-            className={`py-3 px-6 font-medium text-sm rounded-t-lg transition-colors duration-300 ${activeTab === 'builder'
-                ? 'bg-bg-primary border-t border-l border-r border-bg-quaternary text-accent'
-                : 'text-text-midgray hover:text-text-primary'
+            className={`px-4 py-2 text-sm font-medium transition-colors relative ${activeTab === 'builder'
+              ? 'text-accent'
+              : 'text-text-secondary hover:text-text-primary'
               }`}
             onClick={() => setActiveTab('builder')}
           >
             <BookOpen className="h-4 w-4 inline mr-2" />
             Course Builder
+            {activeTab === 'builder' && (
+              <motion.div
+                layoutId="activeTab"
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent"
+              />
+            )}
           </button>
           <button
-            className={`py-3 px-6 font-medium text-sm rounded-t-lg transition-colors duration-300 ${activeTab === 'timetable'
-                ? 'bg-bg-primary border-t border-l border-r border-bg-quaternary text-accent'
-                : 'text-text-midgray hover:text-text-primary'
+            className={`px-4 py-2 text-sm font-medium transition-colors relative ${activeTab === 'timetable'
+              ? 'text-accent'
+              : 'text-text-secondary hover:text-text-primary'
               }`}
             onClick={() => setActiveTab('timetable')}
           >
             <Clock className="h-4 w-4 inline mr-2" />
             Timetable View
+            {activeTab === 'timetable' && (
+              <motion.div
+                layoutId="activeTab"
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent"
+              />
+            )}
           </button>
         </div>
 
-        <div className={`grid grid-cols-1 ${activeTab === 'builder' ? 'lg:grid-cols-4' : ''} gap-8`}>
+        {/* Main Content */}
+        <div className={`grid ${activeTab === 'builder' ? 'lg:grid-cols-4' : ''} gap-6`}>
           {/* Course Selection Panel */}
           {activeTab === 'builder' && (
-            <div className="lg:col-span-1">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="bg-bg-primary rounded-xl shadow-sm border border-bg-quaternary p-6 sticky top-4 transition-colors duration-300"
-              >
-                <h3 className="text-lg font-semibold text-text-primary mb-6 flex items-center gap-2">
-                  <BookOpen className="h-5 w-5 text-accent" />
-                  Course Selection
-                </h3>
-                {/* Course Search + Select combined */}
-                <div className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="lg:col-span-1"
+            >
+              <div className="bg-bg-primary rounded-xl border border-bg-tertiary overflow-hidden sticky top-4">
+                <div className="p-4 border-b border-bg-tertiary">
+                  <h3 className="font-medium text-text-primary flex items-center gap-2">
+                    <BookOpen className="h-4 w-4 text-accent" />
+                    Add Courses
+                  </h3>
+                </div>
+
+                <div className="p-4 space-y-4">
+                  {/* Course Search */}
                   <div>
-                    <label className="block text-sm font-medium text-text-primary mb-2">
-                      1. Search and Select Course
+                    <label className="block text-xs font-medium text-text-secondary mb-1.5">
+                      Course
                     </label>
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-midgray" />
+                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-3.5 w-3.5 text-text-tertiary" />
                       <input
                         type="text"
                         list="courses-list"
-                        placeholder={loadingCourses ? 'Loading courses...' : 'Type to search…'}
+                        placeholder={loadingCourses ? 'Loading...' : 'Search courses...'}
                         value={searchTerm}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -638,7 +629,7 @@ const TimetableBuilder: React.FC = () => {
                           }
                         }}
                         disabled={loadingCourses}
-                        className="w-full pl-10 pr-4 py-2 bg-bg-primary border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent text-text-primary transition-colors duration-300"
+                        className="w-full pl-9 pr-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder-text-tertiary"
                       />
                       <datalist id="courses-list">
                         {filteredCourses.map((course) => (
@@ -648,69 +639,63 @@ const TimetableBuilder: React.FC = () => {
                     </div>
                   </div>
 
+                  {/* Faculty Select */}
                   {selectedCourse && (
                     <div>
-                      <label className="block text-sm font-medium text-text-primary mb-2">
-                        2. Select Faculty
+                      <label className="block text-xs font-medium text-text-secondary mb-1.5">
+                        Faculty
                       </label>
                       <div className="relative">
                         <select
                           value={selectedFaculty}
                           onChange={(e) => handleFacultySelect(e.target.value)}
-                          className="w-full px-3 py-2 bg-bg-primary border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent text-text-primary appearance-none transition-colors duration-300"
+                          className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary appearance-none"
                           disabled={loadingFaculties}
                         >
                           <option value="">
-                            {loadingFaculties ? "Loading faculties..." : "Choose a faculty..."}
+                            {loadingFaculties ? "Loading..." : "Select faculty"}
                           </option>
                           {faculties.map(faculty => (
                             <option key={faculty} value={faculty}>{faculty}</option>
                           ))}
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-text-midgray">
-                          <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                          </svg>
-                        </div>
+                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-tertiary pointer-events-none" />
                       </div>
                     </div>
                   )}
 
+                  {/* Section Select */}
                   {selectedFaculty && sectionOptions.length > 0 && (
                     <div>
-                      <label className="block text-sm font-medium text-text-primary mb-2">
-                        3. Select Section
+                      <label className="block text-xs font-medium text-text-secondary mb-1.5">
+                        Section
                       </label>
                       <div className="relative">
                         <select
                           value={selectedSectionIndex}
                           onChange={(e) => setSelectedSectionIndex(parseInt(e.target.value))}
-                          className="w-full px-3 py-2 bg-bg-primary border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent text-text-primary appearance-none transition-colors duration-300"
+                          className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary appearance-none"
                           disabled={loadingSections}
                         >
                           <option value={-1}>
-                            {loadingSections ? "Loading sections..." : "Choose a section..."}
+                            {loadingSections ? "Loading..." : "Select section"}
                           </option>
                           {sectionOptions.map((option, index) => (
                             <option key={index} value={index}>
-                              {option.section} ({option.time_slots.length} time slots)
+                              {option.section} ({option.time_slots.length} slots)
                             </option>
                           ))}
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-text-midgray">
-                          <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                          </svg>
-                        </div>
+                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-tertiary pointer-events-none" />
                       </div>
 
                       {selectedSectionIndex >= 0 && (
-                        <div className="mt-3 p-3 bg-bg-secondary rounded-lg transition-colors duration-300">
-                          <p className="text-sm font-medium text-text-primary mb-2">Time slots:</p>
+                        <div className="mt-2 p-2 bg-bg-secondary rounded-lg">
+                          <p className="text-xs font-medium text-text-secondary mb-1.5">Time slots:</p>
                           <div className="space-y-1">
                             {sectionOptions[selectedSectionIndex].time_slots.map((slot, idx) => (
-                              <div key={idx} className="text-xs bg-accent-transparent text-accent px-2 py-1 rounded">
-                                {slot.day} {slot.time} ({slot.room})
+                              <div key={idx} className="text-[11px] bg-accent/5 text-accent px-2 py-1 rounded">
+                                {slot.day} • {slot.time} • {slot.room}
                               </div>
                             ))}
                           </div>
@@ -722,105 +707,100 @@ const TimetableBuilder: React.FC = () => {
                   <Button
                     onClick={addCourse}
                     disabled={selectedSectionIndex < 0}
-                    className="w-full bg-accent hover:bg-accent-hover text-text-tertiary transition-colors duration-300"
+                    className="w-full bg-accent hover:bg-accent-hover text-white text-sm py-2"
+                    size="sm"
                   >
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add Course
+                    <Plus className="h-4 w-4 mr-1.5" />
+                    Add to Timetable
                   </Button>
                 </div>
 
-                {/* Selected Courses */}
+                {/* Selected Courses List */}
                 {Object.keys(groupedCourses).length > 0 && (
-                  <div className="mt-6 pt-6 border-t border-bg-quaternary">
-                    <h4 className="text-sm font-medium text-text-primary mb-3">Selected Courses:</h4>
-                    <div className="space-y-3 max-h-80 overflow-y-auto">
-                      {Object.values(groupedCourses).map((group: any, index) => (
-                        <div key={index} className="bg-bg-secondary rounded-lg p-3 border border-bg-quaternary transition-colors duration-300">
-                          <div className="flex justify-between items-start mb-2">
-                            <div>
-                              <p className="font-medium text-text-primary text-sm">{group.course_name}</p>
-                              <p className="text-xs text-text-secondary">{group.faculty}</p>
-                              <p className="text-xs text-text-secondary">{group.section}</p>
-                            </div>
-                            <button
-                              onClick={() => removeCourseGroup(group.course_name, group.section)}
-                              className="text-status-error-text hover:text-status-error-hover p-1 transition-colors duration-300"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </div>
-                          <div className="space-y-1">
-                            {group.time_slots.map((slot: any, idx: number) => (
-                              <div key={idx} className="text-xs bg-accent-transparent text-accent px-2 py-1 rounded">
-                                {slot.day} {slot.time}
+                  <div className="border-t border-bg-tertiary">
+                    <div className="p-4">
+                      <h4 className="text-xs font-medium text-text-secondary mb-3">
+                        Selected Courses ({Object.keys(groupedCourses).length})
+                      </h4>
+                      <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
+                        {Object.values(groupedCourses).map((group: any, index) => (
+                          <div key={index} className="bg-bg-secondary rounded-lg p-3">
+                            <div className="flex justify-between items-start mb-2">
+                              <div className="flex-1 min-w-0">
+                                <p className="font-medium text-text-primary text-sm truncate">
+                                  {group.course_name}
+                                </p>
+                                <div className="flex items-center gap-2 mt-0.5">
+                                  <span className="text-xs text-text-secondary truncate">
+                                    {group.faculty}
+                                  </span>
+                                  <span className="text-xs px-1.5 py-0.5 bg-accent/10 text-accent rounded">
+                                    {group.section}
+                                  </span>
+                                </div>
                               </div>
-                            ))}
+                              <button
+                                onClick={() => removeCourseGroup(group.course_name, group.section)}
+                                className="text-text-secondary hover:text-status-error-text p-1 transition-colors ml-2"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                            <div className="space-y-1 mt-2">
+                              {group.time_slots.map((slot: any, idx: number) => (
+                                <div key={idx} className="text-xs text-text-secondary flex items-center gap-1">
+                                  <span className="w-2 h-2 rounded-full bg-accent/30" />
+                                  {slot.day} • {slot.time}
+                                </div>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}
-              </motion.div>
-            </div>
+              </div>
+            </motion.div>
           )}
 
           {/* Timetable Display */}
-          <div className={activeTab === 'builder' ? 'lg:col-span-3' : ''}>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="bg-bg-primary rounded-xl shadow-sm border border-bg-quaternary p-6 transition-colors duration-300"
-            >
+          <motion.div
+            initial={{ opacity: 0, x: activeTab === 'builder' ? 10 : 0 }}
+            animate={{ opacity: 1, x: 0 }}
+            className={activeTab === 'builder' ? 'lg:col-span-3' : ''}
+          >
+            <div className="bg-bg-primary rounded-xl border border-bg-tertiary overflow-hidden">
               {activeTab === 'builder' && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
-                  <h3 className="text-lg font-semibold text-text-primary flex items-center gap-2 mb-4 sm:mb-0">
-                    <Clock className="h-5 w-5 text-accent" />
-                    Your Custom Timetable
+                <div className="p-4 border-b border-bg-tertiary">
+                  <h3 className="font-medium text-text-primary flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-accent" />
+                    Your Timetable
                   </h3>
-
-                  {user && (
-                    <div className="flex gap-2">
-                      {selectedCourses.length > 0 && (
-                        <Button
-                          onClick={() => setShowSaveDialog(true)}
-                          className="bg-status-success-bg hover:bg-status-success-hover text-status-success-text transition-colors duration-300"
-                        >
-                          <Save className="h-4 w-4 mr-2" />
-                          Save Timetable
-                        </Button>
-                      )}
-                      <Button
-                        onClick={() => {
-                          setShowLoadDialog(true);
-                          loadSavedTimetables();
-                        }}
-                        className="bg-accent hover:bg-accent-hover text-text-tertiary transition-colors duration-300"
-                      >
-                        <FolderOpen className="h-4 w-4 mr-2" />
-                        Load Timetable
-                      </Button>
-                    </div>
-                  )}
                 </div>
               )}
 
               {/* Conflicts Alert */}
               {activeTab === 'builder' && conflicts.length > 0 && (
-                <div className="mb-6 p-4 bg-status-error-bg border border-status-error-hover rounded-lg transition-colors duration-300">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-status-error-text">
-                      <AlertTriangle className="h-5 w-5" />
-                      <h4 className="font-medium">Schedule Conflicts Detected!</h4>
+                <div className="m-4 p-3 bg-status-error-bg border border-status-error-border rounded-lg">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-2">
+                      <AlertTriangle className="h-4 w-4 text-status-error-text flex-shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="text-sm font-medium text-status-error-text">
+                          Schedule Conflicts
+                        </h4>
+                        <p className="text-xs text-status-error-text/80 mt-0.5">
+                          {conflicts.length} conflict{conflicts.length > 1 ? 's' : ''} detected
+                        </p>
+                      </div>
                     </div>
-                    <Button
+                    <button
                       onClick={() => {
                         setCurrentConflicts(conflicts);
                         setShowConflictDialog(true);
-                        // Group conflicts by course and initialize resolutions
                         const courseConflicts = new Set<string>();
                         conflicts.forEach((conflict: Conflict) => {
-                          // Find the course name for the new conflicting course
                           const conflictingCourse = selectedCourses.find(course =>
                             course.selected_option.faculty === conflict.new.faculty &&
                             course.selected_option.day === conflict.new.day &&
@@ -832,38 +812,30 @@ const TimetableBuilder: React.FC = () => {
                           }
                         });
 
-                        // Initialize conflict resolutions with 'existing' as default (per course)
                         const initialResolutions: Record<string, 'existing' | 'new'> = {};
                         courseConflicts.forEach((courseName) => {
                           initialResolutions[courseName] = 'existing';
                         });
                         setConflictResolutions(initialResolutions);
                       }}
-                      className="bg-status-error-hover hover:bg-status-error-text text-text-tertiary text-sm px-3 py-1 transition-colors duration-300"
+                      className="text-xs bg-status-error-hover hover:bg-status-error-text text-white px-2 py-1 rounded transition-colors"
                     >
-                      Resolve Conflicts
-                    </Button>
-                  </div>
-                  <div className="mt-2 space-y-1">
-                    {conflicts.map((conflict, index) => (
-                      <p key={index} className="text-sm text-status-error-text">
-                        {conflict.time_slot}: {conflict.existing.course_name} vs New Course
-                      </p>
-                    ))}
+                      Resolve
+                    </button>
                   </div>
                 </div>
               )}
 
-              {/* Timetable Grid (Days as rows, Time Slots as columns) */}
-              <div className="overflow-x-auto rounded-lg border border-bg-quaternary">
+              {/* Timetable Grid */}
+              <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
                     <tr>
-                      <th className="bg-accent text-text-tertiary p-3 text-sm font-medium text-left min-w-[120px]">
-                        Day/Time
+                      <th className="bg-bg-secondary text-text-secondary p-3 text-xs font-medium text-left border-b border-bg-tertiary">
+                        Day / Time
                       </th>
                       {timeSlots.map((time) => (
-                        <th key={time} className="bg-accent text-text-tertiary p-3 text-sm font-medium text-center min-w-[140px]">
+                        <th key={time} className="bg-bg-secondary text-text-secondary p-3 text-xs font-medium text-center border-b border-bg-tertiary min-w-[120px]">
                           {time}
                         </th>
                       ))}
@@ -871,8 +843,8 @@ const TimetableBuilder: React.FC = () => {
                   </thead>
                   <tbody>
                     {days.map((day) => (
-                      <tr key={day} className="even:bg-bg-secondary transition-colors duration-300">
-                        <td className="p-3 text-sm text-text-primary font-medium border-b border-r border-bg-quaternary min-w-[120px]">
+                      <tr key={day} className="hover:bg-bg-secondary/50 transition-colors">
+                        <td className="p-3 text-sm text-text-primary font-medium border-b border-r border-bg-tertiary">
                           {day}
                         </td>
                         {renderDayRow(day)}
@@ -881,304 +853,302 @@ const TimetableBuilder: React.FC = () => {
                   </tbody>
                 </table>
               </div>
-            </motion.div>
-          </div>
-        </div>
 
-        {/* Conflict Resolution Dialog */}
-        <AnimatePresence>
-          {activeTab === 'builder' && showConflictDialog && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-bg-primary rounded-xl shadow-xl border border-bg-quaternary p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto transition-colors duration-300"
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-semibold text-text-primary flex items-center gap-2">
-                    <AlertTriangle className="h-6 w-6 text-status-error-text" />
-                    Resolve Schedule Conflicts
-                  </h3>
-                  <button
-                    onClick={() => setShowConflictDialog(false)}
-                    className="text-text-midgray hover:text-text-primary transition-colors duration-300"
-                  >
-                    <X className="h-6 w-6" />
-                  </button>
+              {selectedCourses.length === 0 && (
+                // make this more visually appealing with an icon and better text
+                <div className="p-6 text-center text-text-secondary">
+                  <Clock className="h-12 w-12 text-text-secondary mx-auto mb-3" />
+                  <p className="text-sm">
+                    No courses selected. Add courses to build your timetable.
+                  </p>
                 </div>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
 
-                <p className="text-text-secondary mb-6">
-                  Some courses have conflicting time slots with existing courses. Choose which course to keep for each conflict.
-                  <strong className="block mt-1">Note:</strong> Choosing a course will affect all its time slots.
+      {/* Conflict Resolution Dialog */}
+      <AnimatePresence>
+        {showConflictDialog && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[80vh] overflow-hidden"
+            >
+              <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
+                <h3 className="font-medium text-text-primary flex items-center gap-2">
+                  <AlertTriangle className="h-4 w-4 text-status-error-text" />
+                  Resolve Conflicts
+                </h3>
+                <button
+                  onClick={() => setShowConflictDialog(false)}
+                  className="text-text-tertiary hover:text-text-primary transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="p-4 overflow-y-auto max-h-[60vh]">
+                <p className="text-sm text-text-secondary mb-4">
+                  Choose which course to keep for each conflict.
                 </p>
 
-                <div className="space-y-6">
+                <div className="space-y-3">
                   {getConflictedCourses().map((courseGroup, index) => (
-                    <div key={index} className="bg-bg-secondary rounded-lg p-4 border border-bg-quaternary transition-colors duration-300">
-                      <h4 className="font-medium text-text-primary mb-2">
-                        Course Conflict: {courseGroup.courseName}
+                    <div key={index} className="bg-bg-secondary rounded-lg p-3">
+                      <h4 className="font-medium text-text-primary text-sm mb-2">
+                        {courseGroup.courseName}
                       </h4>
-                      <p className="text-sm text-text-secondary mb-4">
-                        {courseGroup.conflicts.length} time slot(s) conflicting with {Array.from(courseGroup.existingCourses).map(id => id.split('|')[0]).join(', ')}
-                      </p>
 
-                      {/* Show conflicting time slots */}
-                      <div className="mb-4 p-3 bg-status-warning-bg rounded-lg transition-colors duration-300">
-                        <p className="text-sm font-medium text-status-warning-text mb-2">Conflicting time slots:</p>
-                        <div className="space-y-1">
-                          {courseGroup.conflicts.map((conflict, idx) => (
-                            <div key={idx} className="text-xs text-status-warning-text">
-                              {conflict.time_slot}: {conflict.existing.course_name} (Existing) vs {courseGroup.courseName} (New)
-                            </div>
-                          ))}
-                        </div>
+                      <div className="mb-3 p-2 bg-status-warning-bg rounded-lg">
+                        <p className="text-xs text-status-warning-text">
+                          Conflicts with: {Array.from(courseGroup.existingCourses).map(id => id.split('|')[0]).join(', ')}
+                        </p>
                       </div>
 
-                      <div className="space-y-3">
-                        {/* Keep Existing Course Option */}
-                        <label className="flex items-start gap-3 p-3 rounded-lg border border-bg-tertiary cursor-pointer hover:bg-bg-tertiary transition-colors duration-300">
+                      <div className="space-y-2">
+                        <label className="flex items-start gap-2 p-2 rounded border border-bg-tertiary cursor-pointer hover:bg-bg-tertiary transition-colors">
                           <input
                             type="radio"
-                            name={`course-conflict-${index}`}
+                            name={`conflict-${index}`}
                             value="existing"
                             checked={conflictResolutions[courseGroup.courseName] === 'existing'}
                             onChange={() => handleConflictResolution(courseGroup.courseName, 'existing')}
                             className="mt-1 text-accent focus:ring-accent"
                           />
                           <div className="flex-1">
-                            <div className="font-medium text-status-success-text">
-                              Keep Existing Courses: {Array.from(courseGroup.existingCourses).map(id => id.split('|')[0]).join(', ')}
-                            </div>
-                            <div className="text-sm text-text-secondary">
-                              Remove all {courseGroup.courseName} time slots
-                            </div>
+                            <span className="text-sm font-medium text-text-primary block">
+                              Keep Existing
+                            </span>
+                            <span className="text-xs text-text-secondary">
+                              Remove {courseGroup.courseName}
+                            </span>
                           </div>
                         </label>
 
-                        {/* Keep New Course Option */}
-                        <label className="flex items-start gap-3 p-3 rounded-lg border border-bg-tertiary cursor-pointer hover:bg-bg-tertiary transition-colors duration-300">
+                        <label className="flex items-start gap-2 p-2 rounded border border-bg-tertiary cursor-pointer hover:bg-bg-tertiary transition-colors">
                           <input
                             type="radio"
-                            name={`course-conflict-${index}`}
+                            name={`conflict-${index}`}
                             value="new"
                             checked={conflictResolutions[courseGroup.courseName] === 'new'}
                             onChange={() => handleConflictResolution(courseGroup.courseName, 'new')}
                             className="mt-1 text-accent focus:ring-accent"
                           />
                           <div className="flex-1">
-                            <div className="font-medium text-accent">
-                              Keep New Course: {courseGroup.courseName}
-                            </div>
-                            <div className="text-sm text-text-secondary">
-                              Faculty: {courseGroup.newCourseInfo.faculty} | Section: {courseGroup.newCourseInfo.class_identifier}
-                            </div>
-                            <div className="text-xs text-text-tertiary mt-1">
-                              This will completely remove all existing conflicting courses: {Array.from(courseGroup.existingCourses).map(id => id.split('|')[0]).join(', ')}
-                            </div>
+                            <span className="text-sm font-medium text-text-primary block">
+                              Keep New Course
+                            </span>
+                            <span className="text-xs text-text-secondary">
+                              Remove conflicting existing courses
+                            </span>
                           </div>
                         </label>
                       </div>
                     </div>
                   ))}
                 </div>
+              </div>
 
-                <div className="flex gap-3 mt-6">
-                  <Button
-                    onClick={() => {
-                      setShowConflictDialog(false);
-                      setCurrentConflicts([]);
-                      setConflictResolutions({});
-                      // Remove the conflicting course(s) that were just added
-                      const conflictedCourses = getConflictedCourses();
-                      let coursesToRemove: string[] = [];
-                      conflictedCourses.forEach(courseGroup => {
-                        coursesToRemove.push(courseGroup.courseName);
-                      });
+              <div className="p-4 border-t border-bg-tertiary flex gap-2">
+                <Button
+                  onClick={() => {
+                    setShowConflictDialog(false);
+                    setCurrentConflicts([]);
+                    setConflictResolutions({});
+                    const conflictedCourses = getConflictedCourses();
+                    const coursesToRemove = conflictedCourses.map(c => c.courseName);
 
-                      if (coursesToRemove.length > 0) {
-                        setSelectedCourses(prev =>
-                          prev.filter(course => !coursesToRemove.includes(course.course_name))
-                        );
-                      }
-                    }}
-                    className="flex-1 bg-gray-500 hover:bg-gray-600 text-white"
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    onClick={applyConflictResolutions}
-                    className="flex-1 bg-green-600 hover:bg-green-700 text-white"
-                  >
-                    Apply Resolutions
-                  </Button>
+                    if (coursesToRemove.length > 0) {
+                      setSelectedCourses(prev =>
+                        prev.filter(course => !coursesToRemove.includes(course.course_name))
+                      );
+                    }
+                  }}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={applyConflictResolutions}
+                  className="flex-1 bg-status-success-bg hover:bg-status-success-hover text-status-success-text"
+                >
+                  Apply
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Save Dialog */}
+      <AnimatePresence>
+        {showSaveDialog && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-md"
+            >
+              <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
+                <h3 className="font-medium text-text-primary flex items-center gap-2">
+                  <Save className="h-4 w-4 text-status-success-text" />
+                  Save Timetable
+                </h3>
+                <button
+                  onClick={() => setShowSaveDialog(false)}
+                  className="text-text-tertiary hover:text-text-primary transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="p-4 space-y-3">
+                <div>
+                  <label className="block text-xs font-medium text-text-secondary mb-1.5">
+                    Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={timetableName}
+                    onChange={(e) => setTimetableName(e.target.value)}
+                    placeholder="e.g., Fall 2024 Schedule"
+                    className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder-text-tertiary"
+                  />
                 </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
-
-        {/* Save Timetable Dialog */}
-        <AnimatePresence>
-          {showSaveDialog && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-bg-primary rounded-xl shadow-xl border border-bg-quaternary p-6 max-w-md w-full transition-colors duration-300"
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-semibold text-text-primary flex items-center gap-2">
-                    <Save className="h-6 w-6 text-status-success-text" />
-                    Save Timetable
-                  </h3>
-                  <button
-                    onClick={() => setShowSaveDialog(false)}
-                    className="text-text-midgray hover:text-text-primary transition-colors duration-300"
-                  >
-                    <X className="h-6 w-6" />
-                  </button>
+                <div>
+                  <label className="block text-xs font-medium text-text-secondary mb-1.5">
+                    Description
+                  </label>
+                  <textarea
+                    value={timetableDescription}
+                    onChange={(e) => setTimetableDescription(e.target.value)}
+                    placeholder="Optional notes..."
+                    rows={2}
+                    className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder-text-tertiary resize-none"
+                  />
                 </div>
+              </div>
 
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-text-primary mb-2">
-                      Timetable Name *
-                    </label>
-                    <input
-                      type="text"
-                      value={timetableName}
-                      onChange={(e) => setTimetableName(e.target.value)}
-                      placeholder="Enter a name for your timetable"
-                      className="w-full px-3 py-2 border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent bg-bg-primary text-text-primary transition-colors duration-300"
-                    />
-                  </div>
+              <div className="p-4 border-t border-bg-tertiary flex gap-2">
+                <Button
+                  onClick={() => setShowSaveDialog(false)}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={saveTimetable}
+                  disabled={!timetableName.trim() || saving}
+                  className="flex-1 bg-status-success-bg hover:bg-status-success-hover text-status-success-text disabled:opacity-50"
+                >
+                  {saving ? 'Saving...' : 'Save'}
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
-                  <div>
-                    <label className="block text-sm font-medium text-text-primary mb-2">
-                      Description (Optional)
-                    </label>
-                    <textarea
-                      value={timetableDescription}
-                      onChange={(e) => setTimetableDescription(e.target.value)}
-                      placeholder="Add a description for your timetable"
-                      rows={3}
-                      className="w-full px-3 py-2 border border-bg-tertiary rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent bg-bg-primary text-text-primary transition-colors duration-300"
-                    />
-                  </div>
-                </div>
+      {/* Load Dialog */}
+      <AnimatePresence>
+        {showLoadDialog && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[80vh] overflow-hidden"
+            >
+              <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
+                <h3 className="font-medium text-text-primary flex items-center gap-2">
+                  <FolderOpen className="h-4 w-4 text-accent" />
+                  Load Timetable
+                </h3>
+                <button
+                  onClick={() => setShowLoadDialog(false)}
+                  className="text-text-tertiary hover:text-text-primary transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
 
-                <div className="flex gap-3 mt-6">
-                  <Button
-                    onClick={() => setShowSaveDialog(false)}
-                    className="flex-1 bg-bg-tertiary hover:bg-bg-quaternary text-text-primary transition-colors duration-300"
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    onClick={saveTimetable}
-                    disabled={!timetableName.trim() || saving}
-                    className="flex-1 bg-status-success-bg hover:bg-status-success-hover text-status-success-text disabled:opacity-50 transition-colors duration-300"
-                  >
-                    {saving ? 'Saving...' : 'Save'}
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
-
-        {/* Load Timetable Dialog */}
-        <AnimatePresence>
-          {showLoadDialog && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-bg-primary rounded-xl shadow-xl border border-bg-quaternary p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto transition-colors duration-300"
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-semibold text-text-primary flex items-center gap-2">
-                    <FolderOpen className="h-6 w-6 text-accent" />
-                    Load Saved Timetable
-                  </h3>
-                  <button
-                    onClick={() => setShowLoadDialog(false)}
-                    className="text-text-midgray hover:text-text-primary transition-colors duration-300"
-                  >
-                    <X className="h-6 w-6" />
-                  </button>
-                </div>
-
+              <div className="p-4 overflow-y-auto max-h-[60vh]">
                 {loading ? (
                   <div className="text-center py-8">
-                    <div className="text-text-secondary">Loading saved timetables...</div>
+                    <div className="text-sm text-text-secondary">Loading...</div>
                   </div>
                 ) : savedTimetables.length === 0 ? (
                   <div className="text-center py-8">
-                    <div className="text-text-secondary mb-4">No saved timetables found.</div>
+                    <FolderOpen className="h-12 w-12 text-text-tertiary mx-auto mb-3" />
+                    <p className="text-sm text-text-secondary mb-2">No saved timetables</p>
                     <Button
                       onClick={() => setShowLoadDialog(false)}
-                      className="bg-accent hover:bg-accent-hover text-text-tertiary transition-colors duration-300"
+                      variant="outline"
+                      size="sm"
                     >
-                      Create Your First Timetable
+                      Create One
                     </Button>
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     {savedTimetables.map((savedTimetable) => (
-                      <div key={savedTimetable.id} className="bg-bg-secondary rounded-lg p-4 border border-bg-quaternary transition-colors duration-300">
-                        <div className="flex justify-between items-start mb-2">
-                          <div className="flex-1">
-                            <h4 className="font-medium text-text-primary">{savedTimetable.name}</h4>
+                      <div key={savedTimetable.id} className="bg-bg-secondary rounded-lg p-3">
+                        <div className="flex justify-between items-start">
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-text-primary text-sm truncate">
+                              {savedTimetable.name}
+                            </h4>
                             {savedTimetable.description && (
-                              <p className="text-sm text-text-secondary mt-1">{savedTimetable.description}</p>
+                              <p className="text-xs text-text-secondary mt-0.5 truncate">
+                                {savedTimetable.description}
+                              </p>
                             )}
-                            <div className="text-xs text-text-secondary mt-2">
-                              <div>{Array.from(new Set(savedTimetable.selected_courses.map(c => c.course_name))).length} courses</div>
-                              <div>Updated: {new Date(savedTimetable.updated_at).toLocaleDateString()}</div>
+                            <div className="flex items-center gap-2 mt-1.5 text-xs text-text-tertiary">
+                              <span>{new Date(savedTimetable.updated_at).toLocaleDateString()}</span>
+                              <span>•</span>
+                              <span>{Array.from(new Set(savedTimetable.selected_courses.map(c => c.course_name))).length} courses</span>
                             </div>
                           </div>
-
-                          <div className="flex gap-2 ml-4">
-                            <Button
+                          <div className="flex gap-1 ml-2">
+                            <button
                               onClick={() => loadTimetable(savedTimetable)}
-                              className="bg-accent hover:bg-accent-hover text-text-tertiary text-sm px-3 py-1 transition-colors duration-300"
+                              className="text-xs bg-accent hover:bg-accent-hover text-white px-2 py-1 rounded transition-colors"
                             >
                               Load
-                            </Button>
+                            </button>
                             <button
                               onClick={() => deleteSavedTimetable(savedTimetable.id)}
-                              className="text-status-error-text hover:text-status-error-hover p-1 transition-colors duration-300"
+                              className="text-text-tertiary hover:text-status-error-text p-1 transition-colors"
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <Trash2 className="h-3.5 w-3.5" />
                             </button>
                           </div>
-                        </div>
-
-                        <div className="text-xs text-text-secondary">
-                          <strong>Courses:</strong> {Array.from(new Set(savedTimetable.selected_courses.map(c => c.course_name))).join(', ')}
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
+              </div>
 
-                <div className="flex justify-end mt-6">
-                  <Button
-                    onClick={() => setShowLoadDialog(false)}
-                    className="bg-bg-tertiary hover:bg-bg-quaternary text-text-primary transition-colors duration-300"
-                  >
-                    Close
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
-      </div>
+              <div className="p-4 border-t border-bg-tertiary flex justify-end">
+                <Button
+                  onClick={() => setShowLoadDialog(false)}
+                  variant="outline"
+                >
+                  Close
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
