@@ -629,7 +629,7 @@ const TimetableBuilder: React.FC = () => {
                           }
                         }}
                         disabled={loadingCourses}
-                        className="w-full pl-9 pr-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder-text-tertiary"
+                        className="w-full pl-9 pr-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder:text-text-tertiary"
                       />
                       <datalist id="courses-list">
                         {filteredCourses.map((course) => (
@@ -1018,7 +1018,7 @@ const TimetableBuilder: React.FC = () => {
                     value={timetableName}
                     onChange={(e) => setTimetableName(e.target.value)}
                     placeholder="e.g., Fall 2024 Schedule"
-                    className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder-text-tertiary"
+                    className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder:text-text-tertiary"
                   />
                 </div>
                 <div>
@@ -1030,7 +1030,7 @@ const TimetableBuilder: React.FC = () => {
                     onChange={(e) => setTimetableDescription(e.target.value)}
                     placeholder="Optional notes..."
                     rows={2}
-                    className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder-text-tertiary resize-none"
+                    className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder:text-text-tertiary resize-none"
                   />
                 </div>
               </div>

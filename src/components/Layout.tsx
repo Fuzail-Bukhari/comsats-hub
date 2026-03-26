@@ -210,13 +210,13 @@ const Layout: React.FC = () => {
           width: sidebarWidth
         }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md fixed top-0 left-0 h-full z-40 shadow-xl sm:relative"
+        className="sidebar bg-white/80 dark:bg-gray-900/80 backdrop-blur-md fixed top-0 left-0 h-full z-40 shadow-xl sm:relative"
       >
-        <div className="h-screen flex flex-col justify-start py-6 px-4">
+        <div className="h-screen flex flex-col justify-start py-6 px-4 overflow-y-auto overflow-x-hidden">
           {/* Logo and User Profile */}
           <div className="flex flex-col items-center mb-8 px-2">
-            <div className="flex items-center justify-between w-full mb-6 gap-7">
-              <Link to="/" onClick={closeSidebar} className="w-full flex justify-center">
+            <div className={`relative flex items-center w-full mb-6 ${isCollapsed ? 'flex-col' : 'flex-row'} ${isCollapsed && !isMobile ? 'justify-center' : 'justify-between gap-7'}`}>
+              <Link to="/" onClick={closeSidebar} className={`${isCollapsed && !isMobile ? 'w-auto' : 'w-full'} flex justify-center min-w-0`}>
                 {isCollapsed && !isMobile ? (
                   <Logo iconOnly />
                 ) : (
@@ -231,7 +231,7 @@ const Layout: React.FC = () => {
                   onClick={toggleCollapse}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="bg-bg-primary p-2 rounded-lg shadow-md border border-bg-secondary"
+                  className={`bg-bg-primary p-2 ${isCollapsed ? 'mt-2' : ''} rounded-lg shadow-md border border-bg-secondary`}
                 >
                   {isCollapsed ? (
                     <ChevronRight className="h-5 w-5 text-text-primary" />
@@ -611,7 +611,7 @@ const SectionGroup: React.FC<{
   children: React.ReactNode;
 }> = ({ title, isExpanded, onToggle, isCollapsed, isMobile, children }) => {
   if (isCollapsed && !isMobile) {
-    return null; // Don't show sections when sidebar is collapsed
+    return <div className="mb-3">{children}</div>;
   }
 
   return (
@@ -659,52 +659,28 @@ const NavItem: React.FC<{
   onClick: () => void;
   isComingSoon?: boolean;
 }> = ({ to, icon, label, isActive, isCollapsed, onClick, isComingSoon = false }) => {
-  if (isCollapsed) {
-    return (
-      <li>
-        <Link
-          to={to}
-          onClick={onClick}
-          className={`group relative flex items-center justify-center p-3 rounded-lg transition-all ${isActive
-            ? 'bg-accent-transparent text-accent border-l-4 border-accent'
-            : 'text-text-primary hover:bg-bg-primary/50'
-            }`}
-          title={label}
-        >
-          {React.cloneElement(icon as React.ReactElement, {
-            className: `h-6 w-6 ${isActive ? 'text-accent' : 'text-text-secondary'}`
-          })}
-
-          {/* Coming Soon Badge for collapsed view */}
-          {isComingSoon && (
-            <div className="absolute -top-1 -right-1 w-3 h-3 bg-status-warning-text rounded-full border-2 border-bg-secondary"></div>
-          )}
-
-          {/* Tooltip */}
-          <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 bg-gray-900 text-white px-2 py-1 rounded text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
-            {label} {isComingSoon && '(Coming Soon)'}
-          </div>
-        </Link>
-      </li>
-    );
-  }
-
   return (
     <li>
       <Link
         to={to}
         onClick={onClick}
-        className={`flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all ${isActive
-          ? 'bg-accent-transparent text-accent border-l-4 border-accent'
+        className={`group relative flex items-center text-sm font-medium rounded-lg transition-all ${isCollapsed
+          ? 'justify-center p-3'
+          : 'justify-between px-4 py-3 overflow-hidden'
+          } ${isActive
+          ? isCollapsed
+            ? 'bg-accent-transparent text-accent'
+            : 'bg-accent-transparent text-accent border-l-4 border-accent'
           : 'text-text-primary hover:bg-bg-primary/50'
           }`}
+        title={isCollapsed ? label : undefined}
       >
-        <div className="flex items-center">
+        <div className="flex items-center min-w-0">
           {React.cloneElement(icon as React.ReactElement, {
-            className: `h-5 w-5 mr-3 ${isActive ? 'text-accent' : 'text-text-secondary'}`
+            className: `h-5 w-5 shrink-0 ${isCollapsed ? '' : 'mr-3'} ${isActive ? 'text-accent' : 'text-text-secondary'}`
           })}
-          <span className="flex items-center gap-2">
-            {label}
+          <span className={`flex items-center gap-2 overflow-hidden transition-all duration-300 ${isCollapsed ? 'w-0 opacity-0' : 'w-44 opacity-100'}`}>
+            <span className="truncate">{label}</span>
             {isComingSoon && (
               <span className="px-2 py-0.5 bg-status-warning-bg/20 text-status-warning-text rounded-full text-xs font-medium">
                 Soon
@@ -712,7 +688,18 @@ const NavItem: React.FC<{
             )}
           </span>
         </div>
-        {isActive && <ChevronRight className="h-4 w-4 text-accent" />}
+
+        {!isCollapsed && isActive && <ChevronRight className="h-4 w-4 text-accent shrink-0" />}
+
+        {isCollapsed && isComingSoon && (
+          <div className="absolute -top-1 -right-1 w-3 h-3 bg-status-warning-text rounded-full border-2 border-bg-secondary"></div>
+        )}
+
+        {isCollapsed && (
+          <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 bg-gray-900 text-white px-2 py-1 rounded text-sm whitespace-nowrap opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-all pointer-events-none z-50">
+            {label} {isComingSoon && '(Coming Soon)'}
+          </div>
+        )}
       </Link>
     </li>
   );
