@@ -14,43 +14,43 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Project Management",
+          "room": "ONLINE CLASS",
+          "faculty": "Ahsan Riaz"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Operations Research",
-          "room": "S202",
-          "faculty": "Muhammad Asif Rafique"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "Computer LAB 03",
-          "faculty": "Ahsan Riaz"
+          "course_title": "Formal Methods",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-03 CS"
         },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Re-Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-08 CS"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Software Project Management",
-          "room": "S203",
-          "faculty": "Fizza Semab Nazli"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -76,47 +76,39 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Project Management",
+          "room": "ONLINE CLASS",
+          "faculty": "Ahsan Riaz"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Software Re-Engineering",
-          "room": "S103",
-          "faculty": "Faiza Hameed"
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE CLASS",
+          "faculty": "Hifza Ali"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "Computer LAB 05",
-          "faculty": "Ahsan Riaz"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "S202",
-          "faculty": "Ahsan Riaz"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Formal Methods",
-          "room": "S103",
-          "faculty": "Malik Ehtisham (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -143,37 +135,38 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "S211",
-          "faculty": "Ahsan Riaz"
+          "course_title": "Operation Research",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Zubair"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Software Project Management",
-          "room": "S203",
-          "faculty": "Fizza Semab Nazli"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE LAB",
+          "faculty": "Hifza Ali"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Formal Methods",
-          "room": "S105",
-          "faculty": "Malik Ehtisham (VF)"
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE LAB",
+          "faculty": "Hifza Ali"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -205,38 +198,46 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Software Re-Engineering",
-          "room": "S211",
-          "faculty": "Faiza Hameed"
+          "course_title": "Operation Research",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Zubair"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Operations Research",
-          "room": "S202",
-          "faculty": "Muhammad Asif Rafique"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Re-Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-08 CS"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Formal Methods",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-03 CS"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE CLASS",
+          "faculty": "Hifza Ali"
+        },
         "colspan": 1
       },
       {

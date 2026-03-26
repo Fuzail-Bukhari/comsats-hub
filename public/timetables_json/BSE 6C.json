@@ -15,49 +15,43 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 09   CISCO",
-          "faculty": "Dr. Rab Nawaz"
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Fizza Semab Nazli"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 09   CISCO",
-          "faculty": "Dr. Rab Nawaz"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Game Development",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-06 CS"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "Computer LAB 06",
-          "faculty": "Muhammad Javed Raza"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Aatikah Rasool"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "Computer LAB 06",
-          "faculty": "Muhammad Javed Raza"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -83,16 +77,20 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S311",
-          "faculty": "Zeenat Zulfiqar"
+          "course_title": "Topics in Software Engineering II",
+          "room": "ONLINE CLASS",
+          "faculty": "Ghanwa Batool"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Aatikah Rasool"
+        },
         "colspan": 1
       },
       {
@@ -100,8 +98,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 03",
-          "faculty": "Ghanwa Batool"
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-06 CS"
         },
         "colspan": 2
       },
@@ -110,8 +108,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 03",
-          "faculty": "Ghanwa Batool"
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-06 CS"
         },
         "colspan": 1,
         "is_continuation": true
@@ -146,46 +144,46 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 01",
-          "faculty": "Zeenat Zulfiqar"
+          "course_title": "Statistics and Probability Theory",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Rafay"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 01",
-          "faculty": "Zeenat Zulfiqar"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Game Development",
-          "room": "S203",
-          "faculty": "Ghanwa Batool"
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE LAB",
+          "faculty": "Fizza Semab Nazli"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE LAB",
+          "faculty": "Fizza Semab Nazli"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "S103",
-          "faculty": "Muhammad Javed Raza"
+          "course_title": "Software Design and Architecture",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-05 CS"
         },
         "colspan": 1
       },
@@ -212,16 +210,20 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Statistics and Probability Theory",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Rafay"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Software Construction and Development",
-          "room": "S211",
-          "faculty": "Hifza Ali"
+          "course_title": "Game Development",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-06 CS"
         },
         "colspan": 1
       },
@@ -229,9 +231,9 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "S105",
-          "faculty": "Dr. Rab Nawaz"
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Fizza Semab Nazli"
         },
         "colspan": 1
       },
@@ -239,9 +241,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "S105",
-          "faculty": "Muhammad Javed Raza"
+          "course_title": "Topics in Software Engineering II",
+          "room": "ONLINE CLASS",
+          "faculty": "Ghanwa Batool"
         },
         "colspan": 1
       },
@@ -249,9 +251,9 @@
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Game Development",
-          "room": "S206",
-          "faculty": "Ghanwa Batool"
+          "course_title": "Software Design and Architecture",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-05 CS"
         },
         "colspan": 1
       },
@@ -279,30 +281,27 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Software Construction and Development",
-          "room": "S205",
-          "faculty": "Hifza Ali"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE LAB",
+          "faculty": "Aatikah Rasool"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "S103",
-          "faculty": "Dr. Rab Nawaz"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE LAB",
+          "faculty": "Aatikah Rasool"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S101",
-          "faculty": "Zeenat Zulfiqar"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

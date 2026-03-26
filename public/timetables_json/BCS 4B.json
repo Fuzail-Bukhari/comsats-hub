@@ -15,48 +15,53 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "C210",
-          "faculty": "Riasat Khan (VF)"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Imran Ali Khan"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Software Engineering",
-          "room": "C108",
-          "faculty": "Areej Bashir"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Imran Ali Khan"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "ONLINE LAB",
+          "faculty": "Zeenat Zulfiqar"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 07",
-          "faculty": "Areej Bashir"
+          "room": "ONLINE LAB",
+          "faculty": "Zeenat Zulfiqar"
         },
-        "colspan": 2
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 07",
-          "faculty": "Areej Bashir"
+          "course_title": "Web Technologies",
+          "room": "ONLINE CLASS",
+          "faculty": "Bushra Mushtaq"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -83,8 +88,8 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "C205",
-          "faculty": "Areej Bashir"
+          "room": "ONLINE CLASS",
+          "faculty": "Zeenat Zulfiqar"
         },
         "colspan": 1
       },
@@ -93,7 +98,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "C204",
+          "room": "ONLINE CLASS",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 1
@@ -101,27 +106,23 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
-      },
-      {
-        "time_slot": "13:30 to 15:00",
-        "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "C106",
+          "room": "ONLINE CLASS",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1
       },
       {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "C202",
-          "faculty": "Riasat Khan (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -147,21 +148,13 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 10",
-          "faculty": "Riasat Khan (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Software Engineering",
-          "room": "C202",
-          "faculty": "Areej Bashir"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -173,23 +166,14 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Web Technologies",
-          "room": "Computer LAB 06",
-          "faculty": "Bushra Mushtaq"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Web Technologies",
-          "room": "Computer LAB 06",
-          "faculty": "Bushra Mushtaq"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -215,29 +199,30 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 09   CISCO",
-          "faculty": "Riasat Khan (VF)"
+          "course_title": "Web Technologies",
+          "room": "ONLINE LAB",
+          "faculty": "Bushra Mushtaq"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "C202",
-          "faculty": "Areej Bashir"
+          "course_title": "Web Technologies",
+          "room": "ONLINE LAB",
+          "faculty": "Bushra Mushtaq"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Web Technologies",
-          "room": "C208",
-          "faculty": "Bushra Mushtaq"
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Areej Bashir"
         },
         "colspan": 1
       },
@@ -246,7 +231,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "C106",
+          "room": "ONLINE CLASS",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 1
@@ -281,22 +266,21 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 06",
-          "faculty": "Dr. Imran Ali Khan"
+          "course_title": "Artificial Intelligence",
+          "room": "ONLINE CLASS",
+          "faculty": "Zeenat Zulfiqar"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 06",
-          "faculty": "Dr. Imran Ali Khan"
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Areej Bashir"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",

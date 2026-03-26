@@ -15,42 +15,47 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "S105",
-          "faculty": "Ehzaz Mustafa"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "C210",
-          "faculty": "Dr. Muhammad Ayub"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "C204",
-          "faculty": "Dr. Abdul Nasir Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Saeed Ullah Jan"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Tariq"
+        },
         "colspan": 1
       },
       {
@@ -77,42 +82,42 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "C210",
-          "faculty": "Dr. Abdul Nasir Khan"
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Nighat Usman"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Tariq"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Database Systems",
-          "room": "C104",
-          "faculty": "Mehwish Sabir"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Humaira Jabeen"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 09   CISCO",
-          "faculty": "Ehzaz Mustafa"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -139,9 +144,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Database Systems",
-          "room": "Computer LAB 06",
-          "faculty": "Mehwish Sabir"
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Humaira Jabeen"
         },
         "colspan": 1
       },
@@ -150,22 +155,31 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "C106",
-          "faculty": "Mehwish Sabir"
+          "room": "ONLINE CLASS",
+          "faculty": "Nighat Usman"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Tariq"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Tariq"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -198,39 +212,35 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "Computer LAB 07",
-          "faculty": "Mehwish Sabir"
+          "room": "ONLINE LAB",
+          "faculty": "Nighat Usman"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 06",
-          "faculty": "Dr. Abdul Nasir Khan"
-        },
-        "colspan": 2
-      },
-      {
-        "time_slot": "12:00 to 13:30",
-        "slot_position": 3,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 06",
-          "faculty": "Dr. Abdul Nasir Khan"
+          "course_title": "Database Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Nighat Usman"
         },
         "colspan": 1,
         "is_continuation": true
       },
       {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 06",
-          "faculty": "Ehzaz Mustafa"
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Saeed Ullah Jan"
         },
         "colspan": 1
       },
@@ -264,26 +274,27 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "C202",
-          "faculty": "Dr. Muhammad Ayub"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Noman Ullah"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Operating Systems",
-          "room": "C210",
-          "faculty": "Ehzaz Mustafa"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

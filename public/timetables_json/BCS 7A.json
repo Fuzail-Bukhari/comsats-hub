@@ -15,47 +15,39 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "Computer LAB 10",
-          "faculty": "Shamsul Haq"
-        },
-        "colspan": 1
-      },
-      {
-        "time_slot": "10:30 to 12:00",
-        "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
-      },
-      {
-        "time_slot": "12:00 to 13:30",
-        "slot_position": 3,
-        "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 09   CISCO",
+          "room": "ONLINE LAB",
           "faculty": "Ahsan Khan"
         },
         "colspan": 2
       },
       {
-        "time_slot": "13:30 to 15:00",
-        "slot_position": 4,
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
         "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 09   CISCO",
+          "room": "ONLINE LAB",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1,
         "is_continuation": true
       },
       {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Machine Learning",
-          "room": "S105",
-          "faculty": "Dr. Waqas Jadoon"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -81,38 +73,33 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "C104",
-          "faculty": "Shamsul Haq"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "C104",
-          "faculty": "Shamsul Haq"
+          "course_title": "Game Development",
+          "room": "ONLINE CLASS",
+          "faculty": "Ahsan Khan"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Introduction to Management",
-          "room": "C105",
-          "faculty": "Muhammad Fayyaz Sheikh"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Machine Learning",
+          "room": "ONLINE CLASS",
+          "faculty": "Aatikah Rasool"
+        },
         "colspan": 1
       },
       {
@@ -146,7 +133,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "S202",
+          "room": "ONLINE CLASS",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1
@@ -161,26 +148,27 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Machine Learning",
-          "room": "S206",
-          "faculty": "Dr. Waqas Jadoon"
+          "course_title": "Numerical Computations",
+          "room": "ONLINE LAB",
+          "faculty": "Shamsul Haq"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Numerical Computations",
+          "room": "ONLINE LAB",
+          "faculty": "Shamsul Haq"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "Computer LAB 08",
-          "faculty": "Shamsul Haq"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -206,33 +194,38 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Numerical Computations",
+          "room": "ONLINE CLASS",
+          "faculty": "Shamsul Haq"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Game Development",
-          "room": "C210",
-          "faculty": "Ahsan Khan"
+          "course_title": "Numerical Computations",
+          "room": "ONLINE CLASS",
+          "faculty": "Shamsul Haq"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Introduction to Management",
-          "room": "C205",
-          "faculty": "Muhammad Fayyaz Sheikh"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Machine Learning",
+          "room": "ONLINE CLASS",
+          "faculty": "Aatikah Rasool"
+        },
         "colspan": 1
       },
       {

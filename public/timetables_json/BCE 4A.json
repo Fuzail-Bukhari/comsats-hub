@@ -1,0 +1,383 @@
+{
+  "time_slots": [
+    "09:00 to 10:30",
+    "10:30 to 12:00",
+    "12:00 to 13:30",
+    "13:30 to 15:00",
+    "15:00 to 16:30",
+    "16:30 to 18:00",
+    "18:00 to 19:30",
+    "19:30 to 21:00"
+  ],
+  "schedule": {
+    "Monday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Ali Zahir"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Naveed Shaikh"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Pakistan Studies",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Sardar Muhammad Gulfam"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Tuesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Signals and Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Sahibzada Aasim"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Ali Zahir"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Fundamentals of Engineering Economics",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Ghulam Mujtaba"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Wednesday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Naveed Shaikh"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Probability Methods in Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Mohsin Fayyaz"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Signals and Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Sahibzada Aasim"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Signals and Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Sahibzada Aasim"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Thursday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": {
+          "course_title": "Signals and Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Sahibzada Aasim"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Ali Zahir"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Ali Zahir"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Friday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": {
+          "course_title": "Probability Methods in Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Mohsin Fayyaz"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Naveed Shaikh"
+        },
+        "colspan": 2
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Naveed Shaikh"
+        },
+        "colspan": 1,
+        "is_continuation": true
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ],
+    "Saturday": [
+      {
+        "time_slot": "09:00 to 10:30",
+        "slot_position": 1,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "15:00 to 16:30",
+        "slot_position": 5,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "16:30 to 18:00",
+        "slot_position": 6,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "18:00 to 19:30",
+        "slot_position": 7,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "19:30 to 21:00",
+        "slot_position": 8,
+        "course_info": null,
+        "colspan": 1
+      }
+    ]
+  },
+  "section": "BCE 4A",
+  "section_value": "BCE 4A"
+}

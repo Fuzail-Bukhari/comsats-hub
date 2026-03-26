@@ -14,47 +14,39 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "C208",
-          "faculty": "Zaib Un Nisa"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "C203",
-          "faculty": "Muhammad Ahmed Mustafa"
+          "course_title": "Introduction to Computer Architecture",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Compiler Construction",
-          "room": "C106",
-          "faculty": "Muniba Firdous"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Linear Algebra",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Abdul Sami Awan"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "C210",
-          "faculty": "Yasar Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -81,9 +73,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "C106",
-          "faculty": "Muhammad Ahmed Mustafa"
+          "course_title": "Linear Algebra",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Abdul Sami Awan"
         },
         "colspan": 1
       },
@@ -91,36 +83,37 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "C210",
-          "faculty": "Zeenat Zulfiqar"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Ahmad Khan"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "C203",
-          "faculty": "Zaib Un Nisa"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Ahmad Khan"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 10",
-          "faculty": "Zaib Un Nisa"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Design and Analysis of Algorithms",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-04 CS"
+        },
         "colspan": 1
       },
       {
@@ -147,43 +140,50 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Compiler Construction",
-          "room": "Computer LAB 07",
-          "faculty": "Muniba Firdous"
+          "course_title": "HCI and Computer Graphics",
+          "room": "ONLINE CLASS",
+          "faculty": "Ahsan Riaz"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Design and Analysis of Algorithms",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-04 CS"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "Computer LAB 03",
-          "faculty": "Yasar Khan"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Ahmad Khan"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "Computer LAB 03",
-          "faculty": "Yasar Khan"
+          "course_title": "Introduction to Computer Architecture",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Mobile Application Development",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-01 CS"
+        },
         "colspan": 1
       },
       {
@@ -210,48 +210,53 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 05",
-          "faculty": "Zaib Un Nisa"
+          "course_title": "Introduction to Computer Architecture",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Ahmad Saeed Khattak"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Introduction to Computer Architecture",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Ahmad Saeed Khattak"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "S107",
-          "faculty": "Yasar Khan"
+          "course_title": "HCI and Computer Graphics",
+          "room": "ONLINE LAB",
+          "faculty": "Ahsan Riaz"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 05",
-          "faculty": "Zeenat Zulfiqar"
+          "course_title": "HCI and Computer Graphics",
+          "room": "ONLINE LAB",
+          "faculty": "Ahsan Riaz"
         },
-        "colspan": 2
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 05",
-          "faculty": "Zeenat Zulfiqar"
+          "course_title": "Mobile Application Development",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-01 CS"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -277,42 +282,47 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "C203",
-          "faculty": "Zeenat Zulfiqar"
+          "course_title": "Mobile Application Development",
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-01 CS"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Compiler Construction",
-          "room": "C205",
-          "faculty": "Muniba Firdous"
+          "course_title": "Mobile Application Development",
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-01 CS"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Compiler Construction",
-          "room": "Computer LAB 06",
-          "faculty": "Muniba Firdous"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "HCI and Computer Graphics",
+          "room": "ONLINE CLASS",
+          "faculty": "Ahsan Riaz"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Ahmad Khan"
+        },
         "colspan": 1
       },
       {

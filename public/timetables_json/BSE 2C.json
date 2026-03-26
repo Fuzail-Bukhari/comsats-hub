@@ -14,40 +14,48 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
-      },
-      {
-        "time_slot": "10:30 to 12:00",
-        "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
-      },
-      {
-        "time_slot": "12:00 to 13:30",
-        "slot_position": 3,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "Physics Lab Dhamtor",
-          "faculty": "Rabia Sajjad"
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Shahid Khan"
         },
         "colspan": 2
       },
       {
-        "time_slot": "13:30 to 15:00",
-        "slot_position": 4,
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "Physics Lab Dhamtor",
-          "faculty": "Rabia Sajjad"
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Shahid Khan"
         },
         "colspan": 1,
         "is_continuation": true
       },
       {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE CLASS",
+          "faculty": "Sana Malik"
+        },
+        "colspan": 1
+      },
+      {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Technical and Business Writing",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-21 HUM"
+        },
         "colspan": 1
       },
       {
@@ -73,31 +81,19 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Discrete Structures",
-          "room": "S204",
-          "faculty": "Nida Zainab (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Applied Physics",
-          "room": "S206",
-          "faculty": "Rabia Sajjad"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "S204",
-          "faculty": "Qurat Ul Ain"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -135,39 +131,44 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "S203",
-          "faculty": "Qurat Ul Ain"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Shahid Khan"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Shahid Khan"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Applied Physics",
-          "room": "S206",
-          "faculty": "Rabia Sajjad"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Discrete Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
+        },
         "colspan": 1
       },
       {
@@ -201,35 +202,39 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 04",
-          "faculty": "Qurat Ul Ain"
+          "room": "ONLINE CLASS",
+          "faculty": "Sana Malik"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 04",
-          "faculty": "Qurat Ul Ain"
+          "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-28 HUM"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-28 HUM"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "S104",
-          "faculty": "Aama Tu Rehman (VF)"
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-21 HUM"
         },
         "colspan": 1
       },
@@ -257,21 +262,22 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Discrete Structures",
-          "room": "S206",
-          "faculty": "Nida Zainab (VF)"
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE LAB",
+          "faculty": "Sana Malik"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Technical and Business Writing",
-          "room": "S104",
-          "faculty": "Aama Tu Rehman (VF)"
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE LAB",
+          "faculty": "Sana Malik"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -282,7 +288,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Discrete Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
+        },
         "colspan": 1
       },
       {

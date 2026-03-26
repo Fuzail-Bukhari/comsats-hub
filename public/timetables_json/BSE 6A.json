@@ -15,42 +15,52 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Game Development",
-          "room": "S311",
-          "faculty": "Mazhar Bukhari"
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE LAB",
+          "faculty": "Areej Bashir"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE LAB",
+          "faculty": "Areej Bashir"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "S204",
-          "faculty": "Muhammad Rafay Hannan"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Nuhman Ul Haq"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S103",
-          "faculty": "Aisha"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Nuhman Ul Haq"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Design and Architecture",
+          "room": "ONLINE CLASS",
+          "faculty": "Hifza Ali"
+        },
         "colspan": 1
       },
       {
@@ -77,36 +87,35 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 08",
-          "faculty": "Dr. Ghulam Mujtaba"
+          "course_title": "Statistics and Probability Theory",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Rafay"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "Computer LAB 08",
-          "faculty": "Dr. Ghulam Mujtaba"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Areej Bashir"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Software Construction and Development",
-          "room": "S107",
-          "faculty": "Hifza Ali"
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Nuhman Ul Haq"
         },
         "colspan": 1
       },
@@ -115,8 +124,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Game Development",
-          "room": "S101",
-          "faculty": "Mazhar Bukhari"
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 1
       },
@@ -144,9 +153,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "S313",
-          "faculty": "Dr. Ghulam Mujtaba"
+          "course_title": "Game Development",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 1
       },
@@ -154,38 +163,37 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "S313",
-          "faculty": "Muhammad Rafay Hannan"
+          "course_title": "Topics in Software Engineering II",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-07 CS"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Statistics and Probability Theory",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Rafay"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 11",
-          "faculty": "Aisha"
+          "course_title": "Software Quality Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Areej Bashir"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "Computer LAB 11",
-          "faculty": "Aisha"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -212,8 +220,8 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 10",
-          "faculty": "Mazhar Bukhari"
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 2
       },
@@ -222,8 +230,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Game Development",
-          "room": "Computer LAB 10",
-          "faculty": "Mazhar Bukhari"
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 1,
         "is_continuation": true
@@ -237,21 +245,13 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Principles of Operating Systems",
-          "room": "S204",
-          "faculty": "Dr. Ghulam Mujtaba"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S103",
-          "faculty": "Aisha"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -278,43 +278,42 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "Computer LAB 10",
-          "faculty": "Muhammad Rafay Hannan"
-        },
-        "colspan": 2
-      },
-      {
-        "time_slot": "10:30 to 12:00",
-        "slot_position": 2,
-        "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "Computer LAB 10",
-          "faculty": "Muhammad Rafay Hannan"
-        },
-        "colspan": 1,
-        "is_continuation": true
-      },
-      {
-        "time_slot": "12:00 to 13:30",
-        "slot_position": 3,
-        "course_info": {
-          "course_title": "Software Construction and Development",
-          "room": "C208",
+          "course_title": "Software Design and Architecture",
+          "room": "ONLINE CLASS",
           "faculty": "Hifza Ali"
         },
         "colspan": 1
       },
       {
+        "time_slot": "10:30 to 12:00",
+        "slot_position": 2,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Machine Learning Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Nuhman Ul Haq"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Topics in Software Engineering II",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-07 CS"
+        },
         "colspan": 1
       },
       {

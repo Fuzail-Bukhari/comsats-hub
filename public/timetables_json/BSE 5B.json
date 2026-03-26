@@ -16,41 +16,42 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "S104",
-          "faculty": "Jawad Khan"
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-02 CS"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Mobile Application Development",
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-02 CS"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Linear Algebra",
-          "room": "S101",
-          "faculty": "Muhammad Zubair"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Requirement Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Mehwish Sabir"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Software Requirement Engineering",
-          "room": "S103",
-          "faculty": "Sadaf Riaz"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -76,17 +77,17 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Software Requirement Engineering",
-          "room": "S205",
-          "faculty": "Sadaf Riaz"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Ali Faisal"
+        },
         "colspan": 1
       },
       {
@@ -94,31 +95,31 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "S103",
+          "room": "ONLINE LAB",
           "faculty": "Sadaf Riaz"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 02",
-          "faculty": "Zubaida Haroon"
+          "course_title": "Web Technologies",
+          "room": "ONLINE LAB",
+          "faculty": "Sadaf Riaz"
         },
-        "colspan": 2
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 02",
-          "faculty": "Zubaida Haroon"
+          "course_title": "Linear Algebra",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Akhter Rasheed"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -143,17 +144,17 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "S205",
-          "faculty": "Zubaida Haroon"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Web Technologies",
+          "room": "ONLINE CLASS",
+          "faculty": "Sadaf Riaz"
+        },
         "colspan": 1
       },
       {
@@ -161,8 +162,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "S107",
-          "faculty": "Qurat Ul Ain"
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Javid Ali"
         },
         "colspan": 1
       },
@@ -171,21 +172,20 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "Computer LAB 04",
-          "faculty": "Jawad Khan"
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-02 CS"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "Computer LAB 04",
-          "faculty": "Jawad Khan"
+          "course_title": "Linear Algebra",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Akhter Rasheed"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -210,20 +210,16 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "S103",
-          "faculty": "Jawad Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "S103",
-          "faculty": "Zubaida Haroon"
+          "course_title": "Web Technologies",
+          "room": "ONLINE CLASS",
+          "faculty": "Sadaf Riaz"
         },
         "colspan": 1
       },
@@ -231,9 +227,9 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Web Technologies",
-          "room": "Computer LAB 02",
-          "faculty": "Sadaf Riaz"
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 2
       },
@@ -241,9 +237,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Web Technologies",
-          "room": "Computer LAB 02",
-          "faculty": "Sadaf Riaz"
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 1,
         "is_continuation": true
@@ -251,7 +247,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Mobile Application Development",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-02 CS"
+        },
         "colspan": 1
       },
       {
@@ -278,9 +278,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Design and Analysis of Algorithms",
-          "room": "S311",
-          "faculty": "Qurat Ul Ain"
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 1
       },
@@ -288,20 +288,16 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Linear Algebra",
-          "room": "S204",
-          "faculty": "Muhammad Zubair"
+          "course_title": "Software Requirement Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Mehwish Sabir"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Web Technologies",
-          "room": "S204",
-          "faculty": "Sadaf Riaz"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -313,7 +309,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Design and Analysis of Algorithms",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Javid Ali"
+        },
         "colspan": 1
       },
       {

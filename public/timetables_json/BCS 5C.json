@@ -15,50 +15,46 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Advanced Programming",
-          "room": "S107",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "course_title": "Multivariable Calculus",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Sheikh Irfan Ullah Khan"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 10",
-          "faculty": "Muhammad Ali Kazmi"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "Computer LAB 10",
-          "faculty": "Muhammad Ali Kazmi"
+          "course_title": "Information Security",
+          "room": "ONLINE LAB",
+          "faculty": "Yasar Khan"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Theory of Automata",
-          "room": "S204",
-          "faculty": "Ehzaz Mustafa"
+          "course_title": "Information Security",
+          "room": "ONLINE LAB",
+          "faculty": "Yasar Khan"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "S101",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "course_title": "Advanced Programming",
+          "room": "ONLINE CLASS",
+          "faculty": "Ghanwa Batool"
         },
         "colspan": 1
       },
@@ -86,9 +82,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Multivariable Calculus",
-          "room": "C108",
-          "faculty": "Dr. Usman Ashraf"
+          "course_title": "Theory of Automata",
+          "room": "ONLINE CLASS",
+          "faculty": "Muniba Firdous"
         },
         "colspan": 1
       },
@@ -96,21 +92,22 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Software Requirement Engineering",
-          "room": "S205",
-          "faculty": "Ayesha Amjid (VF)"
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "ONLINE LAB",
+          "faculty": "Zubaida Haroon"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "C108",
-          "faculty": "Muhammad Ali Kazmi"
+          "room": "ONLINE LAB",
+          "faculty": "Zubaida Haroon"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "13:30 to 15:00",
@@ -121,11 +118,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Information Security",
-          "room": "Computer LAB 10",
-          "faculty": "Ahsan Khan Jadoon(VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -153,8 +146,8 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "C105",
-          "faculty": "Ehzaz Mustafa"
+          "room": "ONLINE CLASS",
+          "faculty": "Muniba Firdous"
         },
         "colspan": 1
       },
@@ -162,9 +155,9 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "Computer LAB 05",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "course_title": "Multivariable Calculus",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Sheikh Irfan Ullah Khan"
         },
         "colspan": 1
       },
@@ -173,8 +166,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 05",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "room": "ONLINE LAB",
+          "faculty": "Ghanwa Batool"
         },
         "colspan": 2
       },
@@ -183,8 +176,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "Computer LAB 05",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "room": "ONLINE LAB",
+          "faculty": "Ghanwa Batool"
         },
         "colspan": 1,
         "is_continuation": true
@@ -192,7 +185,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Information Security",
+          "room": "ONLINE CLASS",
+          "faculty": "Yasar Khan"
+        },
         "colspan": 1
       },
       {
@@ -219,9 +216,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Multivariable Calculus",
-          "room": "C203",
-          "faculty": "Dr. Usman Ashraf"
+          "course_title": "Software Requirement Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Javed Raza"
         },
         "colspan": 1
       },
@@ -229,20 +226,16 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Advanced Programming",
-          "room": "C106",
-          "faculty": "Ihsan Ullah Khan(VF)"
+          "course_title": "Information Security",
+          "room": "ONLINE CLASS",
+          "faculty": "Yasar Khan"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Computer Organization and Assembly Language",
-          "room": "C202",
-          "faculty": "Muhammad Ali Kazmi"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -280,40 +273,49 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Requirement Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Javed Raza"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "C104",
-          "faculty": "Ahsan Khan Jadoon(VF)"
+          "course_title": "Advanced Programming",
+          "room": "ONLINE CLASS",
+          "faculty": "Ghanwa Batool"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Software Requirement Engineering",
-          "room": "C104",
-          "faculty": "Ayesha Amjid (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "ONLINE CLASS",
+          "faculty": "Zubaida Haroon"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Computer Organization and Assembly Language",
+          "room": "ONLINE CLASS",
+          "faculty": "Zubaida Haroon"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "16:30 to 18:00",

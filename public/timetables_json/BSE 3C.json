@@ -15,47 +15,48 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Database Systems",
-          "room": "S207",
-          "faculty": "Nighat Usman"
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "ONLINE CLASS",
+          "faculty": "Zahoor Muhammad"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "S204",
-          "faculty": "Dr. Izaz Ullah Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "S202",
-          "faculty": "Nauman Khan"
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Sumair Khan"
         },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Noman Ullah"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "S204",
-          "faculty": "Ayesha Irshad"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -81,41 +82,38 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "S202",
-          "faculty": "Nauman Khan"
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "ONLINE CLASS",
+          "faculty": "Zahoor Muhammad"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Database Systems",
-          "room": "S202",
-          "faculty": "Nighat Usman"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Expository Writing",
-          "room": "S206",
-          "faculty": "Zainab Gul (VF)"
+          "course_title": "Database Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Gul E Laraib"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "S103",
-          "faculty": "Ayesha Irshad"
+          "course_title": "Database Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Gul E Laraib"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -146,38 +144,33 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 03",
-          "faculty": "Ayesha Irshad"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 03",
-          "faculty": "Ayesha Irshad"
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Sumair Khan"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Expository Writing",
-          "room": "S204",
-          "faculty": "Zainab Gul (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Ehtisham Ul Haque"
+        },
         "colspan": 1
       },
       {
@@ -209,32 +202,41 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Noman Ullah"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "S105",
-          "faculty": "Dr. Izaz Ullah Khan"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Gul E Laraib"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Database Systems",
-          "room": "Computer LAB 04",
-          "faculty": "Nighat Usman"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Sumair Khan"
         },
         "colspan": 2
       },
@@ -242,9 +244,9 @@
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Database Systems",
-          "room": "Computer LAB 04",
-          "faculty": "Nighat Usman"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Sumair Khan"
         },
         "colspan": 1,
         "is_continuation": true
@@ -278,34 +280,33 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 08",
-          "faculty": "Nauman Khan"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 08",
-          "faculty": "Nauman Khan"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Ehtisham Ul Haque"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Gul E Laraib"
+        },
         "colspan": 1
       },
       {

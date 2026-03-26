@@ -20,11 +20,7 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Functional English",
-          "room": "S104",
-          "faculty": "Sehrish Bibi (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -36,16 +32,20 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "ONLINE CLASS",
+          "faculty": "Nauman Khan"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Civics and Community Engagement",
-          "room": "S104",
-          "faculty": "Noor ul Huda (VF)"
+          "course_title": "Functional English",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-18 HUM"
         },
         "colspan": 1
       },
@@ -73,9 +73,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Functional English",
-          "room": "S104",
-          "faculty": "Sehrish Bibi (VF)"
+          "course_title": "Programming Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Fuzel Jamil"
         },
         "colspan": 1
       },
@@ -88,18 +88,23 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Fundamentals of Psychology",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-12 HUM"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Applications of Information and Communication Technologies",
-          "room": "C203",
-          "faculty": "Aisha Bibi"
+          "course_title": "Fundamentals of Psychology",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-12 HUM"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -136,37 +141,33 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Programming Fundamentals",
-          "room": "C205",
-          "faculty": "Dr. Mazhar Ali"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Programming Fundamentals",
+          "room": "ONLINE CLASS",
+          "faculty": "Fuzel Jamil"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Civics and Community Engagement",
-          "room": "C105",
-          "faculty": "Noor ul Huda (VF)"
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "ONLINE CLASS",
+          "faculty": "Nauman Khan"
         },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Fundamentals of Psychology",
-          "room": "C105",
-          "faculty": "Saba Rehman (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -192,26 +193,31 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applications of Information and Communication Technologies",
+          "room": "ONLINE LAB",
+          "faculty": "Nauman Khan"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "Computer LAB 08",
-          "faculty": "Aisha Bibi"
+          "room": "ONLINE LAB",
+          "faculty": "Nauman Khan"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Applications of Information and Communication Technologies",
-          "room": "C106",
-          "faculty": "Aisha Bibi"
+          "course_title": "Functional English",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-18 HUM"
         },
         "colspan": 1
       },
@@ -219,21 +225,22 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Programming Fundamentals",
-          "room": "C205",
-          "faculty": "Dr. Mazhar Ali"
+          "course_title": "Civics and Community Engagement",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-16 HUM"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Fundamentals of Psychology",
-          "room": "C105",
-          "faculty": "Saba Rehman (VF)"
+          "course_title": "Civics and Community Engagement",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-16 HUM"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -259,32 +266,28 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Applications of Information and Communication Technologies",
-          "room": "Computer LAB 08",
-          "faculty": "Aisha Bibi"
+          "course_title": "Programming Fundamentals",
+          "room": "ONLINE LAB",
+          "faculty": "Fuzel Jamil"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "Computer LAB 07",
-          "faculty": "Dr. Mazhar Ali"
+          "room": "ONLINE LAB",
+          "faculty": "Fuzel Jamil"
         },
-        "colspan": 2
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Programming Fundamentals",
-          "room": "Computer LAB 07",
-          "faculty": "Dr. Mazhar Ali"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",

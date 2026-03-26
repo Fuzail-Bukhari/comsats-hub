@@ -14,45 +14,49 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Database Systems",
-          "room": "S203",
-          "faculty": "Gul E Laraib"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Syed Zulqarnain Arif"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-04 CS"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 03",
-          "faculty": "Dr. Javid Ali"
+          "course_title": "Database Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-04 CS"
         },
-        "colspan": 2
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "Computer LAB 03",
-          "faculty": "Dr. Javid Ali"
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Gul E Laraib"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -78,47 +82,53 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "S103",
-          "faculty": "Sara Shafique"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Syed Zulqarnain Arif"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Database Systems",
-          "room": "S207",
-          "faculty": "Gul E Laraib"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Syed Zulqarnain Arif"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Abdul Sami Awan"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Computer Networks",
-          "room": "S205",
-          "faculty": "Dr. Javid Ali"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE LAB",
+          "faculty": "Khurram Jahangir"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Expository Writing",
-          "room": "S104",
-          "faculty": "Aama Tu Rehman (VF)"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE LAB",
+          "faculty": "Khurram Jahangir"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -143,37 +153,33 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "S207",
-          "faculty": "Shumaila Irum"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Expository Writing",
-          "room": "S104",
-          "faculty": "Aama Tu Rehman (VF)"
+          "course_title": "Calculus and Analytic Geometry",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Abdul Sami Awan"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Computer Networks",
-          "room": "S207",
-          "faculty": "Dr. Javid Ali"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-04 CS"
+        },
         "colspan": 1
       },
       {
@@ -205,44 +211,44 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "S206",
-          "faculty": "Shumaila Irum"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE CLASS",
+          "faculty": "Khurram Jahangir"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 01",
-          "faculty": "Sara Shafique"
-        },
-        "colspan": 2
-      },
-      {
-        "time_slot": "13:30 to 15:00",
-        "slot_position": 4,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 01",
-          "faculty": "Sara Shafique"
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "ONLINE CLASS",
+          "faculty": "Khurram Jahangir"
         },
         "colspan": 1,
         "is_continuation": true
       },
       {
+        "time_slot": "13:30 to 15:00",
+        "slot_position": 4,
+        "course_info": null,
+        "colspan": 1
+      },
+      {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Gul E Laraib"
+        },
         "colspan": 1
       },
       {
@@ -269,31 +275,26 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Database Systems",
-          "room": "Computer LAB 01",
-          "faculty": "Gul E Laraib"
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Syed Zulqarnain Arif"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "Computer LAB 01",
-          "faculty": "Gul E Laraib"
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-04 CS"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "S104",
-          "faculty": "Sara Shafique"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

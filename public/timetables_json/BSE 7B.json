@@ -15,9 +15,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Formal Methods",
-          "room": "S101",
-          "faculty": "Malik Ehtisham (VF)"
+          "course_title": "Operation Research",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Zubair"
         },
         "colspan": 1
       },
@@ -31,9 +31,9 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Software Re-Engineering",
-          "room": "S211",
-          "faculty": "Faiza Hameed"
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-05 CS"
         },
         "colspan": 1
       },
@@ -41,9 +41,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "Computer LAB 01",
-          "faculty": "Syed Shahab Zarin"
+          "course_title": "Software Project Management",
+          "room": "ONLINE CLASS",
+          "faculty": "Fizza Semab Nazli"
         },
         "colspan": 1
       },
@@ -76,42 +76,42 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Formal Methods",
-          "room": "S101",
-          "faculty": "Malik Ehtisham (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Project Management",
+          "room": "ONLINE CLASS",
+          "faculty": "Fizza Semab Nazli"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Formal Methods",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-03 CS"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "S203",
-          "faculty": "Syed Shahab Zarin"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "Computer LAB 03",
-          "faculty": "Syed Shahab Zarin"
+          "course_title": "Software Re-Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Faiza Hameed"
         },
         "colspan": 1
       },
@@ -138,43 +138,48 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-05 CS"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Operations Research",
-          "room": "S211",
-          "faculty": "Dr. Sheikh Irfan Ullah Khan"
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE LAB",
+          "faculty": "Faculty-05 CS"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Software Project Management",
-          "room": "S103",
-          "faculty": "Ahsan Riaz"
+          "course_title": "Formal Methods",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-03 CS"
         },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Software Re-Engineering",
-          "room": "S107",
-          "faculty": "Faiza Hameed"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Re-Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Faiza Hameed"
+        },
         "colspan": 1
       },
       {
@@ -200,37 +205,33 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Operations Research",
-          "room": "S105",
-          "faculty": "Dr. Sheikh Irfan Ullah Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Human Computer Interaction",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-05 CS"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Software Project Management",
-          "room": "S206",
-          "faculty": "Ahsan Riaz"
+          "course_title": "Operation Research",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Zubair"
         },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Human Computer Interaction",
-          "room": "S207",
-          "faculty": "Syed Shahab Zarin"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

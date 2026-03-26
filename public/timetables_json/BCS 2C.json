@@ -27,9 +27,9 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 08",
-          "faculty": "Sumair Khan"
+          "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-22 HUM"
         },
         "colspan": 2
       },
@@ -37,9 +37,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "Computer LAB 08",
-          "faculty": "Sumair Khan"
+          "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-22 HUM"
         },
         "colspan": 1,
         "is_continuation": true
@@ -48,9 +48,9 @@
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Technical and Business Writing",
-          "room": "C105",
-          "faculty": "Muneeba Sehr (VF)"
+          "course_title": "Discrete Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
         },
         "colspan": 1
       },
@@ -84,31 +84,26 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Applied Physics",
-          "room": "Physics Lab Dhamtor",
-          "faculty": "Sifat Shah Fani"
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Waqas Jadoon"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Applied Physics",
-          "room": "Physics Lab Dhamtor",
-          "faculty": "Sifat Shah Fani"
+          "course_title": "Technical and Business Writing",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-19 HUM"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "C208",
-          "faculty": "Sumair Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -140,27 +135,27 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Applied Physics",
-          "room": "C210",
-          "faculty": "Sifat Shah Fani"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Discrete Structures",
-          "room": "C204",
-          "faculty": "Fatima Hameed"
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Waqas Jadoon"
         },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Technical and Business Writing",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-19 HUM"
+        },
         "colspan": 1
       },
       {
@@ -198,39 +193,53 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "ONLINE CLASS",
+          "faculty": "Sifat Shah Fani"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Discrete Structures",
-          "room": "S205",
-          "faculty": "Fatima Hameed"
+          "course_title": "Applied Physics",
+          "room": "ONLINE CLASS",
+          "faculty": "Sifat Shah Fani"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Technical and Business Writing",
-          "room": "C105",
-          "faculty": "Muneeba Sehr (VF)"
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Waqas Jadoon"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Waqas Jadoon"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Discrete Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
+        },
         "colspan": 1
       },
       {
@@ -256,11 +265,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "C204",
-          "faculty": "Sumair Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -272,24 +277,29 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Applied Physics",
-          "room": "C203",
-          "faculty": "Sifat Shah Fani"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "ONLINE LAB",
+          "faculty": "Sifat Shah Fani"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Applied Physics",
+          "room": "ONLINE LAB",
+          "faculty": "Sifat Shah Fani"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "16:30 to 18:00",

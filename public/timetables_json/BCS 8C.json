@@ -14,23 +14,28 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE LAB",
+          "faculty": "Ehtisham Ul Haque"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE LAB",
+          "faculty": "Ehtisham Ul Haque"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Arabic",
-          "room": "S104",
-          "faculty": "Waqar Ilyas (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -42,11 +47,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "Computer LAB 04",
-          "faculty": "Qasim Hayat (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -72,21 +73,13 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Human Resource Management",
-          "room": "C208",
-          "faculty": "Abida Jadoon"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "S311",
-          "faculty": "Qasim Hayat (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -98,13 +91,21 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Human Resource Management",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Fayyaz Sheikh"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE CLASS",
+          "faculty": "Ehtisham Ul Haque"
+        },
         "colspan": 1
       },
       {
@@ -136,33 +137,33 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "C210",
-          "faculty": "Qasim Hayat (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Arabic",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-27 HUM"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Human Resource Management",
-          "room": "C104",
-          "faculty": "Abida Jadoon"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Human Resource Management",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Fayyaz Sheikh"
+        },
         "colspan": 1
       },
       {
@@ -200,21 +201,13 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "Computer LAB 08",
-          "faculty": "Qasim Hayat (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Arabic",
-          "room": "S205",
-          "faculty": "Waqar Ilyas (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -252,7 +245,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE CLASS",
+          "faculty": "Ehtisham Ul Haque"
+        },
         "colspan": 1
       },
       {
@@ -270,7 +267,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Arabic",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-27 HUM"
+        },
         "colspan": 1
       },
       {

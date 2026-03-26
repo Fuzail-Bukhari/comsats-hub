@@ -639,46 +639,46 @@ const AdvancedProfile: React.FC<AdvancedProfileProps> = ({ profile, onUpdate }) 
                 {modalType === 'skill' && (
                   <>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Skill Name
                       </label>
                       <input
                         type="text"
                         value={skillForm.name}
                         onChange={(e) => setSkillForm({ ...skillForm, name: e.target.value })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         placeholder="e.g., React, Python, Design"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Level
                       </label>
                       <select
                         value={skillForm.level}
                         onChange={(e) => setSkillForm({ ...skillForm, level: e.target.value as Skill['level'] })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       >
-                        <option value="beginner">Beginner</option>
-                        <option value="intermediate">Intermediate</option>
-                        <option value="advanced">Advanced</option>
-                        <option value="expert">Expert</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="beginner">Beginner</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="intermediate">Intermediate</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="advanced">Advanced</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="expert">Expert</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Category
                       </label>
                       <select
                         value={skillForm.category}
                         onChange={(e) => setSkillForm({ ...skillForm, category: e.target.value as Skill['category'] })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       >
-                        <option value="programming">Programming</option>
-                        <option value="design">Design</option>
-                        <option value="language">Language</option>
-                        <option value="software">Software</option>
-                        <option value="other">Other</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="programming">Programming</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="design">Design</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="language">Language</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="software">Software</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="other">Other</option>
                       </select>
                     </div>
                   </>
@@ -687,54 +687,54 @@ const AdvancedProfile: React.FC<AdvancedProfileProps> = ({ profile, onUpdate }) 
                 {modalType === 'achievement' && (
                   <>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Title
                       </label>
                       <input
                         type="text"
                         value={achievementForm.title}
                         onChange={(e) => setAchievementForm({ ...achievementForm, title: e.target.value })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         placeholder="e.g., AWS Certified Developer"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Description
                       </label>
                       <textarea
                         value={achievementForm.description}
                         onChange={(e) => setAchievementForm({ ...achievementForm, description: e.target.value })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         rows={3}
                         placeholder="Brief description of the achievement"
-                      />
+                      /> 
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Date
                       </label>
                       <input
                         type="date"
                         value={achievementForm.date}
                         onChange={(e) => setAchievementForm({ ...achievementForm, date: e.target.value })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Type
                       </label>
                       <select
                         value={achievementForm.type}
                         onChange={(e) => setAchievementForm({ ...achievementForm, type: e.target.value as Achievement['type'] })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       >
-                        <option value="certification">Certification</option>
-                        <option value="project">Project</option>
-                        <option value="competition">Competition</option>
-                        <option value="academic">Academic</option>
-                        <option value="other">Other</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="certification">Certification</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="project">Project</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="competition">Competition</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="academic">Academic</option>
+                        <option className="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100" value="other">Other</option>
                       </select>
                     </div>
                   </>
@@ -743,26 +743,26 @@ const AdvancedProfile: React.FC<AdvancedProfileProps> = ({ profile, onUpdate }) 
                 {modalType === 'social' && (
                   <>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         Platform
                       </label>
                       <input
                         type="text"
                         value={socialLinkForm.platform}
                         onChange={(e) => setSocialLinkForm({ ...socialLinkForm, platform: e.target.value })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         placeholder="e.g., GitHub, LinkedIn, Portfolio"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      <label className="block text-sm font-medium text-text-secondary mb-2">
                         URL
                       </label>
                       <input
                         type="url"
                         value={socialLinkForm.url}
                         onChange={(e) => setSocialLinkForm({ ...socialLinkForm, url: e.target.value })}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                         placeholder="https://github.com/username"
                       />
                     </div>
@@ -771,14 +771,14 @@ const AdvancedProfile: React.FC<AdvancedProfileProps> = ({ profile, onUpdate }) 
 
                 {modalType === 'interest' && (
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label className="block text-sm font-medium text-text-secondary mb-2">
                       Interest
                     </label>
                     <input
                       type="text"
                       value={newInterest}
                       onChange={(e) => setNewInterest(e.target.value)}
-                      className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-text-secondary bg-transparent focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       placeholder="e.g., Machine Learning, Photography, Music"
                     />
                   </div>
@@ -788,7 +788,7 @@ const AdvancedProfile: React.FC<AdvancedProfileProps> = ({ profile, onUpdate }) 
               <div className="flex justify-end gap-3 mt-6">
                 <button
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+                  className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-text-secondary hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
                 >
                   Cancel
                 </button>

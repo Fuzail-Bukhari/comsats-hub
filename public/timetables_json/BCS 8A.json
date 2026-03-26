@@ -14,20 +14,16 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "Computer LAB 10",
-          "faculty": "Shamsul Haq"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Introduction to Psychology",
-          "room": "C105",
-          "faculty": "Asma Batool (VF)"
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
         },
         "colspan": 1
       },
@@ -36,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "C205",
+          "room": "ONLINE CLASS",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1
@@ -44,20 +40,16 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "C104",
-          "faculty": "Ehtisham Ul Haque"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "Computer LAB 01",
-          "faculty": "Ehtisham Ul Haque"
+          "course_title": "Arabic",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-27 HUM"
         },
         "colspan": 1
       },
@@ -84,34 +76,37 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "C104",
-          "faculty": "Shamsul Haq"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Numerical Computations",
-          "room": "C104",
-          "faculty": "Shamsul Haq"
+          "course_title": "Human Resource Management",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Fayyaz Sheikh"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Arabic",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-27 HUM"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
+        },
         "colspan": 1
       },
       {
@@ -149,41 +144,25 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Introduction to Psychology",
-          "room": "C105",
-          "faculty": "Asma Batool (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Human Resource Management",
-          "room": "C204",
-          "faculty": "Muhammad Fayyaz Sheikh"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "Computer LAB 08",
-          "faculty": "Ehtisham Ul Haque"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "C104",
-          "faculty": "Ehtisham Ul Haque"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -259,14 +238,23 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Yasir"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE LAB",
+          "faculty": "Muhammad Yasir"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",

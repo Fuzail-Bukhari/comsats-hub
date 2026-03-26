@@ -21,9 +21,9 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "S105",
-          "faculty": "Rabbia Qazi(vf)"
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Ehzaz Mustafa"
         },
         "colspan": 1
       },
@@ -37,16 +37,20 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Introduction to Entrepreneurship",
-          "room": "S107",
-          "faculty": "Syed Fida Hussain Shah"
+          "course_title": "Operating Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Rab Nawaz"
         },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Multivariable Calculus",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Anwar Zeb"
+        },
         "colspan": 1
       },
       {
@@ -72,44 +76,53 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Ehzaz Mustafa"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "Computer LAB 04",
-          "faculty": "Humaira Jabeen"
-        },
-        "colspan": 2
-      },
-      {
-        "time_slot": "12:00 to 13:30",
-        "slot_position": 3,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "Computer LAB 04",
-          "faculty": "Humaira Jabeen"
+          "room": "ONLINE LAB",
+          "faculty": "Ehzaz Mustafa"
         },
         "colspan": 1,
         "is_continuation": true
       },
       {
+        "time_slot": "12:00 to 13:30",
+        "slot_position": 3,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "ONLINE LAB",
+          "faculty": "Aisha"
+        },
+        "colspan": 2
+      },
+      {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "S313",
-          "faculty": "Rabbia Qazi(vf)"
+          "course_title": "Artificial Intelligence",
+          "room": "ONLINE LAB",
+          "faculty": "Aisha"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Rab Nawaz"
+        },
         "colspan": 1
       },
       {
@@ -135,33 +148,38 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Rab Nawaz"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Operating Systems",
+          "room": "ONLINE LAB",
+          "faculty": "Dr. Rab Nawaz"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "S313",
-          "faculty": "Humaira Jabeen"
+          "room": "ONLINE CLASS",
+          "faculty": "Ehzaz Mustafa"
         },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "S205",
-          "faculty": "Dr. Ahmad Saeed Khattak"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -193,11 +211,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "S101",
-          "faculty": "Humaira Jabeen"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -209,20 +223,16 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Introduction to Entrepreneurship",
-          "room": "S101",
-          "faculty": "Syed Fida Hussain Shah"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Multivariable Calculus",
-          "room": "S206",
-          "faculty": "Dr. Abdul Sami Awan"
+          "course_title": "Artificial Intelligence",
+          "room": "ONLINE CLASS",
+          "faculty": "Aisha"
         },
         "colspan": 1
       },
@@ -230,9 +240,9 @@
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 02",
-          "faculty": "Rabbia Qazi(vf)"
+          "course_title": "Multivariable Calculus",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Anwar Zeb"
         },
         "colspan": 1
       },
@@ -260,17 +270,22 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Operating Systems",
-          "room": "Computer LAB 04",
-          "faculty": "Rabbia Qazi(vf)"
+          "course_title": "Introduction to Entrepreneurship",
+          "room": "ONLINE CLASS",
+          "faculty": "Syed Fida Hussain Shah"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Introduction to Entrepreneurship",
+          "room": "ONLINE CLASS",
+          "faculty": "Syed Fida Hussain Shah"
+        },
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -281,7 +296,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "ONLINE CLASS",
+          "faculty": "Aisha"
+        },
         "colspan": 1
       },
       {
