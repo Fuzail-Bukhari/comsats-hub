@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Search, Save, FolderOpen, ChevronDown } from 'lucide-react';
+import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Search, Save, FolderOpen, ChevronDown, Loader2 } from 'lucide-react';
 import Button from '../../components/ui/button';
 import { useAuth } from '../../components/AuthContext';
 import { supabase } from '../../lib/supabase';
@@ -778,6 +778,12 @@ const TimetableBuilder: React.FC = () => {
                         ))}
                       </datalist>
                     </div>
+                    {loadingCourses && (
+                      <div className="mt-1.5 flex items-center gap-1.5 text-xs text-text-secondary">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <span>Loading courses...</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Faculty Select */}
