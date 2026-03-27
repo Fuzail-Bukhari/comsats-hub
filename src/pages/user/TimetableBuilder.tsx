@@ -396,7 +396,7 @@ const TimetableBuilder: React.FC = () => {
         <td
           key={`${day}-${ts}`}
           colSpan={span}
-          className={`p-2 text-center border border-bg-tertiary ${cell ? 'bg-blue-50 dark:bg-blue-950 dark:bg-opacity-50' : ''
+          className={`p-1 md:p-2 text-center border border-bg-tertiary ${cell ? 'bg-blue-50 dark:bg-blue-950 dark:bg-opacity-50' : ''
             }`}
         >
           {cell && (
@@ -407,7 +407,7 @@ const TimetableBuilder: React.FC = () => {
               <div className="text-text-tertiary text-[10px] mt-0.5">{cell.section}</div>
             </div>
           )}
-        </td>
+         </td>
       );
 
       i += Math.max(1, span);
@@ -501,31 +501,31 @@ const TimetableBuilder: React.FC = () => {
   }, [user]);
 
   return (
-    <div className="min-h-screen bg-bg-primary py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-bg-primary py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-accent/10 rounded-lg">
-                <Calendar className="h-6 w-6 text-accent" />
+                <Calendar className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
               </div>
               <div>
-                <h1 className="text-2xl font-semibold text-text-primary">
+                <h1 className="text-xl sm:text-2xl font-semibold text-text-primary">
                   Timetable Builder
                 </h1>
-                <p className="text-sm text-text-secondary">
+                <p className="text-xs sm:text-sm text-text-secondary">
                   Create your personalized schedule
                 </p>
               </div>
             </div>
 
             {user && (
-              <div className="flex gap-2">
+              <div className="flex gap-2 flex-wrap">
                 {selectedCourses.length > 0 && (
                   <Button
                     onClick={() => setShowSaveDialog(true)}
@@ -535,7 +535,8 @@ const TimetableBuilder: React.FC = () => {
                   >
                     <Save className="h-4 w-4 mr-2" />
                     Save
-                  </Button>)}
+                  </Button>
+                )}
                 <Button
                   onClick={() => {
                     setShowLoadDialog(true);
@@ -554,9 +555,9 @@ const TimetableBuilder: React.FC = () => {
         </motion.div>
 
         {/* Tabs */}
-        <div className="flex gap-1 mb-6 border-b border-bg-tertiary">
+        <div className="flex gap-1 mb-4 sm:mb-6 border-b border-bg-tertiary">
           <button
-            className={`px-4 py-2 text-sm font-medium transition-colors relative ${activeTab === 'builder'
+            className={`flex-1 px-3 py-2 text-sm font-medium transition-colors relative ${activeTab === 'builder'
               ? 'text-accent'
               : 'text-text-secondary hover:text-text-primary'
               }`}
@@ -572,7 +573,7 @@ const TimetableBuilder: React.FC = () => {
             )}
           </button>
           <button
-            className={`px-4 py-2 text-sm font-medium transition-colors relative ${activeTab === 'timetable'
+            className={`flex-1 px-3 py-2 text-sm font-medium transition-colors relative ${activeTab === 'timetable'
               ? 'text-accent'
               : 'text-text-secondary hover:text-text-primary'
               }`}
@@ -590,7 +591,7 @@ const TimetableBuilder: React.FC = () => {
         </div>
 
         {/* Main Content */}
-        <div className={`grid ${activeTab === 'builder' ? 'lg:grid-cols-4' : ''} gap-6`}>
+        <div className={`grid ${activeTab === 'builder' ? 'lg:grid-cols-4' : ''} gap-4 sm:gap-6`}>
           {/* Course Selection Panel */}
           {activeTab === 'builder' && (
             <motion.div
@@ -598,15 +599,15 @@ const TimetableBuilder: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               className="lg:col-span-1"
             >
-              <div className="bg-bg-primary rounded-xl border border-bg-tertiary overflow-hidden sticky top-4">
-                <div className="p-4 border-b border-bg-tertiary">
-                  <h3 className="font-medium text-text-primary flex items-center gap-2">
+              <div className="bg-bg-primary rounded-xl border border-bg-tertiary overflow-hidden lg:sticky lg:top-4">
+                <div className="p-3 sm:p-4 border-b border-bg-tertiary">
+                  <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
                     <BookOpen className="h-4 w-4 text-accent" />
                     Add Courses
                   </h3>
                 </div>
 
-                <div className="p-4 space-y-4">
+                <div className="p-3 sm:p-4 space-y-4">
                   {/* Course Search */}
                   <div>
                     <label className="block text-xs font-medium text-text-secondary mb-1.5">
@@ -718,7 +719,7 @@ const TimetableBuilder: React.FC = () => {
                 {/* Selected Courses List */}
                 {Object.keys(groupedCourses).length > 0 && (
                   <div className="border-t border-bg-tertiary">
-                    <div className="p-4">
+                    <div className="p-3 sm:p-4">
                       <h4 className="text-xs font-medium text-text-secondary mb-3">
                         Selected Courses ({Object.keys(groupedCourses).length})
                       </h4>
@@ -768,12 +769,12 @@ const TimetableBuilder: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, x: activeTab === 'builder' ? 10 : 0 }}
             animate={{ opacity: 1, x: 0 }}
-            className={activeTab === 'builder' ? 'lg:col-span-3' : ''}
+            className={activeTab === 'builder' ? 'lg:col-span-3 overflow-auto' : ''} 
           >
             <div className="bg-bg-primary rounded-xl border border-bg-tertiary overflow-hidden">
               {activeTab === 'builder' && (
-                <div className="p-4 border-b border-bg-tertiary">
-                  <h3 className="font-medium text-text-primary flex items-center gap-2">
+                <div className="p-3 sm:p-4 border-b border-bg-tertiary">
+                  <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
                     <Clock className="h-4 w-4 text-accent" />
                     Your Timetable
                   </h3>
@@ -782,7 +783,7 @@ const TimetableBuilder: React.FC = () => {
 
               {/* Conflicts Alert */}
               {activeTab === 'builder' && conflicts.length > 0 && (
-                <div className="m-4 p-3 bg-status-error-bg border border-status-error-border rounded-lg">
+                <div className="m-3 sm:m-4 p-2 sm:p-3 bg-status-error-bg border border-status-error-border rounded-lg">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="h-4 w-4 text-status-error-text flex-shrink-0 mt-0.5" />
@@ -828,14 +829,14 @@ const TimetableBuilder: React.FC = () => {
 
               {/* Timetable Grid */}
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse">
+                <table className="w-full border-collapse min-w-[640px] sm:min-w-0">
                   <thead>
                     <tr>
-                      <th className="bg-bg-secondary text-text-secondary p-3 text-xs font-medium text-left border-b border-bg-tertiary">
+                      <th className="bg-bg-secondary text-text-secondary p-2 sm:p-3 text-xs font-medium text-left border-b border-bg-tertiary">
                         Day / Time
                       </th>
                       {timeSlots.map((time) => (
-                        <th key={time} className="bg-bg-secondary text-text-secondary p-3 text-xs font-medium text-center border-b border-bg-tertiary min-w-[120px]">
+                        <th key={time} className="bg-bg-secondary text-text-secondary p-2 sm:p-3 text-xs font-medium text-center border-b border-bg-tertiary min-w-[100px] sm:min-w-[120px]">
                           {time}
                         </th>
                       ))}
@@ -844,7 +845,7 @@ const TimetableBuilder: React.FC = () => {
                   <tbody>
                     {days.map((day) => (
                       <tr key={day} className="hover:bg-bg-secondary/50 transition-colors">
-                        <td className="p-3 text-sm text-text-primary font-medium border-b border-r border-bg-tertiary">
+                        <td className="p-2 sm:p-3 text-sm text-text-primary font-medium border-b border-r border-bg-tertiary">
                           {day}
                         </td>
                         {renderDayRow(day)}
@@ -855,7 +856,6 @@ const TimetableBuilder: React.FC = () => {
               </div>
 
               {selectedCourses.length === 0 && (
-                // make this more visually appealing with an icon and better text
                 <div className="p-6 text-center text-text-secondary">
                   <Clock className="h-12 w-12 text-text-secondary mx-auto mb-3" />
                   <p className="text-sm">
@@ -876,22 +876,22 @@ const TimetableBuilder: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[80vh] overflow-hidden"
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[85vh] overflow-hidden"
             >
               <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
-                <h3 className="font-medium text-text-primary flex items-center gap-2">
+                <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
                   <AlertTriangle className="h-4 w-4 text-status-error-text" />
                   Resolve Conflicts
                 </h3>
                 <button
                   onClick={() => setShowConflictDialog(false)}
-                  className="text-text-tertiary hover:text-text-primary transition-colors"
+                  className="text-text-tertiary hover:text-text-primary transition-colors p-1"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="p-4 overflow-y-auto max-h-[60vh]">
+              <div className="p-4 overflow-y-auto max-h-[calc(85vh-120px)]">
                 <p className="text-sm text-text-secondary mb-4">
                   Choose which course to keep for each conflict.
                 </p>
@@ -996,13 +996,13 @@ const TimetableBuilder: React.FC = () => {
               className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-md"
             >
               <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
-                <h3 className="font-medium text-text-primary flex items-center gap-2">
+                <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
                   <Save className="h-4 w-4 text-status-success-text" />
                   Save Timetable
                 </h3>
                 <button
                   onClick={() => setShowSaveDialog(false)}
-                  className="text-text-tertiary hover:text-text-primary transition-colors"
+                  className="text-text-tertiary hover:text-text-primary transition-colors p-1"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -1064,22 +1064,22 @@ const TimetableBuilder: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[80vh] overflow-hidden"
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[85vh] overflow-hidden"
             >
               <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
-                <h3 className="font-medium text-text-primary flex items-center gap-2">
+                <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
                   <FolderOpen className="h-4 w-4 text-accent" />
                   Load Timetable
                 </h3>
                 <button
                   onClick={() => setShowLoadDialog(false)}
-                  className="text-text-tertiary hover:text-text-primary transition-colors"
+                  className="text-text-tertiary hover:text-text-primary transition-colors p-1"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="p-4 overflow-y-auto max-h-[60vh]">
+              <div className="p-4 overflow-y-auto max-h-[calc(85vh-120px)]">
                 {loading ? (
                   <div className="text-center py-8">
                     <div className="text-sm text-text-secondary">Loading...</div>
@@ -1100,7 +1100,7 @@ const TimetableBuilder: React.FC = () => {
                   <div className="space-y-2">
                     {savedTimetables.map((savedTimetable) => (
                       <div key={savedTimetable.id} className="bg-bg-secondary rounded-lg p-3">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-start gap-2">
                           <div className="flex-1 min-w-0">
                             <h4 className="font-medium text-text-primary text-sm truncate">
                               {savedTimetable.name}
@@ -1116,7 +1116,7 @@ const TimetableBuilder: React.FC = () => {
                               <span>{Array.from(new Set(savedTimetable.selected_courses.map(c => c.course_name))).length} courses</span>
                             </div>
                           </div>
-                          <div className="flex gap-1 ml-2">
+                          <div className="flex gap-1 flex-shrink-0">
                             <button
                               onClick={() => loadTimetable(savedTimetable)}
                               className="text-xs bg-accent hover:bg-accent-hover text-white px-2 py-1 rounded transition-colors"
