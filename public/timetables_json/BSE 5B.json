@@ -35,7 +35,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Linear Algebra",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Akhter Rasheed"
+        },
         "colspan": 1
       },
       {
@@ -114,11 +118,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Akhter Rasheed"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

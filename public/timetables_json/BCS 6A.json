@@ -14,11 +14,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Akhter Rasheed"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -55,7 +51,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Linear Algebra",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Akhter Rasheed"
+        },
         "colspan": 1
       },
       {
@@ -183,7 +183,11 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Linear Algebra",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Akhter Rasheed"
+        },
         "colspan": 1
       },
       {
@@ -284,9 +288,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Linear Algebra",
+          "course_title": "Design and Analysis of Algorithms",
           "room": "ONLINE CLASS",
-          "faculty": "Dr. Akhter Rasheed"
+          "faculty": "Qurat Ul Ain"
         },
         "colspan": 1
       },
@@ -319,11 +323,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Design and Analysis of Algorithms",
-          "room": "ONLINE CLASS",
-          "faculty": "Qurat Ul Ain"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

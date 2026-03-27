@@ -36,9 +36,9 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Technical and Business Writing",
+          "course_title": "Object Oriented Programming",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-21 HUM"
+          "faculty": "Faryal Jahangir"
         },
         "colspan": 1
       },
@@ -106,7 +106,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Object Oriented Programming",
+          "room": "ONLINE CLASS",
+          "faculty": "Faryal Jahangir"
+        },
         "colspan": 1
       },
       {
@@ -165,16 +169,20 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Pre-Calculus II",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Saira Bhatti"
+        },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Object Oriented Programming",
+          "course_title": "Technical and Business Writing",
           "room": "ONLINE CLASS",
-          "faculty": "Faryal Jahangir"
+          "faculty": "Faculty-21 HUM"
         },
         "colspan": 1
       },
@@ -207,11 +215,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Pre-Calculus II",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Saira Bhatti"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -293,20 +297,16 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Object Oriented Programming",
+          "course_title": "Technical and Business Writing",
           "room": "ONLINE CLASS",
-          "faculty": "Faryal Jahangir"
+          "faculty": "Faculty-21 HUM"
         },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
-          "faculty": "Faculty-21 HUM"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

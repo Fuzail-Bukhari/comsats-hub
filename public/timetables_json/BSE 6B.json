@@ -281,7 +281,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Topics in Software Engineering II",
+          "room": "ONLINE CLASS",
+          "faculty": "Ghanwa Batool"
+        },
         "colspan": 1
       },
       {
@@ -303,11 +307,7 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Topics in Software Engineering II",
-          "room": "ONLINE CLASS",
-          "faculty": "Ghanwa Batool"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

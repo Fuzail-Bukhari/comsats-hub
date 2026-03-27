@@ -24,7 +24,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Theory of Automata",
+          "room": "ONLINE CLASS",
+          "faculty": "Muniba Firdous"
+        },
         "colspan": 1
       },
       {
@@ -51,11 +55,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Advanced Programming",
-          "room": "ONLINE CLASS",
-          "faculty": "Ghanwa Batool"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -82,9 +82,9 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Theory of Automata",
+          "course_title": "Multivariable Calculus",
           "room": "ONLINE CLASS",
-          "faculty": "Muniba Firdous"
+          "faculty": "Dr. Sheikh Irfan Ullah Khan"
         },
         "colspan": 1
       },
@@ -154,11 +154,7 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Sheikh Irfan Ullah Khan"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -235,7 +231,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Advanced Programming",
+          "room": "ONLINE CLASS",
+          "faculty": "Ghanwa Batool"
+        },
         "colspan": 1
       },
       {

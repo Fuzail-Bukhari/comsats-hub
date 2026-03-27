@@ -88,7 +88,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Multivariable Calculus",
+          "room": "ONLINE CLASS",
+          "faculty": "Dr. Usman Ashraf"
+        },
         "colspan": 1
       },
       {
@@ -104,11 +108,7 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Usman Ashraf"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

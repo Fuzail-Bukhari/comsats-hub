@@ -14,20 +14,16 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
-          "faculty": "Sana Malik"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Pre-Calculus II",
+          "course_title": "Object Oriented Programming",
           "room": "ONLINE CLASS",
-          "faculty": "Dr. Saira Bhatti"
+          "faculty": "Sana Malik"
         },
         "colspan": 1
       },
@@ -88,9 +84,9 @@
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Object Oriented Programming",
+          "course_title": "Pre-Calculus II",
           "room": "ONLINE CLASS",
-          "faculty": "Sana Malik"
+          "faculty": "Dr. Saira Bhatti"
         },
         "colspan": 1
       },
@@ -98,16 +94,20 @@
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Technical and Business Writing",
+          "course_title": "Object Oriented Programming",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-21 HUM"
+          "faculty": "Sana Malik"
         },
         "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Technical and Business Writing",
+          "room": "ONLINE CLASS",
+          "faculty": "Faculty-21 HUM"
+        },
         "colspan": 1
       },
       {
