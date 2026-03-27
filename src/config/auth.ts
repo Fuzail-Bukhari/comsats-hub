@@ -1,7 +1,7 @@
 // Auth configuration constants
 export const AUTH_CONFIG = {
   // Production URL (should be your deployed app URL)
-  PRODUCTION_URL: 'https://comsatshub.app/',
+  PRODUCTION_URL: 'https://comsatshub.app',
   
   // Development URL
   DEVELOPMENT_URL: 'http://localhost:5173',
