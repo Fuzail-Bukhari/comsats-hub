@@ -35,7 +35,10 @@ const TimetableBuilder: React.FC = () => {
 
   const [showConflictDialog, setShowConflictDialog] = useState(false);
   const [currentConflicts, setCurrentConflicts] = useState<Conflict[]>([]);
-  const [conflictResolutions, setConflictResolutions] = useState<Record<string, 'existing' | 'new'>>({});
+  const [conflictResolutions, setConflictResolutions] = useState<Record<string, 'existing' | 'new' | 'alternative'>>({});
+  const [clashFreeOptions, setClashFreeOptions] = useState<Record<string, SectionOption[]>>({});
+  const [selectedAlternativeOption, setSelectedAlternativeOption] = useState<Record<string, string>>({});
+  const [loadingClashFreeOptions, setLoadingClashFreeOptions] = useState<Record<string, boolean>>({});
 
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   const [showLoadDialog, setShowLoadDialog] = useState(false);
@@ -228,10 +231,105 @@ const TimetableBuilder: React.FC = () => {
     }
   };
 
-  const handleConflictResolution = (courseName: string, choice: 'existing' | 'new') => {
+  const buildAlternativeKey = (option: SectionOption) => `${option.faculty}|${option.class_identifier}`;
+
+  const loadClashFreeOptions = async () => {
+    const conflictedCourses = getConflictedCourses();
+    if (conflictedCourses.length === 0) {
+      setClashFreeOptions({});
+      setSelectedAlternativeOption({});
+      setLoadingClashFreeOptions({});
+      return;
+    }
+
+    const initialLoadingState: Record<string, boolean> = {};
+    conflictedCourses.forEach(({ courseName }) => {
+      initialLoadingState[courseName] = true;
+    });
+    setLoadingClashFreeOptions(initialLoadingState);
+
+    const optionsByCourse: Record<string, SectionOption[]> = {};
+    const selectedByCourse: Record<string, string> = {};
+
+    await Promise.all(
+      conflictedCourses.map(async (courseGroup) => {
+        try {
+          const facultyResponse = await fetch(`/api/timetable/course-faculty/${encodeURIComponent(courseGroup.courseName)}`);
+          if (!facultyResponse.ok) {
+            optionsByCourse[courseGroup.courseName] = [];
+            return;
+          }
+
+          const facultiesData: string[] = await facultyResponse.json();
+          const sectionResponses = await Promise.all(
+            facultiesData.map(async (faculty) => {
+              const sectionsResponse = await fetch(
+                `/api/timetable/course-sections/${encodeURIComponent(courseGroup.courseName)}/${encodeURIComponent(faculty)}`
+              );
+              if (!sectionsResponse.ok) return [] as SectionOption[];
+              return (await sectionsResponse.json()) as SectionOption[];
+            })
+          );
+
+          const allSections: SectionOption[] = sectionResponses.flat();
+          const otherCourses = selectedCourses.filter((course) => {
+            return !(
+              course.course_name === courseGroup.courseName &&
+              course.selected_option.class_identifier === courseGroup.newCourseInfo.class_identifier &&
+              course.selected_option.faculty === courseGroup.newCourseInfo.faculty
+            );
+          });
+
+          const clashFreeSections = allSections.filter((section) => {
+            if (
+              section.class_identifier === courseGroup.newCourseInfo.class_identifier &&
+              section.faculty === courseGroup.newCourseInfo.faculty
+            ) {
+              return false;
+            }
+
+            return section.time_slots.every((slot) => {
+              return !otherCourses.some((course) => {
+                return (
+                  course.selected_option.day === slot.day &&
+                  course.selected_option.time === slot.time
+                );
+              });
+            });
+          });
+
+          optionsByCourse[courseGroup.courseName] = clashFreeSections;
+          if (clashFreeSections.length > 0) {
+            selectedByCourse[courseGroup.courseName] = buildAlternativeKey(clashFreeSections[0]);
+          }
+        } catch (error) {
+          console.error(`Error loading clash-free options for ${courseGroup.courseName}:`, error);
+          optionsByCourse[courseGroup.courseName] = [];
+        }
+      })
+    );
+
+    setClashFreeOptions(optionsByCourse);
+    setSelectedAlternativeOption(selectedByCourse);
+
+    const finalLoadingState: Record<string, boolean> = {};
+    conflictedCourses.forEach(({ courseName }) => {
+      finalLoadingState[courseName] = false;
+    });
+    setLoadingClashFreeOptions(finalLoadingState);
+  };
+
+  const handleConflictResolution = (courseName: string, choice: 'existing' | 'new' | 'alternative') => {
     setConflictResolutions(prev => ({
       ...prev,
       [courseName]: choice
+    }));
+  };
+
+  const handleAlternativeSelect = (courseName: string, optionKey: string) => {
+    setSelectedAlternativeOption(prev => ({
+      ...prev,
+      [courseName]: optionKey
     }));
   };
 
@@ -256,6 +354,39 @@ const TimetableBuilder: React.FC = () => {
               course.selected_option.faculty === faculty);
           });
         });
+      } else if (resolution === 'alternative') {
+        const selectedOptionKey = selectedAlternativeOption[courseGroup.courseName];
+        const selectedOption = (clashFreeOptions[courseGroup.courseName] || []).find(
+          option => buildAlternativeKey(option) === selectedOptionKey
+        );
+
+        if (!selectedOption) {
+          return;
+        }
+
+        updatedCourses = updatedCourses.filter(course => {
+          return !(
+            course.course_name === courseGroup.courseName &&
+            course.selected_option.class_identifier === courseGroup.newCourseInfo.class_identifier &&
+            course.selected_option.faculty === courseGroup.newCourseInfo.faculty
+          );
+        });
+
+        const alternativeCourseEntries: CourseSelection[] = selectedOption.time_slots.map(timeSlot => ({
+          course_name: courseGroup.courseName,
+          selected_option: {
+            faculty: selectedOption.faculty,
+            day: timeSlot.day,
+            time: timeSlot.time,
+            room: timeSlot.room,
+            program: selectedOption.program,
+            section: selectedOption.section,
+            class_identifier: selectedOption.class_identifier,
+            time_slot: timeSlot.time_slot
+          }
+        }));
+
+        updatedCourses = [...updatedCourses, ...alternativeCourseEntries];
       }
     });
 
@@ -263,6 +394,9 @@ const TimetableBuilder: React.FC = () => {
     setShowConflictDialog(false);
     setCurrentConflicts([]);
     setConflictResolutions({});
+    setClashFreeOptions({});
+    setSelectedAlternativeOption({});
+    setLoadingClashFreeOptions({});
 
     try {
       const response = await fetch('/api/timetable/generate', {
@@ -293,7 +427,7 @@ const TimetableBuilder: React.FC = () => {
             }
           });
 
-          const initialResolutions: Record<string, 'existing' | 'new'> = {};
+          const initialResolutions: Record<string, 'existing' | 'new' | 'alternative'> = {};
           courseConflicts.forEach((courseName) => {
             initialResolutions[courseName] = 'existing';
           });
@@ -348,6 +482,12 @@ const TimetableBuilder: React.FC = () => {
       generateTimetable();
     }
   }, [selectedCourses, showConflictDialog]);
+
+  useEffect(() => {
+    if (showConflictDialog) {
+      loadClashFreeOptions();
+    }
+  }, [showConflictDialog, currentConflicts]);
 
   const groupedCourses = selectedCourses.reduce((acc, course) => {
     const key = `${course.course_name}-${course.selected_option.class_identifier}`;
@@ -813,7 +953,7 @@ const TimetableBuilder: React.FC = () => {
                           }
                         });
 
-                        const initialResolutions: Record<string, 'existing' | 'new'> = {};
+                        const initialResolutions: Record<string, 'existing' | 'new' | 'alternative'> = {};
                         courseConflicts.forEach((courseName) => {
                           initialResolutions[courseName] = 'existing';
                         });
@@ -947,6 +1087,45 @@ const TimetableBuilder: React.FC = () => {
                             </span>
                           </div>
                         </label>
+
+                        <label className="flex items-start gap-2 p-2 rounded border border-bg-tertiary cursor-pointer hover:bg-bg-tertiary transition-colors">
+                          <input
+                            type="radio"
+                            name={`conflict-${index}`}
+                            value="alternative"
+                            checked={conflictResolutions[courseGroup.courseName] === 'alternative'}
+                            onChange={() => handleConflictResolution(courseGroup.courseName, 'alternative')}
+                            disabled={loadingClashFreeOptions[courseGroup.courseName] || (clashFreeOptions[courseGroup.courseName] || []).length === 0}
+                            className="mt-1 text-accent focus:ring-accent disabled:opacity-50"
+                          />
+                          <div className="flex-1">
+                            <span className="text-sm font-medium text-text-primary block">
+                              Switch to Clash-Free Option
+                            </span>
+                            <span className="text-xs text-text-secondary block mb-2">
+                              Try a different section that does not conflict
+                            </span>
+
+                            {loadingClashFreeOptions[courseGroup.courseName] ? (
+                              <span className="text-xs text-text-secondary">Finding clash-free options...</span>
+                            ) : (clashFreeOptions[courseGroup.courseName] || []).length > 0 ? (
+                              <select
+                                value={selectedAlternativeOption[courseGroup.courseName] || ''}
+                                onChange={(e) => handleAlternativeSelect(courseGroup.courseName, e.target.value)}
+                                disabled={conflictResolutions[courseGroup.courseName] !== 'alternative'}
+                                className="w-full px-2 py-1.5 text-xs bg-bg-primary border border-bg-tertiary rounded focus:outline-none focus:ring-1 focus:ring-accent text-text-primary disabled:opacity-50"
+                              >
+                                {(clashFreeOptions[courseGroup.courseName] || []).map((option) => (
+                                  <option key={buildAlternativeKey(option)} value={buildAlternativeKey(option)}>
+                                    {option.section} ({option.faculty})
+                                  </option>
+                                ))}
+                              </select>
+                            ) : (
+                              <span className="text-xs text-status-warning-text">No clash-free options found.</span>
+                            )}
+                          </div>
+                        </label>
                       </div>
                     </div>
                   ))}
@@ -959,6 +1138,9 @@ const TimetableBuilder: React.FC = () => {
                     setShowConflictDialog(false);
                     setCurrentConflicts([]);
                     setConflictResolutions({});
+                    setClashFreeOptions({});
+                    setSelectedAlternativeOption({});
+                    setLoadingClashFreeOptions({});
                     const conflictedCourses = getConflictedCourses();
                     const coursesToRemove = conflictedCourses.map(c => c.courseName);
 
@@ -1110,7 +1292,7 @@ const TimetableBuilder: React.FC = () => {
                                 {savedTimetable.description}
                               </p>
                             )}
-                            <div className="flex items-center gap-2 mt-1.5 text-xs text-text-tertiary">
+                            <div className="flex items-center gap-2 mt-1.5 text-xs text-text-secondary">
                               <span>{new Date(savedTimetable.updated_at).toLocaleDateString()}</span>
                               <span>•</span>
                               <span>{Array.from(new Set(savedTimetable.selected_courses.map(c => c.course_name))).length} courses</span>
@@ -1125,7 +1307,7 @@ const TimetableBuilder: React.FC = () => {
                             </button>
                             <button
                               onClick={() => deleteSavedTimetable(savedTimetable.id)}
-                              className="text-text-tertiary hover:text-status-error-text p-1 transition-colors"
+                              className="text-text-secondary hover:text-status-error-text p-1 transition-colors"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
