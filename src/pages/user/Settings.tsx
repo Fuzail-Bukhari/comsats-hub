@@ -18,6 +18,7 @@ import {
 } from 'react-icons/fa';
 import { logger } from '../../utils/logger';
 import { applyTheme, getInitialTheme } from '../../utils/theme';
+import toast from 'react-hot-toast';
 
 interface UserSettings {
   privacy_settings: {
@@ -142,7 +143,7 @@ const Settings: React.FC = () => {
       setTimeout(() => setSaved(false), 2500);
     } catch (err) {
       logger.error('Error saving settings:', err);
-      alert('Failed to save settings. Please try again.');
+      toast.error('Failed to save settings. Please try again.');
     } finally {
       setSaving(false);
     }

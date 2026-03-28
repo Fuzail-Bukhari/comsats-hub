@@ -6,6 +6,7 @@ import Button from '../../components/ui/button';
 import { useAuth } from '../../components/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { SavedTimetable, TimetableCell } from '../../interface/timetable.types';
+import toast from 'react-hot-toast';
 
 const SharedTimetable: React.FC = () => {
   const { sharedId } = useParams<{ sharedId: string }>();
@@ -110,7 +111,7 @@ const SharedTimetable: React.FC = () => {
   const saveSharedTimetableCopy = async () => {
     if (!user || !sharedTimetable) return;
     if (!copyName.trim()) {
-      alert('Please enter a timetable name.');
+      toast.error('Please enter a timetable name.');
       return;
     }
 
@@ -125,7 +126,7 @@ const SharedTimetable: React.FC = () => {
       if (countError) throw countError;
 
       if ((count ?? 0) >= 8) {
-        alert('You can save up to 8 timetables. Delete one to save a new timetable.');
+        toast.error('You can save up to 8 timetables. Delete one to save a new timetable.');
         return;
       }
 
@@ -153,10 +154,10 @@ const SharedTimetable: React.FC = () => {
       setShowSaveDialog(false);
       setCopyName('');
       setCopyDescription('');
-      alert('Shared timetable saved to your account.');
+      toast.success('Shared timetable saved to your account.');
     } catch (error) {
       console.error('Error saving shared timetable:', error);
-      alert('Failed to save shared timetable. Please try again.');
+      toast.error('Failed to save shared timetable. Please try again.');
     } finally {
       setSavingCopy(false);
     }

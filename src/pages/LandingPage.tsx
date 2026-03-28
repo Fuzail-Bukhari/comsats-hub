@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { To, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, To, useNavigate, useSearchParams } from "react-router-dom";
 import Button from "../components/ui/button";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -302,7 +302,7 @@ const LandingPage = () => {
                   onClick={() => handleButtonClick("/register")}
                 >
                   <span className="relative z-10 flex items-center">
-                    Start Free Trial
+                    Get Started For Free
                     <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </span>
                   <span className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:from-indigo-600 group-hover:to-purple-600 transition-all"></span>
@@ -652,20 +652,43 @@ const LandingPage = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
-
-                <a
-                  href="#"
-                  className="w-full max-w-[280px] sm:w-auto sm:max-w-none px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm sm:text-base font-bold rounded-2xl sm:rounded-3xl transition-all shadow-[0_10px_20px_rgba(139,92,246,0.3)] hover:scale-105 text-center"
-                >
-                  Join the Hub for Free
-                </a>
-
-                <a
-                  href="#"
-                  className="w-full max-w-[280px] sm:w-auto sm:max-w-none px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 border border-white/20 text-white text-sm sm:text-base font-semibold rounded-2xl sm:rounded-3xl hover:bg-white/20 transition-colors backdrop-blur-md text-center"
-                >
-                  Browse Resources
-                </a>
+                {!user ? (
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    className="group relative overflow-hidden shadow-lg hover:shadow-cyan-500/20"
+                    onClick={() => handleButtonClick("/register")}
+                  >
+                    <span className="relative z-10 flex items-center">
+                      Get Started For Free
+                      <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                    <span className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 group-hover:from-indigo-600 group-hover:to-purple-600 transition-all"></span>
+                  </Button>
+                ) : (
+                  <>
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      className="group relative overflow-hidden shadow-lg hover:shadow-indigo-500/20"
+                      onClick={() => handleButtonClick("/dashboard")}
+                    >
+                      <span className="relative z-10 flex items-center">
+                        Go to Dashboard
+                        <FiChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                      <span className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 group-hover:from-indigo-700 group-hover:to-purple-700 transition-all"></span>
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      className="border border-indigo-500 text-white hover:bg-indigo-500/5 hover:shadow-lg"
+                      onClick={() => handleButtonClick("/programming-notes")}
+                    >
+                      Browse Resources
+                    </Button>
+                  </>
+                )}
 
               </div>
             </div>
@@ -694,7 +717,7 @@ const LandingPage = () => {
 
           </div>
         </div>
-        
+
       </section>
 
       {/* Testimonials */}

@@ -19,6 +19,7 @@ import {
 } from 'react-icons/fa';
 import { logger } from '../../utils/logger';
 import { sendBulkWelcomeNotifications, hasWelcomeNotification } from '../../utils/welcomeNotifications';
+import toast from 'react-hot-toast';
 
 interface User {
   id: string;
@@ -106,19 +107,19 @@ const AdminNotifications: React.FC = () => {
       }
       
       if (usersWithoutWelcome.length === 0) {
-        alert('All users already have welcome notifications!');
+        toast.success('All users already have welcome notifications!');
         return;
       }
       
       const results = await sendBulkWelcomeNotifications(usersWithoutWelcome);
       
-      alert(`Welcome notifications sent! ${results.successful} successful, ${results.failed} failed.`);
+      toast.success(`Welcome notifications sent! ${results.successful} successful, ${results.failed} failed.`);
       
       // Refresh stats
       await calculateWelcomeStats(users);
     } catch (err) {
       logger.error('Error sending welcome notifications:', err);
-      alert('Failed to send welcome notifications.');
+      toast.error('Failed to send welcome notifications.');
     } finally {
       setSendingWelcome(false);
     }
@@ -134,7 +135,7 @@ const AdminNotifications: React.FC = () => {
   // Send notification
   const sendNotification = async () => {
     if (!formData.title.trim() || !formData.content.trim()) {
-      alert('Please fill in title and content');
+      toast.error('Please fill in title and content');
       return;
     }
 
@@ -157,11 +158,11 @@ const AdminNotifications: React.FC = () => {
 
         if (error) throw error;
 
-        alert('Global notification sent successfully!');
+        toast.success('Global notification sent successfully!');
       } else {
         // Create individual notifications for selected users
         if (formData.selectedUsers.length === 0) {
-          alert('Please select at least one recipient');
+          toast.error('Please select at least one recipient');
           return;
         }
 
@@ -183,7 +184,7 @@ const AdminNotifications: React.FC = () => {
 
         if (error) throw error;
 
-        alert(`Notification sent to ${formData.selectedUsers.length} users successfully!`);
+        toast.success(`Notification sent to ${formData.selectedUsers.length} users successfully!`);
       }
 
       // Reset form
@@ -201,7 +202,7 @@ const AdminNotifications: React.FC = () => {
 
     } catch (err) {
       logger.error('Error sending notification:', err);
-      alert('Failed to send notification. Please try again.');
+      toast.error('Failed to send notification. Please try again.');
     } finally {
       setSending(false);
     }

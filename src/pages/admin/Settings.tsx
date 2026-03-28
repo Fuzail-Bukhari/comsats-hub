@@ -12,6 +12,7 @@ import {
 } from 'react-icons/fa';
 import { logger } from '../../utils/logger';
 import { MaintenanceStatus, useMaintenanceMode } from '../../utils/maintenanceMode';
+import toast from 'react-hot-toast';
 
 const AdminSettings: React.FC = () => {
   const { maintenanceConfig, isMaintenanceMode, refetch } = useMaintenanceMode();
@@ -62,20 +63,20 @@ const AdminSettings: React.FC = () => {
 
         if (insertError) {
           logger.error('Error inserting maintenance mode:', insertError);
-          alert('Failed to save maintenance mode: ' + insertError.message);
+          toast.error('Failed to save maintenance mode: ' + insertError.message);
           return;
         }
       } else if (updateError) {
         logger.error('Error updating maintenance mode:', updateError);
-        alert('Failed to update maintenance mode: ' + updateError.message);
+        toast.error('Failed to update maintenance mode: ' + updateError.message);
         return;
       }
 
-      alert('Maintenance mode settings updated successfully!');
+      toast.success('Maintenance mode settings updated successfully!');
       refetch(); // Refresh the maintenance mode status
     } catch (err: any) {
       logger.error('Unexpected error updating maintenance mode:', err);
-      alert('An unexpected error occurred. Please try again.');
+      toast.error('An unexpected error occurred. Please try again.');
     } finally {
       setSaving(false);
     }

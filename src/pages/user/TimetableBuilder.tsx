@@ -12,6 +12,7 @@ import {
   SavedTimetable
 } from '../../interface/timetable.types';
 import '../../api/timetableAPI';
+import toast from 'react-hot-toast';
 
 const TimetableBuilder: React.FC = () => {
   const [courses, setCourses] = useState<string[]>([]);
@@ -623,7 +624,7 @@ const TimetableBuilder: React.FC = () => {
       if (countError) throw countError;
 
       if ((count ?? 0) >= 8) {
-        alert('You can save up to 8 timetables. Delete one to save a new timetable.');
+        toast('You can save up to 8 timetables. Delete one to save a new timetable.');
         return;
       }
 
@@ -654,7 +655,7 @@ const TimetableBuilder: React.FC = () => {
       loadSavedTimetables();
     } catch (error) {
       console.error('Error saving timetable:', error);
-      alert('Failed to save timetable. Please try again.');
+      toast.error('Failed to save timetable. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -668,7 +669,7 @@ const TimetableBuilder: React.FC = () => {
       setConflicts([]);
     } catch (error) {
       console.error('Error loading timetable:', error);
-      alert('Failed to load timetable. Please try again.');
+      toast.error('Failed to load timetable. Please try again.');
     }
   };
 
@@ -681,10 +682,11 @@ const TimetableBuilder: React.FC = () => {
         .eq('id', id);
 
       if (error) throw error;
+      toast.success('Timetable deleted successfully.');
       loadSavedTimetables();
     } catch (error) {
       console.error('Error deleting timetable:', error);
-      alert('Failed to delete timetable. Please try again.');
+      toast.error('Failed to delete timetable. Please try again.');
     } finally {
       setDeletingTimetableId(null);
     }
@@ -698,7 +700,7 @@ const TimetableBuilder: React.FC = () => {
     if (!user) return;
 
     if (selectedCourses.length === 0) {
-      alert('Add courses before updating a saved timetable.');
+      toast.error('Add courses before updating a saved timetable.');
       return;
     }
 
@@ -718,10 +720,10 @@ const TimetableBuilder: React.FC = () => {
       if (error) throw error;
 
       await loadSavedTimetables();
-      alert('Timetable updated successfully.');
+      toast.success('Timetable updated successfully.');
     } catch (error) {
       console.error('Error updating timetable:', error);
-      alert('Failed to update timetable. Please try again.');
+      toast.error('Failed to update timetable. Please try again.');
     } finally {
       setUpdatingTimetableId(null);
     }
@@ -729,7 +731,7 @@ const TimetableBuilder: React.FC = () => {
 
   const requestUpdateSavedTimetable = (savedTimetable: SavedTimetable) => {
     if (selectedCourses.length === 0) {
-      alert('Add courses before updating a saved timetable.');
+      toast.error('Add courses before updating a saved timetable.');
       return;
     }
     setPendingUpdateTimetable(savedTimetable);
@@ -780,7 +782,7 @@ const TimetableBuilder: React.FC = () => {
       }
     } catch (error) {
       console.error('Error sharing timetable:', error);
-      alert('Failed to create share link. Please try again.');
+      toast.error('Failed to create share link. Please try again.');
     } finally {
       setSharingTimetableId(null);
     }
