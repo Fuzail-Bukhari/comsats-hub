@@ -27,6 +27,7 @@ import UserProfile from './pages/user/Profile';
 import UserFeedback from './pages/user/Feedback';
 import UserNotifications from './pages/user/Notifications';
 import TimetableBuilder from './pages/user/TimetableBuilder';
+import SharedTimetable from './pages/user/SharedTimetable';
 import AdminNotifications from './pages/admin/Notifications';
 import AdminFeedback from './pages/admin/Feedback';
 import AdminSettings from './pages/admin/Settings';
@@ -80,6 +81,8 @@ function App() {
                 <Route path="/faculty-list" element={<FacultyList />} />
                 <Route path="/gpa-calculator" element={<GpaCalculator />} />
                 <Route path="/timetable-builder" element={<TimetableBuilder />} />
+                <Route path="/shared-timetable/:sharedId" element={<SharedTimetable />} />
+                <Route path="/timetable-builder/shared/:sharedId" element={<SharedTimetable />} />
                 <Route path="/programming-notes" element={<ProgrammingNotes />} />
                 <Route path="/profile/verification/:id" element={<ProfileVerification />} />
               </Route>

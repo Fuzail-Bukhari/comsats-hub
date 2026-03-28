@@ -63,6 +63,8 @@ export interface SavedTimetable {
   user_id: string;
   name: string;
   description?: string;
+  creator_name?: string;
+  is_shared?: boolean;
   selected_courses: CourseSelection[];
   timetable_data: Record<string, Record<string, TimetableCell | null>>;
   is_default: boolean;

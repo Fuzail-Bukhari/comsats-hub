@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Search, Save, FolderOpen, ChevronDown, Loader2 } from 'lucide-react';
+import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Search, Save, FolderOpen, ChevronDown, Loader2, Share2 } from 'lucide-react';
 import Button from '../../components/ui/button';
 import { useAuth } from '../../components/AuthContext';
 import { supabase } from '../../lib/supabase';
@@ -46,6 +46,13 @@ const TimetableBuilder: React.FC = () => {
   const [timetableName, setTimetableName] = useState('');
   const [timetableDescription, setTimetableDescription] = useState('');
   const [saving, setSaving] = useState(false);
+  const [sharingTimetableId, setSharingTimetableId] = useState<string | null>(null);
+  const [copiedShareTimetableId, setCopiedShareTimetableId] = useState<string | null>(null);
+  const [deletingTimetableId, setDeletingTimetableId] = useState<string | null>(null);
+  const [updatingTimetableId, setUpdatingTimetableId] = useState<string | null>(null);
+  const [pendingUpdateTimetable, setPendingUpdateTimetable] = useState<SavedTimetable | null>(null);
+  const [pendingDeleteTimetable, setPendingDeleteTimetable] = useState<SavedTimetable | null>(null);
+  const copiedTooltipTimeoutRef = useRef<number | null>(null);
 
   const { user } = useAuth();
 
@@ -517,16 +524,16 @@ const TimetableBuilder: React.FC = () => {
     );
   };
 
-  const renderDayRow = (day: string) => {
+  const renderDayRow = (day: string, sourceTimetable: Record<string, Record<string, TimetableCell | null>>) => {
     const tds: React.ReactNode[] = [];
     let i = 0;
     while (i < timeSlots.length) {
       const ts = timeSlots[i];
-      const cell = timetable[day]?.[ts] ?? null;
+      const cell = sourceTimetable[day]?.[ts] ?? null;
       let span = 1;
       if (cell) {
         let j = i + 1;
-        while (j < timeSlots.length && isSameCell(cell, timetable[day]?.[timeSlots[j]] ?? null)) {
+        while (j < timeSlots.length && isSameCell(cell, sourceTimetable[day]?.[timeSlots[j]] ?? null)) {
           span++;
           j++;
         }
@@ -547,7 +554,7 @@ const TimetableBuilder: React.FC = () => {
               <div className="text-text-tertiary text-[10px] mt-0.5">{cell.section}</div>
             </div>
           )}
-         </td>
+        </td>
       );
 
       i += Math.max(1, span);
@@ -575,17 +582,65 @@ const TimetableBuilder: React.FC = () => {
     }
   };
 
+  const clearTimetable = () => {
+    if (selectedCourses.length === 0) {
+      initializeTimetable();
+      setConflicts([]);
+      return;
+    }
+
+    const shouldClear = confirm('Clear all selected courses and reset timetable?');
+    if (!shouldClear) return;
+
+    setSelectedCourses([]);
+    initializeTimetable();
+    setConflicts([]);
+    setCurrentConflicts([]);
+    setShowConflictDialog(false);
+    setConflictResolutions({});
+    setClashFreeOptions({});
+    setSelectedAlternativeOption({});
+    setLoadingClashFreeOptions({});
+
+    setSelectedCourse('');
+    setSelectedFaculty('');
+    setSectionOptions([]);
+    setSelectedSectionIndex(-1);
+    setSearchTerm('');
+  };
+
   const saveTimetable = async () => {
     if (!user || !timetableName.trim()) return;
 
     try {
       setSaving(true);
+
+      const { count, error: countError } = await supabase
+        .from('saved_timetables')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id);
+
+      if (countError) throw countError;
+
+      if ((count ?? 0) >= 8) {
+        alert('You can save up to 8 timetables. Delete one to save a new timetable.');
+        return;
+      }
+
+      const creatorName =
+        user.user_metadata?.full_name ||
+        user.user_metadata?.name ||
+        user.email?.split('@')[0] ||
+        'Unknown User';
+
       const { error } = await supabase
         .from('saved_timetables')
         .insert({
           user_id: user.id,
           name: timetableName.trim(),
           description: timetableDescription.trim() || null,
+          creator_name: creatorName,
+          is_shared: false,
           selected_courses: selectedCourses,
           timetable_data: timetable,
           is_default: false
@@ -618,9 +673,8 @@ const TimetableBuilder: React.FC = () => {
   };
 
   const deleteSavedTimetable = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this timetable?')) return;
-
     try {
+      setDeletingTimetableId(id);
       const { error } = await supabase
         .from('saved_timetables')
         .delete()
@@ -631,14 +685,134 @@ const TimetableBuilder: React.FC = () => {
     } catch (error) {
       console.error('Error deleting timetable:', error);
       alert('Failed to delete timetable. Please try again.');
+    } finally {
+      setDeletingTimetableId(null);
     }
   };
 
+  const requestDeleteSavedTimetable = (savedTimetable: SavedTimetable) => {
+    setPendingDeleteTimetable(savedTimetable);
+  };
+
+  const updateSavedTimetable = async (savedTimetable: SavedTimetable) => {
+    if (!user) return;
+
+    if (selectedCourses.length === 0) {
+      alert('Add courses before updating a saved timetable.');
+      return;
+    }
+
+    try {
+      setUpdatingTimetableId(savedTimetable.id);
+
+      const { error } = await supabase
+        .from('saved_timetables')
+        .update({
+          selected_courses: selectedCourses,
+          timetable_data: timetable,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', savedTimetable.id)
+        .eq('user_id', user.id);
+
+      if (error) throw error;
+
+      await loadSavedTimetables();
+      alert('Timetable updated successfully.');
+    } catch (error) {
+      console.error('Error updating timetable:', error);
+      alert('Failed to update timetable. Please try again.');
+    } finally {
+      setUpdatingTimetableId(null);
+    }
+  };
+
+  const requestUpdateSavedTimetable = (savedTimetable: SavedTimetable) => {
+    if (selectedCourses.length === 0) {
+      alert('Add courses before updating a saved timetable.');
+      return;
+    }
+    setPendingUpdateTimetable(savedTimetable);
+  };
+
+  const shareSavedTimetable = async (savedTimetable: SavedTimetable) => {
+    if (!user) return;
+
+    try {
+      setSharingTimetableId(savedTimetable.id);
+
+      if (!savedTimetable.is_shared || !savedTimetable.creator_name) {
+        const creatorName =
+          user.user_metadata?.full_name ||
+          user.user_metadata?.name ||
+          user.email?.split('@')[0] ||
+          'Unknown User';
+
+        const { error } = await supabase
+          .from('saved_timetables')
+          .update({
+            is_shared: true,
+            creator_name: creatorName,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', savedTimetable.id)
+          .eq('user_id', user.id);
+
+        if (error) throw error;
+      }
+
+      const shareLink = `${window.location.origin}/shared-timetable/${savedTimetable.id}`;
+
+      try {
+        await navigator.clipboard.writeText(shareLink);
+        setCopiedShareTimetableId(savedTimetable.id);
+
+        if (copiedTooltipTimeoutRef.current) {
+          window.clearTimeout(copiedTooltipTimeoutRef.current);
+        }
+
+        copiedTooltipTimeoutRef.current = window.setTimeout(() => {
+          setCopiedShareTimetableId(null);
+          copiedTooltipTimeoutRef.current = null;
+        }, 1600);
+      } catch {
+        window.prompt('Copy this share link:', shareLink);
+      }
+    } catch (error) {
+      console.error('Error sharing timetable:', error);
+      alert('Failed to create share link. Please try again.');
+    } finally {
+      setSharingTimetableId(null);
+    }
+  };
+
+  const confirmUpdateSavedTimetable = async () => {
+    if (!pendingUpdateTimetable) return;
+    const targetTimetable = pendingUpdateTimetable;
+    await updateSavedTimetable(targetTimetable);
+    setPendingUpdateTimetable(null);
+  };
+
+  const confirmDeleteSavedTimetable = async () => {
+    if (!pendingDeleteTimetable) return;
+    const targetTimetable = pendingDeleteTimetable;
+    await deleteSavedTimetable(targetTimetable.id);
+    setPendingDeleteTimetable(null);
+  };
+
   useEffect(() => {
-    if (user) {
+    if (user?.id) {
       loadSavedTimetables();
     }
-  }, [user]);
+  }, [user?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTooltipTimeoutRef.current) {
+        window.clearTimeout(copiedTooltipTimeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-bg-primary py-4 px-3 sm:py-8 sm:px-6 lg:px-8">
@@ -667,15 +841,26 @@ const TimetableBuilder: React.FC = () => {
             {user && (
               <div className="flex gap-2 flex-wrap">
                 {selectedCourses.length > 0 && (
-                  <Button
-                    onClick={() => setShowSaveDialog(true)}
-                    variant="outline"
-                    size="sm"
-                    className="border-accent/20 hover:bg-accent/5"
-                  >
-                    <Save className="h-4 w-4 mr-2" />
-                    Save
-                  </Button>
+                  <>
+                    <Button
+                      onClick={clearTimetable}
+                      variant="outline"
+                      size="sm"
+                      className="border-status-error-border text-status-error-text hover:bg-status-error-bg"
+                    >
+                      <X className="h-4 w-4 mr-2" />
+                      Clear
+                    </Button>
+                    <Button
+                      onClick={() => setShowSaveDialog(true)}
+                      variant="outline"
+                      size="sm"
+                      className="border-accent/20 hover:bg-accent/5"
+                    >
+                      <Save className="h-4 w-4 mr-2" />
+                      Save
+                    </Button>
+                  </>
                 )}
                 <Button
                   onClick={() => {
@@ -915,17 +1100,15 @@ const TimetableBuilder: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, x: activeTab === 'builder' ? 10 : 0 }}
             animate={{ opacity: 1, x: 0 }}
-            className={activeTab === 'builder' ? 'lg:col-span-3 overflow-auto' : ''} 
+            className={activeTab === 'builder' ? 'lg:col-span-3 overflow-auto' : 'overflow-auto'}
           >
             <div className="bg-bg-primary rounded-xl border border-bg-tertiary overflow-hidden">
-              {activeTab === 'builder' && (
-                <div className="p-3 sm:p-4 border-b border-bg-tertiary">
-                  <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
-                    <Clock className="h-4 w-4 text-accent" />
-                    Your Timetable
-                  </h3>
-                </div>
-              )}
+              <div className="p-3 sm:p-4 border-b border-bg-tertiary">
+                <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
+                  <Clock className="h-4 w-4 text-accent" />
+                  Your Timetable
+                </h3>
+              </div>
 
               {/* Conflicts Alert */}
               {activeTab === 'builder' && conflicts.length > 0 && (
@@ -994,7 +1177,7 @@ const TimetableBuilder: React.FC = () => {
                         <td className="p-2 sm:p-3 text-sm text-text-primary font-medium border-b border-r border-bg-tertiary">
                           {day}
                         </td>
-                        {renderDayRow(day)}
+                        {renderDayRow(day, timetable)}
                       </tr>
                     ))}
                   </tbody>
@@ -1189,7 +1372,9 @@ const TimetableBuilder: React.FC = () => {
                   Save Timetable
                 </h3>
                 <button
-                  onClick={() => setShowSaveDialog(false)}
+                  onClick={() => {
+                    setShowSaveDialog(false);
+                  }}
                   className="text-text-tertiary hover:text-text-primary transition-colors p-1"
                 >
                   <X className="h-5 w-5" />
@@ -1221,11 +1406,14 @@ const TimetableBuilder: React.FC = () => {
                     className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder:text-text-tertiary resize-none"
                   />
                 </div>
+                <p className="text-xs text-text-secondary">Save limit: 8 timetables per account.</p>
               </div>
 
               <div className="p-4 border-t border-bg-tertiary flex gap-2">
                 <Button
-                  onClick={() => setShowSaveDialog(false)}
+                  onClick={() => {
+                    setShowSaveDialog(false);
+                  }}
                   variant="outline"
                   className="flex-1"
                 >
@@ -1237,6 +1425,100 @@ const TimetableBuilder: React.FC = () => {
                   className="flex-1 bg-status-success-bg hover:bg-status-success-hover text-status-success-text disabled:opacity-50"
                 >
                   {saving ? 'Saving...' : 'Save'}
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Update Timetable Dialog */}
+      <AnimatePresence>
+        {pendingUpdateTimetable && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[70] p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-md"
+            >
+              <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
+                <h3 className="font-medium text-text-primary text-sm sm:text-base">Update Timetable</h3>
+                <button
+                  onClick={() => setPendingUpdateTimetable(null)}
+                  className="text-text-tertiary hover:text-text-primary transition-colors p-1"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="p-4">
+                <p className="text-sm text-text-secondary">
+                  Update <span className="font-medium text-text-primary">{pendingUpdateTimetable.name}</span> with your current timetable? This will overwrite existing saved data.
+                </p>
+              </div>
+
+              <div className="p-4 border-t border-bg-tertiary flex gap-2">
+                <Button
+                  onClick={() => setPendingUpdateTimetable(null)}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={confirmUpdateSavedTimetable}
+                  disabled={updatingTimetableId === pendingUpdateTimetable.id}
+                  className="flex-1 bg-status-success-bg hover:bg-status-success-hover text-status-success-text disabled:opacity-50"
+                >
+                  {updatingTimetableId === pendingUpdateTimetable.id ? 'Updating...' : 'Update'}
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Delete Timetable Dialog */}
+      <AnimatePresence>
+        {pendingDeleteTimetable && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[70] p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-md"
+            >
+              <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
+                <h3 className="font-medium text-text-primary text-sm sm:text-base">Delete Timetable</h3>
+                <button
+                  onClick={() => setPendingDeleteTimetable(null)}
+                  className="text-text-tertiary hover:text-text-primary transition-colors p-1"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="p-4">
+                <p className="text-sm text-text-secondary">
+                  Are you sure you want to delete <span className="font-medium text-text-primary">{pendingDeleteTimetable.name}</span>? This action cannot be undone.
+                </p>
+              </div>
+
+              <div className="p-4 border-t border-bg-tertiary flex gap-2">
+                <Button
+                  onClick={() => setPendingDeleteTimetable(null)}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={confirmDeleteSavedTimetable}
+                  disabled={deletingTimetableId === pendingDeleteTimetable.id}
+                  className="flex-1 bg-status-error-hover hover:bg-status-error-text text-white disabled:opacity-50"
+                >
+                  {deletingTimetableId === pendingDeleteTimetable.id ? 'Deleting...' : 'Delete'}
                 </Button>
               </div>
             </motion.div>
@@ -1293,6 +1575,11 @@ const TimetableBuilder: React.FC = () => {
                             <h4 className="font-medium text-text-primary text-sm truncate">
                               {savedTimetable.name}
                             </h4>
+                            {savedTimetable.is_shared && (
+                              <p className="text-[11px] text-text-secondary mt-0.5 truncate">
+                                Created By {savedTimetable.creator_name || 'Unknown User'}
+                              </p>
+                            )}
                             {savedTimetable.description && (
                               <p className="text-xs text-text-secondary mt-0.5 truncate">
                                 {savedTimetable.description}
@@ -1311,8 +1598,43 @@ const TimetableBuilder: React.FC = () => {
                             >
                               Load
                             </button>
+                            <div className="relative group">
+                              <button
+                                onClick={() => shareSavedTimetable(savedTimetable)}
+                                disabled={sharingTimetableId === savedTimetable.id}
+                                aria-label="Copy share link"
+                                className="p-1.5 rounded bg-accent/10 text-accent hover:bg-accent/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                              >
+                                {sharingTimetableId === savedTimetable.id ? (
+                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                ) : (
+                                  <Share2 className="h-3.5 w-3.5" />
+                                )}
+                              </button>
+                              <div
+                                className={`pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md text-[11px] px-2 py-1 shadow-md transition-opacity ${
+                                  copiedShareTimetableId === savedTimetable.id
+                                    ? 'opacity-100 bg-status-success-bg text-status-success-text'
+                                    : 'opacity-0 group-hover:opacity-100 bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900'
+                                }`}
+                              >
+                                {copiedShareTimetableId === savedTimetable.id ? 'Copied!' : 'Copy share link'}
+                              </div>
+                            </div>
                             <button
-                              onClick={() => deleteSavedTimetable(savedTimetable.id)}
+                              onClick={() => requestUpdateSavedTimetable(savedTimetable)}
+                              disabled={updatingTimetableId === savedTimetable.id || selectedCourses.length === 0}
+                              title={selectedCourses.length === 0 ? 'Add courses to enable update' : 'Overwrite with current timetable'}
+                              className="text-xs bg-status-success-bg hover:bg-status-success-hover text-status-success-text px-2 py-1 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                              {updatingTimetableId === savedTimetable.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                'Update'
+                              )}
+                            </button>
+                            <button
+                              onClick={() => requestDeleteSavedTimetable(savedTimetable)}
                               className="text-text-secondary hover:text-status-error-text p-1 transition-colors"
                             >
                               <Trash2 className="h-3.5 w-3.5" />

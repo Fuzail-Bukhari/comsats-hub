@@ -619,74 +619,82 @@ const LandingPage = () => {
       </section>
 
       {/* Interactive CTA */}
-      <section className="py-20 relative z-10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <motion.div
-            className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-12 shadow-xl relative overflow-hidden"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-          >
-            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-indigo-700/30"></div>
-            <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-purple-700/30"></div>
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-12 sm:py-16 relative">
+        <div className="rounded-[28px] sm:rounded-3xl p-5 sm:p-8 md:p-12 relative bg-gradient-to-br from-[#2d0b5a]/60 border border-white/10 backdrop-blur-lg shadow-xl overflow-hidden">
 
-            <div className="relative z-10 text-center">
-              {!user ? (
-                <>
-                  <h2 className="text-3xl font-bold text-white mb-6">Ready to Boost Your Academic Journey?</h2>
-                  <p className="text-indigo-100 mb-8 text-lg max-w-xl mx-auto">
-                    Join thousands of COMSATS students who are already finding success with our resources.
-                  </p>
-                  <div className="flex justify-center gap-4">
-                    <Button
-                      variant="secondary"
-                      size="lg"
-                      className="bg-white text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700"
-                      onClick={() => handleButtonClick("/register")}
-                    >
-                      Get Started Free
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="bg-transparent border-white text-white hover:bg-white/10"
-                      onClick={() => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })}
-                    >
-                      Learn More
-                    </Button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <h2 className="text-3xl font-bold text-white mb-6">
-                    Welcome Back, {currentUser ? currentUser?.full_name! : "User"}!
-                  </h2>
-                  <p className="text-indigo-100 mb-8 text-lg">
-                    Continue your academic journey with the best resources at your fingertips.
-                  </p>
-                  <div className="flex justify-center gap-4">
-                    <Button
-                      variant="secondary"
-                      size="lg"
-                      className="bg-white text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700"
-                      onClick={() => handleButtonClick("/dashboard")}
-                    >
-                      Go to Dashboard
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="bg-transparent border-white text-white hover:bg-white/10"
-                      onClick={() => handleButtonClick("/faculty-review")}
-                    >
-                      Review Faculty
-                    </Button>
-                  </div>
-                </>
-              )}
+          {/* BACKGROUND GLOW */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.3)_0%,transparent_70%)] pointer-events-none"></div>
+
+          {/* PARTICLES */}
+          {[...Array(16)].map((_, i) => (
+            <div
+              key={i}
+              className="particle hidden sm:block w-[4px] h-[4px] md:w-[6px] md:h-[6px]"
+              style={{
+                top: `${Math.random() * 100}%`,
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 10}s`,
+                animationDuration: `${5 + Math.random() * 15}s`
+              }}
+            />
+          ))}
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+
+            {/* LEFT CONTENT */}
+            <div className="text-center lg:text-left">
+              <h2 className="text-[2rem] leading-tight sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+                Unlock Your Full Potential
+              </h2>
+
+              <p className="text-white/80 text-base sm:text-lg mb-7 sm:mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Join thousands of students unlocking their full potential. Get access to AI smarts, extensive resources, and a lit community today!
+              </p>
+
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+
+                <a
+                  href="#"
+                  className="w-full max-w-[280px] sm:w-auto sm:max-w-none px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm sm:text-base font-bold rounded-2xl sm:rounded-3xl transition-all shadow-[0_10px_20px_rgba(139,92,246,0.3)] hover:scale-105 text-center"
+                >
+                  Join the Hub for Free
+                </a>
+
+                <a
+                  href="#"
+                  className="w-full max-w-[280px] sm:w-auto sm:max-w-none px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 border border-white/20 text-white text-sm sm:text-base font-semibold rounded-2xl sm:rounded-3xl hover:bg-white/20 transition-colors backdrop-blur-md text-center"
+                >
+                  Browse Resources
+                </a>
+
+              </div>
             </div>
-          </motion.div>
+
+            {/* RIGHT IMAGE */}
+            <div className="relative flex justify-center lg:justify-end min-h-[190px] sm:min-h-[260px] lg:h-auto">
+
+              <div
+                className="relative sm:absolute sm:right-[-42px] md:right-[-96px] lg:right-[-140px] sm:top-1/2 sm:-translate-y-1/2 rotate-0 sm:rotate-[8deg] sm:hover:rotate-[5deg] float-img"
+                id="parallax-image"
+              >
+
+                {/* GLASSMORPHISM GLOW */}
+                <div className="absolute inset-0 bg-white/10 backdrop-blur-3xl rounded-3xl shadow-2xl opacity-60"></div>
+
+                {/* IMAGE */}
+                <img
+                  src="./images/CTA-img.png"
+                  alt="CTA Illustration"
+                  className="relative z-10 w-[78vw] max-w-[280px] sm:w-[320px] sm:max-w-none md:w-[420px] lg:w-[520px] rounded-2xl sm:rounded-3xl shadow-2xl border border-white/10 object-cover"
+                />
+
+              </div>
+
+            </div>
+
+          </div>
         </div>
+        
       </section>
 
       {/* Testimonials */}
@@ -765,8 +773,8 @@ const LandingPage = () => {
                     <FiStar
                       key={i}
                       className={`h-5 w-5 ${i < review.rating
-                          ? "text-yellow-400 fill-current"
-                          : "text-gray-300 dark:text-gray-600"
+                        ? "text-yellow-400 fill-current"
+                        : "text-gray-300 dark:text-gray-600"
                         }`}
                     />
                   ))}
