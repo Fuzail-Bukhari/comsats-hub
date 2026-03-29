@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { supabase } from '../lib/supabase';
 import { LogOut, BookOpen, Users, LayoutDashboard, Menu, X, ChevronRight, Settings, User, ChevronLeft, GraduationCap, Calendar, Bell, ChevronDown } from 'lucide-react';
@@ -9,10 +9,10 @@ import Button from './ui/button';
 import { FaCalculator, FaLaptopCode } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiUser } from 'react-icons/fi';
-import { handleSignOut } from '../hooks/handleSignOut';
 
 export default function Sidebar() {
-    const { user} = useAuth();
+    const { user, signOut } = useAuth();
+    const navigate = useNavigate();
     const [isAdmin, setIsAdmin] = useState(false);
     const [profile, setProfile] = useState<any>(null);
     const location = useLocation();
@@ -111,6 +111,16 @@ export default function Sidebar() {
             [sectionName]: !prev[sectionName]
         }));
     }, []);
+
+    const handleSignOut = useCallback(async () => {
+        try {
+            await signOut();
+        } catch (err) {
+            console.error('Error during handleSignOut:', err);
+        } finally {
+            navigate('/login', { replace: true });
+        }
+    }, [navigate, signOut]);
 
     // Close sidebar when clicking outside on mobile
     useEffect(() => {

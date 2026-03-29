@@ -1,13 +1,18 @@
+import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../components/AuthContext';
-export const handleSignOut = async () => {
+
+export const useHandleSignOut = () => {
     const { signOut } = useAuth();
     const navigate = useNavigate();
-    try {
-        await signOut();
-        navigate('/login');
-    } catch (err) {
-        console.error('Error during handleSignOut:', err);
-        navigate('/login');
-    }
+
+    return useCallback(async () => {
+        try {
+            await signOut();
+        } catch (err) {
+            console.error('Error during handleSignOut:', err);
+        } finally {
+            navigate('/login', { replace: true });
+        }
+    }, [navigate, signOut]);
 };

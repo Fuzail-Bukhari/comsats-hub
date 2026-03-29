@@ -1,9 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Search, Save, FolderOpen, ChevronDown, Loader2, Share2 } from 'lucide-react';
+import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Save, FolderOpen, Loader2, Share2 } from 'lucide-react';
 import Button from '../../components/ui/button';
 import { useAuth } from '../../components/AuthContext';
 import { supabase } from '../../lib/supabase';
+import Select, { SingleValue, StylesConfig } from 'react-select';
+import { Tooltip } from '@material-tailwind/react';
 import {
   SectionOption,
   CourseSelection,
@@ -15,6 +17,21 @@ import '../../api/timetableAPI';
 import toast from 'react-hot-toast';
 
 const TimetableBuilder: React.FC = () => {
+  type SelectOption = {
+    value: string;
+    label: string;
+  };
+
+  type SectionSelectOption = {
+    value: number;
+    label: string;
+  };
+
+  type FacultySelectOption = {
+    value: string;
+    label: string;
+  };
+
   const [courses, setCourses] = useState<string[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<string>('');
   const [faculties, setFaculties] = useState<string[]>([]);
@@ -31,8 +48,6 @@ const TimetableBuilder: React.FC = () => {
   const [loadingSections, setLoadingSections] = useState(false);
 
   const [activeTab, setActiveTab] = useState<'builder' | 'timetable'>('builder');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filteredCourses, setFilteredCourses] = useState<string[]>([]);
 
   const [showConflictDialog, setShowConflictDialog] = useState(false);
   const [currentConflicts, setCurrentConflicts] = useState<Conflict[]>([]);
@@ -69,17 +84,104 @@ const TimetableBuilder: React.FC = () => {
     initializeTimetable();
   }, []);
 
-  useEffect(() => {
-    if (searchTerm) {
-      setFilteredCourses(
-        courses.filter(course =>
-          course.toLowerCase().includes(searchTerm.toLowerCase())
-        )
-      );
-    } else {
-      setFilteredCourses(courses);
-    }
-  }, [courses, searchTerm]);
+  const selectStyles: StylesConfig<{ value: string | number; label: string }, false> = {
+    control: (base, state) => ({
+      ...base,
+      minHeight: 38,
+      backgroundColor: 'var(--primary-bg)',
+      borderColor: state.isFocused ? 'var(--accent-color)' : 'var(--tertiary-bg)',
+      borderRadius: '0.5rem',
+      boxShadow: state.isFocused ? '0 0 0 1px var(--accent-color)' : 'none',
+      '&:hover': {
+        borderColor: 'var(--accent-color)'
+      }
+    }),
+    menu: (base) => ({
+      ...base,
+      backgroundColor: 'var(--primary-bg)',
+      border: '1px solid var(--tertiary-bg)',
+      borderRadius: '0.5rem',
+      overflow: 'hidden',
+      zIndex: 60
+    }),
+    menuPortal: (base) => ({
+      ...base,
+      zIndex: 70
+    }),
+    option: (base, state) => ({
+      ...base,
+      backgroundColor: state.isSelected
+        ? 'var(--accent-color)'
+        : state.isFocused
+          ? 'var(--secondary-bg)'
+          : 'var(--primary-bg)',
+      color: state.isSelected ? '#ffffff' : 'var(--text-primary)',
+      cursor: 'pointer'
+    }),
+    singleValue: (base) => ({
+      ...base,
+      color: 'var(--text-primary)'
+    }),
+    input: (base) => ({
+      ...base,
+      color: 'var(--text-primary)'
+    }),
+    placeholder: (base) => ({
+      ...base,
+      color: 'var(--text-secondary)'
+    }),
+    indicatorSeparator: (base) => ({
+      ...base,
+      backgroundColor: 'var(--tertiary-bg)'
+    }),
+    dropdownIndicator: (base) => ({
+      ...base,
+      color: 'var(--text-secondary)',
+      '&:hover': {
+        color: 'var(--text-primary)'
+      }
+    }),
+    clearIndicator: (base) => ({
+      ...base,
+      color: 'var(--text-secondary)',
+      '&:hover': {
+        color: 'var(--text-primary)'
+      }
+    })
+  };
+
+  const courseSelectOptions = useMemo<SelectOption[]>(
+    () => courses.map((course) => ({ value: course, label: course })),
+    [courses]
+  );
+
+  const selectedCourseOption = useMemo<SelectOption | null>(
+    () => courseSelectOptions.find((option) => option.value === selectedCourse) || null,
+    [courseSelectOptions, selectedCourse]
+  );
+
+  const facultySelectOptions = useMemo<FacultySelectOption[]>(
+    () => faculties.map((faculty) => ({ value: faculty, label: faculty })),
+    [faculties]
+  );
+
+  const selectedFacultyOption = useMemo<FacultySelectOption | null>(
+    () => facultySelectOptions.find((option) => option.value === selectedFaculty) || null,
+    [facultySelectOptions, selectedFaculty]
+  );
+
+  const sectionSelectOptions = useMemo<SectionSelectOption[]>(
+    () => sectionOptions.map((option, index) => ({
+      value: index,
+      label: `${option.section} (${option.time_slots.length} slots)`
+    })),
+    [sectionOptions]
+  );
+
+  const selectedSectionOption = useMemo<SectionSelectOption | null>(
+    () => sectionSelectOptions.find((option) => option.value === selectedSectionIndex) || null,
+    [sectionSelectOptions, selectedSectionIndex]
+  );
 
   const loadCourses = async () => {
     try {
@@ -88,7 +190,6 @@ const TimetableBuilder: React.FC = () => {
       if (response.ok) {
         const coursesData = await response.json();
         setCourses(coursesData);
-        setFilteredCourses(coursesData);
       }
     } catch (error) {
       console.error('Error loading courses:', error);
@@ -180,7 +281,6 @@ const TimetableBuilder: React.FC = () => {
     setSelectedFaculty('');
     setSectionOptions([]);
     setSelectedSectionIndex(-1);
-    setSearchTerm('');
   };
 
   const removeCourseGroup = (courseName: string, section: string) => {
@@ -607,7 +707,18 @@ const TimetableBuilder: React.FC = () => {
     setSelectedFaculty('');
     setSectionOptions([]);
     setSelectedSectionIndex(-1);
-    setSearchTerm('');
+  };
+
+  const handleCourseOptionChange = async (option: SingleValue<SelectOption>) => {
+    await handleCourseSelect(option?.value || '');
+  };
+
+  const handleSectionOptionChange = (option: SingleValue<SectionSelectOption>) => {
+    setSelectedSectionIndex(option?.value ?? -1);
+  };
+
+  const handleFacultyOptionChange = async (option: SingleValue<FacultySelectOption>) => {
+    await handleFacultySelect(option?.value || '');
   };
 
   const saveTimetable = async () => {
@@ -864,18 +975,26 @@ const TimetableBuilder: React.FC = () => {
                     </Button>
                   </>
                 )}
-                <Button
-                  onClick={() => {
-                    setShowLoadDialog(true);
-                    loadSavedTimetables();
-                  }}
-                  variant="outline"
-                  size="sm"
-                  className="border-accent/20 hover:bg-accent/5"
-                >
-                  <FolderOpen className="h-4 w-4 mr-2" />
-                  Load
-                </Button>
+                <Tooltip content="Load a previously saved timetable"
+                placement="top-end"
+                  animate={{
+                    mount: { scale: 1, y: 0 },
+                    unmount: { scale: 0, y: 25 },
+                  }}>
+
+                  <Button
+                    onClick={() => {
+                      setShowLoadDialog(true);
+                      loadSavedTimetables();
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="border-accent/20 hover:bg-accent/5"
+                  >
+                    <FolderOpen className="h-4 w-4 mr-2" />
+                    Load
+                  </Button>
+                </Tooltip>
               </div>
             )}
           </div>
@@ -940,37 +1059,23 @@ const TimetableBuilder: React.FC = () => {
                     <label className="block text-xs font-medium text-text-secondary mb-1.5">
                       Course
                     </label>
-                    <div className="relative">
-                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-3.5 w-3.5 text-text-tertiary" />
-                      <input
-                        type="text"
-                        list="courses-list"
-                        placeholder={loadingCourses ? 'Loading...' : 'Search courses...'}
-                        value={searchTerm}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setSearchTerm(val);
-                          if (courses.includes(val)) {
-                            handleCourseSelect(val);
-                          } else {
-                            setSelectedCourse('');
-                          }
-                        }}
-                        disabled={loadingCourses}
-                        className="w-full pl-9 pr-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary placeholder:text-text-tertiary"
-                      />
-                      <datalist id="courses-list">
-                        {filteredCourses.map((course) => (
-                          <option key={course} value={course} />
-                        ))}
-                      </datalist>
-                    </div>
-                    {loadingCourses && (
-                      <div className="mt-1.5 flex items-center gap-1.5 text-xs text-text-secondary">
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        <span>Loading courses...</span>
-                      </div>
-                    )}
+                    <Select<SelectOption, false>
+                      instanceId="course-select"
+                      isSearchable
+                      isClearable
+                      isDisabled={loadingCourses}
+                      placeholder={loadingCourses ? 'Loading...' : 'Search courses...'}
+                      isLoading={loadingCourses}
+                      options={courseSelectOptions}
+                      value={selectedCourseOption}
+                      onChange={(newValue) => {
+                        void handleCourseOptionChange(newValue);
+                      }}
+                      noOptionsMessage={() => 'No courses found'}
+                      styles={selectStyles as StylesConfig<SelectOption, false>}
+                      menuPortalTarget={typeof window !== 'undefined' ? window.document.body : undefined}
+                      menuPosition="fixed"
+                    />
                   </div>
 
                   {/* Faculty Select */}
@@ -979,22 +1084,23 @@ const TimetableBuilder: React.FC = () => {
                       <label className="block text-xs font-medium text-text-secondary mb-1.5">
                         Faculty
                       </label>
-                      <div className="relative">
-                        <select
-                          value={selectedFaculty}
-                          onChange={(e) => handleFacultySelect(e.target.value)}
-                          className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary appearance-none"
-                          disabled={loadingFaculties}
-                        >
-                          <option value="">
-                            {loadingFaculties ? "Loading..." : "Select faculty"}
-                          </option>
-                          {faculties.map(faculty => (
-                            <option key={faculty} value={faculty}>{faculty}</option>
-                          ))}
-                        </select>
-                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-tertiary pointer-events-none" />
-                      </div>
+                      <Select<FacultySelectOption, false>
+                        instanceId="faculty-select"
+                        isSearchable
+                        isClearable
+                        isDisabled={loadingFaculties}
+                        isLoading={loadingFaculties}
+                        placeholder={loadingFaculties ? 'Loading...' : 'Select faculty'}
+                        options={facultySelectOptions}
+                        value={selectedFacultyOption}
+                        onChange={(newValue) => {
+                          void handleFacultyOptionChange(newValue);
+                        }}
+                        noOptionsMessage={() => 'No faculty found'}
+                        styles={selectStyles as StylesConfig<FacultySelectOption, false>}
+                        menuPortalTarget={typeof window !== 'undefined' ? window.document.body : undefined}
+                        menuPosition="fixed"
+                      />
                     </div>
                   )}
 
@@ -1004,24 +1110,21 @@ const TimetableBuilder: React.FC = () => {
                       <label className="block text-xs font-medium text-text-secondary mb-1.5">
                         Section
                       </label>
-                      <div className="relative">
-                        <select
-                          value={selectedSectionIndex}
-                          onChange={(e) => setSelectedSectionIndex(parseInt(e.target.value))}
-                          className="w-full px-3 py-2 text-sm bg-bg-primary border border-bg-tertiary rounded-lg focus:outline-none focus:ring-1 focus:ring-accent text-text-primary appearance-none"
-                          disabled={loadingSections}
-                        >
-                          <option value={-1}>
-                            {loadingSections ? "Loading..." : "Select section"}
-                          </option>
-                          {sectionOptions.map((option, index) => (
-                            <option key={index} value={index}>
-                              {option.section} ({option.time_slots.length} slots)
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-tertiary pointer-events-none" />
-                      </div>
+                      <Select<SectionSelectOption, false>
+                        instanceId="section-select"
+                        isSearchable={false}
+                        isClearable
+                        isDisabled={loadingSections}
+                        placeholder={loadingSections ? 'Loading...' : 'Select section'}
+                        options={sectionSelectOptions}
+                        value={selectedSectionOption}
+                        onChange={(newValue) => {
+                          handleSectionOptionChange(newValue);
+                        }}
+                        styles={selectStyles as StylesConfig<SectionSelectOption, false>}
+                        menuPortalTarget={typeof window !== 'undefined' ? window.document.body : undefined}
+                        menuPosition="fixed"
+                      />
 
                       {selectedSectionIndex >= 0 && (
                         <div className="mt-2 p-2 bg-bg-secondary rounded-lg">
@@ -1207,7 +1310,7 @@ const TimetableBuilder: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[85vh] overflow-hidden"
+              className="bg-bg-primary rounded-xl shadow-xl border border-bg-tertiary w-full max-w-lg max-h-[85vh] overflow-visible"
             >
               <div className="p-4 border-b border-bg-tertiary flex items-center justify-between">
                 <h3 className="font-medium text-text-primary flex items-center gap-2 text-sm sm:text-base">
@@ -1600,12 +1703,17 @@ const TimetableBuilder: React.FC = () => {
                             >
                               Load
                             </button>
-                            <div className="relative group">
+                            <Tooltip
+                              content={copiedShareTimetableId === savedTimetable.id ? 'Copied!' : 'Copy share link'}
+                              placement="top"
+                              className="!z-[10000]"
+                            >
                               <button
+                                type="button"
                                 onClick={() => shareSavedTimetable(savedTimetable)}
                                 disabled={sharingTimetableId === savedTimetable.id}
                                 aria-label="Copy share link"
-                                className="p-1.5 rounded bg-accent/10 text-accent hover:bg-accent/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="!min-w-0 !p-1.5 rounded bg-accent/10 text-accent hover:bg-accent/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 {sharingTimetableId === savedTimetable.id ? (
                                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1613,16 +1721,7 @@ const TimetableBuilder: React.FC = () => {
                                   <Share2 className="h-3.5 w-3.5" />
                                 )}
                               </button>
-                              <div
-                                className={`pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md text-[11px] px-2 py-1 shadow-md transition-opacity ${
-                                  copiedShareTimetableId === savedTimetable.id
-                                    ? 'opacity-100 bg-status-success-bg text-status-success-text'
-                                    : 'opacity-0 group-hover:opacity-100 bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900'
-                                }`}
-                              >
-                                {copiedShareTimetableId === savedTimetable.id ? 'Copied!' : 'Copy share link'}
-                              </div>
-                            </div>
+                            </Tooltip>
                             <button
                               onClick={() => requestUpdateSavedTimetable(savedTimetable)}
                               disabled={updatingTimetableId === savedTimetable.id || selectedCourses.length === 0}

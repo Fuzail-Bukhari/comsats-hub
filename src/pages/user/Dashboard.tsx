@@ -216,12 +216,11 @@ const UserDashboard = () => {
   const fetchProfile = async () => {
     try {
       setStatus('loading');
-      const { data: { user: authUser }, error: authError } = await supabase.auth.getUser();
-
-      if (authError || !authUser) {
-        navigate('/login');
-        throw new Error(authError?.message || 'Authentication required');
+      if (!user) {
+        throw new Error('Authentication required');
       }
+
+      const authUser = user;
 
       // Fetch basic profile data
       const { data: profileData, error: profileError } = await supabase

@@ -19,31 +19,31 @@ type InboxFilter = 'all' | 'unread' | 'important';
 const typeConfig: Record<string, { Icon: React.ComponentType<{ className?: string }>; accent: string; chip: string }> = {
   system: {
     Icon: FaCog,
-    accent: 'text-gray-500',
-    chip: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
+    accent: 'text-text-secondary',
+    chip: 'bg-bg-secondary text-text-secondary',
   },
   security: {
     Icon: FaShieldAlt,
-    accent: 'text-red-500',
-    chip: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200',
+    accent: 'text-status-error-text',
+    chip: 'bg-status-error-bg text-status-error-text',
   },
   update: {
     Icon: FaInfoCircle,
-    accent: 'text-blue-500',
-    chip: 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200',
+    accent: 'text-accent',
+    chip: 'bg-accent-transparent text-accent',
   },
   achievement: {
     Icon: FaGraduationCap,
-    accent: 'text-emerald-500',
-    chip: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200',
+    accent: 'text-status-success-text',
+    chip: 'bg-status-success-bg text-status-success-text',
   },
 };
 
 const priorityChip: Record<string, string> = {
-  low: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  normal: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300',
-  high: 'bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-200',
-  urgent: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200',
+  low: 'bg-bg-secondary text-text-secondary',
+  normal: 'bg-bg-secondary text-text-secondary',
+  high: 'bg-status-warning-bg text-status-warning-text',
+  urgent: 'bg-status-error-bg text-status-error-text',
 };
 
 const filterConfig: { id: InboxFilter; label: string; description: string }[] = [
@@ -63,33 +63,33 @@ const NotificationRow = ({
 }) => {
   const config = typeConfig[notification.type] ?? {
     Icon: FaBell,
-    accent: 'text-gray-500',
-    chip: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
+    accent: 'text-text-secondary',
+    chip: 'bg-bg-secondary text-text-secondary',
   };
 
   return (
     <div
       className={`group grid grid-cols-1 gap-4 px-5 py-4 transition-colors md:grid-cols-[auto,1fr,auto] ${
         notification.is_read
-          ? 'bg-white dark:bg-gray-900'
-          : 'bg-blue-50 dark:bg-gray-800'
-      } hover:bg-gray-50 dark:hover:bg-gray-800`}
+          ? 'bg-bg-primary'
+          : 'bg-accent-transparent'
+      } hover:bg-bg-secondary`}
     >
       <div className="flex items-start gap-3">
         <div className="pt-1">
           <span
-            className={`block h-2.5 w-2.5 rounded-full ${notification.is_read ? 'bg-transparent' : 'bg-sky-500'}`}
+            className={`block h-2.5 w-2.5 rounded-full ${notification.is_read ? 'bg-transparent' : 'bg-accent'}`}
             aria-hidden="true"
           />
         </div>
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bg-secondary">
           <config.Icon className={`h-4 w-4 ${config.accent}`} />
         </div>
       </div>
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className={`text-sm text-gray-900 dark:text-white ${notification.is_read ? 'font-medium' : 'font-semibold'}`}>
+          <h2 className={`text-sm text-text-primary ${notification.is_read ? 'font-medium' : 'font-semibold'}`}>
             {notification.title}
           </h2>
           <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${config.chip}`}>
@@ -102,16 +102,16 @@ const NotificationRow = ({
           )}
         </div>
 
-        <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{notification.content}</p>
+        <p className="mt-1 text-sm leading-6 text-text-secondary">{notification.content}</p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-text-secondary">
           <span>{formatNotificationTime(notification.created_at)}</span>
           {notification.action_url && (
             <a
               href={notification.action_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-indigo-600 transition-colors hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="inline-flex items-center gap-1 font-medium text-accent transition-colors hover:text-accent-hover"
             >
               Open details
               <FiExternalLink className="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ const NotificationRow = ({
         {!notification.is_read && (
           <button
             onClick={onMarkAsRead}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition-colors hover:border-sky-300 hover:text-sky-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-sky-700 dark:hover:text-sky-300"
+            className="inline-flex items-center gap-2 rounded-lg border border-bg-tertiary bg-bg-primary px-3 py-2 text-xs font-medium text-text-primary transition-colors hover:border-accent hover:text-accent"
           >
             <FiCheck className="h-3.5 w-3.5" />
             Done
@@ -132,7 +132,7 @@ const NotificationRow = ({
         )}
         <button
           onClick={onDismiss}
-          className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition-colors hover:border-rose-300 hover:text-rose-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-rose-700 dark:hover:text-rose-300"
+          className="inline-flex items-center gap-2 rounded-lg border border-bg-tertiary bg-bg-primary px-3 py-2 text-xs font-medium text-text-primary transition-colors hover:border-status-error-text hover:text-status-error-text"
         >
           <FiTrash2 className="h-3.5 w-3.5" />
           Archive
@@ -189,16 +189,16 @@ const UserNotifications = () => {
       <motion.div
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white px-6 py-6 dark:border-gray-800 dark:bg-gray-900"
+        className="flex flex-col gap-4 rounded-2xl border border-bg-tertiary bg-bg-primary px-6 py-6"
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 dark:border-blue-800 dark:bg-blue-900 dark:text-blue-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent bg-accent-transparent px-3 py-1 text-xs font-medium text-accent">
               <FiInbox className="h-3.5 w-3.5" />
               Notifications Inbox
             </div>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">Notifications</h1>
-            <p className="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-400">
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-text-primary">Notifications</h1>
+            <p className="mt-2 max-w-2xl text-sm text-text-secondary">
               A single queue for system updates, security alerts, and anything that still needs your attention.
             </p>
           </div>
@@ -209,14 +209,14 @@ const UserNotifications = () => {
                 clearError();
                 fetchNotifications();
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-gray-600 dark:hover:bg-gray-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-bg-tertiary bg-bg-primary px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-accent hover:bg-bg-secondary"
             >
               <FiRefreshCw className="h-4 w-4" />
             </button>
             <button
               onClick={markAllAsRead}
               disabled={unreadCount === 0}
-              className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-300 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:text-gray-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-text-tertiary transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-bg-tertiary disabled:text-text-secondary"
             >
               <FiCheck className="h-4 w-4" />
               Mark all as read
@@ -225,17 +225,17 @@ const UserNotifications = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 dark:border-gray-800 dark:bg-gray-800">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Unread</p>
-            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{unreadCount}</p>
+          <div className="rounded-xl border border-bg-tertiary bg-bg-secondary px-4 py-4">
+            <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">Unread</p>
+            <p className="mt-2 text-2xl font-semibold text-text-primary">{unreadCount}</p>
           </div>
-          <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 dark:border-gray-800 dark:bg-gray-800">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Important</p>
-            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{importantCount}</p>
+          <div className="rounded-xl border border-bg-tertiary bg-bg-secondary px-4 py-4">
+            <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">Important</p>
+            <p className="mt-2 text-2xl font-semibold text-text-primary">{importantCount}</p>
           </div>
-          <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 dark:border-gray-800 dark:bg-gray-800">
-            <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Inbox Size</p>
-            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{notifications.length}</p>
+          <div className="rounded-xl border border-bg-tertiary bg-bg-secondary px-4 py-4">
+            <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">Inbox Size</p>
+            <p className="mt-2 text-2xl font-semibold text-text-primary">{notifications.length}</p>
           </div>
         </div>
       </motion.div>
@@ -244,9 +244,9 @@ const UserNotifications = () => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
+        className="overflow-hidden rounded-2xl border border-bg-tertiary bg-bg-primary"
       >
-        <div className="border-b border-gray-200 px-5 py-4 dark:border-gray-800">
+        <div className="border-b border-bg-tertiary px-5 py-4">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {filterConfig.map((item) => {
@@ -258,16 +258,16 @@ const UserNotifications = () => {
                     onClick={() => setFilter(item.id)}
                     className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                       filter === item.id
-                        ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                        ? 'bg-accent text-text-tertiary'
+                        : 'bg-bg-secondary text-text-primary hover:bg-bg-tertiary'
                     }`}
                   >
                     {item.label}
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs ${
                         filter === item.id
-                          ? 'bg-gray-800 text-white dark:bg-gray-900 dark:text-white'
-                          : 'bg-white text-gray-600 dark:bg-gray-900 dark:text-gray-300'
+                          ? 'bg-accent-active text-white'
+                          : 'bg-bg-primary text-text-secondary'
                       }`}
                     >
                       {count}
@@ -276,12 +276,12 @@ const UserNotifications = () => {
                 );
               })}
             </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{activeDescription}</p>
+            <p className="text-sm text-text-secondary">{activeDescription}</p>
           </div>
         </div>
 
         {error && (
-          <div className="border-b border-red-200 bg-red-50 px-5 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-900 dark:text-red-200">
+          <div className="border-b border-status-error-text bg-status-error-bg px-5 py-3 text-sm text-status-error-text">
             {error.message}
           </div>
         )}
@@ -289,7 +289,7 @@ const UserNotifications = () => {
         {loading ? (
           <div className="space-y-0">
             {[...Array(5)].map((_, index) => (
-              <div key={index} className="border-b border-gray-200 px-5 py-4 last:border-b-0 dark:border-gray-800">
+              <div key={index} className="border-b border-bg-tertiary px-5 py-4 last:border-b-0">
                 <div className="flex items-start gap-4">
                   <Skeleton circle height={40} width={40} />
                   <div className="flex-1">
@@ -303,11 +303,11 @@ const UserNotifications = () => {
           </div>
         ) : filteredNotifications.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800">
-              <FaBell className="h-6 w-6 text-gray-400 dark:text-gray-500" />
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-bg-secondary">
+              <FaBell className="h-6 w-6 text-text-secondary" />
             </div>
-            <h2 className="mt-5 text-lg font-semibold text-gray-900 dark:text-white">Nothing here right now</h2>
-            <p className="mt-2 max-w-md text-sm text-gray-500 dark:text-gray-400">
+            <h2 className="mt-5 text-lg font-semibold text-text-primary">Nothing here right now</h2>
+            <p className="mt-2 max-w-md text-sm text-text-secondary">
               {filter === 'unread'
                 ? 'You are caught up. New unread notifications will show up here.'
                 : filter === 'important'
@@ -316,7 +316,7 @@ const UserNotifications = () => {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-gray-200 dark:divide-gray-800">
+          <div className="divide-y divide-bg-tertiary">
             {filteredNotifications.map((notification) => (
               <NotificationRow
                 key={notification.id}
