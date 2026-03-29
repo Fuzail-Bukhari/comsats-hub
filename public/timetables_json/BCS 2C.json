@@ -77,7 +77,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Discrete Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
+        },
         "colspan": 1
       },
       {
@@ -235,11 +239,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
-          "faculty": "Muhammad Yasir"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

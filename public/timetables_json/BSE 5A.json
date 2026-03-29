@@ -37,7 +37,7 @@
         "course_info": {
           "course_title": "Mobile Application Development",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-01 CS"
+          "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 2
       },
@@ -47,7 +47,7 @@
         "course_info": {
           "course_title": "Mobile Application Development",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-01 CS"
+          "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 1,
         "is_continuation": true
@@ -87,7 +87,11 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Requirement Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Mehwish Sabir"
+        },
         "colspan": 1
       },
       {
@@ -117,7 +121,7 @@
         "course_info": {
           "course_title": "Mobile Application Development",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-01 CS"
+          "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 1
       },
@@ -221,11 +225,7 @@
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Mobile Application Development",
-          "room": "ONLINE CLASS",
-          "faculty": "Faculty-01 CS"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -310,11 +310,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
-          "faculty": "Mehwish Sabir"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

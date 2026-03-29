@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Save, FolderOpen, Loader2, Share2 } from 'lucide-react';
+import { Calendar, Clock, BookOpen, Trash2, Plus, AlertTriangle, X, Save, FolderOpen, Loader2, Share2, Info } from 'lucide-react';
 import Button from '../../components/ui/button';
 import { useAuth } from '../../components/AuthContext';
 import { supabase } from '../../lib/supabase';
@@ -30,6 +30,10 @@ const TimetableBuilder: React.FC = () => {
   type FacultySelectOption = {
     value: string;
     label: string;
+  };
+
+  type LastUpdateMetadata = {
+    last_updated_utc?: string;
   };
 
   const [courses, setCourses] = useState<string[]>([]);
@@ -68,6 +72,9 @@ const TimetableBuilder: React.FC = () => {
   const [updatingTimetableId, setUpdatingTimetableId] = useState<string | null>(null);
   const [pendingUpdateTimetable, setPendingUpdateTimetable] = useState<SavedTimetable | null>(null);
   const [pendingDeleteTimetable, setPendingDeleteTimetable] = useState<SavedTimetable | null>(null);
+  const [lastUpdatedUtc, setLastUpdatedUtc] = useState<string | null>(null);
+  const [isRecentlyUpdated, setIsRecentlyUpdated] = useState(false);
+  const [showRecentUpdateAlert, setShowRecentUpdateAlert] = useState(false);
   const copiedTooltipTimeoutRef = useRef<number | null>(null);
 
   const { user } = useAuth();
@@ -78,11 +85,22 @@ const TimetableBuilder: React.FC = () => {
   ];
 
   const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const RECENT_UPDATE_WINDOW_MS = 36 * 60 * 60 * 1000;
 
   useEffect(() => {
     loadCourses();
     initializeTimetable();
+    loadLastUpdateMetadata();
   }, []);
+
+  const formattedLastUpdated = useMemo(() => {
+    if (!lastUpdatedUtc) return 'Unavailable';
+
+    const updatedAt = new Date(lastUpdatedUtc);
+    if (Number.isNaN(updatedAt.getTime())) return 'Unavailable';
+
+    return updatedAt.toLocaleString();
+  }, [lastUpdatedUtc]);
 
   const selectStyles: StylesConfig<{ value: string | number; label: string }, false> = {
     control: (base, state) => ({
@@ -195,6 +213,28 @@ const TimetableBuilder: React.FC = () => {
       console.error('Error loading courses:', error);
     } finally {
       setLoadingCourses(false);
+    }
+  };
+
+  const loadLastUpdateMetadata = async () => {
+    try {
+      const response = await fetch('/timetables_json/last_update.json', { cache: 'no-store' });
+      if (!response.ok) return;
+
+      const metadata: LastUpdateMetadata = await response.json();
+      if (!metadata.last_updated_utc) return;
+
+      const updatedAt = new Date(metadata.last_updated_utc);
+      if (Number.isNaN(updatedAt.getTime())) return;
+
+      setLastUpdatedUtc(metadata.last_updated_utc);
+
+      const deltaMs = Math.abs(Date.now() - updatedAt.getTime());
+      const hasRecentUpdate = deltaMs <= RECENT_UPDATE_WINDOW_MS;
+      setIsRecentlyUpdated(hasRecentUpdate);
+      setShowRecentUpdateAlert(hasRecentUpdate);
+    } catch (error) {
+      console.error('Error loading last update metadata:', error);
     }
   };
 
@@ -945,9 +985,31 @@ const TimetableBuilder: React.FC = () => {
                 <h1 className="text-xl sm:text-2xl font-semibold text-text-primary">
                   Timetable Builder
                 </h1>
-                <p className="text-xs sm:text-sm text-text-secondary">
-                  Create your personalized schedule
-                </p>
+                <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                  <p className="text-xs sm:text-sm text-text-secondary">
+                    Create your personalized schedule
+                  </p>
+                  <span className="text-xs text-text-tertiary">•</span>
+                  <p className="text-xs sm:text-sm text-text-secondary">
+                    Last updated: {formattedLastUpdated}
+                  </p>
+                  <Tooltip
+                    content="Timetable is updated every day, so make sure to check your timetable regularly."
+                    placement="top"
+                    animate={{
+                      mount: { scale: 1, y: 0 },
+                      unmount: { scale: 0, y: 10 },
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="text-text-tertiary hover:text-text-primary transition-colors"
+                      aria-label="Timetable update information"
+                    >
+                      <Info className="h-4 w-4" />
+                    </button>
+                  </Tooltip>
+                </div>
               </div>
             </div>
 
@@ -976,7 +1038,7 @@ const TimetableBuilder: React.FC = () => {
                   </>
                 )}
                 <Tooltip content="Load a previously saved timetable"
-                placement="top-end"
+                  placement="top-end"
                   animate={{
                     mount: { scale: 1, y: 0 },
                     unmount: { scale: 0, y: 25 },
@@ -1035,6 +1097,34 @@ const TimetableBuilder: React.FC = () => {
             )}
           </button>
         </div>
+
+        {isRecentlyUpdated && showRecentUpdateAlert && (
+          // motion frammert for alert
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+          >
+            <div className="mb-4 sm:mb-6 p-2.5 sm:p-3 bg-status-warning-bg border border-bg-tertiary rounded-lg">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="h-4 w-4 text-status-warning-text flex-shrink-0 mt-0.5" />
+                  <p className="text-xs sm:text-sm text-status-warning-text">
+                    Timetable data was recently updated. Since timetables are refreshed every day, please review your schedule to make sure everything is still correct.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowRecentUpdateAlert(false)}
+                  className="text-text-midgray hover:text-status-warning-text transition-colors flex-shrink-0"
+                  aria-label="Close recent update alert"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
 
         {/* Main Content */}
         <div className={`grid ${activeTab === 'builder' ? 'lg:grid-cols-4' : ''} gap-4 sm:gap-6`}>

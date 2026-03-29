@@ -107,7 +107,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Mehwish Sabir"
+        },
         "colspan": 1
       },
       {
@@ -146,21 +150,22 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
-          "faculty": "Zahoor Muhammad"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Waqar Khursheed"
         },
-        "colspan": 1
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
-          "faculty": "Mehwish Sabir"
+          "course_title": "Data Structures",
+          "room": "ONLINE LAB",
+          "faculty": "Waqar Khursheed"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -176,9 +181,9 @@
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
-          "course_title": "Data Structures",
+          "course_title": "Database Systems",
           "room": "ONLINE CLASS",
-          "faculty": "Waqar Khursheed"
+          "faculty": "Mehwish Sabir"
         },
         "colspan": 1
       },
@@ -212,25 +217,29 @@
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
         "course_info": {
-          "course_title": "Database Systems",
+          "course_title": "Data Structures",
           "room": "ONLINE CLASS",
-          "faculty": "Mehwish Sabir"
+          "faculty": "Waqar Khursheed"
         },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Engineering",
+          "room": "ONLINE CLASS",
+          "faculty": "Gul E Laraib"
+        },
         "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
-          "course_title": "Data Structures",
+          "course_title": "Calculus and Analytic Geometry",
           "room": "ONLINE CLASS",
-          "faculty": "Waqar Khursheed"
+          "faculty": "Zahoor Muhammad"
         },
         "colspan": 1
       },
@@ -269,17 +278,17 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Data Structures",
+          "room": "ONLINE CLASS",
+          "faculty": "Waqar Khursheed"
+        },
         "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
-        "course_info": {
-          "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
-          "faculty": "Gul E Laraib"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -291,23 +300,14 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "ONLINE LAB",
-          "faculty": "Waqar Khursheed"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Data Structures",
-          "room": "ONLINE LAB",
-          "faculty": "Waqar Khursheed"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",

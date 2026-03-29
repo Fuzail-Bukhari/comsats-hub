@@ -14,8 +14,12 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Parallel and Distributed Computing",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Yasir"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
@@ -25,7 +29,8 @@
           "room": "ONLINE CLASS",
           "faculty": "Muhammad Yasir"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -102,11 +107,7 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": {
-          "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE CLASS",
-          "faculty": "Muhammad Yasir"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {

@@ -112,7 +112,7 @@
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-04 CS"
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },
@@ -152,7 +152,7 @@
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-04 CS"
+          "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
       },
@@ -182,7 +182,7 @@
         "course_info": {
           "course_title": "Mobile Application Development",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-01 CS"
+          "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
       },
@@ -254,7 +254,7 @@
         "course_info": {
           "course_title": "Mobile Application Development",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-01 CS"
+          "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
       },
@@ -284,7 +284,7 @@
         "course_info": {
           "course_title": "Mobile Application Development",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-01 CS"
+          "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 2
       },
@@ -294,7 +294,7 @@
         "course_info": {
           "course_title": "Mobile Application Development",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-01 CS"
+          "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1,
         "is_continuation": true

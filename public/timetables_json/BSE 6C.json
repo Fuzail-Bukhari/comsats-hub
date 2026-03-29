@@ -34,11 +34,7 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": {
-          "course_title": "Game Development",
-          "room": "ONLINE CLASS",
-          "faculty": "Faculty-06 CS"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -103,7 +99,7 @@
         "course_info": {
           "course_title": "Game Development",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-06 CS"
+          "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 2
       },
@@ -113,7 +109,7 @@
         "course_info": {
           "course_title": "Game Development",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-06 CS"
+          "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 1,
         "is_continuation": true
@@ -121,7 +117,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Software Design and Architecture",
+          "room": "ONLINE CLASS",
+          "faculty": "Ayesha Amjid (VF)"
+        },
         "colspan": 1
       },
       {
@@ -184,11 +184,7 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Software Design and Architecture",
-          "room": "ONLINE CLASS",
-          "faculty": "Faculty-05 CS"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -223,7 +219,7 @@
         "course_info": {
           "course_title": "Game Development",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-06 CS"
+          "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 1
       },
@@ -253,7 +249,7 @@
         "course_info": {
           "course_title": "Software Design and Architecture",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-05 CS"
+          "faculty": "Ayesha Amjid (VF)"
         },
         "colspan": 1
       },

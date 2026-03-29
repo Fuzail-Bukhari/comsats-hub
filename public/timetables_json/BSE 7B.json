@@ -33,7 +33,7 @@
         "course_info": {
           "course_title": "Human Computer Interaction",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-05 CS"
+          "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1
       },
@@ -95,7 +95,7 @@
         "course_info": {
           "course_title": "Formal Methods",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-03 CS"
+          "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
       },
@@ -141,7 +141,7 @@
         "course_info": {
           "course_title": "Human Computer Interaction",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-05 CS"
+          "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 2
       },
@@ -151,7 +151,7 @@
         "course_info": {
           "course_title": "Human Computer Interaction",
           "room": "ONLINE LAB",
-          "faculty": "Faculty-05 CS"
+          "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1,
         "is_continuation": true
@@ -162,7 +162,7 @@
         "course_info": {
           "course_title": "Formal Methods",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-03 CS"
+          "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
       },
@@ -214,7 +214,7 @@
         "course_info": {
           "course_title": "Human Computer Interaction",
           "room": "ONLINE CLASS",
-          "faculty": "Faculty-05 CS"
+          "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1
       },
