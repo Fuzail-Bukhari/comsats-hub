@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import ResetPassword from './pages/auth/ResetPassword';
@@ -125,6 +126,9 @@ function App() {
           },
         }}
       />
+
+      {/* Vercel Speed Insights */}
+      <SpeedInsights />
     </ErrorBoundary>
   );
 }
