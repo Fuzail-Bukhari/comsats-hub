@@ -99,10 +99,10 @@ function App() {
         toastOptions={{
           duration: 4000,
           style: {
-            background: 'var(--bg-secondary)',
+            background: 'var(--secondary-bg)',
             color: 'var(--text-primary)',
             borderRadius: '12px',
-            border: '1px solid var(--bg-tertiary)',
+            border: '1px solid var(--tertiary-bg)',
             boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
             fontSize: '14px',
             fontWeight: '500',

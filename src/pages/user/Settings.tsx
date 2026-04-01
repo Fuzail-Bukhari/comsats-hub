@@ -138,6 +138,7 @@ const Settings: React.FC = () => {
 
       if (error) throw error;
 
+      toast.success('Settings saved successfully!');
       setSavedSettings(settings); // baseline after successful save
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);

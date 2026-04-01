@@ -14,11 +14,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Formal Methods",
-          "room": "ONLINE CLASS",
-          "faculty": "Ayesha Amjid (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -50,7 +46,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Formal Methods",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Javed Raza"
+        },
         "colspan": 1
       },
       {
@@ -138,11 +138,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Formal Methods",
-          "room": "ONLINE CLASS",
-          "faculty": "Ayesha Amjid (VF)"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -217,7 +213,11 @@
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Formal Methods",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Javed Raza"
+        },
         "colspan": 1
       },
       {

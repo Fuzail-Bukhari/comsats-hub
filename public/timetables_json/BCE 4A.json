@@ -130,11 +130,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
-          "faculty": "Muhammad Naveed Shaikh"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -238,7 +234,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "ONLINE CLASS",
+          "faculty": "Muhammad Naveed Shaikh"
+        },
         "colspan": 1
       },
       {
