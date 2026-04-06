@@ -28,8 +28,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
-          "faculty": "Gulab Zar Khan (VF)"
+          "room": "C203",
+          "faculty": "Faculty-20 HUM"
         },
         "colspan": 2
       },
@@ -38,8 +38,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
-          "faculty": "Gulab Zar Khan (VF)"
+          "room": "C203",
+          "faculty": "Faculty-20 HUM"
         },
         "colspan": 1,
         "is_continuation": true
@@ -49,7 +49,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Muhammad Yasir"
         },
         "colspan": 1
@@ -79,7 +79,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Muhammad Yasir"
         },
         "colspan": 1
@@ -89,7 +89,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Dr. Waqas Jadoon"
         },
         "colspan": 1
@@ -99,7 +99,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Muneeba Sehr (VF)"
         },
         "colspan": 1
@@ -147,7 +147,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Dr. Waqas Jadoon"
         },
         "colspan": 1
@@ -157,7 +157,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Muneeba Sehr (VF)"
         },
         "colspan": 1
@@ -199,7 +199,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Sifat Shah Fani"
         },
         "colspan": 2
@@ -209,7 +209,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Sifat Shah Fani"
         },
         "colspan": 1,
@@ -220,7 +220,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Dr. Waqas Jadoon"
         },
         "colspan": 2
@@ -230,7 +230,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Dr. Waqas Jadoon"
         },
         "colspan": 1,
@@ -285,7 +285,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Sifat Shah Fani"
         },
         "colspan": 2
@@ -295,7 +295,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Sifat Shah Fani"
         },
         "colspan": 1,

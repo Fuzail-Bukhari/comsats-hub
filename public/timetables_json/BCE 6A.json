@@ -28,8 +28,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE LAB",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "VLSI Lab",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 2
       },
@@ -38,8 +38,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE LAB",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "VLSI Lab",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 1,
         "is_continuation": true
@@ -49,7 +49,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE LAB",
+          "room": "Tele Communication Lab",
           "faculty": "Asadullah Khan"
         },
         "colspan": 2
@@ -59,7 +59,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE LAB",
+          "room": "Tele Communication Lab",
           "faculty": "Asadullah Khan"
         },
         "colspan": 1,
@@ -96,7 +96,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE CLASS",
+          "room": "Z204",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1
@@ -106,8 +106,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "Z204",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 1
       },
@@ -116,7 +116,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "Z218",
           "faculty": "Dr. Shoaib Azmat"
         },
         "colspan": 1
@@ -158,7 +158,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Pakistan Studies",
-          "room": "ONLINE CLASS",
+          "room": "Z204",
           "faculty": "Dr. Mohsin Fayyaz"
         },
         "colspan": 1
@@ -168,7 +168,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "Z203",
           "faculty": "Dr. Shoaib Azmat"
         },
         "colspan": 1
@@ -178,7 +178,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 2
@@ -188,7 +188,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1,
@@ -231,8 +231,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "Z215",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 1
       },
@@ -241,21 +241,20 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE CLASS",
+          "room": "Z218",
           "faculty": "Asadullah Khan"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Asadullah Khan"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "18:00 to 19:30",

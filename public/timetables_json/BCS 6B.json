@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Introduction to Computer Architecture",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Dr. Jamal Nasir"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Introduction to Computer Architecture",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Dr. Jamal Nasir"
         },
         "colspan": 1,
@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "HCI and Computer Graphics",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Ahsan Riaz"
         },
         "colspan": 1
@@ -47,7 +47,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Dr. Akhter Rasheed"
         },
         "colspan": 1
@@ -83,7 +83,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Introduction to Computer Architecture",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Dr. Jamal Nasir"
         },
         "colspan": 2
@@ -93,7 +93,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Introduction to Computer Architecture",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Dr. Jamal Nasir"
         },
         "colspan": 1,
@@ -104,7 +104,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "HCI and Computer Graphics",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Ahsan Riaz"
         },
         "colspan": 2
@@ -114,7 +114,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "HCI and Computer Graphics",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Ahsan Riaz"
         },
         "colspan": 1,
@@ -125,7 +125,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Dr. Ahmad Khan"
         },
         "colspan": 1
@@ -155,7 +155,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "ONLINE CLASS",
+          "room": "C108",
           "faculty": "Qurat Ul Ain"
         },
         "colspan": 1
@@ -165,7 +165,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Dr. Akhter Rasheed"
         },
         "colspan": 1
@@ -175,7 +175,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE CLASS",
+          "room": "C202",
           "faculty": "Dr. Jawad Khan"
         },
         "colspan": 1
@@ -185,7 +185,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "HCI and Computer Graphics",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Ahsan Riaz"
         },
         "colspan": 1
@@ -195,7 +195,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Dr. Ahmad Khan"
         },
         "colspan": 1
@@ -225,7 +225,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "ONLINE CLASS",
+          "room": "C211",
           "faculty": "Qurat Ul Ain"
         },
         "colspan": 1
@@ -235,7 +235,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE CLASS",
+          "room": "C211",
           "faculty": "Dr. Jawad Khan"
         },
         "colspan": 1
@@ -245,7 +245,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Dr. Ahmad Khan"
         },
         "colspan": 2
@@ -255,7 +255,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Dr. Ahmad Khan"
         },
         "colspan": 1,
@@ -292,7 +292,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Dr. Jawad Khan"
         },
         "colspan": 2
@@ -302,7 +302,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Dr. Jawad Khan"
         },
         "colspan": 1,

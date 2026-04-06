@@ -22,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 1
@@ -32,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 2
@@ -42,7 +42,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1,
@@ -79,7 +79,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 2
@@ -89,7 +89,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 1,
@@ -100,7 +100,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Dr. Abdul Sami Awan"
         },
         "colspan": 1
@@ -110,7 +110,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
+          "room": "DLD and Microprocessor LAB",
           "faculty": "Khurram Jahangir"
         },
         "colspan": 2
@@ -120,7 +120,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
+          "room": "DLD and Microprocessor LAB",
           "faculty": "Khurram Jahangir"
         },
         "colspan": 1,
@@ -151,7 +151,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Gul E Laraib"
         },
         "colspan": 1
@@ -161,7 +161,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Dr. Abdul Sami Awan"
         },
         "colspan": 1
@@ -177,7 +177,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1
@@ -219,7 +219,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Khurram Jahangir"
         },
         "colspan": 2
@@ -229,7 +229,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Khurram Jahangir"
         },
         "colspan": 1,
@@ -246,7 +246,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Gul E Laraib"
         },
         "colspan": 1
@@ -276,7 +276,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 1
@@ -286,7 +286,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Atiqa Malik (VF)"
         },
         "colspan": 1

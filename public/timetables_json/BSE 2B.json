@@ -22,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Sana Malik"
         },
         "colspan": 1
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Naseer Khan"
         },
         "colspan": 2
@@ -48,7 +48,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Naseer Khan"
         },
         "colspan": 1,
@@ -85,7 +85,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Pre-Calculus II",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Dr. Saira Bhatti"
         },
         "colspan": 1
@@ -95,7 +95,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Sana Malik"
         },
         "colspan": 1
@@ -105,7 +105,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Aama Tu Rehman (VF)"
         },
         "colspan": 1
@@ -115,7 +115,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Nauman Khan"
         },
         "colspan": 1
@@ -145,7 +145,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Nauman Khan"
         },
         "colspan": 1
@@ -155,7 +155,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Pre-Calculus II",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Dr. Saira Bhatti"
         },
         "colspan": 1
@@ -165,7 +165,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Sana Malik"
         },
         "colspan": 2
@@ -175,7 +175,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Sana Malik"
         },
         "colspan": 1,
@@ -186,7 +186,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Aama Tu Rehman (VF)"
         },
         "colspan": 1
@@ -266,7 +266,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Naseer Khan"
         },
         "colspan": 2
@@ -276,7 +276,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Naseer Khan"
         },
         "colspan": 1,
@@ -293,8 +293,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
-          "faculty": "Muhammad Janahgir (VF)"
+          "room": "C105",
+          "faculty": "Dr Muhammad Janahgir (VF)"
         },
         "colspan": 2
       },
@@ -303,8 +303,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
-          "faculty": "Muhammad Janahgir (VF)"
+          "room": "C105",
+          "faculty": "Dr Muhammad Janahgir (VF)"
         },
         "colspan": 1,
         "is_continuation": true

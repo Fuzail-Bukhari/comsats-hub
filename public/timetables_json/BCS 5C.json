@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Dr. Sheikh Irfan Ullah Khan"
         },
         "colspan": 1
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Muniba Firdous"
         },
         "colspan": 1
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Yasar Khan"
         },
         "colspan": 2
@@ -46,7 +46,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Yasar Khan"
         },
         "colspan": 1,
@@ -83,7 +83,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Dr. Sheikh Irfan Ullah Khan"
         },
         "colspan": 1
@@ -93,7 +93,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 2
@@ -103,7 +103,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 1,
@@ -146,7 +146,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Muniba Firdous"
         },
         "colspan": 1
@@ -162,7 +162,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Ghanwa Batool"
         },
         "colspan": 2
@@ -172,7 +172,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Ghanwa Batool"
         },
         "colspan": 1,
@@ -183,7 +183,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Yasar Khan"
         },
         "colspan": 1
@@ -213,7 +213,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Ayesha Amjid (VF)"
         },
         "colspan": 1
@@ -223,7 +223,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Yasar Khan"
         },
         "colspan": 1
@@ -233,7 +233,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE CLASS",
+          "room": "S101",
           "faculty": "Ghanwa Batool"
         },
         "colspan": 1
@@ -275,7 +275,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Ayesha Amjid (VF)"
         },
         "colspan": 1
@@ -285,7 +285,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Ghanwa Batool"
         },
         "colspan": 1
@@ -301,7 +301,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 2
@@ -311,7 +311,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 1,

@@ -22,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 2
@@ -48,7 +48,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 1,
@@ -79,7 +79,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 2
@@ -89,7 +89,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 1,
@@ -106,7 +106,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Dr. Abdul Nasir Khan"
         },
         "colspan": 1
@@ -116,7 +116,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Aama Tu Rehman (VF)"
         },
         "colspan": 1
@@ -146,7 +146,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Dr. Abdul Nasir Khan"
         },
         "colspan": 1
@@ -156,7 +156,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1
@@ -172,7 +172,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Pre-Calculus II",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Dr. Izaz Ullah Khan"
         },
         "colspan": 1
@@ -214,7 +214,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Pre-Calculus II",
-          "room": "ONLINE CLASS",
+          "room": "C202",
           "faculty": "Dr. Izaz Ullah Khan"
         },
         "colspan": 1
@@ -224,7 +224,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 01",
           "faculty": "Dr. Abdul Nasir Khan"
         },
         "colspan": 2
@@ -234,7 +234,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 01",
           "faculty": "Dr. Abdul Nasir Khan"
         },
         "colspan": 1,
@@ -245,7 +245,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Aama Tu Rehman (VF)"
         },
         "colspan": 1
@@ -293,8 +293,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
-          "faculty": "Muhammad Naeem Saddique (VF)"
+          "room": "S207",
+          "faculty": "Dr. Muhammad Naeem Saddique (VF)"
         },
         "colspan": 2
       },
@@ -303,8 +303,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
-          "faculty": "Muhammad Naeem Saddique (VF)"
+          "room": "S207",
+          "faculty": "Dr. Muhammad Naeem Saddique (VF)"
         },
         "colspan": 1,
         "is_continuation": true

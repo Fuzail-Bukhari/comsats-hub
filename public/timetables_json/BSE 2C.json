@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE LAB",
+          "room": "Physics Lab Dhamtor",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 1,
@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Sana Malik"
         },
         "colspan": 1
@@ -53,7 +53,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Zainab Gul (VF)"
         },
         "colspan": 1
@@ -139,7 +139,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 2
@@ -149,7 +149,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Applied Physics",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Dr. Shahid Khan"
         },
         "colspan": 1,
@@ -166,7 +166,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Muhammad Yasir"
         },
         "colspan": 1
@@ -202,7 +202,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Sana Malik"
         },
         "colspan": 1
@@ -212,7 +212,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Gulab Zar Khan (VF)"
         },
         "colspan": 2
@@ -222,7 +222,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Understanding of Holy Quran – I (Fehm-e-Quran–I)",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Gulab Zar Khan (VF)"
         },
         "colspan": 1,
@@ -233,7 +233,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Technical and Business Writing",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Zainab Gul (VF)"
         },
         "colspan": 1
@@ -263,7 +263,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Sana Malik"
         },
         "colspan": 2
@@ -273,7 +273,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Object Oriented Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Sana Malik"
         },
         "colspan": 1,
@@ -290,7 +290,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Discrete Structures",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Muhammad Yasir"
         },
         "colspan": 1

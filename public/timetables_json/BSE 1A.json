@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Ayesha Irshad"
         },
         "colspan": 1
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Dr. Mazhar Ali"
         },
         "colspan": 1
@@ -36,7 +36,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Fundamentals of Psychology",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Saba Rehman (VF)"
         },
         "colspan": 2
@@ -46,7 +46,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Psychology",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Saba Rehman (VF)"
         },
         "colspan": 1,
@@ -95,7 +95,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Functional English",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Sehrish Bibi (VF)"
         },
         "colspan": 1
@@ -105,7 +105,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Civics and Community Engagement",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Alina naveed (VF)"
         },
         "colspan": 2
@@ -115,7 +115,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Civics and Community Engagement",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Alina naveed (VF)"
         },
         "colspan": 1,
@@ -146,7 +146,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Ayesha Irshad"
         },
         "colspan": 1
@@ -156,7 +156,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Dr. Mazhar Ali"
         },
         "colspan": 1
@@ -166,7 +166,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Pre-Calculus I",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Zahoor Muhammad"
         },
         "colspan": 1
@@ -208,7 +208,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Pre-Calculus I",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Zahoor Muhammad"
         },
         "colspan": 1
@@ -224,7 +224,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Dr. Mazhar Ali"
         },
         "colspan": 2
@@ -234,7 +234,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Dr. Mazhar Ali"
         },
         "colspan": 1,
@@ -245,7 +245,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Functional English",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Sehrish Bibi (VF)"
         },
         "colspan": 1
@@ -293,7 +293,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Ayesha Irshad"
         },
         "colspan": 2
@@ -303,7 +303,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Ayesha Irshad"
         },
         "colspan": 1,

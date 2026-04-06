@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Muhammad Javed Raza"
         },
         "colspan": 1
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Dr. Abdul Sami Awan"
         },
         "colspan": 1
@@ -36,21 +36,20 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Ahmed Ali (VF)"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Ahmed Ali (VF)"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
@@ -89,7 +88,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S101",
           "faculty": "Mehwish Sabir"
         },
         "colspan": 1
@@ -99,7 +98,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Muhammad Javed Raza"
         },
         "colspan": 2
@@ -109,7 +108,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Muhammad Javed Raza"
         },
         "colspan": 1,
@@ -120,7 +119,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 1
@@ -150,7 +149,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Muhammad Javed Raza"
         },
         "colspan": 1
@@ -160,7 +159,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 2
@@ -170,7 +169,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 1,
@@ -181,7 +180,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Dr. Abdul Sami Awan"
         },
         "colspan": 1
@@ -191,7 +190,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Dr. Javid Ali"
         },
         "colspan": 1
@@ -233,7 +232,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Dr. Javid Ali"
         },
         "colspan": 1
@@ -243,7 +242,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Mehwish Sabir"
         },
         "colspan": 1
@@ -253,7 +252,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Ahmed Ali (VF)"
         },
         "colspan": 1
@@ -283,7 +282,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 2
@@ -293,7 +292,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Zubaida Haroon"
         },
         "colspan": 1,

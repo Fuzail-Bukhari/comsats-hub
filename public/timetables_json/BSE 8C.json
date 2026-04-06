@@ -134,7 +134,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1
@@ -144,7 +144,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Business Process Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Muhammad Javed Raza"
         },
         "colspan": 1
@@ -174,7 +174,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Sara Shafique"
         },
         "colspan": 1
@@ -184,7 +184,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Business Process Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Muhammad Javed Raza"
         },
         "colspan": 1
@@ -232,7 +232,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Sara Shafique"
         },
         "colspan": 1
@@ -242,7 +242,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1

@@ -22,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Zaib Un Nisa"
         },
         "colspan": 1
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 1
@@ -80,7 +80,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Syed Shahab Zarin"
         },
         "colspan": 1
@@ -96,7 +96,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 1
@@ -106,7 +106,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1
@@ -136,7 +136,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Zaib Un Nisa"
         },
         "colspan": 2
@@ -146,7 +146,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Zaib Un Nisa"
         },
         "colspan": 1,
@@ -163,7 +163,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 2
@@ -173,7 +173,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1,
@@ -204,7 +204,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 2
@@ -214,7 +214,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Dr. Imran Ali Khan"
         },
         "colspan": 1,
@@ -231,7 +231,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Bushra Mushtaq"
         },
         "colspan": 1
@@ -239,7 +239,11 @@
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Artificial Intelligence",
+          "room": "S206",
+          "faculty": "Zaib Un Nisa"
+        },
         "colspan": 1
       },
       {
@@ -265,11 +269,7 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Artificial Intelligence",
-          "room": "ONLINE CLASS",
-          "faculty": "Zaib Un Nisa"
-        },
+        "course_info": null,
         "colspan": 1
       },
       {
@@ -289,7 +289,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Syed Shahab Zarin"
         },
         "colspan": 1

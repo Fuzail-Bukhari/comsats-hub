@@ -22,7 +22,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Muhammad Naveed Shaikh"
         },
         "colspan": 1
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "Z205",
           "faculty": "Dr. Ghulam Mujtaba"
         },
         "colspan": 1
@@ -48,7 +48,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Communication Skills",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Aisha Bibi"
         },
         "colspan": 1
@@ -76,25 +76,30 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Internet of Things",
+          "room": "Z215",
+          "faculty": "Syed Mashood Murtaza"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Internet of Things",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Syed Mashood Murtaza"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Entrepreneurship",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1
@@ -142,7 +147,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Communication Skills",
-          "room": "ONLINE CLASS",
+          "room": "Z205",
           "faculty": "Aisha Bibi"
         },
         "colspan": 1
@@ -158,7 +163,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Entrepreneurship",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Nauman Khan Tareen"
         },
         "colspan": 1
@@ -218,7 +223,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Muhammad Naveed Shaikh"
         },
         "colspan": 1
@@ -246,18 +251,23 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
-        "colspan": 1
+        "course_info": {
+          "course_title": "Database Systems",
+          "room": "Computer LAB 5",
+          "faculty": "Muhammad Naveed Shaikh"
+        },
+        "colspan": 2
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
-          "course_title": "Information Security",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Ghulam Mujtaba"
+          "course_title": "Database Systems",
+          "room": "Computer LAB 5",
+          "faculty": "Muhammad Naveed Shaikh"
         },
-        "colspan": 1
+        "colspan": 1,
+        "is_continuation": true
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -268,29 +278,24 @@
       {
         "time_slot": "13:30 to 15:00",
         "slot_position": 4,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Information Security",
+          "room": "A220",
+          "faculty": "Dr. Ghulam Mujtaba"
+        },
         "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
-        "course_info": {
-          "course_title": "Database Systems",
-          "room": "ONLINE LAB",
-          "faculty": "Muhammad Naveed Shaikh"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
         "slot_position": 6,
-        "course_info": {
-          "course_title": "Database Systems",
-          "room": "ONLINE LAB",
-          "faculty": "Muhammad Naveed Shaikh"
-        },
-        "colspan": 1,
-        "is_continuation": true
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "18:00 to 19:30",

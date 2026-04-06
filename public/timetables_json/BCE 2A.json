@@ -28,7 +28,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "21st Century Communication Skills",
-          "room": "ONLINE CLASS",
+          "room": "Z218",
           "faculty": "Aisha Bibi"
         },
         "colspan": 1
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Linear Circuit Analysis",
-          "room": "ONLINE CLASS",
+          "room": "Z204",
           "faculty": "Dr. Ahmad Fayyaz"
         },
         "colspan": 1
@@ -48,7 +48,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Computer-Aided Engineering Design",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Shahid Nawaz Khan"
         },
         "colspan": 2
@@ -58,7 +58,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Computer-Aided Engineering Design",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 5",
           "faculty": "Dr. Shahid Nawaz Khan"
         },
         "colspan": 1,
@@ -89,7 +89,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "Z205",
           "faculty": "Dr. Muhammad Imran Shehzad"
         },
         "colspan": 1
@@ -99,7 +99,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Linear Circuit Analysis",
-          "room": "ONLINE LAB",
+          "room": "Circuit Analysis Lab",
           "faculty": "Dr. Ahmad Fayyaz"
         },
         "colspan": 2
@@ -109,7 +109,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Linear Circuit Analysis",
-          "room": "ONLINE LAB",
+          "room": "Circuit Analysis Lab",
           "faculty": "Dr. Ahmad Fayyaz"
         },
         "colspan": 1,
@@ -146,7 +146,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "Z218",
           "faculty": "Sohail Muzamil"
         },
         "colspan": 1
@@ -156,7 +156,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "Z203",
           "faculty": "Dr. Muhammad Imran Shehzad"
         },
         "colspan": 1
@@ -172,7 +172,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Linear Circuit Analysis",
-          "room": "ONLINE CLASS",
+          "room": "Z204",
           "faculty": "Dr. Ahmad Fayyaz"
         },
         "colspan": 1
@@ -226,7 +226,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "Z218",
           "faculty": "Sohail Muzamil"
         },
         "colspan": 1
@@ -236,7 +236,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 2",
           "faculty": "Dr. Muhammad Imran Shehzad"
         },
         "colspan": 2
@@ -246,7 +246,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 2",
           "faculty": "Dr. Muhammad Imran Shehzad"
         },
         "colspan": 1,

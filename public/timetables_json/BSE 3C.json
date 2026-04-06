@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Zahoor Muhammad"
         },
         "colspan": 1
@@ -32,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Sumair Khan"
         },
         "colspan": 1
@@ -42,7 +42,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Dr. Noman Ullah"
         },
         "colspan": 2
@@ -52,7 +52,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Dr. Noman Ullah"
         },
         "colspan": 1,
@@ -83,7 +83,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Zahoor Muhammad"
         },
         "colspan": 1
@@ -99,7 +99,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Gul E Laraib"
         },
         "colspan": 2
@@ -109,7 +109,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Gul E Laraib"
         },
         "colspan": 1,
@@ -144,7 +144,11 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": null,
+        "course_info": {
+          "course_title": "Fundamentals of Digital Logic Design",
+          "room": "DLD and Microprocessor LAB",
+          "faculty": "Dr. Noman Ullah"
+        },
         "colspan": 1
       },
       {
@@ -152,7 +156,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Sumair Khan"
         },
         "colspan": 1
@@ -168,7 +172,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1
@@ -202,30 +206,25 @@
       {
         "time_slot": "09:00 to 10:30",
         "slot_position": 1,
-        "course_info": {
-          "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
-          "faculty": "Dr. Noman Ullah"
-        },
-        "colspan": 2
+        "course_info": null,
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
+          "room": "DLD and Microprocessor LAB",
           "faculty": "Dr. Noman Ullah"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Gul E Laraib"
         },
         "colspan": 1
@@ -235,7 +234,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Sumair Khan"
         },
         "colspan": 2
@@ -245,7 +244,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Sumair Khan"
         },
         "colspan": 1,
@@ -294,7 +293,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1
@@ -304,7 +303,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Gul E Laraib"
         },
         "colspan": 1

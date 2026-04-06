@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Operation Research",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1
@@ -32,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Human Computer Interaction",
-          "room": "ONLINE CLASS",
+          "room": "S313",
           "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1
@@ -42,7 +42,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Project Management",
-          "room": "ONLINE CLASS",
+          "room": "S313",
           "faculty": "Fizza Semab Nazli"
         },
         "colspan": 1
@@ -84,7 +84,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Software Project Management",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Fizza Semab Nazli"
         },
         "colspan": 1
@@ -94,7 +94,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Formal Methods",
-          "room": "ONLINE CLASS",
+          "room": "S202",
           "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
@@ -110,7 +110,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Software Re-Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Faiza Hameed"
         },
         "colspan": 1
@@ -140,7 +140,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Human Computer Interaction",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 05",
           "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 2
@@ -150,7 +150,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Human Computer Interaction",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 05",
           "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1,
@@ -161,7 +161,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Formal Methods",
-          "room": "ONLINE CLASS",
+          "room": "S313",
           "faculty": "Kainat Khalid (VF)"
         },
         "colspan": 1
@@ -177,7 +177,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Software Re-Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Faiza Hameed"
         },
         "colspan": 1
@@ -213,7 +213,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Human Computer Interaction",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Fatima Nisar (VF)"
         },
         "colspan": 1
@@ -223,7 +223,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Operation Research",
-          "room": "ONLINE CLASS",
+          "room": "S211",
           "faculty": "Muhammad Zubair"
         },
         "colspan": 1

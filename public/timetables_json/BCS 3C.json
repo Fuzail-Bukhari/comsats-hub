@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Nighat Usman"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Nighat Usman"
         },
         "colspan": 1,
@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Qurat Ul Ain"
         },
         "colspan": 1
@@ -47,7 +47,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
+          "room": "DLD and Microprocessor LAB",
           "faculty": "Rabia Sajjad"
         },
         "colspan": 2
@@ -57,7 +57,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
+          "room": "DLD and Microprocessor LAB",
           "faculty": "Rabia Sajjad"
         },
         "colspan": 1,
@@ -88,7 +88,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Qurat Ul Ain"
         },
         "colspan": 2
@@ -98,7 +98,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Qurat Ul Ain"
         },
         "colspan": 1,
@@ -109,7 +109,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Nighat Usman"
         },
         "colspan": 1
@@ -119,21 +119,20 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Rabia Sajjad"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "15:00 to 16:30",
         "slot_position": 5,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "S101",
           "faculty": "Rabia Sajjad"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "16:30 to 18:00",
@@ -166,7 +165,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Dr. Saeed Ullah Jan"
         },
         "colspan": 1
@@ -176,7 +175,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "S202",
           "faculty": "Nighat Usman"
         },
         "colspan": 1
@@ -186,7 +185,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Syed Shahab Zarin"
         },
         "colspan": 1
@@ -228,7 +227,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Dr. Saeed Ullah Jan"
         },
         "colspan": 1
@@ -238,7 +237,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Qurat Ul Ain"
         },
         "colspan": 1
@@ -254,7 +253,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Syed Shahab Zarin"
         },
         "colspan": 1

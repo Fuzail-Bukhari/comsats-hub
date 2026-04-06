@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Dr. Rab Nawaz"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Dr. Rab Nawaz"
         },
         "colspan": 1,
@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 01",
           "faculty": "Aisha"
         },
         "colspan": 2
@@ -47,7 +47,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 01",
           "faculty": "Aisha"
         },
         "colspan": 1,
@@ -58,7 +58,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Ehzaz Mustafa"
         },
         "colspan": 1
@@ -88,7 +88,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Dr. Usman Ashraf"
         },
         "colspan": 1
@@ -98,7 +98,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Dr. Rab Nawaz"
         },
         "colspan": 1
@@ -114,7 +114,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Ehzaz Mustafa"
         },
         "colspan": 1
@@ -150,7 +150,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Dr. Usman Ashraf"
         },
         "colspan": 1
@@ -160,7 +160,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Introduction to Entrepreneurship",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Syed Fida Hussain Shah"
         },
         "colspan": 2
@@ -170,7 +170,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Introduction to Entrepreneurship",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Syed Fida Hussain Shah"
         },
         "colspan": 1,
@@ -219,7 +219,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Aisha"
         },
         "colspan": 1
@@ -229,7 +229,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Ehzaz Mustafa"
         },
         "colspan": 2
@@ -239,7 +239,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Ehzaz Mustafa"
         },
         "colspan": 1,
@@ -276,7 +276,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Aisha"
         },
         "colspan": 1
@@ -286,7 +286,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Dr. Rab Nawaz"
         },
         "colspan": 1

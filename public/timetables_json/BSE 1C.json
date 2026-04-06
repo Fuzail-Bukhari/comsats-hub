@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Malik Adnan Jaleel"
         },
         "colspan": 1
@@ -32,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Civics and Community Engagement",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Zakia Shabir (VF)"
         },
         "colspan": 2
@@ -42,7 +42,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Civics and Community Engagement",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Zakia Shabir (VF)"
         },
         "colspan": 1,
@@ -79,7 +79,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Malik Adnan Jaleel"
         },
         "colspan": 1
@@ -95,7 +95,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Fundamentals of Psychology",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Jawahir Tabassum (VF)"
         },
         "colspan": 2
@@ -105,7 +105,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Psychology",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Jawahir Tabassum (VF)"
         },
         "colspan": 1,
@@ -142,7 +142,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Faryal Jahangir"
         },
         "colspan": 1
@@ -158,7 +158,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Malik Adnan Jaleel"
         },
         "colspan": 2
@@ -168,7 +168,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 08",
           "faculty": "Malik Adnan Jaleel"
         },
         "colspan": 1,
@@ -179,7 +179,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Functional English",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Sehrish Bibi (VF)"
         },
         "colspan": 1
@@ -209,7 +209,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C104",
           "faculty": "Faryal Jahangir"
         },
         "colspan": 1
@@ -225,7 +225,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Functional English",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Sehrish Bibi (VF)"
         },
         "colspan": 1
@@ -267,7 +267,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Faryal Jahangir"
         },
         "colspan": 2
@@ -277,7 +277,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Faryal Jahangir"
         },
         "colspan": 1,

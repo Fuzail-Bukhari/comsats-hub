@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1
@@ -32,7 +32,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Mazhar Bukhari"
         },
         "colspan": 1
@@ -42,7 +42,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Shamsul Haq"
         },
         "colspan": 2
@@ -52,7 +52,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Shamsul Haq"
         },
         "colspan": 1,
@@ -139,7 +139,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Mazhar Bukhari"
         },
         "colspan": 2
@@ -149,7 +149,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 11",
           "faculty": "Mazhar Bukhari"
         },
         "colspan": 1,
@@ -192,7 +192,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Mazhar Bukhari"
         },
         "colspan": 1
@@ -202,7 +202,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "S202",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1
@@ -218,7 +218,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE CLASS",
+          "room": "S313",
           "faculty": "Shamsul Haq"
         },
         "colspan": 2
@@ -228,7 +228,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE CLASS",
+          "room": "S313",
           "faculty": "Shamsul Haq"
         },
         "colspan": 1,

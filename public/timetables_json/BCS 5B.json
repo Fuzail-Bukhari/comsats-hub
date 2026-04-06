@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Dr. Farman Ullah"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Dr. Farman Ullah"
         },
         "colspan": 1,
@@ -43,7 +43,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 2
@@ -53,7 +53,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 1,
@@ -90,7 +90,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "C202",
           "faculty": "Dr. Usman Ashraf"
         },
         "colspan": 1
@@ -100,7 +100,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Muniba Firdous"
         },
         "colspan": 1
@@ -142,7 +142,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 01",
           "faculty": "Yasar Khan"
         },
         "colspan": 2
@@ -152,7 +152,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 01",
           "faculty": "Yasar Khan"
         },
         "colspan": 1,
@@ -163,7 +163,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Dr. Usman Ashraf"
         },
         "colspan": 1
@@ -173,7 +173,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 1
@@ -183,7 +183,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Dr. Farman Ullah"
         },
         "colspan": 1
@@ -213,7 +213,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 2
@@ -223,7 +223,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Muhammad Ali Kazmi"
         },
         "colspan": 1,
@@ -240,7 +240,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 1
@@ -250,7 +250,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Yasar Khan"
         },
         "colspan": 1
@@ -280,7 +280,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Advanced Programming",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Dr. Farman Ullah"
         },
         "colspan": 1
@@ -290,7 +290,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Theory of Automata",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Muniba Firdous"
         },
         "colspan": 1
@@ -312,7 +312,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Yasar Khan"
         },
         "colspan": 1

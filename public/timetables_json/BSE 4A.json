@@ -28,7 +28,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Dr. Sardar Khaliq uz Zaman"
         },
         "colspan": 2
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Dr. Sardar Khaliq uz Zaman"
         },
         "colspan": 1,
@@ -49,7 +49,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Sumair Khan"
         },
         "colspan": 1
@@ -79,7 +79,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Dr. Sardar Khaliq uz Zaman"
         },
         "colspan": 2
@@ -89,7 +89,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Dr. Sardar Khaliq uz Zaman"
         },
         "colspan": 1,
@@ -106,7 +106,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "S207",
           "faculty": "Sumair Khan"
         },
         "colspan": 1
@@ -142,7 +142,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 2
@@ -152,7 +152,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 1,
@@ -163,7 +163,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "S211",
           "faculty": "Dr. Anwar Zeb"
         },
         "colspan": 1
@@ -205,7 +205,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Introduction to Entrepreneurship",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Syed Fida Hussain Shah"
         },
         "colspan": 2
@@ -215,7 +215,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Introduction to Entrepreneurship",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Syed Fida Hussain Shah"
         },
         "colspan": 1,
@@ -226,7 +226,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Multivariable Calculus",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Dr. Anwar Zeb"
         },
         "colspan": 1
@@ -242,7 +242,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE CLASS",
+          "room": "C205",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 1
@@ -272,7 +272,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Sumair Khan"
         },
         "colspan": 2
@@ -282,7 +282,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 09   CISCO",
           "faculty": "Sumair Khan"
         },
         "colspan": 1,
@@ -299,7 +299,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Artificial Intelligence",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Syed Zulqarnain Arif"
         },
         "colspan": 1

@@ -16,28 +16,27 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Muhammad Yasir"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Muhammad Yasir"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
         "slot_position": 3,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1
@@ -53,8 +52,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Arabic",
-          "room": "ONLINE CLASS",
-          "faculty": "Waqar Ilyas (VF)"
+          "room": "C210",
+          "faculty": "Faculty-27 HUM"
         },
         "colspan": 1
       },
@@ -89,7 +88,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "ONLINE CLASS",
+          "room": "C108",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1
@@ -99,8 +98,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Arabic",
-          "room": "ONLINE CLASS",
-          "faculty": "Waqar Ilyas (VF)"
+          "room": "S207",
+          "faculty": "Faculty-27 HUM"
         },
         "colspan": 1
       },
@@ -241,7 +240,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Muhammad Yasir"
         },
         "colspan": 2
@@ -251,7 +250,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Muhammad Yasir"
         },
         "colspan": 1,

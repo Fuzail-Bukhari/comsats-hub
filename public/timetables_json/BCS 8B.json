@@ -28,8 +28,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Arabic",
-          "room": "ONLINE CLASS",
-          "faculty": "Waqar Ilyas (VF)"
+          "room": "C202",
+          "faculty": "Faculty-27 HUM"
         },
         "colspan": 1
       },
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE CLASS",
+          "room": "S101",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1
@@ -48,7 +48,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "ONLINE CLASS",
+          "room": "S206",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1
@@ -84,7 +84,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 2
@@ -94,7 +94,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1,
@@ -111,8 +111,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Arabic",
-          "room": "ONLINE CLASS",
-          "faculty": "Waqar Ilyas (VF)"
+          "room": "C106",
+          "faculty": "Faculty-27 HUM"
         },
         "colspan": 1
       },
@@ -147,7 +147,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Parallel and Distributed Computing",
-          "room": "ONLINE CLASS",
+          "room": "S101",
           "faculty": "Ehtisham Ul Haque"
         },
         "colspan": 1
@@ -157,7 +157,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Human Resource Management",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Muhammad Fayyaz Sheikh"
         },
         "colspan": 1

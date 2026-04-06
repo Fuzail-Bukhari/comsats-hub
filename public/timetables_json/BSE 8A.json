@@ -78,7 +78,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Dr. Osman Khalid"
         },
         "colspan": 1
@@ -88,7 +88,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Business Process Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C108",
           "faculty": "Mukhtiar Zamin"
         },
         "colspan": 1
@@ -124,7 +124,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "C202",
           "faculty": "Muhammad Ahmed Mustafa"
         },
         "colspan": 1
@@ -140,7 +140,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Dr. Osman Khalid"
         },
         "colspan": 1
@@ -238,7 +238,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Business Process Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C202",
           "faculty": "Mukhtiar Zamin"
         },
         "colspan": 1
@@ -254,7 +254,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Information Security",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Muhammad Ahmed Mustafa"
         },
         "colspan": 1

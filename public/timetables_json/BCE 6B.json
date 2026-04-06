@@ -78,8 +78,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "Z203",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 1
       },
@@ -88,7 +88,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Pakistan Studies",
-          "room": "ONLINE CLASS",
+          "room": "Z203",
           "faculty": "Aisha Bibi"
         },
         "colspan": 1
@@ -98,7 +98,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE LAB",
+          "room": "Tele Communication Lab",
           "faculty": "Asadullah Khan"
         },
         "colspan": 2
@@ -108,7 +108,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE LAB",
+          "room": "Tele Communication Lab",
           "faculty": "Asadullah Khan"
         },
         "colspan": 1,
@@ -139,7 +139,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Dr. Zahid Mahmood"
         },
         "colspan": 1
@@ -149,7 +149,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE CLASS",
+          "room": "Z205",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1
@@ -159,8 +159,8 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE CLASS",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "Z205",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 1
       },
@@ -169,7 +169,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE CLASS",
+          "room": "Z205",
           "faculty": "Asadullah Khan"
         },
         "colspan": 1
@@ -205,7 +205,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "Z215",
           "faculty": "Dr. Zahid Mahmood"
         },
         "colspan": 1
@@ -215,7 +215,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Data Communication and Computer Networks",
-          "room": "ONLINE CLASS",
+          "room": "Z205",
           "faculty": "Asadullah Khan"
         },
         "colspan": 1
@@ -231,7 +231,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 1",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 2
@@ -241,7 +241,7 @@
         "slot_position": 6,
         "course_info": {
           "course_title": "Operating Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 1",
           "faculty": "Dr. Syed Shahid Mustafa"
         },
         "colspan": 1,
@@ -266,8 +266,8 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE LAB",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "VLSI Lab",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 2
       },
@@ -276,8 +276,8 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Digital System Design",
-          "room": "ONLINE LAB",
-          "faculty": "Dr. Malik Sumair Asghar"
+          "room": "VLSI Lab",
+          "faculty": "Dr. Malik Summair Asghar"
         },
         "colspan": 1,
         "is_continuation": true

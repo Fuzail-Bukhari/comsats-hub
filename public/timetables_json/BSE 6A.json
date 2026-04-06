@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Quality Engineering",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 02",
           "faculty": "Areej Bashir"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Software Quality Engineering",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 02",
           "faculty": "Areej Bashir"
         },
         "colspan": 1,
@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 02",
           "faculty": "Dr. Nuhman Ul Haq"
         },
         "colspan": 2
@@ -47,7 +47,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 02",
           "faculty": "Dr. Nuhman Ul Haq"
         },
         "colspan": 1,
@@ -58,7 +58,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Software Design and Architecture",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Hifza Ali"
         },
         "colspan": 1
@@ -88,7 +88,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Statistics and Probability Theory",
-          "room": "ONLINE CLASS",
+          "room": "S211",
           "faculty": "Muhammad Rafay"
         },
         "colspan": 1
@@ -104,7 +104,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Software Quality Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S313",
           "faculty": "Areej Bashir"
         },
         "colspan": 1
@@ -114,7 +114,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Dr. Nuhman Ul Haq"
         },
         "colspan": 1
@@ -124,7 +124,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE CLASS",
+          "room": "C108",
           "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 1
@@ -154,7 +154,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE CLASS",
+          "room": "C211",
           "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 1
@@ -164,7 +164,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Topics in Software Engineering II",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Rabbia Qazi (VF)"
         },
         "colspan": 1
@@ -174,7 +174,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Statistics and Probability Theory",
-          "room": "ONLINE CLASS",
+          "room": "S101",
           "faculty": "Muhammad Rafay"
         },
         "colspan": 1
@@ -184,7 +184,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Quality Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S313",
           "faculty": "Areej Bashir"
         },
         "colspan": 1
@@ -220,7 +220,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 02",
           "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 2
@@ -230,7 +230,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 02",
           "faculty": "Dr. Syed Faraz Ahmad"
         },
         "colspan": 1,
@@ -279,7 +279,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Design and Architecture",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Hifza Ali"
         },
         "colspan": 1
@@ -301,7 +301,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Machine Learning Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "C108",
           "faculty": "Dr. Nuhman Ul Haq"
         },
         "colspan": 1
@@ -311,7 +311,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Topics in Software Engineering II",
-          "room": "ONLINE CLASS",
+          "room": "C108",
           "faculty": "Rabbia Qazi (VF)"
         },
         "colspan": 1

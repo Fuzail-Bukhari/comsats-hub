@@ -28,7 +28,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S104",
           "faculty": "Humaira Jabeen"
         },
         "colspan": 1
@@ -38,7 +38,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Dr. Osman Khalid"
         },
         "colspan": 1
@@ -74,7 +74,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Rabia Sajjad"
         },
         "colspan": 2
@@ -84,7 +84,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Rabia Sajjad"
         },
         "colspan": 1,
@@ -101,7 +101,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "S202",
           "faculty": "Dr. Saeed Ullah Jan"
         },
         "colspan": 1
@@ -111,7 +111,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "C204",
           "faculty": "Muhammad Tariq"
         },
         "colspan": 1
@@ -141,7 +141,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Dr. Osman Khalid"
         },
         "colspan": 1
@@ -157,7 +157,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
+          "room": "DLD and Microprocessor LAB",
           "faculty": "Rabia Sajjad"
         },
         "colspan": 2
@@ -167,7 +167,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Digital Logic Design",
-          "room": "ONLINE LAB",
+          "room": "DLD and Microprocessor LAB",
           "faculty": "Rabia Sajjad"
         },
         "colspan": 1,
@@ -204,7 +204,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Software Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Humaira Jabeen"
         },
         "colspan": 1
@@ -214,7 +214,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Muhammad Tariq"
         },
         "colspan": 1
@@ -224,7 +224,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Calculus and Analytic Geometry",
-          "room": "ONLINE CLASS",
+          "room": "C202",
           "faculty": "Dr. Saeed Ullah Jan"
         },
         "colspan": 1
@@ -266,7 +266,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Muhammad Tariq"
         },
         "colspan": 2
@@ -276,7 +276,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Data Structures",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Muhammad Tariq"
         },
         "colspan": 1,
@@ -293,7 +293,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Dr. Osman Khalid"
         },
         "colspan": 2
@@ -303,7 +303,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Database Systems",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Dr. Osman Khalid"
         },
         "colspan": 1,

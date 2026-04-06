@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Ahsan Khan"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1,
@@ -81,7 +81,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE CLASS",
+          "room": "S311",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1
@@ -91,7 +91,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "S107",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1
@@ -133,7 +133,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Game Development",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Ahsan Khan"
         },
         "colspan": 1
@@ -149,7 +149,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Shamsul Haq"
         },
         "colspan": 2
@@ -159,7 +159,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 10",
           "faculty": "Shamsul Haq"
         },
         "colspan": 1,
@@ -196,21 +196,20 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Shamsul Haq"
         },
-        "colspan": 2
+        "colspan": 1
       },
       {
         "time_slot": "10:30 to 12:00",
         "slot_position": 2,
         "course_info": {
           "course_title": "Numerical Computations",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Shamsul Haq"
         },
-        "colspan": 1,
-        "is_continuation": true
+        "colspan": 1
       },
       {
         "time_slot": "12:00 to 13:30",
@@ -223,7 +222,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Machine Learning",
-          "room": "ONLINE CLASS",
+          "room": "C203",
           "faculty": "Aatikah Rasool"
         },
         "colspan": 1

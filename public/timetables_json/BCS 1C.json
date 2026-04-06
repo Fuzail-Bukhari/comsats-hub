@@ -34,7 +34,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C105",
           "faculty": "Nauman Khan"
         },
         "colspan": 1
@@ -44,8 +44,8 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Functional English",
-          "room": "ONLINE CLASS",
-          "faculty": "Kashmala Kiyani (VF)"
+          "room": "S105",
+          "faculty": "Faculty-03 HUM"
         },
         "colspan": 1
       },
@@ -74,7 +74,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Fuzel Jamil"
         },
         "colspan": 1
@@ -90,7 +90,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Fundamentals of Psychology",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Saba Rehman (VF)"
         },
         "colspan": 2
@@ -100,7 +100,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Fundamentals of Psychology",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Saba Rehman (VF)"
         },
         "colspan": 1,
@@ -149,7 +149,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Fuzel Jamil"
         },
         "colspan": 1
@@ -159,7 +159,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Nauman Khan"
         },
         "colspan": 1
@@ -195,7 +195,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Nauman Khan"
         },
         "colspan": 2
@@ -205,7 +205,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Applications of Information and Communication Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Nauman Khan"
         },
         "colspan": 1,
@@ -216,8 +216,8 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Functional English",
-          "room": "ONLINE CLASS",
-          "faculty": "Kashmala Kiyani (VF)"
+          "room": "S103",
+          "faculty": "Faculty-03 HUM"
         },
         "colspan": 1
       },
@@ -226,7 +226,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Civics and Community Engagement",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Mehr Rehman (VF)"
         },
         "colspan": 2
@@ -236,7 +236,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Civics and Community Engagement",
-          "room": "ONLINE CLASS",
+          "room": "S203",
           "faculty": "Mehr Rehman (VF)"
         },
         "colspan": 1,
@@ -267,7 +267,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Fuzel Jamil"
         },
         "colspan": 2
@@ -277,7 +277,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Programming Fundamentals",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 03",
           "faculty": "Fuzel Jamil"
         },
         "colspan": 1,

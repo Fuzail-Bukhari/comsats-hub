@@ -16,7 +16,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Ayesha Bibi (VF)"
         },
         "colspan": 2
@@ -26,7 +26,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 04",
           "faculty": "Ayesha Bibi (VF)"
         },
         "colspan": 1,
@@ -37,7 +37,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "S101",
           "faculty": "Dr. Akhter Rasheed"
         },
         "colspan": 1
@@ -47,7 +47,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "C208",
           "faculty": "Mehwish Sabir"
         },
         "colspan": 1
@@ -89,7 +89,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "S202",
           "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 1
@@ -99,7 +99,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 2
@@ -109,7 +109,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 07",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 1,
@@ -152,7 +152,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 1
@@ -162,7 +162,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Dr. Javid Ali"
         },
         "colspan": 1
@@ -172,7 +172,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Ayesha Bibi (VF)"
         },
         "colspan": 1
@@ -182,7 +182,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Linear Algebra",
-          "room": "ONLINE CLASS",
+          "room": "S105",
           "faculty": "Dr. Akhter Rasheed"
         },
         "colspan": 1
@@ -218,7 +218,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Web Technologies",
-          "room": "ONLINE CLASS",
+          "room": "C210",
           "faculty": "Sadaf Riaz"
         },
         "colspan": 1
@@ -228,7 +228,7 @@
         "slot_position": 3,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 2
@@ -238,7 +238,7 @@
         "slot_position": 4,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE LAB",
+          "room": "Computer LAB 06",
           "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 1,
@@ -249,7 +249,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Mobile Application Development",
-          "room": "ONLINE CLASS",
+          "room": "S204",
           "faculty": "Ayesha Bibi (VF)"
         },
         "colspan": 1
@@ -279,7 +279,7 @@
         "slot_position": 1,
         "course_info": {
           "course_title": "Computer Organization and Assembly Language",
-          "room": "ONLINE CLASS",
+          "room": "S103",
           "faculty": "Muhammad Ali Faisal"
         },
         "colspan": 1
@@ -289,7 +289,7 @@
         "slot_position": 2,
         "course_info": {
           "course_title": "Software Requirement Engineering",
-          "room": "ONLINE CLASS",
+          "room": "S205",
           "faculty": "Mehwish Sabir"
         },
         "colspan": 1
@@ -311,7 +311,7 @@
         "slot_position": 5,
         "course_info": {
           "course_title": "Design and Analysis of Algorithms",
-          "room": "ONLINE CLASS",
+          "room": "C106",
           "faculty": "Dr. Javid Ali"
         },
         "colspan": 1
